@@ -1,0 +1,23 @@
+# Documentation & local scratch
+README.md
+.mcp-trash/
+.mcap-trash/
+
+# Build outputs
+bin/
+obj/
+[Bb]in/
+[Oo]bj/
+
+# IDE & editor files
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.swp
+*~
+
+# Backup files
+*.bak

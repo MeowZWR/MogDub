@@ -1,0 +1,20 @@
+{
+  "Author": "MogDub",
+  "Name": "MogDub",
+  "InternalName": "MogDub",
+  "AssemblyVersion": "0.1.0.0",
+  "Description": "Pure-runtime, zero-modification FFXIV Dalamud UI localization plugin with runtime text recording and hot-reloadable dual-layer JSON dictionaries.",
+  "Punchline": "Pure-runtime Dalamud UI translator with live recording & hot-reload.",
+  "ApplicableVersion": "any",
+  "Tags": [
+    "ui",
+    "localization",
+    "translation",
+    "utility"
+  ],
+  "DalamudApiLevel": 15,
+  "LoadRequiredState": 0,
+  "LoadSync": false,
+  "CanUnloadAsync": false,
+  "LoadPriority": 0
+}

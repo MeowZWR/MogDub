@@ -1,0 +1,50 @@
+<Project Sdk="Dalamud.NET.Sdk/15.0.0">
+  <PropertyGroup>
+    <Authors>MogDub</Authors>
+    <Company></Company>
+    <Version>0.1.0.0</Version>
+    <Description>Pure-runtime, zero-modification FFXIV Dalamud UI translation plugin.</Description>
+    <PackageProjectUrl>https://github.com/mogdub/MogDub</PackageProjectUrl>
+    <TargetFramework>net10.0-windows7.0</TargetFramework>
+    <Platforms>x64</Platforms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
+    <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
+    <SyncLocalReleaseExports Condition="'$(SyncLocalReleaseExports)' == ''">true</SyncLocalReleaseExports>
+    <LocalReleaseExportDir Condition="'$(LocalReleaseExportDir)' == ''">$(AppData)\XIVLauncherCN\pluginConfigs\MogDub\ReleaseExport</LocalReleaseExportDir>
+  </PropertyGroup>
+
+  <Target Name="SyncLocalReleaseExports"
+          BeforeTargets="BeforeBuild"
+          Condition="'$(SyncLocalReleaseExports)' == 'true' and Exists('$(LocalReleaseExportDir)')">
+    <ItemGroup>
+      <_LocalReleaseExportJson Include="$(LocalReleaseExportDir)\*.json" />
+    </ItemGroup>
+    <MakeDir Directories="$(MSBuildProjectDirectory)\Translations;$(OutDir)Translations"
+             Condition="'@(_LocalReleaseExportJson)' != ''" />
+    <Copy SourceFiles="@(_LocalReleaseExportJson)"
+          DestinationFolder="$(MSBuildProjectDirectory)\Translations"
+          SkipUnchangedFiles="true"
+          Condition="'@(_LocalReleaseExportJson)' != ''" />
+    <Copy SourceFiles="@(_LocalReleaseExportJson)"
+          DestinationFolder="$(OutDir)Translations"
+          SkipUnchangedFiles="true"
+          Condition="'@(_LocalReleaseExportJson)' != ''" />
+  </Target>
+
+  <ItemGroup>
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Translations\**\*.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Include="..\Translations\**\*.json" LinkBase="Translations" Condition="Exists('..\Translations')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>
