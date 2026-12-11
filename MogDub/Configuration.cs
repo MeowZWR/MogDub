@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading;
 using Dalamud.Configuration;
 using Dalamud.Plugin;
 using MogDub.Models;
@@ -23,69 +25,149 @@ public sealed class Configuration : IPluginConfiguration
 
     public HashSet<string> ManagedPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
+    public HashSet<string> AutoUpdatePlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     public Dictionary<string, TranslationPriorityMode> PluginPriorityModes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public Dictionary<string, string> AcknowledgedBundledHashes { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public string CustomTranslationBaseUrl { get; set; } = string.Empty;
 
     public string? RecordingTargetPlugin { get; set; } = null;
 
     public string LastAuthorExportDir { get; set; } = string.Empty;
 
     [NonSerialized]
+    private readonly Lock stateLock = new();
+
+    [NonSerialized]
     private IDalamudPluginInterface? pluginInterface;
 
     public void Initialize(IDalamudPluginInterface pluginInterface)
     {
-        this.pluginInterface = pluginInterface;
-        this.DisabledPlugins = this.DisabledPlugins is null
-            ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            : new HashSet<string>(this.DisabledPlugins, StringComparer.OrdinalIgnoreCase);
-        this.DisabledHooks = this.DisabledHooks is null
-            ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            : new HashSet<string>(this.DisabledHooks, StringComparer.OrdinalIgnoreCase);
-        this.ManagedPlugins = this.ManagedPlugins is null
-            ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
-            : new HashSet<string>(this.ManagedPlugins, StringComparer.OrdinalIgnoreCase);
-
-        var normalizedModes = new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
-        if (this.PluginPriorityModes is not null)
+        lock (this.stateLock)
         {
-            foreach (var (key, value) in this.PluginPriorityModes)
+            this.pluginInterface = pluginInterface;
+            this.DisabledPlugins = this.DisabledPlugins is null
+                ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                : new HashSet<string>(this.DisabledPlugins, StringComparer.OrdinalIgnoreCase);
+            this.DisabledHooks = this.DisabledHooks is null
+                ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                : new HashSet<string>(this.DisabledHooks, StringComparer.OrdinalIgnoreCase);
+            this.ManagedPlugins = this.ManagedPlugins is null
+                ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                : new HashSet<string>(this.ManagedPlugins, StringComparer.OrdinalIgnoreCase);
+
+            var normalizedAutoUpdate = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (this.AutoUpdatePlugins is not null)
             {
-                if (!string.IsNullOrWhiteSpace(key))
+                foreach (var name in this.AutoUpdatePlugins)
                 {
-                    normalizedModes[key] = value;
+                    if (!string.IsNullOrWhiteSpace(name))
+                    {
+                        normalizedAutoUpdate.Add(name.Trim());
+                    }
                 }
             }
-        }
 
-        this.PluginPriorityModes = normalizedModes;
+            this.AutoUpdatePlugins = normalizedAutoUpdate;
 
-        var normalizedHashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        if (this.AcknowledgedBundledHashes is not null)
-        {
-            foreach (var (key, value) in this.AcknowledgedBundledHashes)
+            var normalizedModes = new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
+            if (this.PluginPriorityModes is not null)
             {
-                if (!string.IsNullOrWhiteSpace(key) && !string.IsNullOrWhiteSpace(value))
+                foreach (var (key, value) in this.PluginPriorityModes)
                 {
-                    normalizedHashes[key] = value;
+                    if (!string.IsNullOrWhiteSpace(key))
+                    {
+                        normalizedModes[key] = value;
+                    }
                 }
             }
+
+            this.PluginPriorityModes = normalizedModes;
+
+            var normalizedHashes = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (this.AcknowledgedBundledHashes is not null)
+            {
+                foreach (var (key, value) in this.AcknowledgedBundledHashes)
+                {
+                    if (!string.IsNullOrWhiteSpace(key) && !string.IsNullOrWhiteSpace(value))
+                    {
+                        normalizedHashes[key] = value;
+                    }
+                }
+            }
+
+            this.AcknowledgedBundledHashes = normalizedHashes;
+            this.CustomTranslationBaseUrl = this.CustomTranslationBaseUrl?.Trim() ?? string.Empty;
+        }
+    }
+
+    public bool IsAutoUpdateEnabled(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return false;
         }
 
-        this.AcknowledgedBundledHashes = normalizedHashes;
+        lock (this.stateLock)
+        {
+            return this.AutoUpdatePlugins is not null && this.AutoUpdatePlugins.Contains(internalName);
+        }
+    }
+
+    public void SetAutoUpdateEnabled(string internalName, bool enabled)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return;
+        }
+
+        lock (this.stateLock)
+        {
+            this.AutoUpdatePlugins ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (enabled)
+            {
+                this.AutoUpdatePlugins.Add(internalName);
+            }
+            else
+            {
+                this.AutoUpdatePlugins.Remove(internalName);
+            }
+        }
+    }
+
+    public IReadOnlyList<string> GetAutoUpdatePluginsSnapshot()
+    {
+        lock (this.stateLock)
+        {
+            if (this.AutoUpdatePlugins is null || this.AutoUpdatePlugins.Count == 0)
+            {
+                return Array.Empty<string>();
+            }
+
+            return this.AutoUpdatePlugins.ToList();
+        }
     }
 
     public TranslationPriorityMode GetPriorityMode(string internalName)
     {
-        if (string.IsNullOrWhiteSpace(internalName) || this.PluginPriorityModes is null)
+        if (string.IsNullOrWhiteSpace(internalName))
         {
             return TranslationPriorityMode.BundledFirst;
         }
 
-        return this.PluginPriorityModes.TryGetValue(internalName, out var mode)
-            ? mode
-            : TranslationPriorityMode.BundledFirst;
+        lock (this.stateLock)
+        {
+            if (this.PluginPriorityModes is null)
+            {
+                return TranslationPriorityMode.BundledFirst;
+            }
+
+            return this.PluginPriorityModes.TryGetValue(internalName, out var mode)
+                ? mode
+                : TranslationPriorityMode.BundledFirst;
+        }
     }
 
     public void SetPriorityMode(string internalName, TranslationPriorityMode mode)
@@ -95,20 +177,31 @@ public sealed class Configuration : IPluginConfiguration
             return;
         }
 
-        this.PluginPriorityModes ??= new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
-        this.PluginPriorityModes[internalName] = mode;
+        lock (this.stateLock)
+        {
+            this.PluginPriorityModes ??= new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
+            this.PluginPriorityModes[internalName] = mode;
+        }
     }
 
     public string? GetAcknowledgedBundledHash(string internalName)
     {
-        if (string.IsNullOrWhiteSpace(internalName) || this.AcknowledgedBundledHashes is null)
+        if (string.IsNullOrWhiteSpace(internalName))
         {
             return null;
         }
 
-        return this.AcknowledgedBundledHashes.TryGetValue(internalName, out var hash)
-            ? hash
-            : null;
+        lock (this.stateLock)
+        {
+            if (this.AcknowledgedBundledHashes is null)
+            {
+                return null;
+            }
+
+            return this.AcknowledgedBundledHashes.TryGetValue(internalName, out var hash)
+                ? hash
+                : null;
+        }
     }
 
     public void SetAcknowledgedBundledHash(string internalName, string hash)
@@ -118,19 +211,25 @@ public sealed class Configuration : IPluginConfiguration
             return;
         }
 
-        this.AcknowledgedBundledHashes ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        if (string.IsNullOrWhiteSpace(hash))
+        lock (this.stateLock)
         {
-            this.AcknowledgedBundledHashes.Remove(internalName);
-        }
-        else
-        {
-            this.AcknowledgedBundledHashes[internalName] = hash;
+            this.AcknowledgedBundledHashes ??= new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+            if (string.IsNullOrWhiteSpace(hash))
+            {
+                this.AcknowledgedBundledHashes.Remove(internalName);
+            }
+            else
+            {
+                this.AcknowledgedBundledHashes[internalName] = hash;
+            }
         }
     }
 
     public void Save()
     {
-        this.pluginInterface?.SavePluginConfig(this);
+        lock (this.stateLock)
+        {
+            this.pluginInterface?.SavePluginConfig(this);
+        }
     }
 }

@@ -31,6 +31,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
 
     private readonly Configuration configuration;
     private readonly TranslationRepository repository;
+    private readonly OnlineTranslationService onlineService;
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
 
@@ -68,12 +69,14 @@ public sealed class DiagnosticWindow : Window, IDisposable
     public DiagnosticWindow(
         Configuration configuration,
         TranslationRepository repository,
+        OnlineTranslationService onlineService,
         PluginContextTracker contextTracker,
         ImGuiHookManager hookManager)
         : base("MogDub 莫古同传 - Hook 与诊断###MogDubDiagnosticWindow")
     {
         this.configuration = configuration;
         this.repository = repository;
+        this.onlineService = onlineService;
         this.contextTracker = contextTracker;
         this.hookManager = hookManager;
 
@@ -82,7 +85,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
             MinimumSize = new Vector2(680, 360),
             MaximumSize = new Vector2(float.MaxValue, float.MaxValue),
         };
-        this.Size = new Vector2(840, 480);
+        this.Size = new Vector2(840, 520);
         this.SizeCondition = ImGuiCond.FirstUseEver;
     }
 
@@ -147,6 +150,57 @@ public sealed class DiagnosticWindow : Window, IDisposable
 
         var rateColor = this.hitsPerSecond > 0.01 ? HealthyColor : MutedColor;
         ImGui.TextColored(rateColor, this.cachedRateText);
+
+        // Line 4: Official online translations directory + user override directory + online index status
+        ImGui.Separator();
+        ImGui.TextUnformatted("官方在线词库目录：");
+        ImGui.SameLine(0f, 4f);
+        ImGui.TextColored(MutedColor, this.repository.OfficialDirectory);
+
+        ImGui.TextUnformatted("用户覆盖词库目录：");
+        ImGui.SameLine(0f, 4f);
+        ImGui.TextColored(MutedColor, this.repository.UserOverrideDirectory);
+
+        var indexSnap = this.onlineService.GetIndexSnapshot();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted("在线词库索引状态：");
+        ImGui.SameLine(0f, 4f);
+
+        var (indexStatusText, indexStatusColor) = FormatIndexStatus(indexSnap);
+        ImGui.TextColored(indexStatusColor, indexStatusText);
+
+        if (indexSnap.LastRefreshedUtc.HasValue)
+        {
+            ImGui.SameLine(0f, 10f);
+            ImGui.TextColored(
+                MutedColor,
+                $"上次刷新：{indexSnap.LastRefreshedUtc.Value.ToLocalTime():yyyy-MM-dd HH:mm:ss}");
+        }
+
+        const float refreshBtnWidth = 96f;
+        var refreshTargetX = ImGui.GetWindowContentRegionMax().X - refreshBtnWidth;
+        if (refreshTargetX > ImGui.GetCursorPosX() + 12f)
+        {
+            ImGui.SameLine();
+            ImGui.SetCursorPosX(refreshTargetX);
+        }
+        else
+        {
+            ImGui.SameLine(0f, 12f);
+        }
+
+        ImGui.BeginDisabled(indexSnap.IsRefreshing);
+        if (ImGui.Button("刷新在线索引###DiagRefreshOnlineIndex", new Vector2(refreshBtnWidth, 0f)))
+        {
+            this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
+        }
+
+        ImGui.EndDisabled();
+
+        if (!string.IsNullOrWhiteSpace(indexSnap.LastError))
+        {
+            ImGui.TextColored(ErrorColor, $"最近索引错误：{indexSnap.LastError}");
+        }
 
         ImGui.Separator();
 
@@ -408,6 +462,22 @@ public sealed class DiagnosticWindow : Window, IDisposable
             this.lastRateSampleHits = currentHits;
             this.lastRateSampleIntercepts = currentIntercepts;
         }
+    }
+
+    private static (string Text, Vector4 Color) FormatIndexStatus(OnlineIndexSnapshot snap)
+    {
+        if (snap.IsRefreshing)
+        {
+            return ($"刷新中...（当前缓存 {snap.PackCount} 个词库）", WarningColor);
+        }
+
+        return snap.Status switch
+        {
+            OnlineIndexStatus.Ready => ($"就绪（{snap.PackCount} 个官方词库，来源：{snap.LastSourceLabel}）", HealthyColor),
+            OnlineIndexStatus.OfflineCache => ($"离线缓存（{snap.PackCount} 个官方词库）", WarningColor),
+            OnlineIndexStatus.Error => ("拉取失败（无可用缓存）", ErrorColor),
+            _ => ("未加载", MutedColor),
+        };
     }
 
     public void Dispose()

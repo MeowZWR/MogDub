@@ -1,0 +1,272 @@
+name: Publish Official Translations
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'MogDub/Translations/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: translations-release
+  cancel-in-progress: false
+
+env:
+  RELEASE_TAG: translations-latest
+  TRANSLATIONS_DIR: MogDub/Translations
+
+jobs:
+  publish-translations:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Validate translation packs and generate manifest
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-translations
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          import subprocess
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          release_tag = os.environ["RELEASE_TAG"]
+          translations_dir = Path(os.environ["TRANSLATIONS_DIR"])
+          out_dir = Path("dist-translations")
+          out_dir.mkdir(parents=True, exist_ok=True)
+
+          if not translations_dir.is_dir():
+              print(f"ERROR: Translations directory not found: {translations_dir}", file=sys.stderr)
+              sys.exit(1)
+
+          generated_at_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+          json_files = sorted(
+              [p for p in translations_dir.glob("*.json") if p.is_file()],
+              key=lambda p: p.name.lower(),
+          )
+
+          packs = {}
+          errors = []
+
+          def git_query(fmt: str, path: Path) -> str:
+              result = subprocess.run(
+                  ["git", "log", "-1", f"--format={fmt}", "--", str(path)],
+                  capture_output=True,
+                  text=True,
+                  check=False,
+              )
+              return result.stdout.strip()
+
+          def normalize_iso_utc(raw_iso: str, fallback: str) -> str:
+              if not raw_iso:
+                  return fallback
+              try:
+                  dt = datetime.fromisoformat(raw_iso.replace("Z", "+00:00"))
+                  return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+              except ValueError:
+                  return fallback
+
+          def format_size(size_bytes: int) -> str:
+              if size_bytes < 1024:
+                  return f"{size_bytes} B"
+              if size_bytes < 1024 * 1024:
+                  return f"{size_bytes / 1024:.1f} KiB"
+              return f"{size_bytes / (1024 * 1024):.2f} MiB"
+
+          for file_path in json_files:
+              stem = file_path.stem
+              if stem.startswith("_"):
+                  errors.append(f"{file_path}: filename must not start with '_' (reserved for metadata)")
+                  continue
+
+              try:
+                  raw_bytes = file_path.read_bytes()
+                  text = raw_bytes.decode("utf-8-sig")
+              except UnicodeDecodeError as exc:
+                  errors.append(f"{file_path}: invalid UTF-8 encoding: {exc}")
+                  continue
+
+              try:
+                  data = json.loads(text)
+              except json.JSONDecodeError as exc:
+                  errors.append(f"{file_path}: invalid JSON: {exc}")
+                  continue
+
+              if not isinstance(data, dict):
+                  errors.append(f"{file_path}: root JSON value must be an object")
+                  continue
+
+              schema_version = data.get("schemaVersion")
+              if type(schema_version) is not int or schema_version != 1:
+                  errors.append(f"{file_path}: schemaVersion must be integer 1 (got {schema_version!r})")
+                  continue
+
+              internal_name = data.get("internalName")
+              if not isinstance(internal_name, str) or not internal_name.strip():
+                  errors.append(f"{file_path}: internalName must be a non-empty string")
+                  continue
+
+              if internal_name != stem:
+                  errors.append(
+                      f"{file_path}: internalName ({internal_name!r}) does not match filename stem ({stem!r})"
+                  )
+                  continue
+
+              entries = data.get("entries")
+              if entries is None:
+                  entries = {}
+              elif not isinstance(entries, dict):
+                  errors.append(f"{file_path}: entries must be a JSON object")
+                  continue
+
+              patterns = data.get("patterns")
+              if patterns is None:
+                  patterns = []
+              elif not isinstance(patterns, list):
+                  errors.append(f"{file_path}: patterns must be a JSON array or null")
+                  continue
+
+              translated_entries = 0
+              for entry in entries.values():
+                  if isinstance(entry, dict):
+                      tr = entry.get("translation")
+                      if isinstance(tr, str) and tr.strip():
+                          translated_entries += 1
+
+              translated_patterns = 0
+              for pattern in patterns:
+                  if not isinstance(pattern, dict):
+                      continue
+                  tpl = pattern.get("template")
+                  if isinstance(tpl, str) and tpl.strip():
+                      tr = pattern.get("translation")
+                      if isinstance(tr, str) and tr.strip():
+                          translated_patterns += 1
+                  else:
+                      rep = pattern.get("replace")
+                      if isinstance(rep, str) and rep.strip():
+                          translated_patterns += 1
+
+              plugin_version = data.get("pluginVersion")
+              if not isinstance(plugin_version, str):
+                  plugin_version = ""
+
+              sha256_hex = hashlib.sha256(raw_bytes).hexdigest().lower()
+              size_bytes = len(raw_bytes)
+              raw_updated = git_query("%cI", file_path)
+              updated_at_utc = normalize_iso_utc(raw_updated, generated_at_utc)
+              commit_hash = git_query("%h", file_path) or os.environ.get("GITHUB_SHA", "")[:7]
+
+              packs[internal_name] = {
+                  "internalName": internal_name,
+                  "fileName": file_path.name,
+                  "pluginVersion": plugin_version,
+                  "sha256": sha256_hex,
+                  "sizeBytes": size_bytes,
+                  "entryCount": len(entries),
+                  "patternCount": len(patterns),
+                  "translatedCount": translated_entries + translated_patterns,
+                  "updatedAtUtc": updated_at_utc,
+                  "commit": commit_hash,
+              }
+
+          if errors:
+              print("Translation validation failed:", file=sys.stderr)
+              for err in errors:
+                  print(f"  - {err}", file=sys.stderr)
+              sys.exit(1)
+
+          manifest = {
+              "schemaVersion": 1,
+              "releaseTag": release_tag,
+              "generatedAtUtc": generated_at_utc,
+              "packs": packs,
+          }
+
+          manifest_path = out_dir / "manifest.json"
+          manifest_path.write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          notes_lines = [
+              "# MogDub Official Online Translations",
+              "",
+              f"- Release Tag: `{release_tag}`",
+              f"- Packs: **{len(packs)}**",
+              f"- Generated (UTC): `{generated_at_utc}`",
+              "",
+              "| Plugin | Version | Entries | Patterns | Translated | Size | Updated (UTC) | Commit | SHA-256 |",
+              "| --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- |",
+          ]
+
+          for name in sorted(packs.keys(), key=str.lower):
+              p = packs[name]
+              ver = p["pluginVersion"] or "-"
+              notes_lines.append(
+                  f"| `{p['internalName']}` | `{ver}` | {p['entryCount']} | {p['patternCount']} | "
+                  f"{p['translatedCount']} | {format_size(p['sizeBytes'])} | "
+                  f"`{p['updatedAtUtc']}` | `{p['commit']}` | `{p['sha256'][:12]}` |"
+              )
+
+          notes_lines.append("")
+          (out_dir / "release-notes.md").write_text("\n".join(notes_lines), encoding="utf-8")
+          print(f"Validated {len(packs)} translation pack(s) and generated {manifest_path}.")
+          PY
+
+      - name: Create or update rolling release and upload assets
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            echo "Updating existing release ${RELEASE_TAG}..."
+            gh release edit "${RELEASE_TAG}" \
+              --title "MogDub Official Translations (Rolling)" \
+              --notes-file dist-translations/release-notes.md
+          else
+            echo "Creating rolling release ${RELEASE_TAG}..."
+            gh release create "${RELEASE_TAG}" \
+              --target "${GITHUB_SHA}" \
+              --title "MogDub Official Translations (Rolling)" \
+              --notes-file dist-translations/release-notes.md
+          fi
+
+          shopt -s nullglob
+          pack_files=("${TRANSLATIONS_DIR}"/*.json)
+          if [ "${#pack_files[@]}" -gt 0 ]; then
+            echo "Uploading ${#pack_files[@]} translation pack(s)..."
+            gh release upload "${RELEASE_TAG}" "${pack_files[@]}" --clobber
+          fi
+
+          echo "Uploading manifest.json..."
+          gh release upload "${RELEASE_TAG}" dist-translations/manifest.json --clobber
+
+          declare -A valid_assets=()
+          valid_assets["manifest.json"]=1
+          for f in "${pack_files[@]}"; do
+            valid_assets["$(basename "$f")"]=1
+          done
+
+          echo "Checking for orphaned .json release assets..."
+          while IFS= read -r asset_name; do
+            [ -z "${asset_name}" ] && continue
+            if [[ "${asset_name}" == *.json ]] && [ -z "${valid_assets[${asset_name}]+x}" ]; then
+              echo "Deleting orphaned asset: ${asset_name}"
+              gh release delete-asset "${RELEASE_TAG}" "${asset_name}" --yes
+            fi
+          done < <(gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name')

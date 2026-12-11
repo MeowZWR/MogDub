@@ -113,6 +113,8 @@ public sealed class TranslationRepository : IDisposable
     private readonly FileSystemWatcher watcher;
     private int disposed;
 
+    public string OfficialDirectory => this.bundledDir;
+
     public string BundledDirectory => this.bundledDir;
 
     public string UserOverrideDirectory => this.userOverrideDir;
@@ -122,18 +124,18 @@ public sealed class TranslationRepository : IDisposable
     public string ReleaseExportDirectory => this.releaseExportDir;
 
     public TranslationRepository(
-        string assemblyDir,
         string configDir,
         Configuration? configuration = null,
         Action<string>? logWarning = null)
     {
-        this.bundledDir = Path.Combine(assemblyDir, "Translations");
+        this.bundledDir = Path.Combine(configDir, "OfficialTranslations");
         this.userOverrideDir = Path.Combine(configDir, "Translations");
         this.backupDir = Path.Combine(this.userOverrideDir, "_backup");
         this.releaseExportDir = Path.Combine(configDir, "ReleaseExport");
         this.configuration = configuration;
         this.logWarning = logWarning;
 
+        Directory.CreateDirectory(this.bundledDir);
         Directory.CreateDirectory(this.userOverrideDir);
 
         this.watcher = new FileSystemWatcher(this.userOverrideDir, "*.json")
@@ -174,6 +176,125 @@ public sealed class TranslationRepository : IDisposable
             .ToList();
     }
 
+    public PluginTranslationInfo? GetPluginInfo(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return null;
+        }
+
+        return this.pluginInfos.TryGetValue(internalName, out var info) ? info : null;
+    }
+
+    public string? GetOfficialFilePath(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName) || IsReservedMetadataFileName(internalName))
+        {
+            return null;
+        }
+
+        return this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
+    }
+
+    public string? GetOfficialFileSha256(string internalName)
+    {
+        var path = this.GetOfficialFilePath(internalName);
+        return path != null ? ComputeFileSha256Hex(path) : null;
+    }
+
+    public bool DeleteOfficialTranslation(string internalName, out string? errorMessage)
+    {
+        errorMessage = null;
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return false;
+        }
+
+        var officialPath = this.GetOfficialFilePath(internalName);
+        if (officialPath is null || !File.Exists(officialPath))
+        {
+            return false;
+        }
+
+        try
+        {
+            File.Delete(officialPath);
+            this.configuration?.SetAcknowledgedBundledHash(internalName, string.Empty);
+            this.ReloadPlugin(internalName);
+            return true;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = ex.Message;
+            return false;
+        }
+    }
+
+    public static bool TryValidateTranslationFile(
+        string filePath,
+        string expectedInternalName,
+        out TranslationFile? parsed,
+        out string? errorMessage)
+    {
+        parsed = null;
+        errorMessage = null;
+
+        try
+        {
+            if (!File.Exists(filePath))
+            {
+                errorMessage = "文件不存在";
+                return false;
+            }
+
+            using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+            var candidate = JsonSerializer.Deserialize<TranslationFile>(stream, JsonOptions);
+            if (candidate is null)
+            {
+                errorMessage = "JSON 内容为空或无法反序列化";
+                return false;
+            }
+
+            if (candidate.SchemaVersion != 1)
+            {
+                errorMessage = $"不支持的 schemaVersion：{candidate.SchemaVersion}";
+                return false;
+            }
+
+            if (string.IsNullOrWhiteSpace(candidate.InternalName))
+            {
+                errorMessage = "缺少有效的 internalName 字段";
+                return false;
+            }
+
+            if (!string.IsNullOrWhiteSpace(expectedInternalName) &&
+                !string.Equals(candidate.InternalName, expectedInternalName, StringComparison.OrdinalIgnoreCase))
+            {
+                errorMessage = $"词库 internalName ({candidate.InternalName}) 与目标插件 ({expectedInternalName}) 不一致";
+                return false;
+            }
+
+            if (candidate.Entries is null)
+            {
+                errorMessage = "缺少 entries 字段";
+                return false;
+            }
+
+            parsed = candidate;
+            return true;
+        }
+        catch (JsonException ex)
+        {
+            errorMessage = $"JSON 解析失败：{ex.Message}";
+            return false;
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"读取校验失败：{ex.Message}";
+            return false;
+        }
+    }
+
     public int CountEnabledTranslationPlugins(HashSet<string> disabledPlugins)
     {
         var count = 0;
@@ -203,7 +324,7 @@ public sealed class TranslationRepository : IDisposable
             foreach (var file in Directory.EnumerateFiles(this.bundledDir, "*.json", SearchOption.TopDirectoryOnly))
             {
                 var name = Path.GetFileNameWithoutExtension(file);
-                if (!string.IsNullOrWhiteSpace(name))
+                if (!IsReservedMetadataFileName(name))
                 {
                     discoveredNames.Add(name);
                 }
@@ -215,7 +336,7 @@ public sealed class TranslationRepository : IDisposable
             foreach (var file in Directory.EnumerateFiles(this.userOverrideDir, "*.json", SearchOption.TopDirectoryOnly))
             {
                 var name = Path.GetFileNameWithoutExtension(file);
-                if (!string.IsNullOrWhiteSpace(name))
+                if (!IsReservedMetadataFileName(name))
                 {
                     discoveredNames.Add(name);
                 }
@@ -754,7 +875,7 @@ public sealed class TranslationRepository : IDisposable
                 0,
                 0,
                 0,
-                "静态扫描完成：所有扫描词条均已被当前内置翻译覆盖，未生成多余的本地覆盖文件。");
+                "静态扫描完成：所有扫描词条均已被当前官方翻译覆盖，未生成多余的本地覆盖文件。");
         }
 
         var resultFile = new TranslationFile
@@ -1881,7 +2002,7 @@ public sealed class TranslationRepository : IDisposable
 
             return new ImportResult(
                 true,
-                $"已导入 {canonicalName}：所有有效译文均与当前内置一致，已保持纯内置状态。",
+                $"已导入 {canonicalName}：所有有效译文均与当前官方词库一致，已保持纯官方状态。",
                 totalAdded,
                 totalUpdated,
                 skippedEmptyCount,
@@ -1970,13 +2091,13 @@ public sealed class TranslationRepository : IDisposable
     {
         if (string.IsNullOrWhiteSpace(internalName))
         {
-            return new UserOverrideActionResult(false, "切回内置失败：插件名不能为空。");
+            return new UserOverrideActionResult(false, "切回官方失败：插件名不能为空。");
         }
 
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         if (bundledPath is null || !File.Exists(bundledPath))
         {
-            return new UserOverrideActionResult(false, $"{internalName} 当前没有内置翻译，无法切回内置。");
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有官方翻译，无法切回官方。");
         }
 
         var bundledFile = TryLoadJsonWithRetry(bundledPath);
@@ -1995,7 +2116,7 @@ public sealed class TranslationRepository : IDisposable
             }
             catch (Exception ex)
             {
-                return new UserOverrideActionResult(false, $"切回内置失败：归档本地覆盖文件失败（{ex.Message}）。", backupPath);
+                return new UserOverrideActionResult(false, $"切回官方失败：归档本地覆盖文件失败（{ex.Message}）。", backupPath);
             }
         }
 
@@ -2014,8 +2135,8 @@ public sealed class TranslationRepository : IDisposable
         this.ReloadPlugin(canonicalName);
 
         var msg = backupPath != null
-            ? $"已将 {canonicalName} 切回内置翻译，原本地覆盖已归档至 _backup/{Path.GetFileName(backupPath)}。"
-            : $"已将 {canonicalName} 设为内置优先并重载。";
+            ? $"已将 {canonicalName} 切回官方翻译，原本地覆盖已归档至 _backup/{Path.GetFileName(backupPath)}。"
+            : $"已将 {canonicalName} 设为官方优先并重载。";
         return new UserOverrideActionResult(true, msg, backupPath);
     }
 
@@ -2029,7 +2150,7 @@ public sealed class TranslationRepository : IDisposable
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         if (bundledPath is null || !File.Exists(bundledPath))
         {
-            return new UserOverrideActionResult(false, $"{internalName} 当前没有内置翻译，无法对比清洗。");
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有官方翻译，无法对比清洗。");
         }
 
         var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, internalName);
@@ -2196,13 +2317,13 @@ public sealed class TranslationRepository : IDisposable
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         if (bundledPath is null || !File.Exists(bundledPath))
         {
-            return new UserOverrideActionResult(false, $"{internalName} 当前没有内置翻译文件。");
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有官方翻译文件。");
         }
 
         var bundledHash = ComputeFileSha256Hex(bundledPath);
         if (string.IsNullOrEmpty(bundledHash))
         {
-            return new UserOverrideActionResult(false, $"无法读取 {internalName} 内置翻译校验值。");
+            return new UserOverrideActionResult(false, $"无法读取 {internalName} 官方翻译校验值。");
         }
 
         if (this.configuration != null)
@@ -2212,7 +2333,7 @@ public sealed class TranslationRepository : IDisposable
         }
 
         this.ReloadPlugin(internalName);
-        return new UserOverrideActionResult(true, $"已忽略 {internalName} 本次内置翻译更新提示。");
+        return new UserOverrideActionResult(true, $"已忽略 {internalName} 本次官方翻译更新提示。");
     }
 
     private TranslationPriorityMode GetPriorityMode(string internalName)
@@ -2891,9 +3012,15 @@ public sealed class TranslationRepository : IDisposable
         this.deferredNativeFreeQueue.Enqueue(new DeferredNativeFreeEntry(ptr, DeferredNativeFreeFrames));
     }
 
+    private static bool IsReservedMetadataFileName(string? nameWithoutExtension)
+    {
+        return string.IsNullOrWhiteSpace(nameWithoutExtension) ||
+               nameWithoutExtension.StartsWith('_');
+    }
+
     private string? FindJsonFileCaseInsensitive(string directory, string internalName)
     {
-        if (!Directory.Exists(directory))
+        if (!Directory.Exists(directory) || IsReservedMetadataFileName(internalName))
         {
             return null;
         }
@@ -2907,7 +3034,8 @@ public sealed class TranslationRepository : IDisposable
         foreach (var file in Directory.EnumerateFiles(directory, "*.json", SearchOption.TopDirectoryOnly))
         {
             var stem = Path.GetFileNameWithoutExtension(file);
-            if (string.Equals(stem, internalName, StringComparison.OrdinalIgnoreCase))
+            if (!IsReservedMetadataFileName(stem) &&
+                string.Equals(stem, internalName, StringComparison.OrdinalIgnoreCase))
             {
                 return file;
             }

@@ -53,6 +53,7 @@ public sealed class MainWindow : Window, IDisposable
 
     private readonly Configuration configuration;
     private readonly TranslationRepository repository;
+    private readonly OnlineTranslationService onlineService;
     private readonly TextRecorder recorder;
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
@@ -63,12 +64,14 @@ public sealed class MainWindow : Window, IDisposable
 
     private string pluginSearchFilter = string.Empty;
     private string? pendingRemovePlugin;
+    private bool removeAlsoDeleteOfficialFile = true;
     private volatile string statusNotice = string.Empty;
     private int importDialogActive;
 
     public MainWindow(
         Configuration configuration,
         TranslationRepository repository,
+        OnlineTranslationService onlineService,
         TextRecorder recorder,
         PluginContextTracker contextTracker,
         ImGuiHookManager hookManager,
@@ -78,11 +81,14 @@ public sealed class MainWindow : Window, IDisposable
     {
         this.configuration = configuration;
         this.repository = repository;
+        this.onlineService = onlineService;
         this.recorder = recorder;
         this.contextTracker = contextTracker;
         this.hookManager = hookManager;
         this.diagnosticWindow = diagnosticWindow;
         this.log = log;
+
+        this.onlineService.StatusNoticeReceived += this.OnOnlineStatusNotice;
 
         this.SizeConstraints = new WindowSizeConstraints
         {
@@ -131,12 +137,9 @@ public sealed class MainWindow : Window, IDisposable
         this.DrawTopControlBar();
         ImGui.Separator();
 
-        // 2. Author Mode: Add Plugin Bar (searchable combo)
-        if (this.configuration.IsAuthorMode)
-        {
-            this.DrawAuthorAddPluginBar(loadedPlugins, managedAndLoadedNames);
-            ImGui.Separator();
-        }
+        // 2. Add Plugin Bar (available in both User Mode and Author Mode)
+        this.DrawAddPluginBar(loadedPlugins, managedAndLoadedNames);
+        ImGui.Separator();
 
         // 3. Responsive Card Grid
         var scale = ImGuiHelpers.GlobalScale;
@@ -229,29 +232,53 @@ public sealed class MainWindow : Window, IDisposable
         ImGui.PopStyleVar();
     }
 
-    private void DrawAuthorAddPluginBar(
+    private void DrawAddPluginBar(
         IReadOnlyList<DiscoveredPluginInfo> loadedPlugins,
         HashSet<string> existingNames)
     {
+        var scale = ImGuiHelpers.GlobalScale;
         var candidates = new List<DiscoveredPluginInfo>();
+        var onlineCandidateCount = 0;
+
         for (var i = 0; i < loadedPlugins.Count; i++)
         {
             var candidate = loadedPlugins[i];
             if (!existingNames.Contains(candidate.InternalName))
             {
                 candidates.Add(candidate);
+                if (this.onlineService.HasOnlineTranslation(candidate.InternalName))
+                {
+                    onlineCandidateCount++;
+                }
             }
         }
+
+        candidates.Sort((a, b) =>
+        {
+            var aOnline = this.onlineService.HasOnlineTranslation(a.InternalName);
+            var bOnline = this.onlineService.HasOnlineTranslation(b.InternalName);
+            if (aOnline != bOnline)
+            {
+                return aOnline ? -1 : 1;
+            }
+
+            var cmp = string.Compare(a.DisplayName, b.DisplayName, StringComparison.OrdinalIgnoreCase);
+            return cmp != 0
+                ? cmp
+                : string.Compare(a.InternalName, b.InternalName, StringComparison.OrdinalIgnoreCase);
+        });
 
         ImGui.AlignTextToFramePadding();
         ImGui.TextUnformatted("添加插件：");
         ImGui.SameLine();
 
-        var preview = candidates.Count > 0
-            ? $"选择已加载插件（{candidates.Count} 个可添加）..."
-            : "暂无可添加的已加载第三方插件";
+        var preview = candidates.Count == 0
+            ? "暂无可添加的已加载第三方插件"
+            : onlineCandidateCount > 0
+                ? $"选择已加载插件（{candidates.Count} 个可添加，{onlineCandidateCount} 个有在线翻译）..."
+                : $"选择已加载插件（{candidates.Count} 个可添加）...";
 
-        ImGui.SetNextItemWidth(Math.Max(220f * ImGuiHelpers.GlobalScale, ImGui.GetContentRegionAvail().X));
+        ImGui.SetNextItemWidth(Math.Max(220f * scale, ImGui.GetContentRegionAvail().X));
         if (ImGui.BeginCombo("###AddLoadedPluginCombo", preview))
         {
             ImGui.SetNextItemWidth(-1f);
@@ -265,6 +292,15 @@ public sealed class MainWindow : Window, IDisposable
 
             var filter = this.pluginSearchFilter.Trim();
             var shownCount = 0;
+            var drawList = ImGui.GetWindowDrawList();
+            var textFont = ImGui.GetFont();
+            var textFontSize = ImGui.GetFontSize();
+            var textColorU32 = ImGui.GetColorU32(ImGuiCol.Text);
+            var badgeColorU32 = ImGui.ColorConvertFloat4ToU32(EmeraldColor);
+            var rowHeight = ImGui.GetTextLineHeightWithSpacing();
+            var padX = 4f * scale;
+            const string onlineBadgeText = "有在线翻译";
+            var badgeWidth = ImGui.CalcTextSize(onlineBadgeText).X;
 
             for (var i = 0; i < candidates.Count; i++)
             {
@@ -277,13 +313,43 @@ public sealed class MainWindow : Window, IDisposable
                 }
 
                 shownCount++;
-                var label = $"{plugin.DisplayName} ({plugin.InternalName})###AddCandidate_{plugin.InternalName}";
-                if (ImGui.Selectable(label, false))
+                var hasOnline = this.onlineService.HasOnlineTranslation(plugin.InternalName);
+                var availWidth = MathF.Max(180f * scale, ImGui.GetContentRegionAvail().X);
+                var leftLabel = string.Equals(plugin.DisplayName, plugin.InternalName, StringComparison.OrdinalIgnoreCase)
+                    ? plugin.DisplayName
+                    : $"{plugin.DisplayName} ({plugin.InternalName})";
+
+                var clicked = ImGui.Selectable(
+                    $"###AddCandidate_{plugin.InternalName}",
+                    false,
+                    ImGuiSelectableFlags.None,
+                    new Vector2(availWidth, rowHeight));
+
+                var rectMin = ImGui.GetItemRectMin();
+                var rectMax = ImGui.GetItemRectMax();
+                var textY = rectMin.Y + ((rectMax.Y - rectMin.Y) - textFontSize) * 0.5f;
+
+                var leftMaxX = rectMax.X - padX;
+                if (hasOnline)
+                {
+                    var badgeX = rectMax.X - padX - badgeWidth;
+                    drawList.AddText(textFont, textFontSize, new Vector2(badgeX, textY), badgeColorU32, onlineBadgeText);
+                    leftMaxX = badgeX - (10f * scale);
+                }
+
+                var clipMaxX = MathF.Max(rectMin.X + padX, leftMaxX);
+                drawList.PushClipRect(new Vector2(rectMin.X, rectMin.Y), new Vector2(clipMaxX, rectMax.Y), true);
+                drawList.AddText(textFont, textFontSize, new Vector2(rectMin.X + padX, textY), textColorU32, leftLabel);
+                drawList.PopClipRect();
+
+                if (clicked)
                 {
                     if (this.configuration.ManagedPlugins.Add(plugin.InternalName))
                     {
                         this.configuration.Save();
-                        this.statusNotice = $"已添加插件：{plugin.DisplayName} ({plugin.InternalName})";
+                        this.statusNotice = hasOnline
+                            ? $"已添加插件：{plugin.DisplayName}，请在卡片上点击「下载在线词库」。"
+                            : $"已添加插件：{plugin.DisplayName} ({plugin.InternalName})。";
                     }
 
                     this.pluginSearchFilter = string.Empty;
@@ -318,8 +384,8 @@ public sealed class MainWindow : Window, IDisposable
                 ImGui.TextColored(
                     MutedTextColor,
                     this.configuration.IsAuthorMode
-                        ? "当前暂无管理中的插件，请在上方下拉列表中选择已加载的第三方插件开始录制。"
-                        : "当前暂无可用汉化词典，请切换至「译制模式」添加插件，或将词典 JSON 放入 Translations 目录。");
+                        ? "当前暂无管理中的插件，请在上方「添加插件」下拉列表中选择已加载的第三方插件开始下载或录制。"
+                        : "当前暂无管理中的插件，请在上方「添加插件」下拉列表中选择已加载的第三方插件，并按需下载官方在线词库。");
             }
             else
             {
@@ -371,6 +437,7 @@ public sealed class MainWindow : Window, IDisposable
         var isRecordingThis = this.configuration.RecordingEnabled &&
                               string.Equals(this.configuration.RecordingTargetPlugin, canonicalName, StringComparison.OrdinalIgnoreCase);
         var isScanningThis = this.activeStaticScans.ContainsKey(canonicalName);
+        var onlineState = this.onlineService.GetPluginOnlineState(canonicalName, info);
 
         var displayName = loadedInfo?.DisplayName ?? canonicalName;
         var loadedVersion = loadedInfo?.Version ?? string.Empty;
@@ -517,9 +584,9 @@ public sealed class MainWindow : Window, IDisposable
 
         // --- Row 2: Source Badge + Version Status Badge + Recording Indicator ---
         var sourceText = info is null
-            ? "未加载"
+            ? (onlineState.HasOnlinePack ? "未下载" : "未加载")
             : info.PriorityMode == TranslationPriorityMode.BundledOnly && info.BundledPath != null
-                ? "仅用内置"
+                ? "仅用官方"
                 : FormatSourceLabel(info.Source);
         ImGui.TextColored(info is null ? MutedTextColor : SourceBadgeColor, $"[{sourceText}]");
 
@@ -547,7 +614,7 @@ public sealed class MainWindow : Window, IDisposable
                  info?.UserOverridePath != null &&
                  !info.HasBundledUpdate)
         {
-            const string switchBackLabel = "切回内置";
+            const string switchBackLabel = "切回官方";
             var btnWidth = ImGui.CalcTextSize(switchBackLabel).X + (14f * scale);
             var sameLineX = ImGui.GetItemRectMax().X + (8f * scale);
             if (sameLineX + btnWidth <= contentRightScreenX)
@@ -567,7 +634,7 @@ public sealed class MainWindow : Window, IDisposable
                 this.statusNotice = result.Message;
             }
 
-            SetItemTooltip("切回内置翻译（当前本地覆盖文件将自动备份至 Translations/_backup 目录）");
+            SetItemTooltip("切回官方翻译（当前本地覆盖文件将自动备份至 Translations/_backup 目录）");
         }
 
         if (this.configuration.IsAuthorMode && info?.BundledPath != null)
@@ -578,8 +645,11 @@ public sealed class MainWindow : Window, IDisposable
         // --- Row 3: Progress Bar ---
         var fraction = total > 0 ? Math.Clamp((float)translated / total, 0f, 1f) : 0f;
         var percent = total > 0 ? (int)Math.Round(fraction * 100f) : 0;
+        var progressOverlay = total == 0 && onlineState.HasOnlinePack && onlineState.RemotePack != null
+            ? $"未下载 · 在线 {onlineState.RemotePack.TranslatedCount} 条"
+            : $"{translated} / {total} ({percent}%)";
         ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
-        ImGui.ProgressBar(fraction, new Vector2(contentWidth, 18f * scale), $"{translated} / {total} ({percent}%)");
+        ImGui.ProgressBar(fraction, new Vector2(contentWidth, 18f * scale), progressOverlay);
         ImGui.PopStyleVar();
 
         if (dimmed)
@@ -587,7 +657,17 @@ public sealed class MainWindow : Window, IDisposable
             ImGui.PopStyleVar();
         }
 
-        // --- Bundled Update Notification Banner ---
+        // --- Online Translation Controls (Download / Update / Auto-Update / User-Mode Remove) ---
+        if (!this.configuration.IsAuthorMode ||
+            onlineState.HasOnlinePack ||
+            onlineState.IsOfficialDownloaded ||
+            !string.IsNullOrEmpty(onlineState.LastError))
+        {
+            ImGui.Dummy(new Vector2(0f, 2f * scale));
+            this.DrawOnlinePackRow(canonicalName, info, onlineState, contentRightScreenX);
+        }
+
+        // --- Official Update Notification Banner (when user override exists) ---
         if (info?.HasBundledUpdate == true)
         {
             ImGui.Dummy(new Vector2(0f, 2f * scale));
@@ -778,7 +858,7 @@ public sealed class MainWindow : Window, IDisposable
 
             SetItemTooltip("清理无效空词条、含中文污染键，以及已被动态规则覆盖的重复静态词条与冗余正则（自动备份至 _backup）");
 
-            if (DrawPopupIconMenuItem($"###MenuRelease_{canonicalName}", FontAwesomeIcon.Archive, "导出随包发版 JSON"))
+            if (DrawPopupIconMenuItem($"###MenuRelease_{canonicalName}", FontAwesomeIcon.Archive, "导出官方发版 JSON"))
             {
                 this.ExportReleaseAndOpenFolder(canonicalName, effectiveVersion);
                 ImGui.CloseCurrentPopup();
@@ -788,11 +868,162 @@ public sealed class MainWindow : Window, IDisposable
 
             if (DrawPopupIconMenuItem($"###MenuRemove_{canonicalName}", FontAwesomeIcon.TrashAlt, "从管理列表移除", isDanger: true))
             {
-                this.pendingRemovePlugin = canonicalName;
+                this.OpenRemoveConfirmModal(canonicalName);
                 ImGui.CloseCurrentPopup();
             }
 
             ImGui.EndPopup();
+        }
+    }
+
+    private void DrawOnlinePackRow(
+        string canonicalName,
+        PluginTranslationInfo? localInfo,
+        OnlinePluginState onlineState,
+        float contentRightScreenX)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var remotePack = onlineState.RemotePack;
+
+        if (onlineState.HasOnlinePack && !onlineState.IsOfficialDownloaded)
+        {
+            ImGui.BeginDisabled(onlineState.IsDownloading);
+            var btnLabel = onlineState.IsDownloading ? "下载中..." : "下载在线词库";
+            if (DrawCompactActionButton($"{btnLabel}###DownloadOnline_{canonicalName}", accent: true))
+            {
+                this.StartOnlineDownload(canonicalName, isUpdate: false);
+            }
+
+            ImGui.EndDisabled();
+
+            if (remotePack != null)
+            {
+                SetItemTooltip(
+                    $"下载官方在线词库到 OfficialTranslations 目录\n" +
+                    $"目标版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条  |  大小：{FormatByteSize(remotePack.SizeBytes)}\n" +
+                    $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
+            }
+        }
+        else if (onlineState.IsOfficialDownloaded && onlineState.HasRemoteUpdate)
+        {
+            ImGui.BeginDisabled(onlineState.IsDownloading);
+            var btnLabel = onlineState.IsDownloading ? "更新中..." : "有更新 · 点击更新";
+            if (DrawCompactActionButton($"{btnLabel}###UpdateOnline_{canonicalName}", accent: true))
+            {
+                this.StartOnlineDownload(canonicalName, isUpdate: true);
+            }
+
+            ImGui.EndDisabled();
+
+            if (remotePack != null)
+            {
+                var localVer = FormatRemoteVersion(localInfo?.BundledPluginVersion);
+                var remoteVer = FormatRemoteVersion(remotePack.PluginVersion);
+                SetItemTooltip(
+                    $"检测到官方在线词库有新版本，点击手动更新\n" +
+                    $"本地官方：{localVer} → 在线新版：{remoteVer}（已译 {remotePack.TranslatedCount} 条）\n" +
+                    $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}\n" +
+                    "若下载或校验失败，将自动保留本地旧词库。");
+            }
+        }
+        else if (onlineState.IsOfficialDownloaded && onlineState.HasOnlinePack)
+        {
+            ImGui.AlignTextToFramePadding();
+            if (onlineState.IsDownloading)
+            {
+                ImGui.TextColored(SourceBadgeColor, "正在更新官方词库...");
+            }
+            else
+            {
+                ImGui.TextColored(EmeraldColor, "✓ 官方词库最新");
+                if (remotePack != null)
+                {
+                    SetItemTooltip(
+                        $"当前本地官方词库与在线最新一致\n" +
+                        $"版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条\n" +
+                        $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
+                }
+            }
+        }
+        else if (onlineState.IsOfficialDownloaded)
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextColored(MutedTextColor, "本地官方词库");
+            SetItemTooltip("已存在本地官方词库文件（当前在线索引中未包含该插件或尚未加载在线索引）");
+        }
+        else
+        {
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextColored(MutedTextColor, "暂无官方在线词库");
+        }
+
+        if (onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded)
+        {
+            ImGui.SameLine(0f, 10f * scale);
+            var autoUpdate = this.configuration.IsAutoUpdateEnabled(canonicalName);
+            ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(3f * scale, 2f * scale));
+            if (ImGui.Checkbox($"自动更新###AutoUpdate_{canonicalName}", ref autoUpdate))
+            {
+                this.configuration.SetAutoUpdateEnabled(canonicalName, autoUpdate);
+                this.configuration.Save();
+                this.statusNotice = autoUpdate
+                    ? $"已开启 {canonicalName} 的官方词库自动更新。"
+                    : $"已关闭 {canonicalName} 的官方词库自动更新。";
+            }
+
+            ImGui.PopStyleVar();
+            SetItemTooltip("开启后，每次刷新在线索引发现新版时自动后台更新；失败时保留本地旧词库");
+        }
+
+        if (!this.configuration.IsAuthorMode)
+        {
+            var removeBtnWidth = 26f * scale;
+            ImGui.SameLine();
+            var targetX = MathF.Max(ImGui.GetCursorScreenPos().X + (6f * scale), contentRightScreenX - removeBtnWidth);
+            ImGui.SetCursorScreenPos(new Vector2(targetX, ImGui.GetCursorScreenPos().Y));
+            if (this.DrawThemedIconButton($"###UserRemove_{canonicalName}", FontAwesomeIcon.TrashAlt, fixedWidth: removeBtnWidth))
+            {
+                this.OpenRemoveConfirmModal(canonicalName);
+            }
+
+            SetItemTooltip("从管理列表移除该插件（可选择是否同时删除已下载的官方词库）");
+        }
+
+        if (!string.IsNullOrEmpty(onlineState.LastError))
+        {
+            ImGui.TextColored(DangerTextColor, $"▲ {onlineState.LastError}");
+            SetItemTooltip($"{onlineState.LastError}\n本地已有词库未被修改或删除。");
+        }
+    }
+
+    private void StartOnlineDownload(string canonicalName, bool isUpdate)
+    {
+        var started = this.onlineService.StartDownloadOrUpdate(
+            canonicalName,
+            result =>
+            {
+                this.statusNotice = result.Message;
+            });
+
+        if (started)
+        {
+            this.statusNotice = isUpdate
+                ? $"正在后台更新 {canonicalName} 官方在线词库..."
+                : $"正在后台下载 {canonicalName} 官方在线词库...";
+        }
+    }
+
+    private void OpenRemoveConfirmModal(string canonicalName)
+    {
+        this.pendingRemovePlugin = canonicalName;
+        this.removeAlsoDeleteOfficialFile = this.repository.GetOfficialFilePath(canonicalName) != null;
+    }
+
+    private void OnOnlineStatusNotice(string message)
+    {
+        if (!string.IsNullOrWhiteSpace(message))
+        {
+            this.statusNotice = message;
         }
     }
 
@@ -823,6 +1054,10 @@ public sealed class MainWindow : Window, IDisposable
         var healthTooltip =
             $"{healthHeader}\n已发现插件：{loadedPluginCount}  |  启用汉化：{enabledCount}  |  译文命中：{totalHits:N0}";
 
+        var indexSnap = this.onlineService.GetIndexSnapshot();
+        var (indexLabel, indexColor) = FormatOnlineIndexBadge(indexSnap);
+        var indexTooltip = BuildOnlineIndexTooltip(indexSnap);
+
         if (ImGui.BeginTable("###BottomStatusBar", 2, ImGuiTableFlags.None))
         {
             ImGui.TableSetupColumn("###StatusLeft", ImGuiTableColumnFlags.WidthStretch);
@@ -835,8 +1070,23 @@ public sealed class MainWindow : Window, IDisposable
             var notice = this.statusNotice;
             ImGui.TextColored(MutedTextColor, string.IsNullOrEmpty(notice) ? "莫古同传已就绪" : notice);
 
-            // Right column: engine indicator + reload all button + diagnostic window button
+            // Right column: online index status + refresh index + engine indicator + reload local + diagnostic window
             ImGui.TableSetColumnIndex(1);
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextColored(indexColor, indexLabel);
+            SetItemTooltip(indexTooltip);
+
+            ImGui.SameLine(0f, 6f);
+            ImGui.BeginDisabled(indexSnap.IsRefreshing);
+            if (this.DrawThemedIconButton("###RefreshOnlineIndex", FontAwesomeIcon.CloudDownloadAlt))
+            {
+                this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
+            }
+
+            ImGui.EndDisabled();
+            SetItemTooltip("手动刷新在线官方词库索引（并自动更新已开启自动更新的词库）");
+
+            ImGui.SameLine(0f, 8f);
             ImGui.AlignTextToFramePadding();
             ImGui.TextColored(healthColor, healthLabel);
             if (ImGui.IsItemClicked())
@@ -851,10 +1101,10 @@ public sealed class MainWindow : Window, IDisposable
             {
                 this.repository.ReloadAll();
                 this.contextTracker.SyncPlugins();
-                this.statusNotice = "已重载全部翻译词典。";
+                this.statusNotice = "已重载全部本地与官方翻译词典。";
             }
 
-            SetItemTooltip("重载全部翻译词典");
+            SetItemTooltip("重载全部本地与官方翻译词典");
 
             ImGui.SameLine(0f, 6f);
             if (this.DrawThemedIconButton("###OpenDiagnosticWindow", FontAwesomeIcon.Stethoscope))
@@ -880,13 +1130,29 @@ public sealed class MainWindow : Window, IDisposable
         if (ImGui.BeginPopupModal("确认移除插件###ConfirmRemovePluginModal", ref open, ImGuiWindowFlags.AlwaysAutoResize))
         {
             var target = this.pendingRemovePlugin;
+            var hasOfficialFile = this.repository.GetOfficialFilePath(target) != null;
+            var hasUserOverride = this.repository.GetPluginInfo(target)?.UserOverridePath != null;
+
             ImGui.TextUnformatted($"确定将 \"{target}\" 从管理列表中移除吗？");
-            ImGui.TextColored(MutedTextColor, "此操作不会删除磁盘上的 JSON 词典文件。");
+            if (hasOfficialFile)
+            {
+                ImGui.Spacing();
+                ImGui.Checkbox("同时删除已下载的官方词库文件###RemoveAlsoDeleteOfficial", ref this.removeAlsoDeleteOfficialFile);
+            }
+
+            ImGui.TextColored(
+                MutedTextColor,
+                hasUserOverride
+                    ? "用户覆盖层（Translations 目录）的 JSON 文件不会被删除；若仍存在本地覆盖文件，卡片将继续显示。"
+                    : hasOfficialFile && !this.removeAlsoDeleteOfficialFile
+                        ? "未勾选删除官方词库时，OfficialTranslations 目录中的文件会被保留，卡片可能仍会显示。"
+                        : "用户覆盖层（Translations 目录）的 JSON 文件不会被删除。");
             ImGui.Spacing();
 
             if (ImGui.Button("确认移除###ConfirmRemoveBtn", new Vector2(110f, 0f)))
             {
                 this.configuration.ManagedPlugins.Remove(target);
+                this.configuration.SetAutoUpdateEnabled(target, false);
                 if (this.configuration.RecordingEnabled &&
                     string.Equals(this.configuration.RecordingTargetPlugin, target, StringComparison.OrdinalIgnoreCase))
                 {
@@ -894,8 +1160,28 @@ public sealed class MainWindow : Window, IDisposable
                     this.configuration.RecordingTargetPlugin = null;
                 }
 
+                this.onlineService.ClearPluginError(target);
+
+                if (hasOfficialFile && this.removeAlsoDeleteOfficialFile)
+                {
+                    if (this.repository.DeleteOfficialTranslation(target, out var deleteError))
+                    {
+                        this.contextTracker.SyncPlugins();
+                        this.statusNotice = $"已移除 {target} 并删除已下载的官方词库文件。";
+                    }
+                    else
+                    {
+                        this.statusNotice = string.IsNullOrWhiteSpace(deleteError)
+                            ? $"已将 {target} 移出管理列表。"
+                            : $"已移出 {target}，但删除官方词库失败：{deleteError}";
+                    }
+                }
+                else
+                {
+                    this.statusNotice = $"已将 {target} 移出管理列表（磁盘文件已保留）。";
+                }
+
                 this.configuration.Save();
-                this.statusNotice = $"已将 {target} 移出管理列表（磁盘文件已保留）。";
                 this.pendingRemovePlugin = null;
                 ImGui.CloseCurrentPopup();
             }
@@ -1375,9 +1661,9 @@ public sealed class MainWindow : Window, IDisposable
     {
         var scale = ImGuiHelpers.GlobalScale;
         ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(AmberColor, "▲ 检测到内置翻译更新");
+        ImGui.TextColored(AmberColor, "▲ 检测到官方翻译更新");
 
-        const string adoptLabel = "采用新版内置";
+        const string adoptLabel = "采用新版官方";
         const string cleanLabel = "清洗留差量";
         const string ignoreLabel = "忽略";
 
@@ -1405,7 +1691,7 @@ public sealed class MainWindow : Window, IDisposable
             this.statusNotice = result.Message;
         }
 
-        SetItemTooltip("采用新版内置翻译，并将当前本地覆盖文件备份归档至 Translations/_backup 目录");
+        SetItemTooltip("采用新版官方翻译，并将当前本地覆盖文件备份归档至 Translations/_backup 目录");
 
         ImGui.SameLine(0f, gap);
         if (DrawCompactActionButton($"{cleanLabel}###CleanDelta_{canonicalName}"))
@@ -1419,7 +1705,7 @@ public sealed class MainWindow : Window, IDisposable
             this.statusNotice = result.Message;
         }
 
-        SetItemTooltip("先备份本地文件至 _backup，再剔除与新版内置重复/被内置规则覆盖的词条，仅保留个人差量修改");
+        SetItemTooltip("先备份本地文件至 _backup，再剔除与新版官方重复/被官方规则覆盖的词条，仅保留个人差量修改");
 
         ImGui.SameLine(0f, gap);
         if (DrawCompactActionButton($"{ignoreLabel}###AckBundled_{canonicalName}"))
@@ -1433,7 +1719,7 @@ public sealed class MainWindow : Window, IDisposable
             this.statusNotice = result.Message;
         }
 
-        SetItemTooltip("忽略本次内置翻译更新提示（下次内置更新时仍会提醒）");
+        SetItemTooltip("忽略本次官方翻译更新提示（下次官方词库更新时仍会提醒）");
     }
 
     private void DrawPriorityModeDropdown(
@@ -1521,22 +1807,22 @@ public sealed class MainWindow : Window, IDisposable
                 canonicalName,
                 TranslationPriorityMode.BundledFirst,
                 currentMode,
-                "内置优先",
-                "默认策略：内置非空译文优先，本地仅补充内置缺失或未译词条");
+                "官方优先",
+                "默认策略：官方非空译文优先，本地仅补充官方缺失或未译词条");
 
             this.DrawPriorityMenuOption(
                 canonicalName,
                 TranslationPriorityMode.LocalFirst,
                 currentMode,
                 "本地优先",
-                "译制调试策略：本地非空译文优先覆盖内置，内置补充本地缺失词条");
+                "译制调试策略：本地非空译文优先覆盖官方，官方补充本地缺失词条");
 
             this.DrawPriorityMenuOption(
                 canonicalName,
                 TranslationPriorityMode.BundledOnly,
                 currentMode,
-                "仅用内置",
-                "仅加载内置词典，暂时忽略本地覆盖文件（不会删除磁盘文件）");
+                "仅用官方",
+                "仅加载官方词典，暂时忽略本地覆盖文件（不会删除磁盘文件）");
 
             ImGui.EndPopup();
         }
@@ -1571,8 +1857,8 @@ public sealed class MainWindow : Window, IDisposable
         => mode switch
         {
             TranslationPriorityMode.LocalFirst => "本地优先",
-            TranslationPriorityMode.BundledOnly => "仅用内置",
-            _ => "内置优先",
+            TranslationPriorityMode.BundledOnly => "仅用官方",
+            _ => "官方优先",
         };
 
     private static bool DrawCompactActionButton(string id, bool accent = false)
@@ -1596,11 +1882,81 @@ public sealed class MainWindow : Window, IDisposable
     private static string FormatSourceLabel(TranslationSource source)
         => source switch
         {
-            TranslationSource.Bundled => "内置",
+            TranslationSource.Bundled => "官方",
             TranslationSource.UserOverride => "用户覆盖",
             TranslationSource.Merged => "已合并",
             _ => "未加载",
         };
+
+    private static (string Label, Vector4 Color) FormatOnlineIndexBadge(OnlineIndexSnapshot snap)
+    {
+        if (snap.IsRefreshing)
+        {
+            return ("● 索引刷新中...", SourceBadgeColor);
+        }
+
+        return snap.Status switch
+        {
+            OnlineIndexStatus.Ready => ($"● 在线词库 ({snap.PackCount})", EmeraldColor),
+            OnlineIndexStatus.OfflineCache => ($"● 离线缓存 ({snap.PackCount})", AmberColor),
+            OnlineIndexStatus.Error => ("▲ 索引失败", DangerTextColor),
+            _ => ("● 索引未加载", MutedTextColor),
+        };
+    }
+
+    private static string BuildOnlineIndexTooltip(OnlineIndexSnapshot snap)
+    {
+        var statusText = snap.IsRefreshing
+            ? "正在拉取最新索引..."
+            : snap.Status switch
+            {
+                OnlineIndexStatus.Ready => $"在线索引就绪（来源：{snap.LastSourceLabel}）",
+                OnlineIndexStatus.OfflineCache => $"使用本地缓存索引（来源：{snap.LastSourceLabel}）",
+                OnlineIndexStatus.Error => "在线索引拉取失败",
+                _ => "尚未加载在线索引",
+            };
+
+        var refreshedText = snap.LastRefreshedUtc.HasValue
+            ? snap.LastRefreshedUtc.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")
+            : "尚未刷新";
+
+        var baseInfo = $"{statusText}\n可用官方词库：{snap.PackCount} 个  |  上次刷新：{refreshedText}";
+        return string.IsNullOrWhiteSpace(snap.LastError)
+            ? baseInfo
+            : $"{baseInfo}\n最近错误：{snap.LastError}";
+    }
+
+    private static string FormatRemoteVersion(string? version)
+    {
+        return string.IsNullOrWhiteSpace(version) ? "未记录" : FormatVersionDisplay(version);
+    }
+
+    private static string FormatByteSize(long sizeBytes)
+    {
+        if (sizeBytes < 1024)
+        {
+            return $"{sizeBytes} B";
+        }
+
+        if (sizeBytes < 1024 * 1024)
+        {
+            return $"{sizeBytes / 1024.0:F1} KiB";
+        }
+
+        return $"{sizeBytes / (1024.0 * 1024.0):F2} MiB";
+    }
+
+    private static string FormatUtcToLocalDisplay(string? isoUtc)
+    {
+        if (string.IsNullOrWhiteSpace(isoUtc))
+        {
+            return "未知";
+        }
+
+        return DateTimeOffset.TryParse(isoUtc, out var dto)
+            ? dto.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+            : isoUtc;
+    }
 
     private static string FormatVersionDisplay(string version)
     {
@@ -1631,5 +1987,6 @@ public sealed class MainWindow : Window, IDisposable
 
     public void Dispose()
     {
+        this.onlineService.StatusNoticeReceived -= this.OnOnlineStatusNotice;
     }
 }

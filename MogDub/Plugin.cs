@@ -1,4 +1,5 @@
 using System;
+using System.Threading;
 using Dalamud.Game.Command;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin;
@@ -21,6 +22,7 @@ public sealed class Plugin : IDalamudPlugin
 
     private readonly Configuration configuration;
     private readonly TranslationRepository repository;
+    private readonly OnlineTranslationService onlineService;
     private readonly TextRecorder recorder;
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
@@ -29,6 +31,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly MainWindow mainWindow;
 
     private int frameCounter;
+    private int pendingContextSync;
     private bool disposed;
 
     public Plugin(
@@ -49,12 +52,17 @@ public sealed class Plugin : IDalamudPlugin
         this.configuration = this.pluginInterface.GetPluginConfig() as Configuration ?? new Configuration();
         this.configuration.Initialize(this.pluginInterface);
 
-        var assemblyDir = this.pluginInterface.AssemblyLocation.DirectoryName ?? AppContext.BaseDirectory;
         var configDir = this.pluginInterface.GetPluginConfigDirectory();
 
-        this.repository = new TranslationRepository(assemblyDir, configDir, this.configuration, msg => this.log.Warning(msg));
+        this.repository = new TranslationRepository(configDir, this.configuration, msg => this.log.Warning(msg));
         this.repository.ReloadAll();
         this.repository.StartWatching();
+
+        this.onlineService = new OnlineTranslationService(
+            this.configuration,
+            this.repository,
+            this.log,
+            () => Interlocked.Exchange(ref this.pendingContextSync, 1));
 
         this.recorder = new TextRecorder(objectTable);
         this.contextTracker = new PluginContextTracker(this.pluginInterface, this.configuration, this.repository, this.log);
@@ -64,11 +72,13 @@ public sealed class Plugin : IDalamudPlugin
         this.diagnosticWindow = new DiagnosticWindow(
             this.configuration,
             this.repository,
+            this.onlineService,
             this.contextTracker,
             this.hookManager);
         this.mainWindow = new MainWindow(
             this.configuration,
             this.repository,
+            this.onlineService,
             this.recorder,
             this.contextTracker,
             this.hookManager,
@@ -87,6 +97,9 @@ public sealed class Plugin : IDalamudPlugin
         this.pluginInterface.UiBuilder.OpenConfigUi += this.OpenMainUi;
         this.pluginInterface.UiBuilder.DefaultFontChanged += this.OnDefaultFontChanged;
         this.framework.Update += this.OnFrameworkUpdate;
+
+        // Background silent manifest refresh + auto-update check (never blocks main thread)
+        this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: false);
 
         var hookStatuses = this.hookManager.GetHookStatuses();
         var healthyHooks = 0;
@@ -161,7 +174,8 @@ public sealed class Plugin : IDalamudPlugin
         {
             this.repository.ReloadAll();
             this.contextTracker.SyncPlugins();
-            this.chatGui.Print("[MogDub 莫古同传] 已重载全部插件翻译词典。");
+            this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
+            this.chatGui.Print("[MogDub 莫古同传] 已重载全部插件翻译词典，并触发后台刷新在线索引。");
             return;
         }
 
@@ -196,6 +210,13 @@ public sealed class Plugin : IDalamudPlugin
         this.repository.ProcessDeferredDisposals();
         this.recorder.UpdatePlayerNameCache(this.configuration.RecordingEnabled);
 
+        if (Interlocked.Exchange(ref this.pendingContextSync, 0) != 0)
+        {
+            this.frameCounter = 0;
+            this.contextTracker.SyncPlugins();
+            return;
+        }
+
         this.frameCounter++;
         if (this.frameCounter >= SyncIntervalFrames)
         {
@@ -220,7 +241,8 @@ public sealed class Plugin : IDalamudPlugin
         this.pluginInterface.UiBuilder.OpenConfigUi -= this.OpenMainUi;
         this.pluginInterface.UiBuilder.DefaultFontChanged -= this.OnDefaultFontChanged;
 
-        // Strictly ordered teardown: hooks -> contextTracker -> repository -> UI
+        // Strictly ordered teardown: onlineService -> hooks -> contextTracker -> repository -> UI
+        this.onlineService.Dispose();
         this.hookManager.Dispose();
         this.contextTracker.Dispose();
         this.repository.Dispose();

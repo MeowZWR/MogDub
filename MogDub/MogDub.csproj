@@ -13,9 +13,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RestorePackagesWithLockFile>false</RestorePackagesWithLockFile>
     <ProduceReferenceAssembly>false</ProduceReferenceAssembly>
-    <SyncLocalReleaseExports Condition="'$(SyncLocalReleaseExports)' == ''">true</SyncLocalReleaseExports>
+    <SyncLocalReleaseExports Condition="'$(SyncLocalReleaseExports)' == ''">false</SyncLocalReleaseExports>
     <LocalReleaseExportDir Condition="'$(LocalReleaseExportDir)' == ''">$(AppData)\XIVLauncherCN\pluginConfigs\MogDub\ReleaseExport</LocalReleaseExportDir>
   </PropertyGroup>
+
+  <Target Name="RemoveLegacyOutputTranslations" BeforeTargets="BeforeBuild">
+    <RemoveDir Directories="$(OutDir)Translations" Condition="Exists('$(OutDir)Translations')" />
+  </Target>
 
   <Target Name="SyncLocalReleaseExports"
           BeforeTargets="BeforeBuild"
@@ -23,14 +27,10 @@
     <ItemGroup>
       <_LocalReleaseExportJson Include="$(LocalReleaseExportDir)\*.json" />
     </ItemGroup>
-    <MakeDir Directories="$(MSBuildProjectDirectory)\Translations;$(OutDir)Translations"
+    <MakeDir Directories="$(MSBuildProjectDirectory)\Translations"
              Condition="'@(_LocalReleaseExportJson)' != ''" />
     <Copy SourceFiles="@(_LocalReleaseExportJson)"
           DestinationFolder="$(MSBuildProjectDirectory)\Translations"
-          SkipUnchangedFiles="true"
-          Condition="'@(_LocalReleaseExportJson)' != ''" />
-    <Copy SourceFiles="@(_LocalReleaseExportJson)"
-          DestinationFolder="$(OutDir)Translations"
           SkipUnchangedFiles="true"
           Condition="'@(_LocalReleaseExportJson)' != ''" />
   </Target>
@@ -40,12 +40,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Translations\**\*.json" />
-    <None Include="Translations\**\*.json">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </None>
-    <None Include="..\Translations\**\*.json" LinkBase="Translations" Condition="Exists('..\Translations')">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    <None Update="Translations\**\*.json">
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
     </None>
   </ItemGroup>
 </Project>
