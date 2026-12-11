@@ -4,8 +4,8 @@
     "Name": "MogDub",
     "Description": "运行时插件汉化。",
     "InternalName": "MogDub",
-    "AssemblyVersion": "0.1.0",
-    "TestingAssemblyVersion": "0.1.0",
+    "AssemblyVersion": "0.1.0.1",
+    "TestingAssemblyVersion": "0.1.0.1",
     "RepoUrl": "https://github.com/MeowZWR/MogDub",
     "ApplicableVersion": "any",
     "Tags": [
@@ -18,9 +18,9 @@
     "DalamudApiLevel": 15,
     "IsHide": "False",
     "IsTestingExclusive": "False",
-    "DownloadLinkInstall": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0-cn/MogDub.zip",
-    "DownloadLinkTesting": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0-cn/MogDub.zip",
-    "DownloadLinkUpdate": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0-cn/MogDub.zip",
+    "DownloadLinkInstall": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0.1-cn/MogDub.zip",
+    "DownloadLinkTesting": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0.1-cn/MogDub.zip",
+    "DownloadLinkUpdate": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0.1-cn/MogDub.zip",
     "IconUrl": "https://static.meowrs.com/Plugins/MogDub/icon.png",
     "Changelog": ""
   }
