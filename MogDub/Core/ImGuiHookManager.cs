@@ -153,6 +153,15 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private delegate byte IgTreeNodeExStrDelegate(byte* label, ImGuiTreeNodeFlags flags);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgTreeNodeBehaviorDelegate(uint id, ImGuiTreeNodeFlags flags, byte* label, byte* labelEnd);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgTableSetupColumnDelegate(byte* label, ImGuiTableColumnFlags flags, float initWidthOrWeight, uint userId);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgTableHeaderDelegate(byte* label);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate byte IgInputTextWithHintDelegate(
         byte* label,
         byte* hint,
@@ -240,6 +249,9 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private Hook<IgBeginComboDelegate>? beginComboHook;
     private Hook<IgTreeNodeStrDelegate>? treeNodeStrHook;
     private Hook<IgTreeNodeExStrDelegate>? treeNodeExStrHook;
+    private Hook<IgTreeNodeBehaviorDelegate>? treeNodeBehaviorHook;
+    private Hook<IgTableSetupColumnDelegate>? tableSetupColumnHook;
+    private Hook<IgTableHeaderDelegate>? tableHeaderHook;
     private Hook<IgInputTextWithHintDelegate>? inputTextWithHintHook;
 
     private readonly HookEntryStatus textUnformattedStatus;
@@ -262,6 +274,9 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private readonly HookEntryStatus beginComboStatus;
     private readonly HookEntryStatus treeNodeStrStatus;
     private readonly HookEntryStatus treeNodeExStrStatus;
+    private readonly HookEntryStatus treeNodeBehaviorStatus;
+    private readonly HookEntryStatus tableSetupColumnStatus;
+    private readonly HookEntryStatus tableHeaderStatus;
     private readonly HookEntryStatus inputTextWithHintStatus;
 
     private int disposed;
@@ -297,6 +312,9 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         this.beginComboStatus = this.CreateStatus("BeginCombo", "igBeginCombo");
         this.treeNodeStrStatus = this.CreateStatus("TreeNode", "igTreeNode_Str");
         this.treeNodeExStrStatus = this.CreateStatus("TreeNode", "igTreeNodeEx_Str");
+        this.treeNodeBehaviorStatus = this.CreateStatus("TreeNode", "igTreeNodeBehavior");
+        this.tableSetupColumnStatus = this.CreateStatus("TableColumn", "igTableSetupColumn");
+        this.tableHeaderStatus = this.CreateStatus("TableHeader", "igTableHeader");
         this.inputTextWithHintStatus = this.CreateStatus("InputTextWithHint", "igInputTextWithHint");
 
         var moduleHandle = GetModuleHandleW("cimgui.dll");
@@ -324,6 +342,9 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             this.RegisterFailed(this.beginComboStatus, missingModuleMsg);
             this.RegisterFailed(this.treeNodeStrStatus, missingModuleMsg);
             this.RegisterFailed(this.treeNodeExStrStatus, missingModuleMsg);
+            this.RegisterFailed(this.treeNodeBehaviorStatus, missingModuleMsg);
+            this.RegisterFailed(this.tableSetupColumnStatus, missingModuleMsg);
+            this.RegisterFailed(this.tableHeaderStatus, missingModuleMsg);
             this.RegisterFailed(this.inputTextWithHintStatus, missingModuleMsg);
             this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
             return;
@@ -428,6 +449,21 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             moduleHandle,
             this.treeNodeExStrStatus,
             this.DetourTreeNodeExStr);
+
+        this.treeNodeBehaviorHook = this.InstallHook<IgTreeNodeBehaviorDelegate>(
+            moduleHandle,
+            this.treeNodeBehaviorStatus,
+            this.DetourTreeNodeBehavior);
+
+        this.tableSetupColumnHook = this.InstallHook<IgTableSetupColumnDelegate>(
+            moduleHandle,
+            this.tableSetupColumnStatus,
+            this.DetourTableSetupColumn);
+
+        this.tableHeaderHook = this.InstallHook<IgTableHeaderDelegate>(
+            moduleHandle,
+            this.tableHeaderStatus,
+            this.DetourTableHeader);
 
         this.inputTextWithHintHook = this.InstallHook<IgInputTextWithHintDelegate>(
             moduleHandle,
@@ -721,7 +757,8 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         this.beginStatus.IncrementIntercept();
 
-        if (name == null ||
+        if (highLevelHookDepth > 0 ||
+            name == null ||
             !PluginContextTracker.TryGetCurrent(out var ctx) ||
             ctx.IsBypassed)
         {
@@ -1534,6 +1571,164 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         try
         {
             return original(callLabel, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourTreeNodeBehavior(uint id, ImGuiTreeNodeFlags flags, byte* label, byte* labelEnd)
+    {
+        var original = this.treeNodeBehaviorHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(id, flags, label, labelEnd);
+        }
+
+        this.treeNodeBehaviorStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.treeNodeBehaviorStatus.IncrementPassthrough();
+            return original(id, flags, label, labelEnd);
+        }
+
+        var callLabel = label;
+        var callLabelEnd = labelEnd;
+        try
+        {
+            if (TryCreateSpanFromRange(label, labelEnd, out var utf8Span) && !utf8Span.IsEmpty)
+            {
+                if (this.ShouldRecordForPlugin(ctx.InternalName))
+                {
+                    this.recorder.RecordUtf8(ctx.InternalName, ctx.PluginVersion, utf8Span, "TreeNode", stripImGuiId: true, ctx.Snapshot);
+                }
+
+                if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+                {
+                    this.treeNodeBehaviorStatus.IncrementPassthrough();
+                }
+                else if (!GlyphGuard.ShouldSkipTranslation(utf8Span))
+                {
+                    if (labelEnd == null && ImGuiIdHelper.FindDoubleHashUtf8(utf8Span) >= 0)
+                    {
+                        if (ctx.Snapshot.TryGetIdSafeTranslation(utf8Span, out var transPtr, out _) && transPtr != null)
+                        {
+                            this.treeNodeBehaviorStatus.IncrementTranslationHit();
+                            callLabel = transPtr;
+                            callLabelEnd = null;
+                        }
+                    }
+                    else if (ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) && transPtr != null)
+                    {
+                        this.treeNodeBehaviorStatus.IncrementTranslationHit();
+                        callLabel = transPtr;
+                        callLabelEnd = transPtr + transLen;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            return original(id, flags, callLabel, callLabelEnd);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private void DetourTableSetupColumn(byte* label, ImGuiTableColumnFlags flags, float initWidthOrWeight, uint userId)
+    {
+        var original = this.tableSetupColumnHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            original(label, flags, initWidthOrWeight, userId);
+            return;
+        }
+
+        this.tableSetupColumnStatus.IncrementIntercept();
+
+        if (label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.tableSetupColumnStatus.IncrementPassthrough();
+            original(label, flags, initWidthOrWeight, userId);
+            return;
+        }
+
+        var callLabel = label;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "TableColumn", this.tableSetupColumnStatus, out var transPtr))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            original(callLabel, flags, initWidthOrWeight, userId);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private void DetourTableHeader(byte* label)
+    {
+        var original = this.tableHeaderHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            original(label);
+            return;
+        }
+
+        this.tableHeaderStatus.IncrementIntercept();
+
+        if (label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.tableHeaderStatus.IncrementPassthrough();
+            original(label);
+            return;
+        }
+
+        var callLabel = label;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "TableHeader", this.tableHeaderStatus, out var transPtr))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            original(callLabel);
         }
         finally
         {

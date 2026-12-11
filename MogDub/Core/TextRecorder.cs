@@ -366,7 +366,8 @@ public sealed class TextRecorder
             return;
         }
 
-        if (snapshot != null && snapshot.MatchesAnyPattern(visibleText))
+        if (snapshot != null &&
+            (snapshot.MatchesAnyPattern(visibleText) || snapshot.IsKnownTranslationValue(visibleText)))
         {
             return;
         }

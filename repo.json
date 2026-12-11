@@ -2,7 +2,7 @@
   {
     "Author": "MogDub",
     "Name": "MogDub",
-    "Description": "运行时第三方插件汉化工具。",
+    "Description": "运行时插件汉化。",
     "InternalName": "MogDub",
     "AssemblyVersion": "0.1.0",
     "TestingAssemblyVersion": "0.1.0",

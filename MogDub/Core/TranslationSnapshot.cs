@@ -94,6 +94,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private readonly Slot[] slots;
     private readonly int slotMask;
+    private readonly HashSet<string> translationValues = new(StringComparer.Ordinal);
     private byte* arenaBase;
     private int disposed;
 
@@ -149,6 +150,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             var idSafeText = string.Concat(entry.Translation, "###", key);
             var idSafeUtf8 = Encoding.UTF8.GetBytes(idSafeText);
 
+            this.translationValues.Add(entry.Translation);
             validPairs.Add((keyUtf8, rawUtf8, idSafeUtf8));
             totalBytes += (long)keyUtf8.Length + 1 + rawUtf8.Length + 1 + idSafeUtf8.Length + 1;
         }
@@ -1134,6 +1136,9 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
         destination[source.Length] = 0;
     }
+
+    public bool IsKnownTranslationValue(string text)
+        => !string.IsNullOrEmpty(text) && this.translationValues.Contains(text);
 
     public void Dispose()
     {
