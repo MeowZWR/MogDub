@@ -15,7 +15,12 @@ public sealed record DiscoveredPluginInfo(
     string InternalName,
     string DisplayName,
     string Version,
-    bool IsLoaded);
+    bool IsLoaded,
+    bool HasMainUi = false,
+    bool HasConfigUi = false)
+{
+    public bool CanOpenUi => this.IsLoaded && (this.HasMainUi || this.HasConfigUi);
+}
 
 public readonly struct PluginDrawContext
 {
@@ -257,7 +262,9 @@ public sealed class PluginContextTracker : IDisposable
                     plugin.InternalName,
                     displayName,
                     version,
-                    IsLoaded: true);
+                    IsLoaded: true,
+                    HasMainUi: plugin.HasMainUi,
+                    HasConfigUi: plugin.HasConfigUi);
             }
         }
         catch
@@ -371,6 +378,78 @@ public sealed class PluginContextTracker : IDisposable
             .Select(static p => p.InternalName)
             .OrderBy(static name => name, StringComparer.OrdinalIgnoreCase)
             .ToList();
+    }
+
+    public bool TryOpenPluginUi(string internalName, bool preferConfigUi, out string statusMessage)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            statusMessage = "未指定目标插件。";
+            return false;
+        }
+
+        IExposedPlugin? matchedPlugin = null;
+        try
+        {
+            foreach (var plugin in this.pluginInterface.InstalledPlugins)
+            {
+                if (!plugin.IsLoaded ||
+                    !string.Equals(plugin.InternalName, internalName, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                matchedPlugin = plugin;
+                break;
+            }
+        }
+        catch (Exception ex)
+        {
+            this.log.Warning($"[MogDub] 查询已加载插件 {internalName} 失败: {ex.Message}");
+            statusMessage = $"查询插件 {internalName} 状态失败：{ex.Message}";
+            return false;
+        }
+
+        if (matchedPlugin is null)
+        {
+            statusMessage = $"插件 {internalName} 当前未加载，无法打开界面。";
+            return false;
+        }
+
+        var displayName = string.IsNullOrWhiteSpace(matchedPlugin.Name) ? matchedPlugin.InternalName : matchedPlugin.Name;
+
+        try
+        {
+            if (preferConfigUi && matchedPlugin.HasConfigUi)
+            {
+                matchedPlugin.OpenConfigUi();
+                statusMessage = $"已打开 {displayName} 的设置界面。";
+                return true;
+            }
+
+            if (matchedPlugin.HasMainUi)
+            {
+                matchedPlugin.OpenMainUi();
+                statusMessage = $"已打开 {displayName} 的主界面。";
+                return true;
+            }
+
+            if (matchedPlugin.HasConfigUi)
+            {
+                matchedPlugin.OpenConfigUi();
+                statusMessage = $"已打开 {displayName} 的设置界面。";
+                return true;
+            }
+
+            statusMessage = $"插件 {displayName} 未注册可打开的主界面或设置界面。";
+            return false;
+        }
+        catch (Exception ex)
+        {
+            this.log.Warning($"[MogDub] 打开插件 {internalName} 界面异常: {ex.Message}");
+            statusMessage = $"打开 {displayName} 界面失败：{ex.Message}";
+            return false;
+        }
     }
 
     public bool TryGetPluginAssemblyPath(string internalName, out string assemblyPath)

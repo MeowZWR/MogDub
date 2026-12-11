@@ -415,9 +415,69 @@ public sealed class MainWindow : Window, IDisposable
 
         // --- Row 1: Display Name + InternalName + Top-Right Capsule Toggle ---
         var capsuleWidth = 36f * scale;
+        var canOpenUi = loadedInfo is { CanOpenUi: true };
+        var nameLinkId = ImGui.GetID("###PluginNameLink");
 
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted(displayName);
+        if (canOpenUi)
+        {
+            var wasHovered = this.hoveredIconIds.Contains(nameLinkId);
+            if (wasHovered)
+            {
+                ImGui.TextColored(SourceBadgeColor, displayName);
+            }
+            else
+            {
+                ImGui.TextUnformatted(displayName);
+            }
+
+            var nameHovered = ImGui.IsItemHovered();
+            if (nameHovered)
+            {
+                this.hoveredIconIds.Add(nameLinkId);
+                ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+
+                var textMin = ImGui.GetItemRectMin();
+                var textMax = ImGui.GetItemRectMax();
+                var underlineY = textMax.Y - (1f * scale);
+                drawList.AddLine(
+                    new Vector2(textMin.X, underlineY),
+                    new Vector2(textMax.X, underlineY),
+                    ImGui.ColorConvertFloat4ToU32(SourceBadgeColor),
+                    1f * scale);
+            }
+            else
+            {
+                this.hoveredIconIds.Remove(nameLinkId);
+            }
+
+            if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
+            {
+                this.contextTracker.TryOpenPluginUi(canonicalName, preferConfigUi: false, out var notice);
+                this.statusNotice = notice;
+            }
+            else if (loadedInfo!.HasConfigUi && ImGui.IsItemClicked(ImGuiMouseButton.Right))
+            {
+                this.contextTracker.TryOpenPluginUi(canonicalName, preferConfigUi: true, out var notice);
+                this.statusNotice = notice;
+            }
+
+            var openUiTooltip = loadedInfo!.HasMainUi && loadedInfo.HasConfigUi
+                ? "点击打开插件主界面（右键打开设置界面）"
+                : loadedInfo.HasMainUi
+                    ? "点击打开插件界面"
+                    : "点击打开插件设置界面";
+            SetItemTooltip(openUiTooltip);
+        }
+        else
+        {
+            this.hoveredIconIds.Remove(nameLinkId);
+            ImGui.TextUnformatted(displayName);
+            SetItemTooltip(loadedInfo is { IsLoaded: true }
+                ? "该插件未提供可打开的主界面或设置界面入口"
+                : "目标插件当前未加载，无法打开界面");
+        }
+
         if (!string.Equals(displayName, canonicalName, StringComparison.OrdinalIgnoreCase))
         {
             ImGui.SameLine(0f, 6f * scale);
