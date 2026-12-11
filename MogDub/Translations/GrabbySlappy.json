@@ -1,8 +1,16 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.983",
+  "pluginVersion": "0.1.1026",
   "entries": {
+    "  TOO FAR": {
+      "kind": "Text",
+      "translation": "  距离过远"
+    },
+    "\"Me\" before any selfie: how you hold it, and how pairs see you (Back too).": {
+      "kind": "Text",
+      "translation": "自拍前的“我”视角：你的握持方式，以及配对好友看到你的样子（含后置镜头）。"
+    },
     "(Experimental)": {
       "kind": "Text",
       "translation": "（实验性）"
@@ -10,6 +18,10 @@
     "(Lightless)": {
       "kind": "Text",
       "translation": "（Lightless）"
+    },
+    "(Not set)": {
+      "kind": "Text",
+      "translation": "（未设置）"
     },
     "(The penis's Max angle above isn't used: these limits are.)": {
       "kind": "Text",
@@ -23,13 +35,41 @@
       "kind": "Text",
       "translation": "（未检测到同步插件）"
     },
+    "(none found)": {
+      "kind": "Text",
+      "translation": "（未找到）"
+    },
     "(that name's taken: it's saved over)": {
       "kind": "Text",
       "translation": "（该名称已存在：将覆盖保存）"
     },
+    "(the spot it's in now)": {
+      "kind": "Text",
+      "translation": "（当前所在部位）"
+    },
     "+ Add Leash": {
       "kind": "Button",
       "translation": "+ 添加牵引绳"
+    },
+    "...  ->  ...'s butthole": {
+      "kind": "Text",
+      "translation": "...  ->  ...的后庭"
+    },
+    "...  ->  ...'s left hand": {
+      "kind": "Text",
+      "translation": "...  ->  ...的左手"
+    },
+    "...  ->  ...'s mouth": {
+      "kind": "Text",
+      "translation": "...  ->  ...的嘴"
+    },
+    "...  ->  ...'s pussy": {
+      "kind": "Text",
+      "translation": "...  ->  ...的小穴"
+    },
+    "...  ->  ...'s right hand": {
+      "kind": "Text",
+      "translation": "...  ->  ...的右手"
     },
     "... more - type to narrow it down": {
       "kind": "Text",
@@ -51,21 +91,89 @@
       "kind": "Text",
       "translation": "……当低于你手部此距离时"
     },
+    "/slappy": {
+      "kind": "Text",
+      "translation": "/slappy"
+    },
+    "/slappy animsync": {
+      "kind": "Text",
+      "translation": "/slappy animsync"
+    },
+    "/slappy bot butthole": {
+      "kind": "Text",
+      "translation": "/slappy bot butthole"
+    },
     "/slappy bot butthole: your target's into your butthole.": {
       "kind": "Text",
       "translation": "/slappy bot butthole：目标插入你的后穴。"
+    },
+    "/slappy bot lhand": {
+      "kind": "Text",
+      "translation": "/slappy bot lhand"
+    },
+    "/slappy bot mouth": {
+      "kind": "Text",
+      "translation": "/slappy bot mouth"
     },
     "/slappy bot mouth: your target's into your mouth.": {
       "kind": "Text",
       "translation": "/slappy bot mouth：目标插入你的口腔。"
     },
+    "/slappy bot pussy": {
+      "kind": "Text",
+      "translation": "/slappy bot pussy"
+    },
     "/slappy bot pussy: your target's into your pussy.": {
       "kind": "Text",
       "translation": "/slappy bot pussy：目标插入你的前穴。"
     },
+    "/slappy bot rhand": {
+      "kind": "Text",
+      "translation": "/slappy bot rhand"
+    },
+    "/slappy bot: your target's into your butthole": {
+      "kind": "Tooltip",
+      "translation": "/slappy bot：让目标进入你的后庭"
+    },
+    "/slappy bot: your target's into your left hand": {
+      "kind": "Tooltip",
+      "translation": "/slappy bot：让目标进入你的左手"
+    },
+    "/slappy bot: your target's into your mouth": {
+      "kind": "Tooltip",
+      "translation": "/slappy bot：让目标进入你的嘴"
+    },
+    "/slappy bot: your target's into your pussy": {
+      "kind": "Tooltip",
+      "translation": "/slappy bot：让目标进入你的小穴"
+    },
+    "/slappy bot: your target's into your right hand": {
+      "kind": "Tooltip",
+      "translation": "/slappy bot：让目标进入你的右手"
+    },
+    "/slappy carry": {
+      "kind": "Text",
+      "translation": "/slappy carry"
+    },
+    "/slappy cpose": {
+      "kind": "Text",
+      "translation": "/slappy cpose"
+    },
     "/slappy cpose switches between these. Each mode has its own spots - the ones below are the mode picked here.": {
       "kind": "Tooltip",
       "translation": "/slappy cpose 可在这些模式之间切换。每种模式都有各自的站位——下方显示的是当前选中模式的站位。"
+    },
+    "/slappy dangle": {
+      "kind": "Text",
+      "translation": "/slappy dangle"
+    },
+    "/slappy dps": {
+      "kind": "Text",
+      "translation": "/slappy dps"
+    },
+    "/slappy fight": {
+      "kind": "Text",
+      "translation": "/slappy fight"
     },
     "/slappy floor: logs what changes under you (road / water) - on / off.": {
       "kind": "Tooltip",
@@ -75,17 +183,101 @@
       "kind": "Tooltip",
       "translation": "/slappy freeze：在你的画面中阻止游戏移动你的目标（其他玩家）——聊天栏会提示是否生效。"
     },
+    "/slappy gpose": {
+      "kind": "Text",
+      "translation": "/slappy gpose"
+    },
+    "/slappy handhold": {
+      "kind": "Text",
+      "translation": "/slappy handhold"
+    },
+    "/slappy hold": {
+      "kind": "Text",
+      "translation": "/slappy hold"
+    },
+    "/slappy hug": {
+      "kind": "Text",
+      "translation": "/slappy hug"
+    },
+    "/slappy kiss": {
+      "kind": "Text",
+      "translation": "/slappy kiss"
+    },
+    "/slappy kiss target": {
+      "kind": "Text",
+      "translation": "/slappy kiss target"
+    },
+    "/slappy leash": {
+      "kind": "Text",
+      "translation": "/slappy leash"
+    },
+    "/slappy phone": {
+      "kind": "Text",
+      "translation": "/slappy phone"
+    },
+    "/slappy settings": {
+      "kind": "Text",
+      "translation": "/slappy settings"
+    },
+    "/slappy stop": {
+      "kind": "Text",
+      "translation": "/slappy stop"
+    },
+    "/slappy top butthole": {
+      "kind": "Text",
+      "translation": "/slappy top butthole"
+    },
     "/slappy top butthole: yours into your target's butthole.": {
       "kind": "Text",
       "translation": "/slappy top butthole：你插入目标的后穴。"
+    },
+    "/slappy top lhand": {
+      "kind": "Text",
+      "translation": "/slappy top lhand"
+    },
+    "/slappy top mouth": {
+      "kind": "Text",
+      "translation": "/slappy top mouth"
     },
     "/slappy top mouth: yours into your target's mouth.": {
       "kind": "Text",
       "translation": "/slappy top mouth：你插入目标的口腔。"
     },
+    "/slappy top pussy": {
+      "kind": "Text",
+      "translation": "/slappy top pussy"
+    },
     "/slappy top pussy: yours into your target's pussy.": {
       "kind": "Text",
       "translation": "/slappy top pussy：你插入目标的前穴。"
+    },
+    "/slappy top rhand": {
+      "kind": "Text",
+      "translation": "/slappy top rhand"
+    },
+    "/slappy top: yours into your target's butthole": {
+      "kind": "Tooltip",
+      "translation": "/slappy top：将你的进入目标的后庭"
+    },
+    "/slappy top: yours into your target's left hand": {
+      "kind": "Tooltip",
+      "translation": "/slappy top：将你的进入目标的左手"
+    },
+    "/slappy top: yours into your target's mouth": {
+      "kind": "Tooltip",
+      "translation": "/slappy top：将你的进入目标的嘴"
+    },
+    "/slappy top: yours into your target's pussy": {
+      "kind": "Tooltip",
+      "translation": "/slappy top：将你的进入目标的小穴"
+    },
+    "/slappy top: yours into your target's right hand": {
+      "kind": "Tooltip",
+      "translation": "/slappy top：将你的进入目标的右手"
+    },
+    "0 = wobbles forever, 1 = no wobble at all.": {
+      "kind": "Tooltip",
+      "translation": "0 = 持续晃动不停，1 = 完全不晃动。"
     },
     "0: the palm faces the other hand; 90: up; -90: down; 180: out.": {
       "kind": "Tooltip",
@@ -103,9 +295,17 @@
       "kind": "Tooltip",
       "translation": "100%：身体弯曲时双臂保持原样自然下垂（肩膀随之移动）；\n0%：双臂随身体一同摆动。"
     },
+    "18+ DPS settings": {
+      "kind": "Text",
+      "translation": "18+ DPS 设置"
+    },
     "1: all metal (its colour from reflections - darker where there's little to reflect);\nlower: some of its own colour lit too (brighter, less like metal).": {
       "kind": "Tooltip",
       "translation": "1：纯金属（颜色来自反射——无可反射物处会较暗）；\n数值越低：自身固有色受光越多（更亮、金属感更弱）。"
+    },
+    "?  (asking)": {
+      "kind": "Button",
+      "translation": "?  （请求中）"
     },
     "A SFW and NSFW plugin that moves your character's bones live - for some silly results.": {
       "kind": "Text",
@@ -150,6 +350,10 @@
     "A phone in your hand - selfies, the back camera, or watch yourself hold it. Very unfinished!  (/slappy phone)": {
       "kind": "Text",
       "translation": "手持手机——自拍、后置摄像头或观看自己拿手机的样子。目前还非常未完成！（/slappy phone）"
+    },
+    "A pink toy of your own, on your screen only, going in and out by itself - you react to it as to a pair's": {
+      "kind": "Tooltip",
+      "translation": "仅在你本地屏幕显示的粉色专属玩具，会自动抽插——你的角色会像面对配对好友一样做出反应"
     },
     "A shaft of its own in front of you, on your screen only - moved with the sliders, bent into the spot picked.": {
       "kind": "Text",
@@ -215,6 +419,10 @@
       "kind": "Text",
       "translation": "沿柱身方向"
     },
+    "Already added.": {
+      "kind": "Text",
+      "translation": "已添加。"
+    },
     "Already the default.": {
       "kind": "Tooltip",
       "translation": "已经是默认值。"
@@ -246,6 +454,10 @@
     "Angle: round from straight ahead of you, toward that hand's side (negative: past the front).\nDistance: how far out in front they're walked.": {
       "kind": "Text",
       "translation": "角度：从你正前方向该手一侧偏移（负值：越过正前方）。\n距离：他们在你前方多远处行走。"
+    },
+    "Anus": {
+      "kind": "CollapsingHeader",
+      "translation": "后庭"
     },
     "Any colour": {
       "kind": "Tooltip",
@@ -287,9 +499,21 @@
       "kind": "Text",
       "translation": "自动拒绝：直接拒绝他们的请求，不再询问你。"
     },
+    "Auto open": {
+      "kind": "Text",
+      "translation": "自动打开"
+    },
     "Auto-pair with sync plugin pairs around you": {
       "kind": "Checkbox",
       "translation": "与附近的同步插件配对玩家自动配对"
+    },
+    "Away from (+) / toward (-) the index finger, flat along the palm.": {
+      "kind": "Tooltip",
+      "translation": "沿手掌平面远离（+）或靠近（-）食指。"
+    },
+    "Away from the belly.": {
+      "kind": "Tooltip",
+      "translation": "远离腹部。"
     },
     "B/F": {
       "kind": "Text",
@@ -306,6 +530,10 @@
     "Back": {
       "kind": "Button",
       "translation": "后置"
+    },
+    "Back / forward": {
+      "kind": "Text",
+      "translation": "后 / 前"
     },
     "Back as it comes": {
       "kind": "Button",
@@ -327,6 +555,14 @@
       "kind": "Button",
       "translation": "恢复为 normal/damage"
     },
+    "Back to the built-in shapes.": {
+      "kind": "Text",
+      "translation": "恢复为内置形状。"
+    },
+    "Back: only where the camera is.": {
+      "kind": "Text",
+      "translation": "后置：仅显示摄像头所在位置。"
+    },
     "Balls": {
       "kind": "Checkbox",
       "translation": "睾丸"
@@ -347,6 +583,10 @@
       "kind": "Checkbox",
       "translation": "腹部"
     },
+    "Below (-) / above (+) your shoulder.": {
+      "kind": "Tooltip",
+      "translation": "低于（-）或高于（+）你的肩膀。"
+    },
     "Bend at most": {
       "kind": "Text",
       "translation": "最大弯曲幅度"
@@ -363,6 +603,10 @@
       "kind": "Text",
       "translation": "二头肌隆起"
     },
+    "Black": {
+      "kind": "Selectable",
+      "translation": "黑色"
+    },
     "Blend (cm)": {
       "kind": "Text",
       "translation": "过渡融合 (cm)"
@@ -378,6 +622,10 @@
     "Blowjob": {
       "kind": "CollapsingHeader",
       "translation": "口交"
+    },
+    "Blue": {
+      "kind": "Tooltip",
+      "translation": "蓝色"
     },
     "Body": {
       "kind": "Text",
@@ -403,6 +651,10 @@
       "kind": "Text",
       "translation": "弹跳频率 (Hz)"
     },
+    "Bouncy": {
+      "kind": "Combo",
+      "translation": "Q弹"
+    },
     "Breast grip": {
       "kind": "CollapsingHeader",
       "translation": "胸部抓握"
@@ -422,6 +674,10 @@
     "Brings it closer (arm bent) or further out (arm straight) - keeps the angle.": {
       "kind": "Tooltip",
       "translation": "拉近（手臂弯曲）或推远（手臂伸直）——保持角度不变。"
+    },
+    "Brown": {
+      "kind": "Tooltip",
+      "translation": "棕色"
     },
     "Built-in": {
       "kind": "Button",
@@ -478,6 +734,10 @@
     "Carry": {
       "kind": "Checkbox",
       "translation": "抱起"
+    },
+    "Carry your target": {
+      "kind": "Text",
+      "translation": "抱起你的目标"
     },
     "Carry.\nTicked: they can pick you up and carry you without asking.\nUnticked: you get asked each time.": {
       "kind": "Text",
@@ -595,6 +855,10 @@
       "kind": "Button",
       "translation": "关闭"
     },
+    "Closer (-) or further (+) than the example grip.": {
+      "kind": "Tooltip",
+      "translation": "比示例握姿更近（-）或更远（+）。"
+    },
     "Code": {
       "kind": "Text",
       "translation": "配对码"
@@ -606,6 +870,14 @@
     "Command:": {
       "kind": "Text",
       "translation": "命令："
+    },
+    "Commands": {
+      "kind": "Text",
+      "translation": "命令"
+    },
+    "Configure Holes": {
+      "kind": "WindowTitle",
+      "translation": "配置部位"
     },
     "Connect to sync": {
       "kind": "Checkbox",
@@ -631,6 +903,10 @@
       "kind": "TabItem",
       "translation": "同意权限"
     },
+    "Consent comes first": {
+      "kind": "Text",
+      "translation": "征得同意为先"
+    },
     "Copies every phone setting - all four sets - paste them to me to make them the defaults.": {
       "kind": "Tooltip",
       "translation": "复制所有手机设置（全部四组）——粘贴发送给开发者即可设为默认值。"
@@ -638,6 +914,10 @@
     "Copies every sign's placement - paste them to me to make them the defaults.": {
       "kind": "Tooltip",
       "translation": "复制所有手势的位置设置——粘贴发送给开发者即可设为默认值。"
+    },
+    "Copper": {
+      "kind": "Selectable",
+      "translation": "铜色"
     },
     "Copy": {
       "kind": "Button",
@@ -683,9 +963,25 @@
       "kind": "Text",
       "translation": "绳索伸出长度"
     },
+    "Couldn't find the game's movement input (a game update may have moved it) - walking with a pair is off.": {
+      "kind": "Text",
+      "translation": "未能找到游戏的移动输入（可能是游戏更新导致偏移）——与配对好友同行功能已关闭。"
+    },
     "Couldn't hook into the game's rendering (a game update may have moved it). Grabbing is off.": {
       "kind": "Text",
       "translation": "无法挂钩游戏渲染（可能是游戏更新导致地址变更）。抓取功能已关闭。"
+    },
+    "Couldn't read the model - using the thickness setting.": {
+      "kind": "Text",
+      "translation": "无法读取模型——将使用粗细设置值。"
+    },
+    "Couldn't read their skeleton.": {
+      "kind": "Text",
+      "translation": "无法读取对方骨骼。"
+    },
+    "Couldn't start reading the skin.": {
+      "kind": "Text",
+      "translation": "无法开始读取皮肤数据。"
     },
     "Counted on your own game only - never sent anywhere.": {
       "kind": "Text",
@@ -783,6 +1079,10 @@
       "kind": "ComboPreview",
       "translation": "低沉"
     },
+    "Default": {
+      "kind": "Selectable",
+      "translation": "默认"
+    },
     "Default Plaps": {
       "kind": "ComboPreview",
       "translation": "默认拍击声"
@@ -851,6 +1151,10 @@
       "kind": "Text",
       "translation": "向下（面部下方）"
     },
+    "Down / up": {
+      "kind": "Text",
+      "translation": "下 / 上"
+    },
     "Drag": {
       "kind": "Text",
       "translation": "拖拽滞后"
@@ -871,9 +1175,17 @@
       "kind": "Text",
       "translation": "动态插入系统 (DPS)"
     },
+    "Dynamic Penetration System (18+)": {
+      "kind": "Text",
+      "translation": "动态插入系统 (18+)"
+    },
     "Dynamic penetration system": {
       "kind": "Checkbox",
       "translation": "动态插入系统 (DPS)"
+    },
+    "Dynamic penetration system (18+)": {
+      "kind": "Checkbox",
+      "translation": "动态插入系统 (18+)"
     },
     "Each turns only its own part - the wrist ones and the forearm twist turn the hand (fingers and phone with it), the upper arm twist only that bone; the rest of the arm doesn't move:": {
       "kind": "Text",
@@ -882,6 +1194,10 @@
     "Ears": {
       "kind": "Button",
       "translation": "耳部"
+    },
+    "Elbow (deg)": {
+      "kind": "Text",
+      "translation": "手肘（度）"
     },
     "Elbow (penis grip)": {
       "kind": "CollapsingHeader",
@@ -911,6 +1227,10 @@
       "kind": "Text",
       "translation": "手肘移动速度"
     },
+    "Enable for NPCs (Cutscenes too)": {
+      "kind": "Checkbox",
+      "translation": "对 NPC 启用（包含过场动画）"
+    },
     "Enable underwear layer": {
       "kind": "Checkbox",
       "translation": "启用内衣层"
@@ -926,6 +1246,10 @@
     "End this one": {
       "kind": "Tooltip",
       "translation": "结束此项"
+    },
+    "Ends every one going on with you - yours, and anyone's": {
+      "kind": "Tooltip",
+      "translation": "结束所有与你相关的互动——包括你发起的及他人的"
     },
     "Ends it - yours, and anyone's with you. Also: /slappy stop, or walking 5 m away.": {
       "kind": "Text",
@@ -963,6 +1287,10 @@
       "kind": "Button",
       "translation": "额外条件"
     },
+    "Extra turn on every part's finger direction (set each part's own one above).": {
+      "kind": "Tooltip",
+      "translation": "对所有部位的手指朝向施加额外旋转（可在上方单独设置各部位）。"
+    },
     "Eyes look at it too": {
       "kind": "Checkbox",
       "translation": "视线也看向它"
@@ -974,10 +1302,6 @@
     "FUN": {
       "kind": "DrawListText",
       "translation": "趣味互动"
-    },
-    "Faces (34)": {
-      "kind": "Button",
-      "translation": "表情 (34)"
     },
     "Facewear": {
       "kind": "Button",
@@ -1011,9 +1335,17 @@
       "kind": "Button",
       "translation": "与替身格斗"
     },
+    "Fight your target": {
+      "kind": "Text",
+      "translation": "与目标对战"
+    },
     "Fight!": {
       "kind": "Button",
       "translation": "开打！"
+    },
+    "Fights": {
+      "kind": "Text",
+      "translation": "对战"
     },
     "Find an animation": {
       "kind": "Text",
@@ -1027,6 +1359,10 @@
       "kind": "Text",
       "translation": "手指方向 (度)"
     },
+    "Fingers": {
+      "kind": "Checkbox",
+      "translation": "手指"
+    },
     "Fingers bent": {
       "kind": "Text",
       "translation": "手指弯曲度"
@@ -1034,6 +1370,10 @@
     "Fingers curled on": {
       "kind": "Text",
       "translation": "手指握紧度"
+    },
+    "Firm": {
+      "kind": "Combo",
+      "translation": "紧实"
     },
     "Fist tipped in": {
       "kind": "Text",
@@ -1103,6 +1443,10 @@
       "kind": "Tooltip",
       "translation": "相对肩膀向前 (+) 或向后 (-)。"
     },
+    "Forward (cm)": {
+      "kind": "Text",
+      "translation": "向前（厘米）"
+    },
     "Forward / back": {
       "kind": "Text",
       "translation": "前 / 后"
@@ -1122,6 +1466,14 @@
     "From the base": {
       "kind": "Text",
       "translation": "距根部位置"
+    },
+    "Fun": {
+      "kind": "Text",
+      "translation": "趣味"
+    },
+    "GPOSE": {
+      "kind": "Text",
+      "translation": "GPOSE"
     },
     "GPose": {
       "kind": "Text",
@@ -1155,6 +1507,10 @@
       "kind": "DrawListText",
       "translation": "攻方"
     },
+    "Give (top): yours into your target's - /slappy top <spot>": {
+      "kind": "Tooltip",
+      "translation": "主动（攻）：你的进入目标的部位 - /slappy top <部位>"
+    },
     "Giver": {
       "kind": "Combo",
       "translation": "主动方"
@@ -1166,6 +1522,10 @@
     "Glow": {
       "kind": "Text",
       "translation": "自发光"
+    },
+    "Gold": {
+      "kind": "Selectable",
+      "translation": "金色"
     },
     "Got it": {
       "kind": "Button",
@@ -1243,6 +1603,14 @@
       "kind": "Text",
       "translation": "成组抓取时，一侧上移，另一侧下移。"
     },
+    "Hand L": {
+      "kind": "Combo",
+      "translation": "左手"
+    },
+    "Hand R": {
+      "kind": "Combo",
+      "translation": "右手"
+    },
     "Hand distance": {
       "kind": "Text",
       "translation": "手部距离"
@@ -1251,9 +1619,17 @@
       "kind": "Text",
       "translation": "手部距离 (cm)"
     },
+    "Hand forward (+) or back (-).": {
+      "kind": "Tooltip",
+      "translation": "手部向前（+）或向后（-）。"
+    },
     "Hand grab": {
       "kind": "Text",
       "translation": "手部抓握"
+    },
+    "Hand hold": {
+      "kind": "Checkbox",
+      "translation": "牵手"
     },
     "Hand holding.\nTicked: they can take your hand and walk with you without asking.\nUnticked: you get asked each time.\nBoth of you need it ticked for it to skip the question.": {
       "kind": "Text",
@@ -1271,9 +1647,17 @@
       "kind": "Text",
       "translation": "手部后仰 / 前倾"
     },
+    "Hand toward the outside (+) or the middle (-).": {
+      "kind": "Tooltip",
+      "translation": "手部向外侧（+）或向中间（-）。"
+    },
     "Hand turned": {
       "kind": "Text",
       "translation": "手部旋转"
+    },
+    "Hand up (+) or down (-).": {
+      "kind": "Tooltip",
+      "translation": "手部向上（+）或向下（-）。"
     },
     "Handcuffs": {
       "kind": "Button",
@@ -1330,6 +1714,10 @@
     "Hear one": {
       "kind": "Button",
       "translation": "试听"
+    },
+    "Heart": {
+      "kind": "Button",
+      "translation": "爱心"
     },
     "Heavy": {
       "kind": "DrawListText",
@@ -1407,6 +1795,10 @@
       "kind": "Tooltip",
       "translation": "按住：亲吻目标的嘴唇。"
     },
+    "Hold your target's hand": {
+      "kind": "Text",
+      "translation": "牵起目标的手"
+    },
     "Hold: on while the key's held. Toggle: press once on, once off. Click to switch.": {
       "kind": "Tooltip",
       "translation": "按住：按住按键期间生效。切换：按一次开启，再按一次关闭。点击以切换模式。"
@@ -1459,6 +1851,10 @@
       "kind": "Text",
       "translation": "距离镜头多远仍可听到音效——声音会随距离衰减，超过此距离后静音。"
     },
+    "How far it can tilt / twist / bend.": {
+      "kind": "Tooltip",
+      "translation": "可倾斜/扭转/弯曲的最大幅度。"
+    },
     "How far out": {
       "kind": "Text",
       "translation": "伸出距离"
@@ -1475,6 +1871,14 @@
       "kind": "Tooltip",
       "translation": "他们站位的远近（也可将鼠标悬停在他们身上按 Ctrl + 滚轮调节）。"
     },
+    "How far past your arm's length (shoulder to wrist) the held spot can get before the hand lets go - for 0.3 s\n(grabbing reaches about as far: 5 points less) (50: the default). It takes hold again once back 13 points inside that.\nBigger: the arm stretches out further (it can look over-straight) before letting go.": {
+      "kind": "Tooltip",
+      "translation": "被握住的部位超出你手臂长度（肩到手腕）多远后会松手——持续 0.3 秒\n（抓取距离大致相同：少 5 点）（默认值为 50）。回到该范围以内 13 点时会重新握住。\n数值越大：松手前手臂会伸展得更远（可能显得过于笔直）。"
+    },
+    "How far round from where you face someone you're holding can be before the hand lets go\n(90: to your side, 180: never). It takes hold again when you turn back.": {
+      "kind": "Tooltip",
+      "translation": "你握住的目标偏离你正面朝向多少角度后会松手\n（90：到你身侧，180：永不松手）。转回朝向后会重新握住。"
+    },
     "How far round to your left (the side the phone's in) the phone (and camera) can go.": {
       "kind": "Tooltip",
       "translation": "手机（及镜头）最多可向你左侧（握手机一侧）摆动的角度。"
@@ -1486,6 +1890,10 @@
     "How far someone you lead by the hand walks behind your shoulder, once they've got going.": {
       "kind": "Tooltip",
       "translation": "被你牵着手走的人起步后，落在你肩膀后方的距离。"
+    },
+    "How far the bone itself can be moved.": {
+      "kind": "Tooltip",
+      "translation": "骨骼本身可移动的最大距离。"
     },
     "How far the camera can be from a character (scaled by the character's size).": {
       "kind": "Tooltip",
@@ -1511,6 +1919,10 @@
       "kind": "Tooltip",
       "translation": "肩膀最多能转动的角度。"
     },
+    "How far the thumb's base joint can bend to reach the skin (degrees).": {
+      "kind": "Tooltip",
+      "translation": "拇指根部关节为贴合皮肤可弯曲的最大角度（度）。"
+    },
     "How far the wheel can zoom in.": {
       "kind": "Tooltip",
       "translation": "滚轮最多可拉近的程度。"
@@ -1526,6 +1938,14 @@
     "How far you can swing the phone (dragging the mouse) - the camera stays inside:": {
       "kind": "Text",
       "translation": "拖动鼠标摆动手机的最大范围——镜头会限制在此范围内："
+    },
+    "How fast it wobbles (before the Bounce speed setting).": {
+      "kind": "Tooltip",
+      "translation": "晃动速度（应用“弹跳速度”设置之前）。"
+    },
+    "How hard a slap pushes it.": {
+      "kind": "Tooltip",
+      "translation": "拍打时的推动力度。"
     },
     "How hard slaps hit and how much grabs pull.": {
       "kind": "Tooltip",
@@ -1555,9 +1975,33 @@
       "kind": "Tooltip",
       "translation": "手机（及镜头）最多可低于你面部的角度。较大值（60-80）：低至腹部并仰拍。"
     },
+    "How much a grabbed part is squashed while held (0: not at all).": {
+      "kind": "Tooltip",
+      "translation": "握住时被抓部位的挤压程度（0：完全不挤压）。"
+    },
+    "How much a slap squashes it (it springs back out).": {
+      "kind": "Tooltip",
+      "translation": "拍打时的挤压变形程度（随后会回弹）。"
+    },
+    "How much a slap swings / twists it.": {
+      "kind": "Tooltip",
+      "translation": "拍打时的摆动/扭转幅度。"
+    },
     "How much further it's pushed, held at the opening, before it pops in - more: a longer squeeze.": {
       "kind": "Text",
       "translation": "在入口处抵住并继续推进多少距离后才会滑入——数值越高，挤压持续时间越长。"
+    },
+    "How much it squashes while held.": {
+      "kind": "Tooltip",
+      "translation": "握住时的挤压程度。"
+    },
+    "How much of a drag moves it.": {
+      "kind": "Tooltip",
+      "translation": "拖动时带动其移动的程度。"
+    },
+    "How much of a drag tilts / twists / bends it.": {
+      "kind": "Tooltip",
+      "translation": "拖动时使其倾斜/扭转/弯曲的程度。"
     },
     "How much of the bend the head turns back up - looking at them, not the floor.": {
       "kind": "Tooltip",
@@ -1579,9 +2023,29 @@
       "kind": "Tooltip",
       "translation": "转动中由脖子分担的比例（其余由头部承担）。"
     },
+    "How much the elbow points away from your body's middle.": {
+      "kind": "Tooltip",
+      "translation": "手肘远离身体中线的程度。"
+    },
+    "How much the elbow points back (negative: forward).": {
+      "kind": "Tooltip",
+      "translation": "手肘向后指的程度（负值：向前）。"
+    },
+    "How much the elbow points down (negative: up).": {
+      "kind": "Tooltip",
+      "translation": "手肘向下指的程度（负值：向上）。"
+    },
+    "How much the elbow sinks (negative: lifts it).": {
+      "kind": "Tooltip",
+      "translation": "手肘下沉的程度（负值：抬起）。"
+    },
     "How much the fingers wrap the phone.": {
       "kind": "Tooltip",
       "translation": "手指包裹握住手机的程度。"
+    },
+    "How much the shoulder (collarbone) turns toward where the hand reaches\n(0: not at all; it never turns more than 10 degrees).": {
+      "kind": "Tooltip",
+      "translation": "肩膀（锁骨）朝手部伸展方向转动的程度\n（0：完全不转；最大转动不超过 10 度）。"
     },
     "How much the shoulder (collarbone) turns toward where the hand's going - up, forward, across.": {
       "kind": "Tooltip",
@@ -1607,6 +2071,18 @@
       "kind": "Text",
       "translation": "频率"
     },
+    "How pairs see you hold it while you take a selfie - and in \"Me\" after one (you see it so too). Your own selfie screen stays as Selfie.": {
+      "kind": "Text",
+      "translation": "自拍时配对好友看到的你的握持方式，以及拍完后在“我”视角中的样子（你自己也会这样看到）。你的自拍取景画面仍保持为自拍模式。"
+    },
+    "How quickly the elbow follows (higher: snappier, lower: smoother).": {
+      "kind": "Tooltip",
+      "translation": "手肘跟随的速度（越高越灵敏，越低越平滑）。"
+    },
+    "How slanted the hand is along the shaft (the thumb's way) - a little more the more your arm runs along it (30 at most).": {
+      "kind": "Tooltip",
+      "translation": "手部沿茎身（朝拇指方向）的倾斜程度——手臂越顺着茎身方向倾斜越多（最大 30）。"
+    },
     "How sluggishly they take your steps.": {
       "kind": "Tooltip",
       "translation": "他们跟上你步伐的迟缓程度。"
@@ -1619,8 +2095,16 @@
       "kind": "Tooltip",
       "translation": "手臂伸直程度（1：完全伸直）——沿自拍方向将手机拉近或推离面部。“同自拍”表示与自拍模式伸出相同距离。"
     },
+    "How thick the arm counts as when keeping it out of the body (1 = about 8 cm upper arm, 6.5 cm forearm).": {
+      "kind": "Tooltip",
+      "translation": "防止穿模时手臂的判定粗细（1 约等于上臂 8 厘米、前臂 6.5 厘米）。"
+    },
     "Hug": {
       "kind": "DrawListText",
+      "translation": "拥抱"
+    },
+    "Hugs": {
+      "kind": "Text",
       "translation": "拥抱"
     },
     "If the back of the hand faces the part instead of the palm.": {
@@ -1695,6 +2179,10 @@
       "kind": "Checkbox",
       "translation": "允许替身反击"
     },
+    "Jello": {
+      "kind": "Combo",
+      "translation": "果冻"
+    },
     "Jerked over": {
       "kind": "Text",
       "translation": "扯动幅度"
@@ -1702,6 +2190,10 @@
     "Jiggle": {
       "kind": "CollapsingHeader",
       "translation": "物理抖动"
+    },
+    "Join the Discord": {
+      "kind": "Text",
+      "translation": "加入 Discord"
     },
     "Join the Discord (opens in your browser)": {
       "kind": "Text",
@@ -1767,6 +2259,10 @@
       "kind": "Text",
       "translation": "亲吻与触碰"
     },
+    "Kiss mode - your hand kisses wherever it grabs": {
+      "kind": "Text",
+      "translation": "亲吻模式——你的手抓到哪里就会亲吻哪里"
+    },
     "Kiss sounds": {
       "kind": "Checkbox",
       "translation": "亲吻音效"
@@ -1778,6 +2274,10 @@
     "Kisses": {
       "kind": "DrawListText",
       "translation": "亲吻"
+    },
+    "Kisses your target on the lips for a few seconds": {
+      "kind": "Text",
+      "translation": "亲吻目标的嘴唇几秒钟"
     },
     "Kissing": {
       "kind": "WindowTitle",
@@ -1883,6 +2383,10 @@
       "kind": "Text",
       "translation": "除非你希望所有配对对象都能对你这么做，否则请保持关闭。"
     },
+    "Left": {
+      "kind": "Button",
+      "translation": "左"
+    },
     "Left / right": {
       "kind": "Text",
       "translation": "左 / 右"
@@ -1907,6 +2411,26 @@
       "kind": "Button",
       "translation": "左戒"
     },
+    "Left and right.": {
+      "kind": "Tooltip",
+      "translation": "左右方向。"
+    },
+    "Left ball": {
+      "kind": "Combo",
+      "translation": "左睾丸"
+    },
+    "Left breast": {
+      "kind": "Combo",
+      "translation": "左胸"
+    },
+    "Left cheek": {
+      "kind": "Combo",
+      "translation": "左脸颊"
+    },
+    "Left ear": {
+      "kind": "Combo",
+      "translation": "左耳"
+    },
     "Left hand": {
       "kind": "Text",
       "translation": "左手"
@@ -1914,6 +2438,10 @@
     "Left onto right": {
       "kind": "Button",
       "translation": "左手复制到右手"
+    },
+    "Left thigh": {
+      "kind": "Combo",
+      "translation": "左大腿"
     },
     "Legs": {
       "kind": "Button",
@@ -1947,6 +2475,10 @@
       "kind": "Text",
       "translation": "让我们先过一遍基础设置。你在此处勾选的权限，配对对象无需提前征求同意即可对你使用。"
     },
+    "Lets go of everything": {
+      "kind": "Text",
+      "translation": "松开所有交互"
+    },
     "Lift (deg)": {
       "kind": "Text",
       "translation": "抬升 (度)"
@@ -1954,6 +2486,10 @@
     "Like hand holding - on a leash": {
       "kind": "Text",
       "translation": "类似牵手——不过是用牵引绳"
+    },
+    "Lined up on your partner before it starts - SimpleHeels moves you; animations synced with them.": {
+      "kind": "Tooltip",
+      "translation": "开始前与伴侣对齐位置——由 SimpleHeels 移动你的位置，并与对方同步动画。"
     },
     "Load": {
       "kind": "Button",
@@ -2119,6 +2655,10 @@
       "kind": "Text",
       "translation": "名称"
     },
+    "Nearest hand": {
+      "kind": "Combo",
+      "translation": "最近的手"
+    },
     "Neck": {
       "kind": "Button",
       "translation": "颈部"
@@ -2143,6 +2683,10 @@
       "kind": "Button",
       "translation": "否"
     },
+    "No \"signs\" in it.": {
+      "kind": "Text",
+      "translation": "其中不包含“signs”字段。"
+    },
     "No dye": {
       "kind": "Selectable",
       "translation": "无染色"
@@ -2154,6 +2698,10 @@
     "No one can grab your hair - hands go to the head under it.": {
       "kind": "Text",
       "translation": "其他人无法抓取你的头发——手会直接抓到头发下方的头部。"
+    },
+    "No pairs match.": {
+      "kind": "Text",
+      "translation": "没有匹配的配对好友。"
     },
     "No pairs yet.": {
       "kind": "Text",
@@ -2187,6 +2735,10 @@
       "kind": "Button",
       "translation": "未设置"
     },
+    "Not set + ...": {
+      "kind": "Button",
+      "translation": "未设置 + ..."
+    },
     "Note": {
       "kind": "Text",
       "translation": "备注"
@@ -2215,6 +2767,10 @@
       "kind": "CollapsingHeader",
       "translation": "他人视角 - 手机握持位置"
     },
+    "Off": {
+      "kind": "Text",
+      "translation": "关闭"
+    },
     "Off with Body": {
       "kind": "ComboPreview",
       "translation": "随身体一同脱下"
@@ -2234,6 +2790,10 @@
     "Off with Legs": {
       "kind": "ComboPreview",
       "translation": "随腿部一同脱下"
+    },
+    "Off: no DPS at all - nobody's goes into you, yours goes into nobody's, and you don't see your pairs'.": {
+      "kind": "Tooltip",
+      "translation": "关闭：完全禁用 DPS——不会有他人进入你，你也不会进入他人，且不会看到配对好友的 DPS。"
     },
     "Off: nothing is drawn, but you can still grab and slap the same spots.": {
       "kind": "Tooltip",
@@ -2299,13 +2859,29 @@
       "kind": "Button",
       "translation": "打开姿势文件夹"
     },
+    "Open this window when a DPS starts": {
+      "kind": "Tooltip",
+      "translation": "开始 DPS 时自动打开此窗口"
+    },
     "Opens": {
       "kind": "Checkbox",
       "translation": "张开"
     },
+    "Opens the settings": {
+      "kind": "Text",
+      "translation": "打开设置"
+    },
+    "Opens this menu": {
+      "kind": "Text",
+      "translation": "打开此菜单"
+    },
     "Opens when you clip a leash on someone: who's on which leash (drag to move them about).\n/slappy leashes opens it too.": {
       "kind": "Tooltip",
       "translation": "当你给某人扣上牵引绳时自动打开，显示各条牵引绳上的对象（可拖拽调整站位）。\n也可用 /slappy leashes 打开。"
+    },
+    "Oral": {
+      "kind": "CollapsingHeader",
+      "translation": "口交"
     },
     "Other characters": {
       "kind": "Checkbox",
@@ -2322,6 +2898,10 @@
     "Others pick you up and carry you along": {
       "kind": "Text",
       "translation": "允许他人抱起并带着你走"
+    },
+    "Others see": {
+      "kind": "RadioButton",
+      "translation": "他人所见"
     },
     "Others take your hand and you follow them": {
       "kind": "Text",
@@ -2362,6 +2942,10 @@
     "Out toward the camera": {
       "kind": "Text",
       "translation": "朝向镜头方向"
+    },
+    "Over how much height it turns from down to up (small: sudden, big: gradual).": {
+      "kind": "Tooltip",
+      "translation": "在多大高度范围内从朝下转为朝上（小：突变，大：渐进）。"
     },
     "PHONE CAMERA ZOOM (shared)": {
       "kind": "CollapsingHeader",
@@ -2439,6 +3023,22 @@
       "kind": "Text",
       "translation": "触碰你的人可以脱掉你的衣服"
     },
+    "Per finger joint, on top of the example pose. Negative opens.": {
+      "kind": "Tooltip",
+      "translation": "在示例姿势基础上调整每个手指关节。负值为张开。"
+    },
+    "Per finger joint. Negative opens the hand.": {
+      "kind": "Tooltip",
+      "translation": "调整每个手指关节。负值为张开手掌。"
+    },
+    "Per thumb joint, on top of the example pose. Negative opens.": {
+      "kind": "Tooltip",
+      "translation": "在示例姿势基础上调整每个拇指关节。负值为张开。"
+    },
+    "Per thumb joint.": {
+      "kind": "Tooltip",
+      "translation": "调整每个拇指关节。"
+    },
     "Perf timings": {
       "kind": "Checkbox",
       "translation": "性能耗时统计"
@@ -2483,6 +3083,10 @@
       "kind": "Text",
       "translation": "抱起你的目标（需紧贴站立）——可以是配对玩家（会先询问同意）或 NPC，最多同时抱起四人。\n对已抱起的目标使用：放下对方。未选中任何目标：查看当前抱起列表。（/slappy carry）"
     },
+    "Pink": {
+      "kind": "Tooltip",
+      "translation": "粉色"
+    },
     "Plap Impact Sounds": {
       "kind": "CollapsingHeader",
       "translation": "拍击音效"
@@ -2503,9 +3107,17 @@
       "kind": "Text",
       "translation": "预延迟 (ms)"
     },
+    "Preset": {
+      "kind": "Combo",
+      "translation": "预设"
+    },
     "Presets": {
       "kind": "Combo",
       "translation": "预设"
+    },
+    "Press keys... (Esc: cancel)": {
+      "kind": "Button",
+      "translation": "请按键...（Esc：取消）"
     },
     "Press: your hands keep holding after you let go of the mouse.\nPress again: the grabs let go (hand holding and leashes stay - \"Let go of all\" ends those).": {
       "kind": "Text",
@@ -2530,6 +3142,10 @@
     "Pulled behind": {
       "kind": "RadioButton",
       "translation": "拖在身后"
+    },
+    "Pulls out a silly phone": {
+      "kind": "Text",
+      "translation": "掏出一部搞笑手机"
     },
     "Punch": {
       "kind": "DrawListText",
@@ -2563,6 +3179,10 @@
       "kind": "Button",
       "translation": "收起手机"
     },
+    "Put the test toy away": {
+      "kind": "Tooltip",
+      "translation": "收起测试玩具"
+    },
     "Put them there now": {
       "kind": "Checkbox",
       "translation": "立即将他们放到站位"
@@ -2587,9 +3207,17 @@
       "kind": "Button",
       "translation": "重新读取"
     },
+    "Reading the models...": {
+      "kind": "Text",
+      "translation": "正在读取模型..."
+    },
     "Receive": {
       "kind": "DrawListText",
       "translation": "受方"
+    },
+    "Receive (bottom): your target's into yours - /slappy bot <spot>": {
+      "kind": "Tooltip",
+      "translation": "接受（受）：目标的进入你的部位 - /slappy bot <部位>"
     },
     "Receiver": {
       "kind": "Combo",
@@ -2603,6 +3231,10 @@
       "kind": "Button",
       "translation": "重新连接"
     },
+    "Red": {
+      "kind": "Tooltip",
+      "translation": "红色"
+    },
     "Redress target": {
       "kind": "Button",
       "translation": "帮目标重新穿衣"
@@ -2614,6 +3246,10 @@
     "Refresh": {
       "kind": "Button",
       "translation": "刷新"
+    },
+    "Regular": {
+      "kind": "RadioButton",
+      "translation": "常规"
     },
     "Remove": {
       "kind": "Button",
@@ -2663,6 +3299,10 @@
       "kind": "Text",
       "translation": "混响"
     },
+    "Right": {
+      "kind": "Button",
+      "translation": "右"
+    },
     "Right Click": {
       "kind": "Button",
       "translation": "鼠标右键"
@@ -2675,13 +3315,37 @@
       "kind": "Button",
       "translation": "右戒"
     },
+    "Right ball": {
+      "kind": "Combo",
+      "translation": "右睾丸"
+    },
+    "Right breast": {
+      "kind": "Combo",
+      "translation": "右胸"
+    },
+    "Right cheek": {
+      "kind": "Combo",
+      "translation": "右脸颊"
+    },
+    "Right ear": {
+      "kind": "Combo",
+      "translation": "右耳"
+    },
     "Right hand": {
       "kind": "Text",
       "translation": "右手"
     },
+    "Right now": {
+      "kind": "Text",
+      "translation": "当前状态"
+    },
     "Right onto left": {
       "kind": "Button",
       "translation": "右手复制到左手"
+    },
+    "Right thigh": {
+      "kind": "Combo",
+      "translation": "右大腿"
     },
     "Ring size": {
       "kind": "Text",
@@ -2690,6 +3354,22 @@
     "Ring slides round the collar": {
       "kind": "Checkbox",
       "translation": "扣环沿项圈滑动"
+    },
+    "Roll": {
+      "kind": "Text",
+      "translation": "翻滚"
+    },
+    "Roll (deg)": {
+      "kind": "Text",
+      "translation": "翻滚（度）"
+    },
+    "Rolls the hand round the fingers' direction (thumb side / little finger side).": {
+      "kind": "Tooltip",
+      "translation": "绕手指指向翻滚手掌（拇指侧/小指侧）。"
+    },
+    "Rolls the thumb round its own length (which side its pad faces).": {
+      "kind": "Tooltip",
+      "translation": "绕拇指自身轴线旋转（调整指腹朝向）。"
     },
     "Room echo": {
       "kind": "Checkbox",
@@ -2703,9 +3383,17 @@
       "kind": "Text",
       "translation": "房间大小"
     },
+    "Rose gold": {
+      "kind": "Selectable",
+      "translation": "玫瑰金"
+    },
     "Rue belly": {
       "kind": "Checkbox",
       "translation": "Rue 腹部"
+    },
+    "SAVE": {
+      "kind": "Button",
+      "translation": "保存"
     },
     "SELFIE - where the phone's held": {
       "kind": "CollapsingHeader",
@@ -2755,9 +3443,17 @@
       "kind": "Text",
       "translation": "将 DPS 设置保存为："
     },
+    "Scale": {
+      "kind": "Text",
+      "translation": "缩放"
+    },
     "Scroll Wheel": {
       "kind": "Button",
       "translation": "鼠标滚轮"
+    },
+    "Search pairs (name, note or code)": {
+      "kind": "Text",
+      "translation": "搜索配对好友（名称、备注或同步码）"
     },
     "Selfie": {
       "kind": "Button",
@@ -2851,9 +3547,17 @@
       "kind": "Checkbox",
       "translation": "显示站位标记"
     },
+    "Side (cm)": {
+      "kind": "Text",
+      "translation": "侧向（厘米）"
+    },
     "Sides": {
       "kind": "Text",
       "translation": "左右侧"
+    },
+    "Signing in...": {
+      "kind": "Text",
+      "translation": "正在登录..."
     },
     "Signs": {
       "kind": "TabItem",
@@ -2862,6 +3566,10 @@
     "Signs are made from the phone's bar, with the hand not holding the phone. Settings for:": {
       "kind": "Text",
       "translation": "手势可通过手机工具栏触发，由未拿手机的另一只手做出。当前设置对象："
+    },
+    "Silver": {
+      "kind": "Selectable",
+      "translation": "银色"
     },
     "Six leashes is all your hands can hold.": {
       "kind": "Tooltip",
@@ -2927,6 +3635,14 @@
       "kind": "Text",
       "translation": "Slappy 为拍打、亲吻、锁链移动以及 18+ 功能配备了音效，你可以按需配置："
     },
+    "Slappy is off": {
+      "kind": "Text",
+      "translation": "Slappy 已关闭"
+    },
+    "Slappy's controls in GPose": {
+      "kind": "Text",
+      "translation": "GPOSE 中的 Slappy 控制面板"
+    },
     "Slaps": {
       "kind": "DrawListText",
       "translation": "拍打"
@@ -2955,6 +3671,14 @@
       "kind": "Checkbox",
       "translation": "手部吸附到皮肤表面"
     },
+    "Soft": {
+      "kind": "Combo",
+      "translation": "柔软"
+    },
+    "Someone": {
+      "kind": "Text",
+      "translation": "某人"
+    },
     "Someone else's part below this height: your fingers point down; above it: up.": {
       "kind": "Text",
       "translation": "他人部位低于此高度时：手指朝下；高于此高度时：手指朝上。"
@@ -2974,6 +3698,10 @@
     "Sound FX": {
       "kind": "TabItem",
       "translation": "音效"
+    },
+    "Sound settings": {
+      "kind": "Text",
+      "translation": "音效设置"
     },
     "Sounds": {
       "kind": "Checkbox",
@@ -3027,9 +3755,17 @@
       "kind": "Checkbox",
       "translation": "稳定手肘"
     },
+    "Steel": {
+      "kind": "Selectable",
+      "translation": "精钢"
+    },
     "Stop": {
       "kind": "Button",
       "translation": "停止"
+    },
+    "Stop all": {
+      "kind": "Text",
+      "translation": "全部停止"
     },
     "Stop the fight": {
       "kind": "Button",
@@ -3047,9 +3783,21 @@
       "kind": "Text",
       "translation": "力度"
     },
+    "Strokes": {
+      "kind": "Text",
+      "translation": "抽插"
+    },
+    "Strokes a minute": {
+      "kind": "Text",
+      "translation": "每分钟抽插次数"
+    },
     "Style": {
       "kind": "Text",
       "translation": "样式"
+    },
+    "Suckles": {
+      "kind": "RadioButton",
+      "translation": "吮吸"
     },
     "Sucks": {
       "kind": "Checkbox",
@@ -3067,13 +3815,29 @@
       "kind": "Text",
       "translation": "旋转中心：相对头部向上"
     },
+    "Swings the elbow round the arm's line.": {
+      "kind": "Tooltip",
+      "translation": "绕手臂轴线摆动手肘。"
+    },
+    "Swings the elbow round the shoulder-to-hand line.": {
+      "kind": "Tooltip",
+      "translation": "绕肩至手连线摆动手肘。"
+    },
     "Switch to another spot - right away, as you are now": {
       "kind": "Tooltip",
       "translation": "保持当前状态，立即切换到另一个部位"
     },
+    "Switches the pose for hand holding and carrying": {
+      "kind": "Text",
+      "translation": "切换牵手和抱起的姿势"
+    },
     "Sync": {
       "kind": "TabItem",
       "translation": "同步"
+    },
+    "Syncs up the animations of everyone in a DPS": {
+      "kind": "Text",
+      "translation": "同步当前 DPS 中所有人的动画"
     },
     "TOGETHER": {
       "kind": "DrawListText",
@@ -3083,6 +3847,14 @@
       "kind": "Text",
       "translation": "攻方"
     },
+    "Tail": {
+      "kind": "Checkbox",
+      "translation": "尾巴"
+    },
+    "Take a leash in your hands": {
+      "kind": "Text",
+      "translation": "将牵引绳握在手中"
+    },
     "Take another leash out (to clip on someone).": {
       "kind": "Tooltip",
       "translation": "再拿出一条牵引绳（用来扣在某人身上）。"
@@ -3090,6 +3862,10 @@
     "Tall ones bend down to the leash": {
       "kind": "Checkbox",
       "translation": "高个子会弯腰配合扣牵引绳"
+    },
+    "Tan": {
+      "kind": "Tooltip",
+      "translation": "浅褐"
     },
     "Target": {
       "kind": "Button",
@@ -3123,6 +3899,10 @@
       "kind": "Tooltip",
       "translation": "请在 GPose 中选中他们。"
     },
+    "Test Toy": {
+      "kind": "Text",
+      "translation": "测试玩具"
+    },
     "Test copy of you (your screen only)": {
       "kind": "Text",
       "translation": "你的测试替身（仅本地可见）"
@@ -3135,6 +3915,22 @@
       "kind": "Checkbox",
       "translation": "测试：将未同步的玩家也视作配对对象（仅本地可见）"
     },
+    "That isn't a sync code (10 letters / digits).": {
+      "kind": "Text",
+      "translation": "这不是有效的同步码（应为 10 位字母/数字）。"
+    },
+    "That's the most pairs (200).": {
+      "kind": "Text",
+      "translation": "已达到配对好友上限（200）。"
+    },
+    "That's your own code.": {
+      "kind": "Text",
+      "translation": "这是你自己的同步码。"
+    },
+    "The DPS window - what's going on, the test toy, jiggle, sounds, moans, your spots": {
+      "kind": "Tooltip",
+      "translation": "DPS 窗口——查看当前状态、测试玩具、晃动、音效、娇喘及你的部位设置"
+    },
     "The back camera moved up (+) or down (-) from your face.": {
       "kind": "Tooltip",
       "translation": "后置镜头相对你面部向上 (+) 或向下 (-) 移动。"
@@ -3142,6 +3938,10 @@
     "The belly's own soft bones (iv_fukubu_phys) instead of the lower spine.": {
       "kind": "Tooltip",
       "translation": "使用腹部专属柔软骨骼 (iv_fukubu_phys) 而非下脊柱。"
+    },
+    "The bone update failed and was switched off - reload the plugin to try again. See /xllog.": {
+      "kind": "Text",
+      "translation": "骨骼更新失败并已自动关闭——请重新加载插件以重试。详情请查看 /xllog。"
     },
     "The camera back to normal - see yourself holding the phone.": {
       "kind": "Tooltip",
@@ -3158,6 +3958,10 @@
     "The chain's links thicker or thinner (the same length).": {
       "kind": "Tooltip",
       "translation": "使链条的链环变粗或变细（总长度不变）。"
+    },
+    "The circle's radius on a normal-sized character.": {
+      "kind": "Tooltip",
+      "translation": "标准体型角色上的圆环半径。"
     },
     "The clip hand (left)": {
       "kind": "Text",
@@ -3279,6 +4083,10 @@
       "kind": "Tooltip",
       "translation": "掌心贴合真实皮肤表面（从你的模型读取）并平贴其上；\n手指自然弯曲直到触及皮肤。之后可用滚轮微调掌心远近。"
     },
+    "The penis grip's own hand distance (not the general one): 0 = the palm right on the shaft,\nless = tighter, more = looser.": {
+      "kind": "Tooltip",
+      "translation": "握持阴茎专用的手部距离（非通用设置）：0 = 手掌紧贴茎身，\n越小越紧，越大越松。"
+    },
     "The phone camera's view each time it comes out. Smaller: zoomed in. The game's own: 0.78.": {
       "kind": "Tooltip",
       "translation": "每次拿出手机时的默认镜头视野。数值越小拉得越近。游戏默认值为 0.78。"
@@ -3351,6 +4159,10 @@
       "kind": "Tooltip",
       "translation": "将右手的站位设为左手的镜像。"
     },
+    "The same loose limbs on the NPCs close to the camera - in a cutscene, everyone in it. Only on your screen.": {
+      "kind": "Tooltip",
+      "translation": "对镜头附近的 NPC 应用相同的肢体物理效果——过场动画中会对所有出场角色生效。仅在你本地屏幕可见。"
+    },
     "The selfie / back camera moved straight up (+) or down (-) - level with the ground, whichever way the phone's held. Times your character's size.": {
       "kind": "Tooltip",
       "translation": "自拍 / 后置镜头垂直向上 (+) 或向下 (-) 移动——无论手机如何握持都保持与地面垂直。数值会乘以你的角色体型。"
@@ -3402,6 +4214,10 @@
     "The trail and drag they start with as you set off.": {
       "kind": "Tooltip",
       "translation": "你刚起步时他们初始的尾随与拖拽程度。"
+    },
+    "The tube the hand wraps round (across), when it couldn't be measured from the model.\nGrows with the shaft's Customize+ scale.": {
+      "kind": "Tooltip",
+      "translation": "无法从模型测量时，手掌环绕的柱体直径。\n会随茎身的 Customize+ 缩放比例同步增大。"
     },
     "The upper arm twisted round its own length - only it (its skin): the elbow, forearm and fist don't move.": {
       "kind": "Tooltip",
@@ -3471,6 +4287,10 @@
       "kind": "Text",
       "translation": "此功能还非常不完善！"
     },
+    "This part's share of the Pull limit setting.": {
+      "kind": "Tooltip",
+      "translation": "此部位在“拉扯上限”设置中所占的比例。"
+    },
     "Throat bulge": {
       "kind": "Checkbox",
       "translation": "喉咙顶起"
@@ -3507,6 +4327,10 @@
       "kind": "Text",
       "translation": "勾选后：无需询问即直接允许。适用于尚未单独设置权限的所有玩家。"
     },
+    "Tilt": {
+      "kind": "Text",
+      "translation": "倾斜"
+    },
     "Tilt (deg)": {
       "kind": "Text",
       "translation": "倾斜 (度)"
@@ -3514,6 +4338,10 @@
     "Tilt share": {
       "kind": "Text",
       "translation": "倾斜占比"
+    },
+    "Tilts which way it bends when it curls.": {
+      "kind": "Tooltip",
+      "translation": "调整弯曲时的倾斜方向。"
     },
     "Tipped back / forward": {
       "kind": "Text",
@@ -3526,6 +4354,10 @@
     "Tipped up": {
       "kind": "Text",
       "translation": "向上翘起"
+    },
+    "Tips the fingers toward (+) or away from (-) the part.": {
+      "kind": "Tooltip",
+      "translation": "使手指朝向（+）或远离（-）该部位倾斜。"
     },
     "To the clipboard - paste them to me to make them the defaults.": {
       "kind": "Tooltip",
@@ -3563,6 +4395,10 @@
       "kind": "Text",
       "translation": "双人互动"
     },
+    "Toggle": {
+      "kind": "Button",
+      "translation": "开关"
+    },
     "Top": {
       "kind": "Text",
       "translation": "攻方"
@@ -3583,6 +4419,14 @@
       "kind": "Text",
       "translation": "触碰。\n勾选：对方的抓取和拍打可以作用于你。\n未勾选：对方完全无法抓取或拍打你，在任何人的屏幕上都不会生效。\n牵手有独立的设置项。"
     },
+    "Toward the belly.": {
+      "kind": "Tooltip",
+      "translation": "朝向腹部。"
+    },
+    "Toward the palm side (+) / the back of the hand (-).": {
+      "kind": "Tooltip",
+      "translation": "朝向掌心侧（+）或手背侧（-）。"
+    },
     "Trail behind": {
       "kind": "Text",
       "translation": "身后尾随距离"
@@ -3590,6 +4434,10 @@
     "Try": {
       "kind": "Button",
       "translation": "试播"
+    },
+    "Turn": {
+      "kind": "Text",
+      "translation": "旋转"
     },
     "Turn (deg)": {
       "kind": "Text",
@@ -3614,6 +4462,10 @@
     "Turned round the fingers": {
       "kind": "Text",
       "translation": "绕手指旋转"
+    },
+    "Turns the hand round the way the palm faces (spins it flat on the part).": {
+      "kind": "Tooltip",
+      "translation": "绕掌心朝向旋转手部（使其贴着该部位平面旋转）。"
     },
     "Twist (deg)": {
       "kind": "Text",
@@ -3647,6 +4499,10 @@
       "kind": "Text",
       "translation": "脱衣。\n勾选：当对方的手搭在你身上时，按下脱衣键即可无需询问脱下对应部位的衣物。\n未勾选：会先询问你。\n该操作通过 Glamourer 在你本地游戏执行；输入 /slappy redress 可全部恢复。"
     },
+    "Undressed": {
+      "kind": "Text",
+      "translation": "已脱衣"
+    },
     "Unequip": {
       "kind": "Button",
       "translation": "卸下"
@@ -3666,6 +4522,10 @@
     "Up (above your face)": {
       "kind": "Text",
       "translation": "向上（面部上方）"
+    },
+    "Up (cm)": {
+      "kind": "Text",
+      "translation": "向上（厘米）"
     },
     "Up / down": {
       "kind": "Text",
@@ -3747,9 +4607,21 @@
       "kind": "Tooltip",
       "translation": "让他们走在前方时：握着牵引绳的手臂在肩部向前摆出的幅度。"
     },
+    "Walking with a pair failed and was switched off - reload the plugin to try again. See /xllog.": {
+      "kind": "Text",
+      "translation": "与配对好友同行失败并已自动关闭——请重新加载插件以重试。详情请查看 /xllog。"
+    },
     "Welcome to Slappy & Grabby": {
       "kind": "WindowTitle",
       "translation": "欢迎使用 Slappy & Grabby"
+    },
+    "Wet": {
+      "kind": "RadioButton",
+      "translation": "湿润"
+    },
+    "What is Slappy & Grabby?": {
+      "kind": "Text",
+      "translation": "什么是 Slappy & Grabby？"
     },
     "Whatever their heights": {
       "kind": "Checkbox",
@@ -3758,6 +4630,10 @@
     "When a pair holding your hand walks off, your game follows them (/follow).": {
       "kind": "Tooltip",
       "translation": "当牵着你手的配对对象走开时，游戏会自动执行跟随 (/follow)。"
+    },
+    "When measured from the model: 1 = its measured thickness, more = looser. The mouse wheel sets it while holding.": {
+      "kind": "Tooltip",
+      "translation": "从模型测量时：1 = 实测粗细，越大越松。握持时可用鼠标滚轮实时调节。"
     },
     "Where": {
       "kind": "Combo",
@@ -3770,6 +4646,10 @@
     "Where the arm aims the wrist, behind the phone (the hand's then corrected onto the spot).": {
       "kind": "Tooltip",
       "translation": "手臂将手腕对准手机后方的目标点（随后手部会修正到准确位置）。"
+    },
+    "Where the fingers point when a hand grabs this part: 0 = up the body, 90 = toward the middle, 180 = down.": {
+      "kind": "Tooltip",
+      "translation": "手抓取该部位时手指的朝向：0 = 沿身体向上，90 = 朝向中间，180 = 向下。"
     },
     "Where the fist is: out to the side, as much of the upper arm's length.": {
       "kind": "Tooltip",
@@ -3794,6 +4674,10 @@
     "Where your selfie has the phone (swung with the mouse), brought in / out and moved - for pairs, and for you in \"Me\" after a selfie:": {
       "kind": "Text",
       "translation": "基于自拍时鼠标摆动后的手机位置进行拉近 / 推远和平移——供配对对象观看，也用于自拍结束后你的“自己视角”："
+    },
+    "Where your spots are and how they're entered": {
+      "kind": "Tooltip",
+      "translation": "设置你的部位位置及进入方式"
     },
     "Which area's undressing changes this slot.": {
       "kind": "Text",
@@ -3827,6 +4711,10 @@
       "kind": "Tooltip",
       "translation": "坐下时（椅子 /sit 或席地 /groundsit）：自拍 / 后置镜头降低此高度（负值：升高）。坐下过程平滑过渡。"
     },
+    "White": {
+      "kind": "Tooltip",
+      "translation": "白色"
+    },
     "Who": {
       "kind": "Text",
       "translation": "对象"
@@ -3854,6 +4742,10 @@
     "Wrap fingers": {
       "kind": "Checkbox",
       "translation": "手指包裹贴合"
+    },
+    "Wraps your arms round your target - use it again to let go": {
+      "kind": "Text",
+      "translation": "双臂环抱你的目标——再次使用以松开"
     },
     "Wrist behind the palm": {
       "kind": "Text",
@@ -4007,6 +4899,18 @@
       "kind": "Checkbox",
       "translation": "自己"
     },
+    "anus": {
+      "kind": "Text",
+      "translation": "后庭"
+    },
+    "arms round each other": {
+      "kind": "Text",
+      "translation": "互相拥抱"
+    },
+    "black": {
+      "kind": "Combo",
+      "translation": "黑色"
+    },
     "bridal carry": {
       "kind": "Text",
       "translation": "公主抱"
@@ -4031,6 +4935,14 @@
       "kind": "Text",
       "translation": "倒提双腿挂在背上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
     },
+    "carry": {
+      "kind": "Checkbox",
+      "translation": "抱起"
+    },
+    "classic": {
+      "kind": "Combo",
+      "translation": "经典款"
+    },
     "clear": {
       "kind": "Text",
       "translation": "清除"
@@ -4047,6 +4959,18 @@
       "kind": "Text",
       "translation": "连接中"
     },
+    "copper": {
+      "kind": "Combo",
+      "translation": "铜色"
+    },
+    "deaths": {
+      "kind": "Text",
+      "translation": "阵亡"
+    },
+    "dps": {
+      "kind": "Checkbox",
+      "translation": "DPS"
+    },
     "dragged by the leg": {
       "kind": "Text",
       "translation": "抓着腿拖行"
@@ -4054,6 +4978,10 @@
     "dragged by the leg\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "抓着腿拖行\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "each spot in turn": {
+      "kind": "Combo",
+      "translation": "依次切换各部位"
     },
     "end": {
       "kind": "DrawListText",
@@ -4075,6 +5003,18 @@
       "kind": "Text",
       "translation": "主动与被动"
     },
+    "gold": {
+      "kind": "Combo",
+      "translation": "金色"
+    },
+    "hands": {
+      "kind": "Checkbox",
+      "translation": "手部"
+    },
+    "holdswap": {
+      "kind": "Button",
+      "translation": "切换握持"
+    },
     "in your hand": {
       "kind": "Text",
       "translation": "拿在手中"
@@ -4087,9 +5027,29 @@
       "kind": "Text",
       "translation": "按键"
     },
+    "kills": {
+      "kind": "Text",
+      "translation": "击杀"
+    },
+    "kiss": {
+      "kind": "Checkbox",
+      "translation": "亲吻"
+    },
+    "leash": {
+      "kind": "Checkbox",
+      "translation": "牵引绳"
+    },
     "left / right": {
       "kind": "Text",
       "translation": "左 / 右"
+    },
+    "left hand": {
+      "kind": "Combo",
+      "translation": "左手"
+    },
+    "left hand - click to swap (everything mirrored). In Selfie, a right click anywhere swaps it too.": {
+      "kind": "Tooltip",
+      "translation": "左手——点击切换（全部镜像翻转）。在自拍模式下，右键点击任意位置也可切换。"
     },
     "left under arm": {
       "kind": "Text",
@@ -4111,6 +5071,10 @@
       "kind": "DrawListText",
       "translation": "中点"
     },
+    "missing.": {
+      "kind": "Text",
+      "translation": "缺失。"
+    },
     "mode": {
       "kind": "Text",
       "translation": "模式"
@@ -4127,6 +5091,18 @@
       "kind": "Text",
       "translation": "名称 / 备注"
     },
+    "no character": {
+      "kind": "Text",
+      "translation": "无角色"
+    },
+    "no client object manager": {
+      "kind": "Text",
+      "translation": "无客户端对象管理器"
+    },
+    "no free slot for a copy": {
+      "kind": "Text",
+      "translation": "没有可用槽位来创建副本"
+    },
     "nothing (straight)": {
       "kind": "Selectable",
       "translation": "无（笔直）"
@@ -4134,6 +5110,14 @@
     "off": {
       "kind": "Text",
       "translation": "关"
+    },
+    "ok.": {
+      "kind": "Text",
+      "translation": "确定。"
+    },
+    "on Someone": {
+      "kind": "Text",
+      "translation": "在某人身上"
     },
     "on the shoulders": {
       "kind": "Text",
@@ -4143,6 +5127,10 @@
       "kind": "Text",
       "translation": "骑在肩上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
     },
+    "oral": {
+      "kind": "Text",
+      "translation": "口交"
+    },
     "over the shoulder": {
       "kind": "Text",
       "translation": "扛在肩上"
@@ -4150,6 +5138,10 @@
     "over the shoulder\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "扛在肩上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "pause": {
+      "kind": "Button",
+      "translation": "暂停"
     },
     "piggyback": {
       "kind": "Text",
@@ -4175,6 +5167,22 @@
       "kind": "Text",
       "translation": "被动"
     },
+    "remove": {
+      "kind": "Button",
+      "translation": "移除"
+    },
+    "reset": {
+      "kind": "Button",
+      "translation": "重置"
+    },
+    "right hand": {
+      "kind": "Combo",
+      "translation": "右手"
+    },
+    "right hand - click to swap (everything mirrored). In Selfie, a right click anywhere swaps it too.": {
+      "kind": "Tooltip",
+      "translation": "右手——点击切换（全部镜像翻转）。在自拍模式下，右键点击任意位置也可切换。"
+    },
     "right under arm": {
       "kind": "Text",
       "translation": "夹在右臂下"
@@ -4183,9 +5191,37 @@
       "kind": "Text",
       "translation": "夹在右臂下\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
     },
+    "rosegold": {
+      "kind": "Combo",
+      "translation": "玫瑰金"
+    },
+    "server not answering": {
+      "kind": "Text",
+      "translation": "服务器无响应"
+    },
+    "settings": {
+      "kind": "Button",
+      "translation": "设置"
+    },
+    "silver": {
+      "kind": "Combo",
+      "translation": "银色"
+    },
+    "skin: not on it (not read yet / none near)": {
+      "kind": "Text",
+      "translation": "皮肤：未贴合（尚未读取 / 附近无目标）"
+    },
+    "steel": {
+      "kind": "Combo",
+      "translation": "精钢"
+    },
     "taken": {
       "kind": "DrawListText",
       "translation": "承受"
+    },
+    "the copy's gone": {
+      "kind": "Text",
+      "translation": "副本已消失"
     },
     "times": {
       "kind": "DrawListText",
@@ -4194,6 +5230,10 @@
     "times leashed": {
       "kind": "DrawListText",
       "translation": "次被牵"
+    },
+    "undress": {
+      "kind": "Checkbox",
+      "translation": "脱衣"
     },
     "up / down": {
       "kind": "Text",
@@ -4214,6 +5254,10 @@
     "wants to pick you up and carry you - carried, they move your character (/slappy carry gets you down).": {
       "kind": "Text",
       "translation": "想要把你抱起来——被抱起时对方会移动你的角色（输入 /slappy carry 可下来）。"
+    },
+    "wants to put you on their classic - on it they walk your character (/slappy unleash slips it off).": {
+      "kind": "Text",
+      "translation": "想为你戴上经典款牵引绳——戴上后对方可以牵着你的角色走动（输入 /slappy unleash 可挣脱）。"
     },
     "wants to put you on their leash - on it they walk your character (/slappy unleash slips it off).": {
       "kind": "Text",
@@ -4237,6 +5281,21 @@
     }
   },
   "patterns": [
+    {
+      "kind": "Text",
+      "template": "  Someone: {0:num}%",
+      "translation": "  某人：{0:num}%"
+    },
+    {
+      "kind": "Text",
+      "template": " | no run: quick walk | playing {0}",
+      "translation": " | 禁止奔跑：快走 | 正在播放 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": " | playing {0}",
+      "translation": " | 正在播放 {0}"
+    },
     {
       "kind": "Tooltip",
       "template": "/slappy bot {0}: your target's into your {1}.",
@@ -4274,6 +5333,16 @@
     },
     {
       "kind": "Text",
+      "template": "Couldn't read it: {0}",
+      "translation": "无法读取：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Couldn't save it ({0}).",
+      "translation": "无法保存（{0}）。"
+    },
+    {
+      "kind": "Text",
       "template": "Delete the preset \"{0}\"? This can't be undone.",
       "translation": "确定要删除预设“{0}”吗？此操作无法撤销。"
     },
@@ -4299,6 +5368,11 @@
     },
     {
       "kind": "Button",
+      "template": "Faces ({0:num})",
+      "translation": "表情 ({0:num})"
+    },
+    {
+      "kind": "Button",
       "template": "Get up ({0:num})",
       "translation": "起身 ({0:num})"
     },
@@ -4319,13 +5393,138 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heal [1]\n+{0:num} health - every {1:num} s.",
+      "translation": "治疗 [1]\n+{0:num} 生命值 - 每 {1:num} 秒。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heal [2]\n+{0:num} health - every {1:num} s.",
+      "translation": "治疗 [2]\n+{0:num} 生命值 - 每 {1:num} 秒。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heal [3]\n+{0:num} health - every {1:num} s.",
+      "translation": "治疗 [3]\n+{0:num} 生命值 - 每 {1:num} 秒。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heal [4]\n+{0:num} health - every {1:num} s.",
+      "translation": "治疗 [4]\n+{0:num} 生命值 - 每 {1:num} 秒。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heal [5]\n+{0:num} health - every {1:num} s.",
+      "translation": "治疗 [5]\n+{0:num} 生命值 - 每 {1:num} 秒。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heal [F]\n+{0:num} health - every {1:num} s.",
+      "translation": "治疗 [F]\n+{0:num} 生命值 - 每 {1:num} 秒。"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heal [{0}]\n+{1:num} health - every {2:num} s.",
       "translation": "治疗 [{0}]\n+{1:num} 生命值 - 每 {2:num} 秒冷却。"
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Kick [1]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重踢 [1]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重踢 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [3]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重踢 [3]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重踢 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [5]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重踢 [5]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重踢 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [1]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重拳 [1]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重拳 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [3]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重拳 [3]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重拳 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [5]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重拳 [5]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "重拳 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Held in your {0} hand - click to swap (everything mirrored). In Selfie, a right click anywhere swaps it too.",
       "translation": "当前由你的{0}手持握——点击换手（全部参数自动镜像）。自拍模式下右键点击任意处也可换手。"
+    },
+    {
+      "kind": "Combo",
+      "template": "Item {0:num}",
+      "translation": "项目 {0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [1]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "踢击 [1]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "踢击 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [3]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "踢击 [3]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "踢击 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [5]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "踢击 [5]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "踢击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
     },
     {
       "kind": "Text",
@@ -4338,14 +5537,39 @@
       "translation": "牵引绳：{0}"
     },
     {
+      "kind": "Text",
+      "template": "L{0:num} Someone",
+      "translation": "左{0:num} 某人"
+    },
+    {
       "kind": "Tooltip",
       "template": "Make the sign with your {0} hand.",
       "translation": "用你的{0}手做出手势。"
     },
     {
       "kind": "Text",
+      "template": "Measured from the model: {0:num} cm thick ({1:num} points).",
+      "translation": "从模型测得：粗细 {0:num} 厘米（{1:num} 个采样点）。"
+    },
+    {
+      "kind": "Text",
+      "template": "Measured {0:num} cm thick, which can't be right - using the thickness setting.",
+      "translation": "测得粗细为 {0:num} 厘米，数值异常——将使用粗细设置值。"
+    },
+    {
+      "kind": "Text",
       "template": "NPC copies: {0:num} live, {1:num} made, {2:num} travelling | last: {3}",
       "translation": "NPC 替身：活跃 {0:num}，已生成 {1:num}，跟随中 {2:num} | 最近：{3}"
+    },
+    {
+      "kind": "Text",
+      "template": "No penis found: {0:num} models, {1:num} read, {2:num} with shaft bones, {3:num} meshes on them, {4:num} points - using the thickness setting.\nFirst problem: not found: {5}",
+      "translation": "未检测到阴茎：{0:num} 个模型，已读取 {1:num} 个，含茎身骨骼 {2:num} 个，关联网格 {3:num} 个，采样点 {4:num} 个——将使用粗细设置值。\n首个问题：未找到：{5}"
+    },
+    {
+      "kind": "Text",
+      "template": "Not connected - trying again in {0:num} s",
+      "translation": "未连接——将在 {0:num} 秒后重试"
     },
     {
       "kind": "Text",
@@ -4356,6 +5580,41 @@
       "kind": "Combo",
       "template": "Off with {0}",
       "translation": "脱掉{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Preset {0:num}",
+      "translation": "预设 {0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [1]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "拳击 [1]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "拳击 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [3]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "拳击 [3]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "拳击 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [5]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "拳击 [5]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
+      "translation": "拳击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
     },
     {
       "kind": "Text",
@@ -4369,6 +5628,11 @@
     },
     {
       "kind": "Text",
+      "template": "Reading the skin failed: {0}\n{1}",
+      "translation": "读取皮肤失败：{0}\n{1}"
+    },
+    {
+      "kind": "Text",
       "template": "Remove {0} from your pairs?",
       "translation": "确定将 {0} 从配对列表中移除吗？"
     },
@@ -4379,8 +5643,18 @@
     },
     {
       "kind": "Text",
+      "template": "R{0:num} Someone",
+      "translation": "右{0:num} 某人"
+    },
+    {
+      "kind": "Text",
       "template": "SYNC ({0:num})",
       "translation": "同步 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Saved {0}",
+      "translation": "已保存 {0}"
     },
     {
       "kind": "Text",
@@ -4394,6 +5668,11 @@
     },
     {
       "kind": "WindowTitle",
+      "template": "Slappy & Grabby {0:num}.{1:num}.{2:num}",
+      "translation": "Slappy & Grabby {0:num}.{1:num}.{2:num}"
+    },
+    {
+      "kind": "WindowTitle",
       "template": "Slappy & Grabby {0}",
       "translation": "Slappy & Grabby {0}"
     },
@@ -4401,6 +5680,21 @@
       "kind": "Text",
       "template": "Some spots are further than the chain reaches ({0:num} m) - it'll stretch.",
       "translation": "部分站位超出了链条长度 ({0:num} m)——链条将会被拉长。"
+    },
+    {
+      "kind": "Button",
+      "template": "Someone  {0:num}%  (asking)",
+      "translation": "某人  {0:num}%  （请求中）"
+    },
+    {
+      "kind": "Text",
+      "template": "Someone's clip: {0:num} cm out  (Ctrl + wheel)",
+      "translation": "某人的夹子：伸出 {0:num} 厘米  （Ctrl + 滚轮）"
+    },
+    {
+      "kind": "Text",
+      "template": "Someone's leash: {0:num}%  (Ctrl + wheel)",
+      "translation": "某人的牵引绳：{0:num}%  （Ctrl + 滚轮）"
     },
     {
       "kind": "Tooltip",
@@ -4411,6 +5705,11 @@
       "kind": "Tooltip",
       "template": "The hand loop shorter / longer (now {0:num} cm).",
       "translation": "缩短 / 加长手环长度（当前长 {0:num} cm）。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "The whole plugin on or off.  (version {0:num}.{1:num}.{2:num})",
+      "translation": "总开关：启用或禁用整个插件。（版本 {0:num}.{1:num}.{2:num}）"
     },
     {
       "kind": "Tooltip",
@@ -4468,14 +5767,69 @@
       "replace": "贴在 $1 的皮肤上"
     },
     {
+      "kind": "Combo",
+      "template": "chain/{0}",
+      "translation": "锁链/{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "cockring/{0}",
+      "translation": "阴茎环/{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "copy #{0:num} made (object {1:num})",
+      "translation": "已创建副本 #{0:num}（对象 {1:num}）"
+    },
+    {
+      "kind": "Text",
+      "template": "copy #{0:num} made but not found",
+      "translation": "已创建副本 #{0:num} 但未找到"
+    },
+    {
+      "kind": "Combo",
+      "template": "cuffs/{0}",
+      "translation": "手铐/{0}"
+    },
+    {
       "kind": "Text",
       "template": "holding {0}'s hand",
       "translation": "正牵着 {0} 的手"
     },
     {
+      "kind": "Button",
+      "template": "holdresetx{0:num}",
+      "translation": "重置X{0:num}"
+    },
+    {
+      "kind": "Button",
+      "template": "holdresetz{0:num}",
+      "translation": "重置Z{0:num}"
+    },
+    {
       "kind": "Text",
       "template": "in {0}'s{1}",
       "translation": "在 {0} 的{1}里"
+    },
+    {
+      "kind": "Combo",
+      "template": "leather/{0}",
+      "translation": "皮革/{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "nipple/{0}",
+      "translation": "乳夹/{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "nothing.\n{0}",
+      "translation": "无结果。\n{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "on Someone's {0}",
+      "translation": "在某人的{0}上"
     },
     {
       "kind": "Text",
@@ -4486,6 +5840,21 @@
       "kind": "Text",
       "template": "on {0}'s {1}",
       "translation": "放在 {0} 的{1}上"
+    },
+    {
+      "kind": "Combo",
+      "template": "plug/{0}",
+      "translation": "肛塞/{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "retract/{0}",
+      "translation": "伸缩款/{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "thin/{0}",
+      "translation": "细款/{0}"
     },
     {
       "kind": "Text",
@@ -4504,8 +5873,28 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num}  Block",
+      "translation": "{0:num}  格挡"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}  Staggered",
+      "translation": "{0:num}  硬直中"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} cm deep",
       "translation": "深入 {0:num} cm"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} sign(s) loaded.",
+      "translation": "已加载 {0:num} 个标志。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\n\nThe character in your hand:\nReading the models...",
+      "translation": "{0}\n\n你手中的角色：\n正在读取模型..."
     },
     {
       "kind": "Tooltip",
@@ -4516,6 +5905,11 @@
       "kind": "Tooltip",
       "template": "{0}\nCtrl+click to type a value.",
       "translation": "{0}\nCtrl+点击可直接输入数值。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\nmeasuring...",
+      "translation": "{0}\n正在测量..."
     },
     {
       "kind": "Text",
@@ -4534,6 +5928,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0} online",
+      "translation": "{0} 在线"
+    },
+    {
+      "kind": "Text",
       "template": "{0}'s clip: {1:num} cm out  (Ctrl + wheel)",
       "translation": "{0} 的扣环：向外 {1:num} cm  (Ctrl + 滚轮)"
     },
@@ -4546,6 +5945,116 @@
       "kind": "Text",
       "template": "{0}'s leash: {1:num}%  (Ctrl + wheel)",
       "translation": "{0} 的牵引绳：{1:num}%  (Ctrl + 滚轮)"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}-{1} from your pairs?",
+      "translation": "要从配对好友中移除 {0}-{1} 吗？"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/black",
+      "translation": "{0}/黑色"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/chain/{1}",
+      "translation": "{0}/锁链/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/classic",
+      "translation": "{0}/经典款"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/cockring/{1}",
+      "translation": "{0}/阴茎环/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/copper",
+      "translation": "{0}/铜色"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/cuffs/{1}",
+      "translation": "{0}/手铐/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/gold",
+      "translation": "{0}/金色"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/leather/{1}",
+      "translation": "{0}/皮革/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/nipple/{1}",
+      "translation": "{0}/乳夹/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/plug/{1}",
+      "translation": "{0}/肛塞/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/retract/{1}",
+      "translation": "{0}/伸缩款/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/rosegold",
+      "translation": "{0}/玫瑰金"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/silver",
+      "translation": "{0}/银色"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/steel",
+      "translation": "{0}/精钢"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/thin/{1}",
+      "translation": "{0}/细款/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/{1}/classic",
+      "translation": "{0}/{1}/经典款"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/{1}/gold",
+      "translation": "{0}/{1}/金色"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/{1}/silver",
+      "translation": "{0}/{1}/银色"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/{1}/steel",
+      "translation": "{0}/{1}/精钢"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/{1}/{2}/classic",
+      "translation": "{0}/{1}/{2}/经典款"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/{1}/{2}/steel",
+      "translation": "{0}/{1}/{2}/精钢"
     },
     {
       "kind": "Text",
