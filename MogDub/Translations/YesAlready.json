@@ -1,0 +1,614 @@
+{
+  "schemaVersion": 1,
+  "internalName": "YesAlready",
+  "pluginVersion": "1.15.8.0",
+  "entries": {
+    "(none)": {
+      "kind": "Combo",
+      "translation": "(无)"
+    },
+    "Add Folder": {
+      "kind": "Button",
+      "translation": "添加文件夹"
+    },
+    "Add Item": {
+      "kind": "Button",
+      "translation": "添加条目"
+    },
+    "Add Last Seen": {
+      "kind": "Button",
+      "translation": "添加最近触发项"
+    },
+    "Add New": {
+      "kind": "Button",
+      "translation": "新增"
+    },
+    "Add current target as a new entry": {
+      "kind": "Button",
+      "translation": "将当前目标添加为新条目"
+    },
+    "Add entry": {
+      "kind": "Button",
+      "translation": "添加条目"
+    },
+    "Add folder": {
+      "kind": "Button",
+      "translation": "添加文件夹"
+    },
+    "Add last seen as new entry": {
+      "kind": "Button",
+      "translation": "将最近触发项添加为新条目"
+    },
+    "Add last selected as new entry": {
+      "kind": "Button",
+      "translation": "将最近选择项添加为新条目"
+    },
+    "Add new entry": {
+      "kind": "Button",
+      "translation": "添加新条目"
+    },
+    "Addon Name:": {
+      "kind": "Text",
+      "translation": "界面名称:"
+    },
+    "All": {
+      "kind": "Button",
+      "translation": "全部"
+    },
+    "Auto Collectables": {
+      "kind": "Checkbox",
+      "translation": "自动收藏品"
+    },
+    "Auto GimmickYesNo": {
+      "kind": "Checkbox",
+      "translation": "自动机关确认 (GimmickYesNo)"
+    },
+    "Auto Select Quests": {
+      "kind": "Checkbox",
+      "translation": "自动选择任务"
+    },
+    "Auto confirm": {
+      "kind": "Checkbox",
+      "translation": "自动确认"
+    },
+    "Auto-select fertilizer": {
+      "kind": "Checkbox",
+      "translation": "自动选择肥料"
+    },
+    "Automatically accept collectables that are worth turning in and decline insufficient ones.": {
+      "kind": "Text",
+      "translation": "自动接收达到提交标准的收藏品，并拒绝收藏价值不足的物品。"
+    },
+    "Automatically confirm any Yesno dialogs that are part of the GimmickYesNo sheet.\nThese are mostly the dungeon Yesnos like \"Unlock this door?\" or \"Pickup this item?\"": {
+      "kind": "Text",
+      "translation": "自动确认所有属于 GimmickYesNo 表的确认弹窗。\n这类弹窗大多出现在副本中，例如“要打开这扇门吗？”或“要拾取该物品吗？”。"
+    },
+    "Automatically confirm when joining a party finder group.": {
+      "kind": "Text",
+      "translation": "加入队员招募队伍时自动确认。"
+    },
+    "Automatically select the first string that's a quest name": {
+      "kind": "Text",
+      "translation": "自动选择第一个属于任务名称的选项"
+    },
+    "Battle": {
+      "kind": "Button",
+      "translation": "战斗职业"
+    },
+    "Bothers": {
+      "kind": "TabItem",
+      "translation": "内置规则"
+    },
+    "Category": {
+      "kind": "Text",
+      "translation": "分类"
+    },
+    "Click No": {
+      "kind": "Button",
+      "translation": "点击“否”"
+    },
+    "Click Yes": {
+      "kind": "Button",
+      "translation": "点击“是”"
+    },
+    "Click to configure": {
+      "kind": "Text",
+      "translation": "点击进行配置"
+    },
+    "Condition Restricted": {
+      "kind": "Checkbox",
+      "translation": "限定状态条件"
+    },
+    "Conditions List": {
+      "kind": "Button",
+      "translation": "状态条件列表"
+    },
+    "Conditions can either be their name (case sensitive) or ID. They must be comma separated if there are multiple. Condition restricted only allows the match to go through if all conditions are met. If you would like to invert a condition, put a \"!\" in front of it.": {
+      "kind": "Tooltip",
+      "translation": "状态条件可填写名称（区分大小写）或 ID，多个条件需用英文逗号分隔。启用“限定状态条件”后，仅当满足所有条件时才会触发匹配。如需对某个条件取反，请在其前面加上“!”。"
+    },
+    "Currently only supports number extraction": {
+      "kind": "Text",
+      "translation": "当前仅支持提取数字"
+    },
+    "Custom": {
+      "kind": "TabItem",
+      "translation": "自定义"
+    },
+    "DTR": {
+      "kind": "Checkbox",
+      "translation": "服务器信息栏 (DTR)"
+    },
+    "Decline S-Rank Teleports": {
+      "kind": "Checkbox",
+      "translation": "拒绝 S 级狩猎怪传送"
+    },
+    "Default Quantity": {
+      "kind": "Text",
+      "translation": "默认数量"
+    },
+    "Delete": {
+      "kind": "Button",
+      "translation": "删除"
+    },
+    "Desynthesis and Aetherial Reduction": {
+      "kind": "CollapsingHeader",
+      "translation": "分解与精选"
+    },
+    "Disable Hotkey": {
+      "kind": "Combo",
+      "translation": "禁用热键"
+    },
+    "Display the status of the YesAlready in the Server Info Bar (DTR Bar). Clicking toggles the plugin.": {
+      "kind": "Text",
+      "translation": "在服务器信息栏（DTR 栏）中显示 YesAlready 的状态。点击可切换插件开关。"
+    },
+    "DoH": {
+      "kind": "Button",
+      "translation": "能工巧匠"
+    },
+    "DoL": {
+      "kind": "Button",
+      "translation": "大地使者"
+    },
+    "Duties": {
+      "kind": "CollapsingHeader",
+      "translation": "副本任务"
+    },
+    "Enable All": {
+      "kind": "Checkbox",
+      "translation": "全部启用"
+    },
+    "Enabled": {
+      "kind": "Checkbox",
+      "translation": "已启用"
+    },
+    "Equal": {
+      "kind": "Combo",
+      "translation": "等于"
+    },
+    "Expanded View": {
+      "kind": "Text",
+      "translation": "展开视图"
+    },
+    "Fallback to first available": {
+      "kind": "Checkbox",
+      "translation": "回退至首个可用物品"
+    },
+    "Fertilizer": {
+      "kind": "Combo",
+      "translation": "肥料"
+    },
+    "Fill with current target": {
+      "kind": "Button",
+      "translation": "填入当前目标"
+    },
+    "Fill with current zone": {
+      "kind": "Button",
+      "translation": "填入当前区域"
+    },
+    "Filter by name": {
+      "kind": "Text",
+      "translation": "按名称筛选"
+    },
+    "Forays": {
+      "kind": "CollapsingHeader",
+      "translation": "特殊场景探索"
+    },
+    "Force unlock": {
+      "kind": "Button",
+      "translation": "强制解锁"
+    },
+    "Forced Talk Hotkey": {
+      "kind": "Combo",
+      "translation": "强制跳过对话热键"
+    },
+    "Forced Yes Hotkey": {
+      "kind": "Combo",
+      "translation": "强制确认热键"
+    },
+    "Glamour": {
+      "kind": "CollapsingHeader",
+      "translation": "投影"
+    },
+    "Grade": {
+      "kind": "Text",
+      "translation": "等级"
+    },
+    "Greater than": {
+      "kind": "Combo",
+      "translation": "大于"
+    },
+    "Greater than or equal": {
+      "kind": "Combo",
+      "translation": "大于或等于"
+    },
+    "Hide when already enabled": {
+      "kind": "Checkbox",
+      "translation": "已启用时隐藏"
+    },
+    "ID": {
+      "kind": "Text",
+      "translation": "ID"
+    },
+    "If an s-rank is in the zone, decline teleport offers.": {
+      "kind": "Text",
+      "translation": "如果当前区域存在 S 级狩猎怪，则拒绝传送邀请。"
+    },
+    "If enabled, stop instead of padding with duplicate types when fewer than five unique materia are available.": {
+      "kind": "Text",
+      "translation": "启用后，若可用不同种类的魔晶石少于 5 种，将停止提交，而不会使用重复种类凑数。"
+    },
+    "If the preferred soil/seed is missing, use the first matching item in inventory.": {
+      "kind": "Text",
+      "translation": "若首选的土壤/种子不存在，则使用背包中第一个匹配的物品。"
+    },
+    "Invalid Target Regex": {
+      "kind": "Text",
+      "translation": "无效的目标正则表达式"
+    },
+    "Invalid Text Regex": {
+      "kind": "Text",
+      "translation": "无效的文本正则表达式"
+    },
+    "Invalid Text and Target Regex": {
+      "kind": "Text",
+      "translation": "无效的文本与目标正则表达式"
+    },
+    "Invalid Text and Zone Regex": {
+      "kind": "Text",
+      "translation": "无效的文本与区域正则表达式"
+    },
+    "Invalid Zone Regex": {
+      "kind": "Text",
+      "translation": "无效的区域正则表达式"
+    },
+    "Is Conditional": {
+      "kind": "Checkbox",
+      "translation": "启用条件判断"
+    },
+    "Less than": {
+      "kind": "Combo",
+      "translation": "小于"
+    },
+    "Less than or equal": {
+      "kind": "Combo",
+      "translation": "小于或等于"
+    },
+    "List": {
+      "kind": "TabItem",
+      "translation": "列表"
+    },
+    "List Dialogs": {
+      "kind": "CollapsingHeader",
+      "translation": "列表弹窗"
+    },
+    "List Selection": {
+      "kind": "Selectable",
+      "translation": "列表选择"
+    },
+    "Log": {
+      "kind": "TabItem",
+      "translation": "日志"
+    },
+    "LookingForGroup x SelectYesno": {
+      "kind": "Checkbox",
+      "translation": "队员招募自动确认"
+    },
+    "Materia": {
+      "kind": "CollapsingHeader",
+      "translation": "魔晶石"
+    },
+    "Minigames and Special Events": {
+      "kind": "CollapsingHeader",
+      "translation": "小游戏与特殊活动"
+    },
+    "Minimal View": {
+      "kind": "Text",
+      "translation": "精简视图"
+    },
+    "Mode": {
+      "kind": "Combo",
+      "translation": "模式"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "None": {
+      "kind": "Button",
+      "translation": "无"
+    },
+    "Note:": {
+      "kind": "Text",
+      "translation": "备注:"
+    },
+    "Numeric Dialogs": {
+      "kind": "CollapsingHeader",
+      "translation": "数字输入弹窗"
+    },
+    "Numeric Input": {
+      "kind": "Selectable",
+      "translation": "数字输入"
+    },
+    "Numerics": {
+      "kind": "TabItem",
+      "translation": "数字输入"
+    },
+    "OK Dialog": {
+      "kind": "Selectable",
+      "translation": "确定弹窗"
+    },
+    "OK Dialogs": {
+      "kind": "CollapsingHeader",
+      "translation": "确定弹窗"
+    },
+    "Ok": {
+      "kind": "TabItem",
+      "translation": "确定"
+    },
+    "Only selected": {
+      "kind": "Checkbox",
+      "translation": "仅已选"
+    },
+    "Only show the badge on windows where none of its bothers are turned on.": {
+      "kind": "Text",
+      "translation": "仅在未启用任何对应内置规则的窗口上显示徽标。"
+    },
+    "Other": {
+      "kind": "CollapsingHeader",
+      "translation": "其他"
+    },
+    "Outdated/not shown materia are automatically blacklisted": {
+      "kind": "Text",
+      "translation": "过时或未显示的魔晶石将自动加入黑名单"
+    },
+    "Parameters:": {
+      "kind": "Text",
+      "translation": "参数:"
+    },
+    "Percent of Max": {
+      "kind": "Text",
+      "translation": "最大值百分比"
+    },
+    "Percentage": {
+      "kind": "Checkbox",
+      "translation": "百分比"
+    },
+    "Plant the seeds after selecting them.": {
+      "kind": "Text",
+      "translation": "选择种子后自动种植。"
+    },
+    "Plugin is currently off or paused": {
+      "kind": "Text",
+      "translation": "插件当前已关闭或已暂停"
+    },
+    "PvP": {
+      "kind": "CollapsingHeader",
+      "translation": "PvP"
+    },
+    "Rate limiter (pause after N items, 0 to disable).": {
+      "kind": "Text",
+      "translation": "频率限制（处理 N 个物品后暂停，设为 0 则禁用）。"
+    },
+    "Require all different": {
+      "kind": "Checkbox",
+      "translation": "要求全部不同"
+    },
+    "Retainers and Submersibles": {
+      "kind": "CollapsingHeader",
+      "translation": "雇员与潜水艇"
+    },
+    "Right-click to clear filters.": {
+      "kind": "Tooltip",
+      "translation": "右键点击清空筛选条件。"
+    },
+    "Search:": {
+      "kind": "Text",
+      "translation": "搜索:"
+    },
+    "Seed": {
+      "kind": "Combo",
+      "translation": "种子"
+    },
+    "Separate Yes/Talk": {
+      "kind": "Checkbox",
+      "translation": "分离确认/对话热键"
+    },
+    "Settings": {
+      "kind": "TabItem",
+      "translation": "设置"
+    },
+    "Shops": {
+      "kind": "CollapsingHeader",
+      "translation": "商店"
+    },
+    "Show Disabled": {
+      "kind": "Checkbox",
+      "translation": "显示已禁用"
+    },
+    "Show Enabled": {
+      "kind": "Checkbox",
+      "translation": "显示已启用"
+    },
+    "Show Invalid": {
+      "kind": "Checkbox",
+      "translation": "显示无效项"
+    },
+    "Show a YesAlready badge on game windows that have a bother. Hover for details, click to configure.": {
+      "kind": "Text",
+      "translation": "在支持内置规则的游戏窗口上显示 YesAlready 徽标。悬停查看详情，点击进行配置。"
+    },
+    "Show only inventory items": {
+      "kind": "Checkbox",
+      "translation": "仅显示背包中的物品"
+    },
+    "Side": {
+      "kind": "Combo",
+      "translation": "方向"
+    },
+    "Soil": {
+      "kind": "Combo",
+      "translation": "土壤"
+    },
+    "Sort by Name": {
+      "kind": "Checkbox",
+      "translation": "按名称排序"
+    },
+    "Talk": {
+      "kind": "TabItem",
+      "translation": "对话"
+    },
+    "Talk Dialog": {
+      "kind": "Selectable",
+      "translation": "对话弹窗"
+    },
+    "Talk Dialogs": {
+      "kind": "CollapsingHeader",
+      "translation": "对话弹窗"
+    },
+    "Target Restricted": {
+      "kind": "Checkbox",
+      "translation": "限定目标"
+    },
+    "This is not used for anything, it's just a note to help remember what this bother does.": {
+      "kind": "Tooltip",
+      "translation": "此项无实际功能，仅用作备注以方便记住该规则的作用。"
+    },
+    "When the fertilize inventory opens, select the preferred fertilizer.": {
+      "kind": "Text",
+      "translation": "打开施肥背包界面时，自动选择首选肥料。"
+    },
+    "Whether to submit all of the same materia at once or try to use all different.": {
+      "kind": "Text",
+      "translation": "选择一次性提交全部相同的魔晶石，还是尽量使用全部不同种类的魔晶石。"
+    },
+    "Which side to select from when picking a fortune. Left eliminates 1st and 5th as candidate prizes.": {
+      "kind": "Text",
+      "translation": "抽签时选择哪一侧。选择左侧会排除第 1 和第 5 个候选奖品。"
+    },
+    "While this key is held, any Yes/No prompt will always default to yes, and all talk dialogue will be skipped. Be careful.": {
+      "kind": "Text",
+      "translation": "按住此热键时，所有是/否弹窗都会默认选择“是”，且所有对话都会被跳过。请谨慎使用。"
+    },
+    "While this key is held, the plugin is disabled.": {
+      "kind": "Text",
+      "translation": "按住此热键时，插件将暂时禁用。"
+    },
+    "Window badges": {
+      "kind": "Checkbox",
+      "translation": "窗口徽标"
+    },
+    "Yes/No Dialog": {
+      "kind": "Selectable",
+      "translation": "是/否弹窗"
+    },
+    "Yes/No Dialogs": {
+      "kind": "CollapsingHeader",
+      "translation": "是/否弹窗"
+    },
+    "YesAlready": {
+      "kind": "Text",
+      "translation": "YesAlready"
+    },
+    "YesNo": {
+      "kind": "TabItem",
+      "translation": "是/否"
+    },
+    "Zone List": {
+      "kind": "Button",
+      "translation": "区域列表"
+    },
+    "Zone Restricted": {
+      "kind": "Checkbox",
+      "translation": "限定区域"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "CollapsingHeader",
+      "template": "Battle ({0:num})",
+      "translation": "战斗职业 ({0:num})"
+    },
+    {
+      "kind": "Button",
+      "template": "Blacklist materia ({0:num})",
+      "translation": "魔晶石黑名单 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Blacklisted: {0:num}",
+      "translation": "已拉黑: {0:num}"
+    },
+    {
+      "kind": "Button",
+      "template": "Clear {0}",
+      "translation": "清空 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Current Conditions: {0}",
+      "translation": "当前状态条件: {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Current ID: {0:num}",
+      "translation": "当前 ID: {0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "DoH ({0:num})",
+      "translation": "能工巧匠 ({0:num})"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "DoL ({0:num})",
+      "translation": "大地使者 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Off] {0}",
+      "translation": "关闭] {0}"
+    },
+    {
+      "kind": "Button",
+      "template": "Select {0}",
+      "translation": "选择 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Yes Already function is paused because following plugins have requested it: {0}",
+      "translation": "YesAlready 功能已暂停，以下插件请求暂停: {0}"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "YesAlready {0}",
+      "translation": "YesAlready {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} / {1:num} visible",
+      "translation": "{0:num} / {1:num} 可见"
+    }
+  ]
+}
