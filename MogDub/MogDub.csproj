@@ -40,7 +40,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Update="Translations\**\*.json">
+    <None Remove="Translations\**\*.json" />
+    <None Include="Translations\**\*.json">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
     <None Include="..\Translations\**\*.json" LinkBase="Translations" Condition="Exists('..\Translations')">
