@@ -153,7 +153,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
 
         // Line 4: Official online translations directory + user override directory + online index status
         ImGui.Separator();
-        ImGui.TextUnformatted("官方在线词库目录：");
+        ImGui.TextUnformatted("在线词库目录：");
         ImGui.SameLine(0f, 4f);
         ImGui.TextColored(MutedColor, this.repository.OfficialDirectory);
 
@@ -473,8 +473,8 @@ public sealed class DiagnosticWindow : Window, IDisposable
 
         return snap.Status switch
         {
-            OnlineIndexStatus.Ready => ($"就绪（{snap.PackCount} 个官方词库，来源：{snap.LastSourceLabel}）", HealthyColor),
-            OnlineIndexStatus.OfflineCache => ($"离线缓存（{snap.PackCount} 个官方词库）", WarningColor),
+            OnlineIndexStatus.Ready => ($"就绪（{snap.PackCount} 个词库，来源：{snap.LastSourceLabel}）", HealthyColor),
+            OnlineIndexStatus.OfflineCache => ($"离线缓存（{snap.PackCount} 个词库）", WarningColor),
             OnlineIndexStatus.Error => ("拉取失败（无可用缓存）", ErrorColor),
             _ => ("未加载", MutedColor),
         };

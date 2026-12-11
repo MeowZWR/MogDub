@@ -234,7 +234,7 @@ public sealed class OnlineTranslationService : IDisposable
 
         if (userInitiated)
         {
-            this.EmitNotice("正在刷新在线官方词库索引...");
+            this.EmitNotice("正在刷新在线词库索引...");
         }
 
         _ = Task.Run(async () =>
@@ -277,7 +277,7 @@ public sealed class OnlineTranslationService : IDisposable
         var pack = this.TryGetPack(internalName);
         if (pack is null)
         {
-            var fail = new OnlineOperationResult(false, internalName, $"{internalName} 暂无可用的官方在线词库。");
+            var fail = new OnlineOperationResult(false, internalName, $"{internalName} 暂无可用的在线词库。");
             this.pluginErrors[internalName] = fail.Message;
             onCompleted?.Invoke(fail);
             return false;
@@ -305,7 +305,7 @@ public sealed class OnlineTranslationService : IDisposable
             }
             catch (Exception ex)
             {
-                this.log.Warning($"[MogDub] 下载 {canonicalName} 官方词库异常: {ex.Message}");
+                this.log.Warning($"[MogDub] 下载 {canonicalName} 在线词库异常: {ex.Message}");
                 result = new OnlineOperationResult(false, canonicalName, $"下载 {canonicalName} 失败：{ex.Message}");
                 this.pluginErrors[canonicalName] = result.Message;
             }
@@ -369,11 +369,11 @@ public sealed class OnlineTranslationService : IDisposable
                     ManifestCachePath: this.manifestCachePath);
 
                 this.log.Information(
-                    $"[MogDub] 在线官方词库索引已刷新: Source={sourceLabel}, Packs={normalizedPacks.Count}, Generated={parsedManifest.GeneratedAtUtc}");
+                    $"[MogDub] 在线词库索引已刷新: Source={sourceLabel}, Packs={normalizedPacks.Count}, Generated={parsedManifest.GeneratedAtUtc}");
 
                 if (userInitiated)
                 {
-                    this.EmitNotice($"已刷新在线词库索引（共 {normalizedPacks.Count} 个官方词库，来源：{sourceLabel}）。");
+                    this.EmitNotice($"已刷新在线词库索引（共 {normalizedPacks.Count} 个词库，来源：{sourceLabel}）。");
                 }
 
                 if (runAutoUpdates)
@@ -460,7 +460,7 @@ public sealed class OnlineTranslationService : IDisposable
             }
             catch (Exception ex)
             {
-                this.log.Warning($"[MogDub] 自动更新 {remotePack.InternalName} 官方词库异常: {ex.Message}");
+                this.log.Warning($"[MogDub] 自动更新 {remotePack.InternalName} 在线词库异常: {ex.Message}");
                 this.pluginErrors[remotePack.InternalName] = $"自动更新失败（已保留本地旧包）：{FormatExceptionBrief(ex)}";
                 failedNames.Add(remotePack.InternalName);
             }
@@ -472,7 +472,7 @@ public sealed class OnlineTranslationService : IDisposable
 
         if (updatedNames.Count > 0 && failedNames.Count == 0)
         {
-            this.EmitNotice($"已自动更新官方词库：{string.Join("、", updatedNames)}。");
+            this.EmitNotice($"已自动更新在线词库：{string.Join("、", updatedNames)}。");
         }
         else if (updatedNames.Count > 0 && failedNames.Count > 0)
         {
@@ -566,7 +566,7 @@ public sealed class OnlineTranslationService : IDisposable
                         ? (isAutoUpdate ? "已自动更新" : "已更新")
                         : "已下载";
                     var verSuffix = string.IsNullOrWhiteSpace(pack.PluginVersion) ? string.Empty : $" (v{pack.PluginVersion})";
-                    var successMsg = $"{verb} {pack.InternalName} 官方词库{verSuffix}（来源：{sourceLabel}）。";
+                    var successMsg = $"{verb} {pack.InternalName} 在线词库{verSuffix}（来源：{sourceLabel}）。";
                     this.log.Information($"[MogDub] {successMsg}");
                     return new OnlineOperationResult(true, pack.InternalName, successMsg, isUpdate);
                 }

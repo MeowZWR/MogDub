@@ -875,7 +875,7 @@ public sealed class TranslationRepository : IDisposable
                 0,
                 0,
                 0,
-                "静态扫描完成：所有扫描词条均已被当前官方翻译覆盖，未生成多余的本地覆盖文件。");
+                "静态扫描完成：所有扫描词条均已被当前在线词库覆盖，未生成多余的本地覆盖文件。");
         }
 
         var resultFile = new TranslationFile
@@ -2002,7 +2002,7 @@ public sealed class TranslationRepository : IDisposable
 
             return new ImportResult(
                 true,
-                $"已导入 {canonicalName}：所有有效译文均与当前官方词库一致，已保持纯官方状态。",
+                $"已导入 {canonicalName}：所有有效译文均与当前在线词库一致，已保持纯在线词库状态。",
                 totalAdded,
                 totalUpdated,
                 skippedEmptyCount,
@@ -2091,13 +2091,13 @@ public sealed class TranslationRepository : IDisposable
     {
         if (string.IsNullOrWhiteSpace(internalName))
         {
-            return new UserOverrideActionResult(false, "切回官方失败：插件名不能为空。");
+            return new UserOverrideActionResult(false, "切回在线词库失败：插件名不能为空。");
         }
 
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         if (bundledPath is null || !File.Exists(bundledPath))
         {
-            return new UserOverrideActionResult(false, $"{internalName} 当前没有官方翻译，无法切回官方。");
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有已下载的在线词库，无法切回。");
         }
 
         var bundledFile = TryLoadJsonWithRetry(bundledPath);
@@ -2116,7 +2116,7 @@ public sealed class TranslationRepository : IDisposable
             }
             catch (Exception ex)
             {
-                return new UserOverrideActionResult(false, $"切回官方失败：归档本地覆盖文件失败（{ex.Message}）。", backupPath);
+                return new UserOverrideActionResult(false, $"切回在线词库失败：归档本地覆盖文件失败（{ex.Message}）。", backupPath);
             }
         }
 
@@ -2135,8 +2135,8 @@ public sealed class TranslationRepository : IDisposable
         this.ReloadPlugin(canonicalName);
 
         var msg = backupPath != null
-            ? $"已将 {canonicalName} 切回官方翻译，原本地覆盖已归档至 _backup/{Path.GetFileName(backupPath)}。"
-            : $"已将 {canonicalName} 设为官方优先并重载。";
+            ? $"已将 {canonicalName} 切回在线词库，原本地覆盖已归档至 _backup/{Path.GetFileName(backupPath)}。"
+            : $"已将 {canonicalName} 设为在线优先并重载。";
         return new UserOverrideActionResult(true, msg, backupPath);
     }
 
@@ -2150,7 +2150,7 @@ public sealed class TranslationRepository : IDisposable
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         if (bundledPath is null || !File.Exists(bundledPath))
         {
-            return new UserOverrideActionResult(false, $"{internalName} 当前没有官方翻译，无法对比清洗。");
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有已下载的在线词库，无法对比清洗。");
         }
 
         var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, internalName);
@@ -2317,13 +2317,13 @@ public sealed class TranslationRepository : IDisposable
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         if (bundledPath is null || !File.Exists(bundledPath))
         {
-            return new UserOverrideActionResult(false, $"{internalName} 当前没有官方翻译文件。");
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有已下载的在线词库文件。");
         }
 
         var bundledHash = ComputeFileSha256Hex(bundledPath);
         if (string.IsNullOrEmpty(bundledHash))
         {
-            return new UserOverrideActionResult(false, $"无法读取 {internalName} 官方翻译校验值。");
+            return new UserOverrideActionResult(false, $"无法读取 {internalName} 在线词库校验值。");
         }
 
         if (this.configuration != null)
@@ -2333,7 +2333,7 @@ public sealed class TranslationRepository : IDisposable
         }
 
         this.ReloadPlugin(internalName);
-        return new UserOverrideActionResult(true, $"已忽略 {internalName} 本次官方翻译更新提示。");
+        return new UserOverrideActionResult(true, $"已忽略 {internalName} 本次在线词库更新提示。");
     }
 
     private TranslationPriorityMode GetPriorityMode(string internalName)
