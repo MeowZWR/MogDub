@@ -14,8 +14,10 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     private const ulong FnvOffsetBasis = 14695981039346656037UL;
     private const ulong FnvPrime = 1099511628211UL;
     private const int DynamicPositiveCacheCapacity = 128;
-    private const int DynamicNegativeCacheCapacity = 256;
-    private static readonly TimeSpan PatternMatchTimeout = TimeSpan.FromMilliseconds(5);
+    private const int DynamicNegativeCacheCapacity = 2048;
+    private const int DynamicNegativeCacheMaxEntryBytes = 2048;
+    private const int DynamicNegativeCacheMaxTotalBytes = 512 * 1024;
+    private static readonly TimeSpan PatternMatchTimeout = TimeSpan.FromMilliseconds(25);
 
     private struct Slot
     {
@@ -48,17 +50,463 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         }
     }
 
+    private readonly struct PatternFeatures
+    {
+        public static readonly PatternFeatures Empty = new(
+            minLength: 0,
+            requiredPrefix: string.Empty,
+            requiredSuffix: string.Empty,
+            requiredLiterals: Array.Empty<string>(),
+            startsWithNumber: false,
+            endsWithNumber: false,
+            isSingleMatchAtStart: false);
+
+        public readonly int MinLength;
+        public readonly string RequiredPrefix;
+        public readonly string RequiredSuffix;
+        public readonly string[] RequiredLiterals;
+        public readonly bool StartsWithNumber;
+        public readonly bool EndsWithNumber;
+        public readonly bool IsSingleMatchAtStart;
+
+        public PatternFeatures(
+            int minLength,
+            string requiredPrefix,
+            string requiredSuffix,
+            string[] requiredLiterals,
+            bool startsWithNumber,
+            bool endsWithNumber,
+            bool isSingleMatchAtStart)
+        {
+            this.MinLength = minLength;
+            this.RequiredPrefix = requiredPrefix;
+            this.RequiredSuffix = requiredSuffix;
+            this.RequiredLiterals = requiredLiterals;
+            this.StartsWithNumber = startsWithNumber;
+            this.EndsWithNumber = endsWithNumber;
+            this.IsSingleMatchAtStart = isSingleMatchAtStart;
+        }
+    }
+
     private sealed class CompiledPatternRule
     {
         public readonly string PatternText;
         public readonly Regex Regex;
         public readonly string Replace;
+        public readonly int MinLength;
+        public readonly string RequiredPrefix;
+        public readonly string RequiredSuffix;
+        public readonly string[] RequiredLiterals;
+        public readonly bool StartsWithNumber;
+        public readonly bool EndsWithNumber;
+        public readonly bool IsSingleMatchAtStart;
 
-        public CompiledPatternRule(string patternText, Regex regex, string replace)
+        public CompiledPatternRule(string patternText, Regex regex, string replace, in PatternFeatures features)
         {
             this.PatternText = patternText;
             this.Regex = regex;
             this.Replace = replace;
+            this.MinLength = features.MinLength;
+            this.RequiredPrefix = features.RequiredPrefix;
+            this.RequiredSuffix = features.RequiredSuffix;
+            this.RequiredLiterals = features.RequiredLiterals;
+            this.StartsWithNumber = features.StartsWithNumber;
+            this.EndsWithNumber = features.EndsWithNumber;
+            this.IsSingleMatchAtStart = features.IsSingleMatchAtStart;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public bool MatchesPrefilter(ReadOnlySpan<char> text)
+        {
+            if (text.Length < this.MinLength)
+            {
+                return false;
+            }
+
+            if (this.RequiredPrefix.Length > 0 &&
+                !text.StartsWith(this.RequiredPrefix.AsSpan(), StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            if (this.RequiredSuffix.Length > 0 &&
+                !EndsWithAllowingTrailingNewline(text, this.RequiredSuffix.AsSpan()))
+            {
+                return false;
+            }
+
+            if (this.EndsWithNumber && !EndsWithNumberCharAllowingTrailingNewline(text))
+            {
+                return false;
+            }
+
+            var literals = this.RequiredLiterals;
+            for (var i = 0; i < literals.Length; i++)
+            {
+                if (text.IndexOf(literals[i].AsSpan(), StringComparison.Ordinal) < 0)
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+    }
+
+    private sealed class PatternRuleIndex
+    {
+        public static readonly PatternRuleIndex Empty = CreateEmpty();
+
+        private readonly CompiledPatternRule[] rules;
+        private readonly int[][] asciiPrefixBuckets;
+        private readonly Dictionary<char, int[]>? unicodePrefixBuckets;
+        private readonly int[] numberStartBucket;
+        private readonly int[] wildcardBucket;
+        private readonly int globalMinLength;
+
+        public int Count => this.rules.Length;
+
+        private PatternRuleIndex(
+            CompiledPatternRule[] rules,
+            int[][] asciiPrefixBuckets,
+            Dictionary<char, int[]>? unicodePrefixBuckets,
+            int[] numberStartBucket,
+            int[] wildcardBucket,
+            int globalMinLength)
+        {
+            this.rules = rules;
+            this.asciiPrefixBuckets = asciiPrefixBuckets;
+            this.unicodePrefixBuckets = unicodePrefixBuckets;
+            this.numberStartBucket = numberStartBucket;
+            this.wildcardBucket = wildcardBucket;
+            this.globalMinLength = globalMinLength;
+        }
+
+        private static PatternRuleIndex CreateEmpty()
+        {
+            var asciiBuckets = new int[128][];
+            Array.Fill(asciiBuckets, Array.Empty<int>());
+            return new PatternRuleIndex(
+                Array.Empty<CompiledPatternRule>(),
+                asciiBuckets,
+                null,
+                Array.Empty<int>(),
+                Array.Empty<int>(),
+                globalMinLength: 0);
+        }
+
+        public static PatternRuleIndex Create(List<CompiledPatternRule> rules)
+        {
+            if (rules.Count == 0)
+            {
+                return Empty;
+            }
+
+            var ruleArray = rules.ToArray();
+            var asciiLists = new List<int>?[128];
+            Dictionary<char, List<int>>? unicodeLists = null;
+            var numberList = new List<int>();
+            var wildList = new List<int>();
+            var minLen = int.MaxValue;
+
+            for (var i = 0; i < ruleArray.Length; i++)
+            {
+                var rule = ruleArray[i];
+                if (rule.MinLength < minLen)
+                {
+                    minLen = rule.MinLength;
+                }
+
+                if (rule.RequiredPrefix.Length > 0)
+                {
+                    var first = rule.RequiredPrefix[0];
+                    if (first < 128)
+                    {
+                        (asciiLists[first] ??= new List<int>()).Add(i);
+                    }
+                    else
+                    {
+                        unicodeLists ??= new Dictionary<char, List<int>>();
+                        if (!unicodeLists.TryGetValue(first, out var list))
+                        {
+                            list = new List<int>();
+                            unicodeLists[first] = list;
+                        }
+
+                        list.Add(i);
+                    }
+                }
+                else if (rule.StartsWithNumber)
+                {
+                    numberList.Add(i);
+                }
+                else
+                {
+                    wildList.Add(i);
+                }
+            }
+
+            var asciiBuckets = new int[128][];
+            for (var c = 0; c < 128; c++)
+            {
+                asciiBuckets[c] = asciiLists[c] is { Count: > 0 } list
+                    ? list.ToArray()
+                    : Array.Empty<int>();
+            }
+
+            Dictionary<char, int[]>? unicodeBuckets = null;
+            if (unicodeLists is not null && unicodeLists.Count > 0)
+            {
+                unicodeBuckets = new Dictionary<char, int[]>(unicodeLists.Count);
+                foreach (var (ch, list) in unicodeLists)
+                {
+                    unicodeBuckets[ch] = list.ToArray();
+                }
+            }
+
+            return new PatternRuleIndex(
+                ruleArray,
+                asciiBuckets,
+                unicodeBuckets,
+                numberList.Count > 0 ? numberList.ToArray() : Array.Empty<int>(),
+                wildList.Count > 0 ? wildList.ToArray() : Array.Empty<int>(),
+                minLen == int.MaxValue ? 0 : minLen);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public bool CanPossiblyMatchUtf8(ReadOnlySpan<byte> visibleUtf8)
+        {
+            if (this.rules.Length == 0 || visibleUtf8.Length < this.globalMinLength)
+            {
+                return false;
+            }
+
+            if (this.wildcardBucket.Length > 0)
+            {
+                return true;
+            }
+
+            var firstByte = visibleUtf8[0];
+            if (firstByte >= 0x80)
+            {
+                return this.unicodePrefixBuckets is not null || this.numberStartBucket.Length > 0;
+            }
+
+            if (this.asciiPrefixBuckets[firstByte].Length > 0)
+            {
+                return true;
+            }
+
+            if (this.numberStartBucket.Length > 0)
+            {
+                if (firstByte is >= (byte)'0' and <= (byte)'9')
+                {
+                    return true;
+                }
+
+                if (firstByte == (byte)'-' &&
+                    visibleUtf8.Length >= 2 &&
+                    (visibleUtf8[1] >= 0x80 || visibleUtf8[1] is >= (byte)'0' and <= (byte)'9'))
+                {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        public bool MatchesAny(string visibleText)
+        {
+            if (this.rules.Length == 0 || string.IsNullOrEmpty(visibleText))
+            {
+                return false;
+            }
+
+            var span = visibleText.AsSpan();
+            if (span.Length < this.globalMinLength)
+            {
+                return false;
+            }
+
+            var prefixBucket = this.GetPrefixBucket(span[0]);
+            if (prefixBucket.Length > 0 && this.MatchesAnyInBucket(prefixBucket, visibleText, span))
+            {
+                return true;
+            }
+
+            if (this.numberStartBucket.Length > 0 &&
+                StartsWithNumberChar(span) &&
+                this.MatchesAnyInBucket(this.numberStartBucket, visibleText, span))
+            {
+                return true;
+            }
+
+            if (this.wildcardBucket.Length > 0 &&
+                this.MatchesAnyInBucket(this.wildcardBucket, visibleText, span))
+            {
+                return true;
+            }
+
+            return false;
+        }
+
+        public bool TryApply(string visibleText, out string translatedVisible)
+        {
+            if (this.rules.Length == 0 || string.IsNullOrEmpty(visibleText))
+            {
+                translatedVisible = string.Empty;
+                return false;
+            }
+
+            var span = visibleText.AsSpan();
+            if (span.Length < this.globalMinLength)
+            {
+                translatedVisible = string.Empty;
+                return false;
+            }
+
+            var prefixBucket = this.GetPrefixBucket(span[0]);
+            var numberBucket = this.numberStartBucket.Length > 0 && StartsWithNumberChar(span)
+                ? this.numberStartBucket
+                : Array.Empty<int>();
+            var wildBucket = this.wildcardBucket;
+
+            var ia = 0;
+            var ib = 0;
+            var ic = 0;
+            var lenA = prefixBucket.Length;
+            var lenB = numberBucket.Length;
+            var lenC = wildBucket.Length;
+
+            while (true)
+            {
+                var nextIdx = int.MaxValue;
+                var source = 0;
+
+                if (ia < lenA)
+                {
+                    nextIdx = prefixBucket[ia];
+                    source = 1;
+                }
+
+                if (ib < lenB && numberBucket[ib] < nextIdx)
+                {
+                    nextIdx = numberBucket[ib];
+                    source = 2;
+                }
+
+                if (ic < lenC && wildBucket[ic] < nextIdx)
+                {
+                    nextIdx = wildBucket[ic];
+                    source = 3;
+                }
+
+                if (source == 0)
+                {
+                    break;
+                }
+
+                if (source == 1)
+                {
+                    ia++;
+                }
+                else if (source == 2)
+                {
+                    ib++;
+                }
+                else
+                {
+                    ic++;
+                }
+
+                var rule = this.rules[nextIdx];
+                if (!rule.MatchesPrefilter(span))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    var match = rule.Regex.Match(visibleText);
+                    if (!match.Success)
+                    {
+                        continue;
+                    }
+
+                    string replaced;
+                    if (rule.IsSingleMatchAtStart)
+                    {
+                        replaced = match.Length == visibleText.Length
+                            ? match.Result(rule.Replace)
+                            : string.Concat(match.Result(rule.Replace).AsSpan(), visibleText.AsSpan(match.Length));
+                    }
+                    else
+                    {
+                        replaced = rule.Regex.Replace(visibleText, rule.Replace);
+                    }
+
+                    if (!string.IsNullOrWhiteSpace(replaced))
+                    {
+                        translatedVisible = replaced;
+                        return true;
+                    }
+                }
+                catch (RegexMatchTimeoutException)
+                {
+                    // Skip timed-out rule safely
+                }
+                catch
+                {
+                    // Never propagate regex errors to cimgui stack frames
+                }
+            }
+
+            translatedVisible = string.Empty;
+            return false;
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        private int[] GetPrefixBucket(char firstChar)
+        {
+            if (firstChar < 128)
+            {
+                return this.asciiPrefixBuckets[firstChar];
+            }
+
+            return this.unicodePrefixBuckets is not null &&
+                   this.unicodePrefixBuckets.TryGetValue(firstChar, out var bucket)
+                ? bucket
+                : Array.Empty<int>();
+        }
+
+        private bool MatchesAnyInBucket(int[] bucket, string visibleText, ReadOnlySpan<char> span)
+        {
+            for (var i = 0; i < bucket.Length; i++)
+            {
+                var rule = this.rules[bucket[i]];
+                if (!rule.MatchesPrefilter(span))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    if (rule.Regex.IsMatch(visibleText))
+                    {
+                        return true;
+                    }
+                }
+                catch (RegexMatchTimeoutException)
+                {
+                    // Skip timed-out rule safely
+                }
+                catch
+                {
+                    // Never propagate regex errors
+                }
+            }
+
+            return false;
         }
     }
 
@@ -104,8 +552,8 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     private ComboCacheNode?[] comboBuckets;
 
     // Compiled dynamic regex rules + dual positive/negative LRU caches
-    private readonly CompiledPatternRule[] compiledPatterns;
-    private readonly Regex[] allValidPatternRegexes;
+    private readonly PatternRuleIndex translatedPatternIndex;
+    private readonly PatternRuleIndex allValidPatternIndex;
     private readonly Action<nint>? enqueueDeferredFree;
     private readonly Lock dynamicCacheLock = new();
     private readonly LinkedList<DynamicPositiveCacheEntry> rawPositiveLru = new();
@@ -114,6 +562,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     private readonly Dictionary<ulong, List<LinkedListNode<DynamicPositiveCacheEntry>>> idSafePositiveIndex = new();
     private readonly LinkedList<DynamicNegativeCacheEntry> dynamicNegativeLru = new();
     private readonly Dictionary<ulong, List<LinkedListNode<DynamicNegativeCacheEntry>>> dynamicNegativeIndex = new();
+    private int dynamicNegativeTotalBytes;
 
     public string InternalName { get; }
 
@@ -121,7 +570,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     public int EntryCount { get; }
 
-    public int PatternCount => this.compiledPatterns.Length;
+    public int PatternCount => this.translatedPatternIndex.Count;
 
     public TranslationSnapshot(
         string internalName,
@@ -216,7 +665,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             }
         }
 
-        (this.compiledPatterns, this.allValidPatternRegexes) = CompilePatterns(internalName, patterns, logWarning);
+        (this.translatedPatternIndex, this.allValidPatternIndex) = CompilePatterns(internalName, patterns, logWarning);
     }
 
     private static readonly Regex TemplatePlaceholderRegex = new(
@@ -306,8 +755,26 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         out string compiledReplace,
         out string? error)
     {
+        return TryCompileTemplateCore(
+            template,
+            translation,
+            out regex,
+            out compiledReplace,
+            out _,
+            out error);
+    }
+
+    private static bool TryCompileTemplateCore(
+        string template,
+        string translation,
+        out Regex? regex,
+        out string compiledReplace,
+        out PatternFeatures features,
+        out string? error)
+    {
         regex = null;
         compiledReplace = string.Empty;
+        features = PatternFeatures.Empty;
         error = null;
 
         if (string.IsNullOrWhiteSpace(template))
@@ -321,13 +788,35 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
         var lastIndex = 0;
         var placeholderCount = 0;
+        var totalStaticLen = 0;
+        var requiredPrefix = string.Empty;
+        var requiredSuffix = string.Empty;
+        var startsWithNumber = false;
+        var endsWithNumber = false;
+        List<string>? internalLiterals = null;
+
         var matches = TemplatePlaceholderRegex.Matches(template);
         for (var i = 0; i < matches.Count; i++)
         {
             var match = matches[i];
             if (match.Index > lastIndex)
             {
-                patternSb.Append(Regex.Escape(template[lastIndex..match.Index]));
+                var literal = template[lastIndex..match.Index];
+                patternSb.Append(Regex.Escape(literal));
+                totalStaticLen += literal.Length;
+
+                if (i == 0)
+                {
+                    requiredPrefix = literal;
+                }
+                else
+                {
+                    (internalLiterals ??= new List<string>()).Add(literal);
+                }
+            }
+            else if (i == 0)
+            {
+                startsWithNumber = match.Groups[2].Success;
             }
 
             var slotIndex = match.Groups[1].Value;
@@ -357,7 +846,13 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
         if (lastIndex < template.Length)
         {
-            patternSb.Append(Regex.Escape(template[lastIndex..]));
+            requiredSuffix = template[lastIndex..];
+            totalStaticLen += requiredSuffix.Length;
+            patternSb.Append(Regex.Escape(requiredSuffix));
+        }
+        else
+        {
+            endsWithNumber = matches[^1].Groups[2].Success;
         }
 
         patternSb.Append('$');
@@ -366,7 +861,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         {
             regex = new Regex(
                 patternSb.ToString(),
-                RegexOptions.Compiled | RegexOptions.CultureInvariant,
+                RegexOptions.CultureInvariant,
                 PatternMatchTimeout);
         }
         catch (Exception ex)
@@ -381,17 +876,519 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             escapedTranslation,
             static m => "${p" + m.Groups[1].Value + "}");
 
+        var requiredLiterals = internalLiterals is not null
+            ? BuildRequiredLiterals(internalLiterals, requiredPrefix, requiredSuffix)
+            : Array.Empty<string>();
+
+        features = new PatternFeatures(
+            minLength: totalStaticLen + placeholderCount,
+            requiredPrefix: requiredPrefix,
+            requiredSuffix: requiredSuffix,
+            requiredLiterals: requiredLiterals,
+            startsWithNumber: startsWithNumber,
+            endsWithNumber: endsWithNumber,
+            isSingleMatchAtStart: true);
+
         return true;
     }
 
-    private static (CompiledPatternRule[] Translated, Regex[] AllValid) CompilePatterns(
+    private static PatternFeatures ExtractHandwrittenRegexFeatures(string pattern)
+    {
+        if (string.IsNullOrEmpty(pattern))
+        {
+            return PatternFeatures.Empty;
+        }
+
+        var len = pattern.Length;
+        var pos = 0;
+        var hasStartAnchor = false;
+        var hasEndAnchor = false;
+
+        if (pattern[0] == '^')
+        {
+            hasStartAnchor = true;
+            pos = 1;
+        }
+        else if (len >= 2 && pattern[0] == '\\' && pattern[1] == 'A')
+        {
+            hasStartAnchor = true;
+            pos = 2;
+        }
+
+        var hasAnyAtom = false;
+        var firstAtomWasLiteral = false;
+        var lastAtomWasLiteral = false;
+        var literalRuns = new List<string>();
+        var currentLiteral = new StringBuilder();
+
+        void RecordLiteralChar(char ch)
+        {
+            if (currentLiteral.Length == 0 && !hasAnyAtom)
+            {
+                firstAtomWasLiteral = true;
+            }
+
+            hasAnyAtom = true;
+            lastAtomWasLiteral = true;
+            currentLiteral.Append(ch);
+        }
+
+        void RecordOpaque()
+        {
+            if (currentLiteral.Length > 0)
+            {
+                literalRuns.Add(currentLiteral.ToString());
+                currentLiteral.Clear();
+            }
+
+            hasAnyAtom = true;
+            lastAtomWasLiteral = false;
+        }
+
+        while (pos < len)
+        {
+            var ch = pattern[pos];
+
+            if (ch == '|' || ch == '^' || ch == ')' || ch == '?' || ch == '*' || ch == '+' || ch == '{' || ch == '}' || ch == ']')
+            {
+                return PatternFeatures.Empty;
+            }
+
+            if (ch == '$')
+            {
+                if (pos != len - 1)
+                {
+                    return PatternFeatures.Empty;
+                }
+
+                hasEndAnchor = true;
+                pos++;
+                break;
+            }
+
+            if (ch == '(')
+            {
+                if (!ScanGroupWithoutInlineOptions(pattern, ref pos))
+                {
+                    return PatternFeatures.Empty;
+                }
+
+                TryConsumeQuantifier(pattern, ref pos, out _);
+                RecordOpaque();
+                continue;
+            }
+
+            if (ch == '[')
+            {
+                if (!SkipCharacterClass(pattern, ref pos))
+                {
+                    return PatternFeatures.Empty;
+                }
+
+                TryConsumeQuantifier(pattern, ref pos, out _);
+                RecordOpaque();
+                continue;
+            }
+
+            if (ch == '.')
+            {
+                pos++;
+                TryConsumeQuantifier(pattern, ref pos, out _);
+                RecordOpaque();
+                continue;
+            }
+
+            if (ch == '\\')
+            {
+                if (pos + 1 >= len)
+                {
+                    return PatternFeatures.Empty;
+                }
+
+                var esc = pattern[pos + 1];
+                if (esc is 'Z' or 'z')
+                {
+                    if (pos + 2 != len)
+                    {
+                        return PatternFeatures.Empty;
+                    }
+
+                    hasEndAnchor = true;
+                    pos += 2;
+                    break;
+                }
+
+                if (esc == 'A')
+                {
+                    return PatternFeatures.Empty;
+                }
+
+                if (esc is 'd' or 'D' or 'w' or 'W' or 's' or 'S' or 'b' or 'B' or 'G')
+                {
+                    pos += 2;
+                    TryConsumeQuantifier(pattern, ref pos, out _);
+                    RecordOpaque();
+                    continue;
+                }
+
+                if (esc is 'n' or 'r' or 't')
+                {
+                    var literal = esc == 'n' ? '\n' : esc == 'r' ? '\r' : '\t';
+                    pos += 2;
+                    TryConsumeQuantifier(pattern, ref pos, out var hasQuant);
+                    if (hasQuant)
+                    {
+                        RecordOpaque();
+                    }
+                    else
+                    {
+                        RecordLiteralChar(literal);
+                    }
+
+                    continue;
+                }
+
+                if (!char.IsAsciiLetterOrDigit(esc))
+                {
+                    pos += 2;
+                    TryConsumeQuantifier(pattern, ref pos, out var hasQuant);
+                    if (hasQuant)
+                    {
+                        RecordOpaque();
+                    }
+                    else
+                    {
+                        RecordLiteralChar(esc);
+                    }
+
+                    continue;
+                }
+
+                // Exotic escapes (\p, \k, \x, \u, backreferences, etc.): stay strictly conservative
+                return PatternFeatures.Empty;
+            }
+
+            pos++;
+            TryConsumeQuantifier(pattern, ref pos, out var hasCharQuant);
+            if (hasCharQuant)
+            {
+                RecordOpaque();
+            }
+            else
+            {
+                RecordLiteralChar(ch);
+            }
+        }
+
+        if (currentLiteral.Length > 0)
+        {
+            literalRuns.Add(currentLiteral.ToString());
+        }
+
+        var minLength = 0;
+        for (var i = 0; i < literalRuns.Count; i++)
+        {
+            minLength += literalRuns[i].Length;
+        }
+
+        var requiredPrefix = hasStartAnchor && firstAtomWasLiteral && literalRuns.Count > 0
+            ? literalRuns[0]
+            : string.Empty;
+        var requiredSuffix = hasEndAnchor && lastAtomWasLiteral && literalRuns.Count > 0
+            ? literalRuns[^1]
+            : string.Empty;
+        var requiredLiterals = BuildRequiredLiterals(literalRuns, requiredPrefix, requiredSuffix);
+
+        return new PatternFeatures(
+            minLength: minLength,
+            requiredPrefix: requiredPrefix,
+            requiredSuffix: requiredSuffix,
+            requiredLiterals: requiredLiterals,
+            startsWithNumber: false,
+            endsWithNumber: false,
+            isSingleMatchAtStart: hasStartAnchor);
+    }
+
+    private static bool ScanGroupWithoutInlineOptions(string pattern, ref int pos)
+    {
+        var len = pattern.Length;
+        var depth = 0;
+
+        while (pos < len)
+        {
+            var ch = pattern[pos];
+            if (ch == '\\')
+            {
+                if (pos + 1 >= len)
+                {
+                    return false;
+                }
+
+                pos += 2;
+                continue;
+            }
+
+            if (ch == '[')
+            {
+                if (!SkipCharacterClass(pattern, ref pos))
+                {
+                    return false;
+                }
+
+                continue;
+            }
+
+            if (ch == '(')
+            {
+                depth++;
+                pos++;
+
+                if (pos < len && pattern[pos] == '?' && pos + 1 < len)
+                {
+                    var next = pattern[pos + 1];
+                    if (next is 'i' or 'm' or 'n' or 's' or 'x' or 'I' or 'M' or 'N' or 'S' or 'X' or '-' or '#')
+                    {
+                        return false;
+                    }
+                }
+
+                continue;
+            }
+
+            if (ch == ')')
+            {
+                depth--;
+                pos++;
+                if (depth == 0)
+                {
+                    return true;
+                }
+
+                continue;
+            }
+
+            pos++;
+        }
+
+        return false;
+    }
+
+    private static bool SkipCharacterClass(string pattern, ref int pos)
+    {
+        var len = pattern.Length;
+        if (pos >= len || pattern[pos] != '[')
+        {
+            return false;
+        }
+
+        pos++;
+        if (pos < len && pattern[pos] == '^')
+        {
+            pos++;
+        }
+
+        if (pos < len && pattern[pos] == ']')
+        {
+            pos++;
+        }
+
+        var depth = 1;
+        while (pos < len && depth > 0)
+        {
+            var ch = pattern[pos];
+            if (ch == '\\')
+            {
+                if (pos + 1 >= len)
+                {
+                    return false;
+                }
+
+                pos += 2;
+                continue;
+            }
+
+            if (ch == '-' && pos + 1 < len && pattern[pos + 1] == '[')
+            {
+                depth++;
+                pos += 2;
+                if (pos < len && pattern[pos] == '^')
+                {
+                    pos++;
+                }
+
+                if (pos < len && pattern[pos] == ']')
+                {
+                    pos++;
+                }
+
+                continue;
+            }
+
+            if (ch == ']')
+            {
+                depth--;
+                pos++;
+                continue;
+            }
+
+            pos++;
+        }
+
+        return depth == 0;
+    }
+
+    private static void TryConsumeQuantifier(string pattern, ref int pos, out bool consumed)
+    {
+        consumed = false;
+        var len = pattern.Length;
+        if (pos >= len)
+        {
+            return;
+        }
+
+        var ch = pattern[pos];
+        if (ch is '?' or '*' or '+')
+        {
+            pos++;
+            if (pos < len && pattern[pos] is '?' or '+')
+            {
+                pos++;
+            }
+
+            consumed = true;
+            return;
+        }
+
+        if (ch == '{')
+        {
+            var scan = pos + 1;
+            var digitStart = scan;
+            while (scan < len && char.IsAsciiDigit(pattern[scan]))
+            {
+                scan++;
+            }
+
+            if (scan == digitStart || scan >= len)
+            {
+                return;
+            }
+
+            if (pattern[scan] == ',')
+            {
+                scan++;
+                while (scan < len && char.IsAsciiDigit(pattern[scan]))
+                {
+                    scan++;
+                }
+            }
+
+            if (scan < len && pattern[scan] == '}')
+            {
+                pos = scan + 1;
+                if (pos < len && pattern[pos] is '?' or '+')
+                {
+                    pos++;
+                }
+
+                consumed = true;
+            }
+        }
+    }
+
+    private static string[] BuildRequiredLiterals(
+        List<string> candidates,
+        string requiredPrefix,
+        string requiredSuffix)
+    {
+        if (candidates.Count == 0)
+        {
+            return Array.Empty<string>();
+        }
+
+        candidates.Sort(static (a, b) =>
+        {
+            var lenCmp = b.Length.CompareTo(a.Length);
+            return lenCmp != 0 ? lenCmp : string.CompareOrdinal(a, b);
+        });
+
+        var result = new List<string>(candidates.Count);
+        for (var i = 0; i < candidates.Count; i++)
+        {
+            var lit = candidates[i];
+            if (string.IsNullOrEmpty(lit))
+            {
+                continue;
+            }
+
+            if (requiredPrefix.Length > 0 && requiredPrefix.Contains(lit, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            if (requiredSuffix.Length > 0 && requiredSuffix.Contains(lit, StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            var redundant = false;
+            for (var j = 0; j < result.Count; j++)
+            {
+                if (result[j].Contains(lit, StringComparison.Ordinal))
+                {
+                    redundant = true;
+                    break;
+                }
+            }
+
+            if (!redundant)
+            {
+                result.Add(lit);
+            }
+        }
+
+        return result.Count > 0 ? result.ToArray() : Array.Empty<string>();
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool EndsWithAllowingTrailingNewline(ReadOnlySpan<char> text, ReadOnlySpan<char> suffix)
+    {
+        if (text.EndsWith(suffix, StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        return text.Length > suffix.Length &&
+               text[^1] == '\n' &&
+               text[..^1].EndsWith(suffix, StringComparison.Ordinal);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool EndsWithNumberCharAllowingTrailingNewline(ReadOnlySpan<char> text)
+    {
+        var last = text[^1];
+        if (char.IsDigit(last))
+        {
+            return true;
+        }
+
+        return last == '\n' && text.Length >= 2 && char.IsDigit(text[^2]);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool StartsWithNumberChar(ReadOnlySpan<char> text)
+    {
+        var first = text[0];
+        return char.IsDigit(first) || (first == '-' && text.Length >= 2 && char.IsDigit(text[1]));
+    }
+
+    private static (PatternRuleIndex Translated, PatternRuleIndex AllValid) CompilePatterns(
         string internalName,
         IReadOnlyList<PatternTranslationEntry>? patterns,
         Action<string>? logWarning)
     {
         if (patterns is null || patterns.Count == 0)
         {
-            return (Array.Empty<CompiledPatternRule>(), Array.Empty<Regex>());
+            return (PatternRuleIndex.Empty, PatternRuleIndex.Empty);
         }
 
         var orderedEntries = new List<(PatternTranslationEntry Entry, int PriorityTier, int LiteralLength, bool IsTemplate, string Key)>(patterns.Count);
@@ -435,20 +1432,27 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         });
 
         var compiled = new List<CompiledPatternRule>(orderedEntries.Count);
-        var allValid = new List<Regex>(orderedEntries.Count);
+        var allValid = new List<CompiledPatternRule>(orderedEntries.Count);
         for (var i = 0; i < orderedEntries.Count; i++)
         {
             var entry = orderedEntries[i].Entry;
 
             if (entry.IsTemplate)
             {
-                if (TryCompileTemplate(entry.Template!, entry.Translation ?? string.Empty, out var templateRegex, out var templateReplace, out var error) &&
+                if (TryCompileTemplateCore(
+                        entry.Template!,
+                        entry.Translation ?? string.Empty,
+                        out var templateRegex,
+                        out var templateReplace,
+                        out var templateFeatures,
+                        out var error) &&
                     templateRegex is not null)
                 {
-                    allValid.Add(templateRegex);
+                    var rule = new CompiledPatternRule(entry.Template!, templateRegex, templateReplace, in templateFeatures);
+                    allValid.Add(rule);
                     if (!string.IsNullOrWhiteSpace(entry.Translation))
                     {
-                        compiled.Add(new CompiledPatternRule(entry.Template!, templateRegex, templateReplace));
+                        compiled.Add(rule);
                     }
                 }
                 else
@@ -468,12 +1472,14 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             {
                 var regex = new Regex(
                     entry.Pattern,
-                    RegexOptions.Compiled | RegexOptions.CultureInvariant,
+                    RegexOptions.CultureInvariant,
                     PatternMatchTimeout);
-                allValid.Add(regex);
+                var features = ExtractHandwrittenRegexFeatures(entry.Pattern);
+                var rule = new CompiledPatternRule(entry.Pattern, regex, entry.Replace ?? string.Empty, in features);
+                allValid.Add(rule);
                 if (!string.IsNullOrWhiteSpace(entry.Replace))
                 {
-                    compiled.Add(new CompiledPatternRule(entry.Pattern, regex, entry.Replace));
+                    compiled.Add(rule);
                 }
             }
             catch (RegexParseException ex)
@@ -486,71 +1492,35 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             }
         }
 
-        return (
-            compiled.Count > 0 ? compiled.ToArray() : Array.Empty<CompiledPatternRule>(),
-            allValid.Count > 0 ? allValid.ToArray() : Array.Empty<Regex>());
+        var translatedIndex = PatternRuleIndex.Create(compiled);
+        var allValidIndex = allValid.Count == compiled.Count
+            ? translatedIndex
+            : PatternRuleIndex.Create(allValid);
+        return (translatedIndex, allValidIndex);
     }
 
     public bool MatchesAnyPattern(string visibleText)
     {
         if (Volatile.Read(ref this.disposed) != 0 ||
-            this.allValidPatternRegexes.Length == 0 ||
+            this.allValidPatternIndex.Count == 0 ||
             string.IsNullOrEmpty(visibleText))
         {
             return false;
         }
 
-        for (var i = 0; i < this.allValidPatternRegexes.Length; i++)
-        {
-            try
-            {
-                if (this.allValidPatternRegexes[i].IsMatch(visibleText))
-                {
-                    return true;
-                }
-            }
-            catch (RegexMatchTimeoutException)
-            {
-                // Skip timed-out rule safely
-            }
-            catch
-            {
-                // Never propagate regex errors
-            }
-        }
-
-        return false;
+        return this.allValidPatternIndex.MatchesAny(visibleText);
     }
 
     public bool MatchesTranslatedPattern(string visibleText)
     {
         if (Volatile.Read(ref this.disposed) != 0 ||
-            this.compiledPatterns.Length == 0 ||
+            this.translatedPatternIndex.Count == 0 ||
             string.IsNullOrEmpty(visibleText))
         {
             return false;
         }
 
-        for (var i = 0; i < this.compiledPatterns.Length; i++)
-        {
-            try
-            {
-                if (this.compiledPatterns[i].Regex.IsMatch(visibleText))
-                {
-                    return true;
-                }
-            }
-            catch (RegexMatchTimeoutException)
-            {
-                // Skip timed-out rule safely
-            }
-            catch
-            {
-                // Never propagate regex errors
-            }
-        }
-
-        return false;
+        return this.translatedPatternIndex.MatchesAny(visibleText);
     }
 
     public bool ContainsKey(string key)
@@ -588,7 +1558,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return true;
         }
 
-        if (this.compiledPatterns.Length > 0)
+        if (this.translatedPatternIndex.Count > 0)
         {
             return this.TryGetPatternRawTranslation(originalUtf8, out translatedPtr, out translatedByteLen);
         }
@@ -617,7 +1587,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                 return true;
             }
 
-            if (this.compiledPatterns.Length > 0)
+            if (this.translatedPatternIndex.Count > 0)
             {
                 return this.TryGetPatternIdSafeTranslation(originalUtf8, doubleHashIdx: -1, out translatedPtr, out translatedByteLen);
             }
@@ -644,7 +1614,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return this.GetOrCreateComboTranslation(originalUtf8, rawTransPtr, rawTransLen, suffixUtf8, out translatedPtr, out translatedByteLen);
         }
 
-        if (this.compiledPatterns.Length > 0)
+        if (this.translatedPatternIndex.Count > 0)
         {
             return this.TryGetPatternIdSafeTranslation(originalUtf8, doubleHashIdx, out translatedPtr, out translatedByteLen);
         }
@@ -656,6 +1626,13 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private bool TryGetPatternRawTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
     {
+        if (!this.translatedPatternIndex.CanPossiblyMatchUtf8(originalUtf8))
+        {
+            translatedPtr = null;
+            translatedByteLen = 0;
+            return false;
+        }
+
         var hash = ComputeFnv1a(originalUtf8);
 
         lock (this.dynamicCacheLock)
@@ -713,7 +1690,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         out int translatedByteLen)
     {
         var visibleUtf8 = doubleHashIdx > 0 ? originalUtf8[..doubleHashIdx] : originalUtf8;
-        if (visibleUtf8.IsEmpty)
+        if (visibleUtf8.IsEmpty || !this.translatedPatternIndex.CanPossiblyMatchUtf8(visibleUtf8))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -751,11 +1728,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             }
         }
 
-        var originalRawText = Encoding.UTF8.GetString(originalUtf8);
-        var visibleText = doubleHashIdx > 0
-            ? Encoding.UTF8.GetString(visibleUtf8)
-            : originalRawText;
-
+        var visibleText = Encoding.UTF8.GetString(visibleUtf8);
         if (!this.TryApplyPatterns(visibleText, out var translatedVisible))
         {
             this.RecordNegativeLru(visibleHash, visibleUtf8);
@@ -764,6 +1737,9 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return false;
         }
 
+        var originalRawText = doubleHashIdx > 0
+            ? Encoding.UTF8.GetString(originalUtf8)
+            : visibleText;
         var renderedText = ImGuiIdHelper.BuildRenderedTranslation(originalRawText, translatedVisible, preserveImGuiId: true);
         var renderedUtf8 = Encoding.UTF8.GetBytes(renderedText);
 
@@ -779,35 +1755,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private bool TryApplyPatterns(string visibleText, out string translatedVisible)
     {
-        for (var i = 0; i < this.compiledPatterns.Length; i++)
-        {
-            var rule = this.compiledPatterns[i];
-            try
-            {
-                if (!rule.Regex.IsMatch(visibleText))
-                {
-                    continue;
-                }
-
-                var replaced = rule.Regex.Replace(visibleText, rule.Replace);
-                if (!string.IsNullOrWhiteSpace(replaced))
-                {
-                    translatedVisible = replaced;
-                    return true;
-                }
-            }
-            catch (RegexMatchTimeoutException)
-            {
-                // Skip timed-out rule safely
-            }
-            catch
-            {
-                // Never propagate regex errors to cimgui stack frames
-            }
-        }
-
-        translatedVisible = string.Empty;
-        return false;
+        return this.translatedPatternIndex.TryApply(visibleText, out translatedVisible);
     }
 
     private bool TryLookupPositiveLruLocked(
@@ -845,7 +1793,8 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private bool IsInNegativeLruLocked(ulong hash, ReadOnlySpan<byte> keyUtf8)
     {
-        if (!this.dynamicNegativeIndex.TryGetValue(hash, out var bucket))
+        if (keyUtf8.Length > DynamicNegativeCacheMaxEntryBytes ||
+            !this.dynamicNegativeIndex.TryGetValue(hash, out var bucket))
         {
             return false;
         }
@@ -870,6 +1819,11 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private void RecordNegativeLru(ulong hash, ReadOnlySpan<byte> keyUtf8)
     {
+        if (keyUtf8.Length > DynamicNegativeCacheMaxEntryBytes)
+        {
+            return;
+        }
+
         var keyCopy = keyUtf8.ToArray();
         lock (this.dynamicCacheLock)
         {
@@ -883,17 +1837,20 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                 return;
             }
 
-            if (this.dynamicNegativeLru.Count >= DynamicNegativeCacheCapacity &&
-                this.dynamicNegativeLru.Last is { } tail)
+            while ((this.dynamicNegativeLru.Count >= DynamicNegativeCacheCapacity ||
+                    this.dynamicNegativeTotalBytes + keyCopy.Length > DynamicNegativeCacheMaxTotalBytes) &&
+                   this.dynamicNegativeLru.Last is { } tail)
             {
                 this.dynamicNegativeLru.RemoveLast();
                 RemoveFromBucket(this.dynamicNegativeIndex, tail.Value.Hash, tail);
+                this.dynamicNegativeTotalBytes -= tail.Value.KeyBytes.Length;
             }
 
             var newNode = new LinkedListNode<DynamicNegativeCacheEntry>(
                 new DynamicNegativeCacheEntry(hash, keyCopy));
             this.dynamicNegativeLru.AddFirst(newNode);
             AddToBucket(this.dynamicNegativeIndex, hash, newNode);
+            this.dynamicNegativeTotalBytes += keyCopy.Length;
         }
     }
 
@@ -1194,6 +2151,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
             this.dynamicNegativeLru.Clear();
             this.dynamicNegativeIndex.Clear();
+            this.dynamicNegativeTotalBytes = 0;
         }
     }
 }
