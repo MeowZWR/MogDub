@@ -1,0 +1,1113 @@
+{
+  "schemaVersion": 1,
+  "internalName": "heliosphere-plugin",
+  "pluginVersion": "4.10.7.0",
+  "entries": {
+    "<Do not convert>": {
+      "kind": "Combo",
+      "translation": "<不转换>"
+    },
+    "<deleted>": {
+      "kind": "Combo",
+      "translation": "<已删除>"
+    },
+    "<none>": {
+      "kind": "Combo",
+      "translation": "<无>"
+    },
+    "??? - unsupported options enabled": {
+      "kind": "Text",
+      "translation": "??? - 已启用不受支持的选项"
+    },
+    "A new update is available": {
+      "kind": "Text",
+      "translation": "有新更新可用"
+    },
+    "Actions": {
+      "kind": "TabItem",
+      "translation": "操作"
+    },
+    "Advanced options": {
+      "kind": "CollapsingHeader",
+      "translation": "高级选项"
+    },
+    "After following those instructions, please reinstall Heliosphere.": {
+      "kind": "Text",
+      "translation": "按照上述说明操作后，请重新安装 Heliosphere。"
+    },
+    "Allow installing mods in networked locations": {
+      "kind": "Checkbox",
+      "translation": "允许在网络位置安装模组"
+    },
+    "Allow installing mods with chat commands": {
+      "kind": "Checkbox",
+      "translation": "允许通过聊天命令安装模组"
+    },
+    "Allow installs without confirmation with chat commands": {
+      "kind": "Checkbox",
+      "translation": "允许通过聊天命令免确认直接安装"
+    },
+    "Alternate max download speed in KiB/s (0 for unlimited)": {
+      "kind": "Text",
+      "translation": "备用最大下载速度，单位 KiB/s（0 表示不限速）"
+    },
+    "Author": {
+      "kind": "Text",
+      "translation": "作者"
+    },
+    "Automatically enable in collection": {
+      "kind": "Text",
+      "translation": "在合集中自动启用"
+    },
+    "Automatically update": {
+      "kind": "Combo",
+      "translation": "自动更新"
+    },
+    "Cancel": {
+      "kind": "Button",
+      "translation": "取消"
+    },
+    "Check for and automatically apply mod updates on login": {
+      "kind": "Text",
+      "translation": "登录时检查并自动应用模组更新"
+    },
+    "Check for and download updates": {
+      "kind": "Button",
+      "translation": "检查并下载更新"
+    },
+    "Check for breaking changes after mod updates": {
+      "kind": "Checkbox",
+      "translation": "模组更新后检查破坏性变更"
+    },
+    "Check for but do not automatically apply mod updates on login": {
+      "kind": "Text",
+      "translation": "登录时仅检查但不自动应用模组更新"
+    },
+    "Check for updates": {
+      "kind": "MenuItem",
+      "translation": "检查更新"
+    },
+    "Check only": {
+      "kind": "Combo",
+      "translation": "仅检查"
+    },
+    "Click to open this image. Hold right-click to zoom.": {
+      "kind": "Text",
+      "translation": "点击打开此图片。按住右键可缩放。"
+    },
+    "Click to remove from history.": {
+      "kind": "Text",
+      "translation": "点击从历史记录中移除。"
+    },
+    "Close": {
+      "kind": "Button",
+      "translation": "关闭"
+    },
+    "Close (try again later)": {
+      "kind": "Button",
+      "translation": "关闭（稍后重试）"
+    },
+    "Continue": {
+      "kind": "Button",
+      "translation": "继续"
+    },
+    "Controls if mods should be checked for updates/have updates applied on login.": {
+      "kind": "Text",
+      "translation": "控制登录时是否检查并应用模组更新。"
+    },
+    "Controls if this mod should be checked for updates/have updates applied on login. Overrides the global setting.": {
+      "kind": "Text",
+      "translation": "控制登录时是否检查并应用此模组的更新。此项将覆盖全局设置。"
+    },
+    "Controls what this mod will do when you manually run updates.": {
+      "kind": "Text",
+      "translation": "控制手动运行更新时此模组的行为。"
+    },
+    "Conversion finished! Downloads may still be ongoing.": {
+      "kind": "Text",
+      "translation": "转换完成！下载可能仍在进行中。"
+    },
+    "Convert these mods": {
+      "kind": "Button",
+      "translation": "转换这些模组"
+    },
+    "Converting mods is a destructive action that will delete any files not referenced by the mod as uploaded to Heliosphere. If an error occurs at any point in the conversion process, mods may be left in an undefined, invalid state. Back up anything you can't afford to lose.": {
+      "kind": "Text",
+      "translation": "转换模组属于破坏性操作，会删除所有未被上传至 Heliosphere 的模组引用的文件。如果转换过程中的任何阶段发生错误，模组可能会处于未定义的无效状态。请务必备份任何不能丢失的内容。"
+    },
+    "Converting mods...": {
+      "kind": "Text",
+      "translation": "正在转换模组..."
+    },
+    "Copied!": {
+      "kind": "Button",
+      "translation": "已复制！"
+    },
+    "Copy config": {
+      "kind": "Button",
+      "translation": "复制配置"
+    },
+    "Copy dalamud.log file": {
+      "kind": "Button",
+      "translation": "复制 dalamud.log 文件"
+    },
+    "Copy error information": {
+      "kind": "Button",
+      "translation": "复制错误信息"
+    },
+    "Copy exception info": {
+      "kind": "Button",
+      "translation": "复制异常信息"
+    },
+    "Copy troubleshooting info": {
+      "kind": "Button",
+      "translation": "复制故障排查信息"
+    },
+    "Crash warning": {
+      "kind": "Text",
+      "translation": "崩溃警告"
+    },
+    "Default install collection": {
+      "kind": "Text",
+      "translation": "默认安装合集"
+    },
+    "Delete mod": {
+      "kind": "Button",
+      "translation": "删除模组"
+    },
+    "Description": {
+      "kind": "TabItem",
+      "translation": "描述"
+    },
+    "Detected Heliosphere mods installed without using the plugin. Click here for import options.": {
+      "kind": "Text",
+      "translation": "检测到未使用本插件安装的 Heliosphere 模组。点击此处查看导入选项。"
+    },
+    "Did not find any exact matches on Heliosphere.": {
+      "kind": "Text",
+      "translation": "在 Heliosphere 上未找到任何精确匹配项。"
+    },
+    "Did not find any matches on Heliosphere.": {
+      "kind": "Text",
+      "translation": "在 Heliosphere 上未找到任何匹配项。"
+    },
+    "Disable tracing": {
+      "kind": "Button",
+      "translation": "禁用追踪"
+    },
+    "Disabled": {
+      "kind": "Combo",
+      "translation": "禁用"
+    },
+    "Discord": {
+      "kind": "Combo",
+      "translation": "Discord"
+    },
+    "Display breaking change summaries after updates": {
+      "kind": "Checkbox",
+      "translation": "更新后显示破坏性变更摘要"
+    },
+    "Do not check for or automatically apply mod updates on login": {
+      "kind": "Text",
+      "translation": "登录时不检查也不自动应用模组更新"
+    },
+    "Do you want to install these mods?": {
+      "kind": "Text",
+      "translation": "确定要安装这些模组吗？"
+    },
+    "Do you want to install this mod?": {
+      "kind": "Text",
+      "translation": "确定要安装此模组吗？"
+    },
+    "Download updates": {
+      "kind": "Button",
+      "translation": "下载更新"
+    },
+    "Edit": {
+      "kind": "Text",
+      "translation": "编辑"
+    },
+    "Enable": {
+      "kind": "Checkbox",
+      "translation": "启用"
+    },
+    "Enable tracing": {
+      "kind": "Button",
+      "translation": "启用追踪"
+    },
+    "Expand Heliosphere mod settings by default": {
+      "kind": "Checkbox",
+      "translation": "默认展开 Heliosphere 模组设置"
+    },
+    "Forums": {
+      "kind": "Combo",
+      "translation": "论坛"
+    },
+    "Found these exact matches on Heliosphere. Please select which mods you would like to convert, or, if you would like to search for non-exact matches, click the appropriate button.": {
+      "kind": "Text",
+      "translation": "在 Heliosphere 上找到了以下精确匹配项。请选择要转换的模组；如需搜索非精确匹配项，请点击对应按钮。"
+    },
+    "Found these matches on Heliosphere. Please select which mods you would like to convert.": {
+      "kind": "Text",
+      "translation": "在 Heliosphere 上找到了以下匹配项。请选择要转换的模组。"
+    },
+    "Generate code": {
+      "kind": "Button",
+      "translation": "生成代码"
+    },
+    "Generate new code": {
+      "kind": "Button",
+      "translation": "生成新代码"
+    },
+    "Heliosphere": {
+      "kind": "WindowTitle",
+      "translation": "Heliosphere"
+    },
+    "Heliosphere can scan your Penumbra mod library for non-Heliosphere mods and find matching mods that have been uploaded to Heliosphere. Mods found in this manner can be converted to Heliosphere mods, enabling automatic updates and images without manually reinstalling.": {
+      "kind": "Text",
+      "translation": "Heliosphere 可以扫描你的 Penumbra 模组库中的非 Heliosphere 模组，并查找已上传至 Heliosphere 的匹配模组。以此方式找到的模组可转换为 Heliosphere 模组，无需手动重装即可启用自动更新与预览图功能。"
+    },
+    "Heliosphere cannot function if Penumbra is not set up. Please set a root directory in Penumbra, then try again.": {
+      "kind": "Text",
+      "translation": "如果未配置 Penumbra，Heliosphere 将无法正常工作。请先在 Penumbra 中设置根目录，然后重试。"
+    },
+    "Heliosphere downloads": {
+      "kind": "WindowTitle",
+      "translation": "Heliosphere 下载"
+    },
+    "Heliosphere first-time setup": {
+      "kind": "WindowTitle",
+      "translation": "Heliosphere 首次设置"
+    },
+    "Heliosphere migration": {
+      "kind": "WindowTitle",
+      "translation": "Heliosphere 迁移"
+    },
+    "Heliosphere needs to change the naming scheme used for mods managed by it. This will not impact your mods. If you do not run this change, Heliosphere will cease to work, disabling auto-updates and other features, though your mods will continue to load in Penumbra.": {
+      "kind": "Text",
+      "translation": "Heliosphere 需要更改其所管理模组的命名方案。这不会对你的模组造成影响。如果不执行此更改，Heliosphere 将停止工作，自动更新及其他功能将被禁用，但你的模组仍可在 Penumbra 中正常加载。"
+    },
+    "Heliosphere permanently deletes unused files from the files folder inside all of the mods it manages. Check this box to make it send those files to your Recycle Bin instead.": {
+      "kind": "Text",
+      "translation": "Heliosphere 会永久删除其管理的所有模组内 files 文件夹中未使用的文件。勾选此项可改为将这些文件移至回收站。"
+    },
+    "Heliosphere update": {
+      "kind": "Text",
+      "translation": "Heliosphere 更新"
+    },
+    "Hic svnt leones!": {
+      "kind": "Text",
+      "translation": "此处有恶龙！"
+    },
+    "Hide variant names in Penumbra when they are \"Default\"": {
+      "kind": "Checkbox",
+      "translation": "当变体名称为“Default”时在 Penumbra 中隐藏"
+    },
+    "Hold Ctrl + Shift to enable this button.": {
+      "kind": "Text",
+      "translation": "按住 Ctrl + Shift 以启用此按钮。"
+    },
+    "Hold Ctrl and click to cancel.": {
+      "kind": "Text",
+      "translation": "按住 Ctrl 并点击以取消。"
+    },
+    "Hold Shift to enable this button.": {
+      "kind": "Text",
+      "translation": "按住 Shift 以启用此按钮。"
+    },
+    "I acknowledge clicking the below button may permanently corrupt any of the mods above.": {
+      "kind": "Checkbox",
+      "translation": "我知晓点击下方按钮可能会永久损坏上述任何模组。"
+    },
+    "I acknowledge that I must back up any mods I do not want to lose.": {
+      "kind": "Checkbox",
+      "translation": "我知晓我必须备份任何不想丢失的模组。"
+    },
+    "I have made backups of any important mods listed above.": {
+      "kind": "Checkbox",
+      "translation": "我已备份上述列表中所有重要模组。"
+    },
+    "I understand": {
+      "kind": "Button",
+      "translation": "我已了解"
+    },
+    "If you already have this mod installed, you can use this to attempt to convert it to a Heliosphere mod, skipping most or all of the download.": {
+      "kind": "Text",
+      "translation": "如果你已安装此模组，可以使用此功能尝试将其转换为 Heliosphere 模组，从而跳过大部分或全部下载过程。"
+    },
+    "If you do not reinstall, Heliosphere will not work correctly.": {
+      "kind": "Text",
+      "translation": "如果不重新安装，Heliosphere 将无法正常工作。"
+    },
+    "If you have made exceptions and this warning still appears, please contact us on our forums.": {
+      "kind": "Text",
+      "translation": "如果你已添加排除项但此警告仍然出现，请在我们的论坛上联系我们。"
+    },
+    "Import": {
+      "kind": "Button",
+      "translation": "导入"
+    },
+    "Import from existing mod": {
+      "kind": "CollapsingHeader",
+      "translation": "从现有模组导入"
+    },
+    "Include tags in Penumbra": {
+      "kind": "Checkbox",
+      "translation": "在 Penumbra 中包含标签"
+    },
+    "Include tags in Penumbra by default": {
+      "kind": "Checkbox",
+      "translation": "默认在 Penumbra 中包含标签"
+    },
+    "Install": {
+      "kind": "Button",
+      "translation": "安装"
+    },
+    "Login update behaviour": {
+      "kind": "Text",
+      "translation": "登录时更新行为"
+    },
+    "Manual update behaviour": {
+      "kind": "Text",
+      "translation": "手动更新行为"
+    },
+    "Max download speed in KiB/s (0 for unlimited)": {
+      "kind": "Text",
+      "translation": "最大下载速度，单位 KiB/s（0 表示不限速）"
+    },
+    "Migration failed.": {
+      "kind": "Text",
+      "translation": "迁移失败。"
+    },
+    "Migration successfully completed.": {
+      "kind": "Text",
+      "translation": "迁移成功完成。"
+    },
+    "Mods": {
+      "kind": "MenuItem",
+      "translation": "模组"
+    },
+    "Mods that have been installed without using the Heliosphere plugin may be imported into Heliosphere and benefit from automatic updates. You can choose which mods you would like to import below.": {
+      "kind": "Text",
+      "translation": "未使用 Heliosphere 插件安装的模组可以导入至 Heliosphere，以享受自动更新功能。你可以在下方选择要导入的模组。"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Never update": {
+      "kind": "Combo",
+      "translation": "从不更新"
+    },
+    "No": {
+      "kind": "Button",
+      "translation": "否"
+    },
+    "No changelog": {
+      "kind": "Text",
+      "translation": "无更新日志"
+    },
+    "No mod updates yet.": {
+      "kind": "Text",
+      "translation": "暂无模组更新。"
+    },
+    "No special behaviour": {
+      "kind": "Combo",
+      "translation": "无特殊行为"
+    },
+    "One-click default collection": {
+      "kind": "Text",
+      "translation": "一键安装默认合集"
+    },
+    "One-click installs require you to generate a code in this window, then paste it into the Heliosphere website.": {
+      "kind": "Text",
+      "translation": "使用一键安装需要先在此窗口中生成代码，然后将其粘贴到 Heliosphere 网站中。"
+    },
+    "One-click installs use a password system. The button above will generate a password, hash it, then copy the password to your clipboard. The plugin doesn't store the password. By pasting the password into the Heliosphere website, the website can provide it to the plugin during install requests. If the hash of the provided password is the same as the stored hash in the plugin, one-click installs will proceed. Otherwise, the normal download prompt will be shown. This is to prevent other, unauthorised programs from issuing install requests that will automatically go through.": {
+      "kind": "Text",
+      "translation": "一键安装采用密码验证机制。点击上方按钮将生成一个密码，对其进行哈希处理，并将原密码复制到剪贴板。插件本身不会存储该密码。将该密码粘贴到 Heliosphere 网站后，网站即可在发起安装请求时将其提供给插件。如果所提供密码的哈希值与插件中存储的哈希值一致，则会直接执行一键安装；否则将显示常规下载确认弹窗。此举旨在防止其他未经授权的程序自动发起安装请求。"
+    },
+    "Open": {
+      "kind": "Button",
+      "translation": "打开"
+    },
+    "Open Heliosphere Forums": {
+      "kind": "Button",
+      "translation": "打开 Heliosphere 论坛"
+    },
+    "Open Heliosphere website": {
+      "kind": "Button",
+      "translation": "打开 Heliosphere 网站"
+    },
+    "Open Penumbra settings": {
+      "kind": "Button",
+      "translation": "打开 Penumbra 设置"
+    },
+    "Open first mod in Penumbra after install": {
+      "kind": "Checkbox",
+      "translation": "安装后在 Penumbra 中打开第一个模组"
+    },
+    "Open first-time setup": {
+      "kind": "Button",
+      "translation": "打开首次设置"
+    },
+    "Open forums": {
+      "kind": "Button",
+      "translation": "打开论坛"
+    },
+    "Open in Heliosphere": {
+      "kind": "Button",
+      "translation": "在 Heliosphere 中打开"
+    },
+    "Open in Penumbra": {
+      "kind": "Button",
+      "translation": "在 Penumbra 中打开"
+    },
+    "Open in Penumbra after install": {
+      "kind": "Checkbox",
+      "translation": "安装后在 Penumbra 中打开"
+    },
+    "Open instructions": {
+      "kind": "Button",
+      "translation": "打开说明"
+    },
+    "Open mods in Penumbra after fresh install": {
+      "kind": "Checkbox",
+      "translation": "全新安装后在 Penumbra 中打开模组"
+    },
+    "Open on Heliosphere website": {
+      "kind": "Text",
+      "translation": "在 Heliosphere 网站中打开"
+    },
+    "Overwrite mod name in Penumbra on updates": {
+      "kind": "Checkbox",
+      "translation": "更新时覆盖 Penumbra 中的模组名称"
+    },
+    "Overwrite mod path name in Penumbra on updates": {
+      "kind": "Checkbox",
+      "translation": "更新时覆盖 Penumbra 中的模组路径名称"
+    },
+    "Penumbra cannot currently handle PAP files with paths that are longer than 260 characters. If any of the files below are loaded by the game, you will crash.": {
+      "kind": "Text",
+      "translation": "Penumbra 目前无法处理路径长度超过 260 个字符的 PAP 文件。如果以下任何文件被游戏加载，游戏将会崩溃。"
+    },
+    "Penumbra folder": {
+      "kind": "Text",
+      "translation": "Penumbra 文件夹"
+    },
+    "Penumbra is not installed or is not set up properly.": {
+      "kind": "Text",
+      "translation": "Penumbra 未安装或未正确配置。"
+    },
+    "Penumbra mod": {
+      "kind": "Text",
+      "translation": "Penumbra 模组"
+    },
+    "Penumbra mod title prefix": {
+      "kind": "Text",
+      "translation": "Penumbra 模组标题前缀"
+    },
+    "Penumbra sort folder": {
+      "kind": "Text",
+      "translation": "Penumbra 排序文件夹"
+    },
+    "Permanently delete": {
+      "kind": "Button",
+      "translation": "永久删除"
+    },
+    "Please allowlist or make an exception for Dalamud and Heliosphere.": {
+      "kind": "Text",
+      "translation": "请将 Dalamud 和 Heliosphere 添加至白名单或排除项。"
+    },
+    "Preview download status window": {
+      "kind": "Checkbox",
+      "translation": "预览下载状态窗口"
+    },
+    "Preview image size": {
+      "kind": "Text",
+      "translation": "预览图大小"
+    },
+    "Proceed": {
+      "kind": "Button",
+      "translation": "继续"
+    },
+    "Recent mod updates have breaking changes that have resulted in your saved settings potentially being reset or changed. You can review these changes below, and affected mods have text files containing the same information in their folders.": {
+      "kind": "Text",
+      "translation": "最近的模组更新包含破坏性变更，可能导致你已保存的设置被重置或更改。你可以在下方查看这些变更，受影响的模组文件夹中也已生成包含相同信息的文本文件。"
+    },
+    "Refresh": {
+      "kind": "Button",
+      "translation": "刷新"
+    },
+    "Refresh list": {
+      "kind": "MenuItem",
+      "translation": "刷新列表"
+    },
+    "Reinstall": {
+      "kind": "Button",
+      "translation": "重新安装"
+    },
+    "Reset": {
+      "kind": "Text",
+      "translation": "重置"
+    },
+    "Reset first-time setup": {
+      "kind": "Button",
+      "translation": "重置首次设置"
+    },
+    "Retry": {
+      "kind": "Button",
+      "translation": "重试"
+    },
+    "Reveal dalamud.log file": {
+      "kind": "Button",
+      "translation": "定位 dalamud.log 文件"
+    },
+    "Right-click on errored downloads to copy error information.": {
+      "kind": "Text",
+      "translation": "右键点击出错的下载项可复制错误信息。"
+    },
+    "Running this migration may take a few minutes depending on the amount of mods you have installed. If you need to, you can do this later by opening Heliosphere and navigating to the Manager tab. While running, the migration may slow your game down and make it difficult to play. It is recommended that you leave the game alone while the migration is running.": {
+      "kind": "Text",
+      "translation": "根据你已安装的模组数量，运行此迁移可能需要几分钟时间。如有需要，你也可以稍后打开 Heliosphere 并前往“管理器”标签页再执行。迁移过程中可能会导致游戏变卡并影响游玩，建议在迁移运行时暂不操作游戏。"
+    },
+    "Scanning your Penumbra library...": {
+      "kind": "Text",
+      "translation": "正在扫描你的 Penumbra 模组库..."
+    },
+    "Search Heliosphere for installed mods": {
+      "kind": "MenuItem",
+      "translation": "在 Heliosphere 上搜索已安装的模组"
+    },
+    "Search for non-exact matches": {
+      "kind": "Button",
+      "translation": "搜索非精确匹配项"
+    },
+    "Searching for matches...": {
+      "kind": "Text",
+      "translation": "正在搜索匹配项..."
+    },
+    "Select all": {
+      "kind": "Button",
+      "translation": "全选"
+    },
+    "Select none": {
+      "kind": "Button",
+      "translation": "全不选"
+    },
+    "Settings": {
+      "kind": "TabItem",
+      "translation": "设置"
+    },
+    "Show Heliosphere buttons in Penumbra": {
+      "kind": "Checkbox",
+      "translation": "在 Penumbra 中显示 Heliosphere 按钮"
+    },
+    "Show mod image previews in Penumbra": {
+      "kind": "Checkbox",
+      "translation": "在 Penumbra 中显示模组预览图"
+    },
+    "Show preview images in Heliosphere Manager tab": {
+      "kind": "Checkbox",
+      "translation": "在 Heliosphere 管理器标签页中显示预览图"
+    },
+    "Shows fake mod downloads so you can position the status window where you like.": {
+      "kind": "Text",
+      "translation": "显示模拟的模组下载进度，以便将状态窗口调整到你喜欢的位置。"
+    },
+    "Skip (not recommended)": {
+      "kind": "Button",
+      "translation": "跳过（不推荐）"
+    },
+    "Some conversions encountered errors:": {
+      "kind": "Text",
+      "translation": "部分转换遇到错误："
+    },
+    "Speed limit (default)": {
+      "kind": "Text",
+      "translation": "限速（默认）"
+    },
+    "Speed limit (in combat)": {
+      "kind": "Text",
+      "translation": "限速（战斗中）"
+    },
+    "Speed limit (in instance)": {
+      "kind": "Text",
+      "translation": "限速（副本中）"
+    },
+    "Speed limit (in party)": {
+      "kind": "Text",
+      "translation": "限速（组队中）"
+    },
+    "Start progress notifications minimised": {
+      "kind": "Checkbox",
+      "translation": "以最小化状态启动进度通知"
+    },
+    "Support is offered on our official forums. Click the button below to open them.": {
+      "kind": "Text",
+      "translation": "我们在官方论坛提供技术支持。点击下方按钮即可打开论坛。"
+    },
+    "Support location (changes what is copied to clipboard)": {
+      "kind": "Text",
+      "translation": "支持渠道（将改变复制到剪贴板的内容格式）"
+    },
+    "The Dalamud log may have more information.": {
+      "kind": "Text",
+      "translation": "Dalamud 日志中可能包含更多信息。"
+    },
+    "The conversion process should keep all your settings and hierarchy, but if anything goes wrong, mods could be left in an invalid state. Please consider backing up any important mods and settings.": {
+      "kind": "Text",
+      "translation": "转换过程通常会保留你所有的设置和目录层级，但如果发生意外，模组可能会处于无效状态。请考虑提前备份重要模组和设置。"
+    },
+    "The folder in Penumbra to install new mods into. This can be set to blank for no folder, as well.\n\nNote that this is just the initial folder for newly-installed mods; you can move mods out of this folder after install.": {
+      "kind": "Text",
+      "translation": "新模组安装至 Penumbra 时所在的文件夹。留空则表示不放入任何文件夹。\n\n注意：这仅作为新安装模组的初始文件夹，安装后你可以随时将其移出。"
+    },
+    "The options here are not supported. No support will be provided to you if you choose to use any of these options. In order to receive support for Heliosphere, you must turn these options off and continue to reproduce any issue.": {
+      "kind": "Text",
+      "translation": "此处的选项不受官方支持。若你选择启用其中任何选项，将无法获得技术支持。如需获取 Heliosphere 的支持，必须关闭这些选项并重新复现问题。"
+    },
+    "These option groups are no longer available (but may be available under a different name), which means your settings for this group are no longer applied.": {
+      "kind": "Text",
+      "translation": "这些选项组已不再可用（可能已更名），因此你对该选项组的设置将不再生效。"
+    },
+    "These option groups have gone from single-select to multi-select or vice versa, which can change your selected options in unexpected ways.": {
+      "kind": "Text",
+      "translation": "这些选项组已从单选更改为多选（或反之），这可能会意外改变你已选择的选项。"
+    },
+    "These option groups have had options removed from the end, which has unselected options you had enabled.": {
+      "kind": "Text",
+      "translation": "这些选项组的末尾有选项被移除，导致你此前启用的选项被取消选中。"
+    },
+    "These option groups have had their option names changed, which may have unexpectedly changed what options you have selected.": {
+      "kind": "Text",
+      "translation": "这些选项组中的选项名称已更改，这可能会意外改变你已选择的选项。"
+    },
+    "These option groups have had their options reordered, which may have unexpectedly changed what options you have selected.": {
+      "kind": "Text",
+      "translation": "这些选项组中的选项顺序已重新排列，这可能会意外改变你已选择的选项。"
+    },
+    "This is disabled by default to prevent malicious plugins, scripts, or instructions from having an easy way to install mods automatically.": {
+      "kind": "Text",
+      "translation": "此项默认禁用，以防止恶意插件、脚本或指令轻易实现模组的自动安装。"
+    },
+    "This is likely caused because your Penumbra root is nested too deeply.": {
+      "kind": "Text",
+      "translation": "这很可能是由于你的 Penumbra 根目录嵌套层级过深所致。"
+    },
+    "This is the collection that mods installed via one-click will be enabled in by default. This overrides the default collection setting above.": {
+      "kind": "Text",
+      "translation": "通过一键安装安装的模组将默认在此合集中启用。此项会覆盖上方的默认合集设置。"
+    },
+    "This is the collection that will be selected by default in the installation prompt.": {
+      "kind": "Text",
+      "translation": "安装确认弹窗中默认选中的合集。"
+    },
+    "This only affects mods installed after changing the setting.": {
+      "kind": "Text",
+      "translation": "此项仅影响更改设置后新安装的模组。"
+    },
+    "This option is known to cause hard-to-diagnose filesystem issues, sync errors, and mod corruption. Expect access denied and other IO errors, unstable mods, and potentially crashes if you choose to install mods into a networked location.": {
+      "kind": "Text",
+      "translation": "已知此选项会导致难以排查的文件系统问题、同步错误以及模组损坏。如果你选择将模组安装到网络位置，可能会遇到拒绝访问及其他 I/O 错误、模组不稳定甚至游戏崩溃。"
+    },
+    "This option will cause a window to open with information about if an update to a mod caused Penumbra to reset your option choices.": {
+      "kind": "Text",
+      "translation": "启用此选项后，如果模组更新导致 Penumbra 重置了你的选项配置，将会弹出窗口显示相关信息。"
+    },
+    "To fix this, open the plugin installer and disable, delete, and reinstall Heliosphere.": {
+      "kind": "Text",
+      "translation": "要解决此问题，请打开插件安装器，禁用并删除 Heliosphere，然后重新安装。"
+    },
+    "To fix this, you will need to delete all but one directory. Usually this means deleting directories for old versions.": {
+      "kind": "Text",
+      "translation": "要解决此问题，你需要仅保留一个目录并删除其余目录。通常这意味着删除旧版本的目录。"
+    },
+    "To get everything set up, open the first-time setup window by clicking the button below. It will open in your default web browser.": {
+      "kind": "Text",
+      "translation": "要完成所有配置，请点击下方按钮打开首次设置窗口。它将在你的默认网页浏览器中打开。"
+    },
+    "Try starting server": {
+      "kind": "Button",
+      "translation": "尝试启动服务器"
+    },
+    "Uncheck this if you change the name in the mod path to re-order your mods. Most users should keep this checked.": {
+      "kind": "Text",
+      "translation": "如果你通过修改模组路径中的名称来重新排序模组，请取消勾选此项。大多数用户建议保持勾选。"
+    },
+    "Uncheck this if you change the names of mods and would like them to be left alone on updates.": {
+      "kind": "Text",
+      "translation": "如果你自定义了模组名称并希望在更新时保持不变，请取消勾选此项。"
+    },
+    "Unknown": {
+      "kind": "Combo",
+      "translation": "未知"
+    },
+    "Use Dalamud notifications for download progress": {
+      "kind": "Checkbox",
+      "translation": "使用 Dalamud 通知显示下载进度"
+    },
+    "Use Recycle Bin when deleting old files": {
+      "kind": "Checkbox",
+      "translation": "删除旧文件时移至回收站"
+    },
+    "Use global setting": {
+      "kind": "Combo",
+      "translation": "使用全局设置"
+    },
+    "Use the global login update behaviour setting for this mod": {
+      "kind": "Text",
+      "translation": "对此模组使用全局登录更新行为设置"
+    },
+    "Variant": {
+      "kind": "Text",
+      "translation": "变体"
+    },
+    "Version": {
+      "kind": "Text",
+      "translation": "版本"
+    },
+    "Version mismatch": {
+      "kind": "Text",
+      "translation": "版本不匹配"
+    },
+    "Versions": {
+      "kind": "TabItem",
+      "translation": "版本"
+    },
+    "Warning": {
+      "kind": "Text",
+      "translation": "警告"
+    },
+    "Warning! Clicking Proceed will permanently convert the selected mod to a Heliosphere mod, renaming all needed files and deleting all files inside of it that Heliosphere does not need.": {
+      "kind": "Text",
+      "translation": "警告！点击“继续”将永久把所选模组转换为 Heliosphere 模组，重命名所有必需文件，并删除其中 Heliosphere 不需要的所有文件。"
+    },
+    "Welcome to Heliosphere!": {
+      "kind": "Text",
+      "translation": "欢迎使用 Heliosphere！"
+    },
+    "When getting support, you may be asked to click these buttons and send what they copy to your clipboard.": {
+      "kind": "Text",
+      "translation": "在寻求技术支持时，你可能需要点击这些按钮，并将复制到剪贴板的内容发送给支持人员。"
+    },
+    "Would you like to run the migration now?": {
+      "kind": "Text",
+      "translation": "是否立即运行迁移？"
+    },
+    "Yes": {
+      "kind": "Button",
+      "translation": "是"
+    },
+    "You may hold Shift when clicking install on the Heliosphere website to temporarily turn off one-click installs.": {
+      "kind": "Text",
+      "translation": "在 Heliosphere 网站上点击安装时，按住 Shift 键可临时关闭一键安装。"
+    },
+    "Your antivirus program is most likely interfering with Heliosphere's operation.": {
+      "kind": "Text",
+      "translation": "你的杀毒软件很可能正在干扰 Heliosphere 的正常运行。"
+    },
+    "Your old settings by collection:": {
+      "kind": "Text",
+      "translation": "按合集分类的旧设置："
+    },
+    "[HS] Breaking changes after mod updates": {
+      "kind": "WindowTitle",
+      "translation": "[HS] 模组更新后的破坏性变更"
+    },
+    "[HS] Find your mods on Heliosphere": {
+      "kind": "WindowTitle",
+      "translation": "[HS] 在 Heliosphere 上查找你的模组"
+    },
+    "[HS] Import external mods": {
+      "kind": "WindowTitle",
+      "translation": "[HS] 导入外部模组"
+    },
+    "[HS] Set up Penumbra": {
+      "kind": "WindowTitle",
+      "translation": "[HS] 配置 Penumbra"
+    },
+    "[Heliosphere] Crash warning": {
+      "kind": "WindowTitle",
+      "translation": "[Heliosphere] 崩溃警告"
+    },
+    "content": {
+      "kind": "Text",
+      "translation": "内容"
+    },
+    "mods": {
+      "kind": "Text",
+      "translation": "模组"
+    },
+    "name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "value": {
+      "kind": "Text",
+      "translation": "值"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "Dalamud thinks you have version {0} installed, but this is actually version {1}.",
+      "translation": "Dalamud 认为你安装的是 {0} 版本，但实际版本为 {1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Adding mod: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在添加模组: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Cancelled: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 已取消: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Checking existing files: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在检查现有文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Constructing mod pack: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在构建模组包: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Downloading files: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在下载文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Downloading package info: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在下载包信息: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Errored: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 出错: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Finished: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 已完成: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Not started: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 未开始: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Removing old files: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在移除旧文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - Setting up existing files: {1:num} / {2:num}",
+      "translation": "示例模组 {0:num} - 正在配置现有文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Example mod {0:num} - {1}: {2:num} / {3:num}",
+      "translation": "示例模组 {0:num} - {1}：{2:num} / {3:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Finished: {0:num}",
+      "translation": "已完成：{0:num}"
+    },
+    {
+      "kind": "Button",
+      "template": "Import {0:num} new mod...",
+      "translation": "导入 {0:num} 个新模组..."
+    },
+    {
+      "kind": "Button",
+      "template": "Import {0:num} new mods...",
+      "translation": "导入 {0:num} 个新模组..."
+    },
+    {
+      "kind": "Button",
+      "template": "Import {0:num} new {1}...",
+      "translation": "导入 {0:num} 个新{1}..."
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Install {0:num} mod?",
+      "translation": "安装 {0:num} 个模组？"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Install {0:num} mods?",
+      "translation": "安装 {0:num} 个模组？"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Install {0:num} {1}?",
+      "translation": "安装 {0:num} 个{1}？"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Install {0} by {1}?",
+      "translation": "安装 {0}（作者：{1}）？"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Install {0} v{1} by {2}?",
+      "translation": "安装 {0} v{1}（作者：{2}）？"
+    },
+    {
+      "kind": "Text",
+      "template": "Migrating - {0:num} / {1:num}",
+      "translation": "正在迁移 - {0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Of the {0:num} files this mod needs, the selected mod has {1:num} of them. Proceed?",
+      "translation": "此模组所需的 {0:num} 个文件中，所选模组包含其中 {1:num} 个。是否继续？"
+    },
+    {
+      "kind": "Text",
+      "template": "Renamed from {0}",
+      "translation": "原名：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Scanning - {0:num} / {1:num}",
+      "translation": "正在扫描 - {0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Started: {0:num}",
+      "translation": "已开始：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "This mod needs one file, and the selected mod {0} it. Proceed?",
+      "translation": "此模组需要 1 个文件，而所选模组 {0} 该文件。是否继续？"
+    },
+    {
+      "kind": "Text",
+      "template": "While installing {0} ({1}) v{2}, Heliosphere encountered two or more directories already present for that mod. This is an indication that something has gone wrong.",
+      "translation": "安装 {0}（{1}）v{2} 时，Heliosphere 检测到该模组已存在两个或更多目录。这表明出现了某些问题。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your Penumbra root at the time of this warning was {0}",
+      "translation": "出现此警告时，你的 Penumbra 根目录为：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "v{0} by {1}",
+      "translation": "v{0}（作者：{1}）"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0:num} mod",
+      "translation": "{0:num} 个模组"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0:num} mods",
+      "translation": "{0:num} 个模组"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0:num} mod{1}",
+      "translation": "{0:num} 个模组"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} new updates are available",
+      "translation": "有 {0:num} 个新更新可用"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} variant • {1}",
+      "translation": "{0:num} 个变体 • {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} variants • {1}",
+      "translation": "{0:num} 个变体 • {1}"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "{0} ({1:num} variant)",
+      "translation": "{0} ({1:num} 个变体)"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "{0} ({1:num} variants)",
+      "translation": "{0} ({1:num} 个变体)"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0} ({1}) v{2} ({3:num}% match)",
+      "translation": "{0} ({1}) v{2} ({3:num}% 匹配)"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Adding mod: {1:num} / {2:num}",
+      "translation": "{0} - 正在添加模组: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Cancelled: {1:num} / {2:num}",
+      "translation": "{0} - 已取消: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Checking existing files: {1:num} / {2:num}",
+      "translation": "{0} - 正在检查现有文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Constructing mod pack: {1:num} / {2:num}",
+      "translation": "{0} - 正在构建模组包: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Downloading files: {1:num} / {2:num}",
+      "translation": "{0} - 正在下载文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Downloading package info: {1:num} / {2:num}",
+      "translation": "{0} - 正在下载包信息: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Errored: {1:num} / {2:num}",
+      "translation": "{0} - 出错: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Finished: {1:num} / {2:num}",
+      "translation": "{0} - 已完成: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Not started: {1:num} / {2:num}",
+      "translation": "{0} - 未开始: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Removing old files: {1:num} / {2:num}",
+      "translation": "{0} - 正在移除旧文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} - Setting up existing files: {1:num} / {2:num}",
+      "translation": "{0} - 正在配置现有文件: {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "• {0}: unknown error",
+      "translation": "• {0}：未知错误"
+    }
+  ]
+}
