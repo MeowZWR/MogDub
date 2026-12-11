@@ -456,7 +456,11 @@ public sealed class MainWindow : Window, IDisposable
         }
 
         // --- Row 2: Source Badge + Version Status Badge + Recording Indicator ---
-        var sourceText = info is null ? "未加载" : FormatSourceLabel(info.Source);
+        var sourceText = info is null
+            ? "未加载"
+            : info.PriorityMode == TranslationPriorityMode.BundledOnly && info.BundledPath != null
+                ? "仅用内置"
+                : FormatSourceLabel(info.Source);
         ImGui.TextColored(info is null ? MutedTextColor : SourceBadgeColor, $"[{sourceText}]");
 
         ImGui.SameLine(0f, 8f * scale);
@@ -478,6 +482,38 @@ public sealed class MainWindow : Window, IDisposable
             ImGui.SameLine(0f, 10f * scale);
             ImGui.TextColored(EmeraldColor, $"+{newCapturedCount} 新词条");
         }
+        else if (!this.configuration.IsAuthorMode &&
+                 info?.BundledPath != null &&
+                 info?.UserOverridePath != null &&
+                 !info.HasBundledUpdate)
+        {
+            const string switchBackLabel = "切回内置";
+            var btnWidth = ImGui.CalcTextSize(switchBackLabel).X + (14f * scale);
+            var sameLineX = ImGui.GetItemRectMax().X + (8f * scale);
+            if (sameLineX + btnWidth <= contentRightScreenX)
+            {
+                ImGui.SameLine();
+                ImGui.SetCursorScreenPos(new Vector2(contentRightScreenX - btnWidth, ImGui.GetItemRectMin().Y - (2f * scale)));
+            }
+
+            if (DrawCompactActionButton($"{switchBackLabel}###SwitchToBundled_{canonicalName}"))
+            {
+                var result = this.repository.AdoptBundledAndArchiveUserOverride(canonicalName);
+                if (result.Success)
+                {
+                    this.contextTracker.SyncPlugins();
+                }
+
+                this.statusNotice = result.Message;
+            }
+
+            SetItemTooltip("切回内置翻译（当前本地覆盖文件将自动备份至 Translations/_backup 目录）");
+        }
+
+        if (this.configuration.IsAuthorMode && info?.BundledPath != null)
+        {
+            this.DrawPriorityModeDropdown(canonicalName, info.PriorityMode, contentRightScreenX);
+        }
 
         // --- Row 3: Progress Bar ---
         var fraction = total > 0 ? Math.Clamp((float)translated / total, 0f, 1f) : 0f;
@@ -491,7 +527,14 @@ public sealed class MainWindow : Window, IDisposable
             ImGui.PopStyleVar();
         }
 
-        // --- Row 4 (Author Mode Only): Static Scan + Record + Export + Import + Right-Aligned More Menu ---
+        // --- Bundled Update Notification Banner ---
+        if (info?.HasBundledUpdate == true)
+        {
+            ImGui.Dummy(new Vector2(0f, 2f * scale));
+            this.DrawBundledUpdateBanner(canonicalName, contentRightScreenX);
+        }
+
+        // --- Row 4 (Author Mode Only): Static Scan + Record + Export + Import + More ---
         if (this.configuration.IsAuthorMode)
         {
             ImGui.Dummy(new Vector2(0f, 2f * scale));
@@ -673,7 +716,7 @@ public sealed class MainWindow : Window, IDisposable
                 ImGui.CloseCurrentPopup();
             }
 
-            SetItemTooltip("清理无效空词条、含中文污染键，以及已被动态规则覆盖的重复静态词条（自动备份 .bak）");
+            SetItemTooltip("清理无效空词条、含中文污染键，以及已被动态规则覆盖的重复静态词条与冗余正则（自动备份至 _backup）");
 
             if (DrawPopupIconMenuItem($"###MenuRelease_{canonicalName}", FontAwesomeIcon.Archive, "导出随包发版 JSON"))
             {
@@ -1266,6 +1309,228 @@ public sealed class MainWindow : Window, IDisposable
         {
             // Ignore shell open failure
         }
+    }
+
+    private void DrawBundledUpdateBanner(string canonicalName, float contentRightScreenX)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextColored(AmberColor, "▲ 检测到内置翻译更新");
+
+        const string adoptLabel = "采用新版内置";
+        const string cleanLabel = "清洗留差量";
+        const string ignoreLabel = "忽略";
+
+        var padX = 12f * scale;
+        var gap = 4f * scale;
+        var buttonsTotalWidth =
+            (ImGui.CalcTextSize(adoptLabel).X + padX) +
+            (ImGui.CalcTextSize(cleanLabel).X + padX) +
+            (ImGui.CalcTextSize(ignoreLabel).X + padX) +
+            (gap * 2f);
+
+        if (ImGui.GetItemRectMax().X + (8f * scale) + buttonsTotalWidth <= contentRightScreenX)
+        {
+            ImGui.SameLine(0f, 8f * scale);
+        }
+
+        if (DrawCompactActionButton($"{adoptLabel}###AdoptBundled_{canonicalName}", accent: true))
+        {
+            var result = this.repository.AdoptBundledAndArchiveUserOverride(canonicalName);
+            if (result.Success)
+            {
+                this.contextTracker.SyncPlugins();
+            }
+
+            this.statusNotice = result.Message;
+        }
+
+        SetItemTooltip("采用新版内置翻译，并将当前本地覆盖文件备份归档至 Translations/_backup 目录");
+
+        ImGui.SameLine(0f, gap);
+        if (DrawCompactActionButton($"{cleanLabel}###CleanDelta_{canonicalName}"))
+        {
+            var result = this.repository.CleanUserOverrideAgainstBundled(canonicalName);
+            if (result.Success)
+            {
+                this.contextTracker.SyncPlugins();
+            }
+
+            this.statusNotice = result.Message;
+        }
+
+        SetItemTooltip("先备份本地文件至 _backup，再剔除与新版内置重复/被内置规则覆盖的词条，仅保留个人差量修改");
+
+        ImGui.SameLine(0f, gap);
+        if (DrawCompactActionButton($"{ignoreLabel}###AckBundled_{canonicalName}"))
+        {
+            var result = this.repository.AcknowledgeBundledUpdate(canonicalName);
+            if (result.Success)
+            {
+                this.contextTracker.SyncPlugins();
+            }
+
+            this.statusNotice = result.Message;
+        }
+
+        SetItemTooltip("忽略本次内置翻译更新提示（下次内置更新时仍会提醒）");
+    }
+
+    private void DrawPriorityModeDropdown(
+        string canonicalName,
+        TranslationPriorityMode currentMode,
+        float contentRightScreenX)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var modeLabel = FormatPriorityModeLabel(currentMode);
+        var buttonText = $"策略: {modeLabel}";
+
+        var iconStr = FontAwesomeIcon.CaretDown.ToIconString();
+        ImGui.PushFont(UiBuilder.IconFont);
+        var iconSize = ImGui.CalcTextSize(iconStr);
+        var iconFontSize = ImGui.GetFontSize();
+        ImGui.PopFont();
+
+        var textSize = ImGui.CalcTextSize(buttonText);
+        var textFont = ImGui.GetFont();
+        var textFontSize = ImGui.GetFontSize();
+
+        var padX = 8f * scale;
+        var padY = 2f * scale;
+        var iconGap = 6f * scale;
+        var btnWidth = padX + textSize.X + iconGap + iconSize.X + padX;
+        var btnHeight = MathF.Max(textSize.Y, iconSize.Y) + (padY * 2f);
+
+        var sameLineX = ImGui.GetItemRectMax().X + (8f * scale);
+        if (sameLineX + btnWidth <= contentRightScreenX)
+        {
+            ImGui.SameLine();
+            ImGui.SetCursorScreenPos(new Vector2(contentRightScreenX - btnWidth, ImGui.GetItemRectMin().Y - padY));
+        }
+
+        var btnId = $"###PriorityDropdown_{canonicalName}";
+        var itemId = ImGui.GetID(btnId);
+        var wasHovered = this.hoveredIconIds.Contains(itemId);
+
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 5f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
+        ImGui.PushStyleColor(ImGuiCol.Border, IconBtnBorderColor);
+        ImGui.PushStyleColor(ImGuiCol.Button, IconBtnBgColor);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, IconBtnHoverBgColor);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, IconBtnActiveBgColor);
+
+        var clicked = ImGui.Button(btnId, new Vector2(btnWidth, btnHeight));
+        var rectMin = ImGui.GetItemRectMin();
+        var rectMax = ImGui.GetItemRectMax();
+        var hoveredNow = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
+
+        ImGui.PopStyleColor(4);
+        ImGui.PopStyleVar(2);
+
+        if (hoveredNow)
+        {
+            this.hoveredIconIds.Add(itemId);
+        }
+        else
+        {
+            this.hoveredIconIds.Remove(itemId);
+        }
+
+        var contentColor = (wasHovered || hoveredNow) ? IconGlyphHoverColor : IconGlyphDefaultColor;
+        var colU32 = ImGui.ColorConvertFloat4ToU32(contentColor);
+        var drawList = ImGui.GetWindowDrawList();
+        var rectHeight = rectMax.Y - rectMin.Y;
+
+        var textPos = new Vector2(rectMin.X + padX, rectMin.Y + (rectHeight - textSize.Y) * 0.5f);
+        var iconPos = new Vector2(textPos.X + textSize.X + iconGap, rectMin.Y + (rectHeight - iconSize.Y) * 0.5f);
+
+        drawList.AddText(textFont, textFontSize, textPos, colU32, buttonText);
+        drawList.AddText(UiBuilder.IconFont, iconFontSize, iconPos, colU32, iconStr);
+
+        var popupId = $"##priority_menu_{canonicalName}";
+        if (clicked)
+        {
+            ImGui.OpenPopup(popupId);
+        }
+
+        SetItemTooltip($"点击切换 {canonicalName} 的译文来源优先级（当前：{modeLabel}）");
+
+        if (ImGui.BeginPopup(popupId))
+        {
+            this.DrawPriorityMenuOption(
+                canonicalName,
+                TranslationPriorityMode.BundledFirst,
+                currentMode,
+                "内置优先",
+                "默认策略：内置非空译文优先，本地仅补充内置缺失或未译词条");
+
+            this.DrawPriorityMenuOption(
+                canonicalName,
+                TranslationPriorityMode.LocalFirst,
+                currentMode,
+                "本地优先",
+                "译制调试策略：本地非空译文优先覆盖内置，内置补充本地缺失词条");
+
+            this.DrawPriorityMenuOption(
+                canonicalName,
+                TranslationPriorityMode.BundledOnly,
+                currentMode,
+                "仅用内置",
+                "仅加载内置词典，暂时忽略本地覆盖文件（不会删除磁盘文件）");
+
+            ImGui.EndPopup();
+        }
+    }
+
+    private void DrawPriorityMenuOption(
+        string canonicalName,
+        TranslationPriorityMode targetMode,
+        TranslationPriorityMode currentMode,
+        string label,
+        string tooltip)
+    {
+        var isSelected = currentMode == targetMode;
+        if (ImGui.Selectable($"{label}###PriorityOpt_{targetMode}_{canonicalName}", isSelected))
+        {
+            if (!isSelected)
+            {
+                this.configuration.SetPriorityMode(canonicalName, targetMode);
+                this.configuration.Save();
+                this.repository.ReloadPlugin(canonicalName);
+                this.contextTracker.SyncPlugins();
+                this.statusNotice = $"已将 {canonicalName} 的来源策略切换为「{label}」。";
+            }
+
+            ImGui.CloseCurrentPopup();
+        }
+
+        SetItemTooltip(tooltip);
+    }
+
+    private static string FormatPriorityModeLabel(TranslationPriorityMode mode)
+        => mode switch
+        {
+            TranslationPriorityMode.LocalFirst => "本地优先",
+            TranslationPriorityMode.BundledOnly => "仅用内置",
+            _ => "内置优先",
+        };
+
+    private static bool DrawCompactActionButton(string id, bool accent = false)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(6f * scale, 2f * scale));
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
+        ImGui.PushStyleColor(ImGuiCol.Border, accent ? AmberColor : IconBtnBorderColor);
+        ImGui.PushStyleColor(ImGuiCol.Button, accent ? ModeActiveColor : IconBtnBgColor);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, accent ? ModeActiveHoverColor : IconBtnHoverBgColor);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, accent ? ModeActiveColor : IconBtnActiveBgColor);
+
+        var clicked = ImGui.Button(id);
+
+        ImGui.PopStyleColor(4);
+        ImGui.PopStyleVar(3);
+        return clicked;
     }
 
     private static string FormatSourceLabel(TranslationSource source)

@@ -52,7 +52,7 @@ public sealed class Plugin : IDalamudPlugin
         var assemblyDir = this.pluginInterface.AssemblyLocation.DirectoryName ?? AppContext.BaseDirectory;
         var configDir = this.pluginInterface.GetPluginConfigDirectory();
 
-        this.repository = new TranslationRepository(assemblyDir, configDir, msg => this.log.Warning(msg));
+        this.repository = new TranslationRepository(assemblyDir, configDir, this.configuration, msg => this.log.Warning(msg));
         this.repository.ReloadAll();
         this.repository.StartWatching();
 

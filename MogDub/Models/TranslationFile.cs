@@ -12,6 +12,13 @@ public enum TranslationSource
     Merged = 3,
 }
 
+public enum TranslationPriorityMode
+{
+    BundledFirst = 0,
+    LocalFirst = 1,
+    BundledOnly = 2,
+}
+
 public sealed class TranslationEntry
 {
     [JsonPropertyName("kind")]
@@ -58,6 +65,9 @@ public sealed class PatternTranslationEntry
     [JsonIgnore]
     public bool HasTranslation => !string.IsNullOrWhiteSpace(this.EffectiveTranslation);
 
+    [JsonIgnore]
+    public int PriorityTier { get; set; } = 0;
+
     public PatternTranslationEntry Clone()
     {
         if (this.IsTemplate)
@@ -67,6 +77,7 @@ public sealed class PatternTranslationEntry
                 Kind = this.Kind ?? string.Empty,
                 Template = this.Template,
                 Translation = this.Translation ?? string.Empty,
+                PriorityTier = this.PriorityTier,
             };
         }
 
@@ -75,6 +86,7 @@ public sealed class PatternTranslationEntry
             Kind = this.Kind ?? string.Empty,
             Pattern = this.Pattern,
             Replace = this.Replace ?? string.Empty,
+            PriorityTier = this.PriorityTier,
         };
     }
 }
@@ -107,4 +119,9 @@ public sealed record PluginTranslationInfo(
     string? UserOverridePath,
     DateTime LastLoadedUtc,
     int TotalPatterns = 0,
-    int TranslatedPatterns = 0);
+    int TranslatedPatterns = 0,
+    TranslationPriorityMode PriorityMode = TranslationPriorityMode.BundledFirst,
+    string? BundledContentHash = null,
+    bool HasBundledUpdate = false,
+    string? BundledPluginVersion = null,
+    string? UserPluginVersion = null);

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Encodings.Web;
 using System.Text.Json;
@@ -49,6 +50,13 @@ public sealed record StaticScanMergeResult(
     int TotalPatterns,
     string Message);
 
+public sealed record UserOverrideActionResult(
+    bool Success,
+    string Message,
+    string? BackupPath = null,
+    int RemovedCount = 0,
+    int PreservedCount = 0);
+
 public sealed class TranslationRepository : IDisposable
 {
     private const int DeferredDisposeFrames = 4;
@@ -93,7 +101,9 @@ public sealed class TranslationRepository : IDisposable
 
     private readonly string bundledDir;
     private readonly string userOverrideDir;
+    private readonly string backupDir;
     private readonly string releaseExportDir;
+    private readonly Configuration? configuration;
     private readonly Action<string>? logWarning;
     private readonly ConcurrentDictionary<string, TranslationSnapshot> snapshots = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, PluginTranslationInfo> pluginInfos = new(StringComparer.OrdinalIgnoreCase);
@@ -107,13 +117,21 @@ public sealed class TranslationRepository : IDisposable
 
     public string UserOverrideDirectory => this.userOverrideDir;
 
+    public string BackupDirectory => this.backupDir;
+
     public string ReleaseExportDirectory => this.releaseExportDir;
 
-    public TranslationRepository(string assemblyDir, string configDir, Action<string>? logWarning = null)
+    public TranslationRepository(
+        string assemblyDir,
+        string configDir,
+        Configuration? configuration = null,
+        Action<string>? logWarning = null)
     {
         this.bundledDir = Path.Combine(assemblyDir, "Translations");
         this.userOverrideDir = Path.Combine(configDir, "Translations");
+        this.backupDir = Path.Combine(this.userOverrideDir, "_backup");
         this.releaseExportDir = Path.Combine(configDir, "ReleaseExport");
+        this.configuration = configuration;
         this.logWarning = logWarning;
 
         Directory.CreateDirectory(this.userOverrideDir);
@@ -247,26 +265,55 @@ public sealed class TranslationRepository : IDisposable
             return;
         }
 
-        var canonicalName = !string.IsNullOrWhiteSpace(userFile?.InternalName)
-            ? userFile.InternalName
-            : !string.IsNullOrWhiteSpace(bundledFile?.InternalName)
+        var priorityMode = this.GetPriorityMode(internalName);
+
+        var canonicalName = priorityMode == TranslationPriorityMode.BundledOnly
+            ? !string.IsNullOrWhiteSpace(bundledFile?.InternalName)
                 ? bundledFile.InternalName
-                : internalName;
+                : !string.IsNullOrWhiteSpace(userFile?.InternalName)
+                    ? userFile.InternalName
+                    : internalName
+            : !string.IsNullOrWhiteSpace(userFile?.InternalName)
+                ? userFile.InternalName
+                : !string.IsNullOrWhiteSpace(bundledFile?.InternalName)
+                    ? bundledFile.InternalName
+                    : internalName;
 
-        var pluginVersion = !string.IsNullOrWhiteSpace(userFile?.PluginVersion)
-            ? userFile.PluginVersion
-            : bundledFile?.PluginVersion ?? string.Empty;
+        // Re-check with canonical name in case casing differed
+        priorityMode = this.GetPriorityMode(canonicalName);
 
-        var source = (bundledFile != null, userFile != null) switch
+        var bundledContentHash = bundledPath != null ? ComputeFileSha256Hex(bundledPath) : null;
+        var hasBundledUpdate = false;
+        if (bundledFile != null && userFile != null && !string.IsNullOrEmpty(bundledContentHash))
         {
-            (true, true) => TranslationSource.Merged,
-            (true, false) => TranslationSource.Bundled,
-            (false, true) => TranslationSource.UserOverride,
-            _ => TranslationSource.None,
-        };
+            var acknowledgedHash = this.configuration?.GetAcknowledgedBundledHash(canonicalName);
+            hasBundledUpdate = !string.Equals(acknowledgedHash, bundledContentHash, StringComparison.OrdinalIgnoreCase);
+        }
 
-        var mergedEntries = MergeEntries(bundledFile, userFile);
-        var mergedPatterns = MergePatterns(bundledFile, userFile);
+        var pluginVersion = ResolvePluginVersion(bundledFile?.PluginVersion, userFile?.PluginVersion, priorityMode);
+
+        TranslationSource source;
+        Dictionary<string, TranslationEntry> mergedEntries;
+        List<PatternTranslationEntry> mergedPatterns;
+
+        if (priorityMode == TranslationPriorityMode.BundledOnly)
+        {
+            source = bundledFile != null ? TranslationSource.Bundled : TranslationSource.None;
+            mergedEntries = MergeEntries(bundledFile, null, TranslationPriorityMode.BundledOnly);
+            mergedPatterns = MergePatterns(bundledFile, null, TranslationPriorityMode.BundledOnly);
+        }
+        else
+        {
+            source = (bundledFile != null, userFile != null) switch
+            {
+                (true, true) => TranslationSource.Merged,
+                (true, false) => TranslationSource.Bundled,
+                (false, true) => TranslationSource.UserOverride,
+                _ => TranslationSource.None,
+            };
+            mergedEntries = MergeEntries(bundledFile, userFile, priorityMode);
+            mergedPatterns = MergePatterns(bundledFile, userFile, priorityMode);
+        }
 
         var translatedEntryCount = 0;
         foreach (var entry in mergedEntries.Values)
@@ -314,7 +361,12 @@ public sealed class TranslationRepository : IDisposable
             UserOverridePath: userPath,
             LastLoadedUtc: DateTime.UtcNow,
             TotalPatterns: mergedPatterns.Count,
-            TranslatedPatterns: translatedPatternCount);
+            TranslatedPatterns: translatedPatternCount,
+            PriorityMode: priorityMode,
+            BundledContentHash: bundledContentHash,
+            HasBundledUpdate: hasBundledUpdate,
+            BundledPluginVersion: bundledFile?.PluginVersion,
+            UserPluginVersion: userFile?.PluginVersion);
     }
 
     public void ProcessDeferredDisposals()
@@ -376,19 +428,13 @@ public sealed class TranslationRepository : IDisposable
         var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
         var existingUserFile = existingUserPath != null ? TryLoadJsonWithRetry(existingUserPath) : null;
 
-        var resultFile = new TranslationFile
-        {
-            SchemaVersion = 1,
-            InternalName = !string.IsNullOrWhiteSpace(existingUserFile?.InternalName)
-                ? existingUserFile.InternalName
-                : internalName,
-            PluginVersion = !string.IsNullOrWhiteSpace(pluginVersion)
-                ? pluginVersion
-                : existingUserFile?.PluginVersion ?? bundledFile?.PluginVersion ?? string.Empty,
-            Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal),
-        };
+        var canonicalName = !string.IsNullOrWhiteSpace(existingUserFile?.InternalName)
+            ? existingUserFile.InternalName
+            : !string.IsNullOrWhiteSpace(bundledFile?.InternalName)
+                ? bundledFile.InternalName
+                : internalName;
 
-        // Preserve all existing user entries first
+        var userEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
         if (existingUserFile?.Entries != null)
         {
             foreach (var (key, entry) in existingUserFile.Entries)
@@ -398,7 +444,7 @@ public sealed class TranslationRepository : IDisposable
                     continue;
                 }
 
-                resultFile.Entries[key] = new TranslationEntry
+                userEntries[key] = new TranslationEntry
                 {
                     Kind = entry.Kind ?? string.Empty,
                     Translation = entry.Translation ?? string.Empty,
@@ -406,44 +452,14 @@ public sealed class TranslationRepository : IDisposable
             }
         }
 
-        // Reference bundled entries if not already present in user file
-        if (bundledFile?.Entries != null)
-        {
-            foreach (var (key, entry) in bundledFile.Entries)
-            {
-                if (string.IsNullOrEmpty(key) || entry is null)
-                {
-                    continue;
-                }
+        var bundledPatternMap = BuildPatternMap(bundledFile?.Patterns);
+        var userPatternMap = BuildPatternMap(existingUserFile?.Patterns);
 
-                if (!resultFile.Entries.TryGetValue(key, out var current))
-                {
-                    resultFile.Entries[key] = new TranslationEntry
-                    {
-                        Kind = entry.Kind ?? string.Empty,
-                        Translation = entry.Translation ?? string.Empty,
-                    };
-                }
-                else
-                {
-                    if (string.IsNullOrWhiteSpace(current.Kind) && !string.IsNullOrWhiteSpace(entry.Kind))
-                    {
-                        current.Kind = entry.Kind;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(current.Translation) && !string.IsNullOrWhiteSpace(entry.Translation))
-                    {
-                        current.Translation = entry.Translation;
-                    }
-                }
-            }
-        }
-
-        // Merge bundled + user patterns first so newly captured entries covered by dynamic rules are skipped
-        var mergedPatterns = MergePatterns(bundledFile, existingUserFile);
+        // Merge bundled + user patterns for dynamic-rule coverage checks without copying bundled into user file
+        var mergedPatterns = MergePatterns(bundledFile, existingUserFile, this.GetPriorityMode(canonicalName));
         var allPatternRegexes = CompilePatternRegexes(mergedPatterns, translatedOnly: false);
 
-        // Append newly captured entries without overwriting existing translations
+        // Append newly captured entries only when not already translated in bundled or covered by patterns
         foreach (var (visibleText, kind) in capturedKindByVisibleText)
         {
             if (string.IsNullOrEmpty(visibleText) || MatchesAnyRegex(visibleText, allPatternRegexes))
@@ -451,32 +467,32 @@ public sealed class TranslationRepository : IDisposable
                 continue;
             }
 
-            if (!resultFile.Entries.TryGetValue(visibleText, out var existingEntry))
+            if (userEntries.TryGetValue(visibleText, out var existingEntry))
             {
-                resultFile.Entries[visibleText] = new TranslationEntry
+                if (string.IsNullOrWhiteSpace(existingEntry.Kind) && !string.IsNullOrWhiteSpace(kind))
                 {
-                    Kind = kind ?? string.Empty,
-                    Translation = string.Empty,
-                };
+                    existingEntry.Kind = kind;
+                }
+
+                continue;
             }
-            else if (string.IsNullOrWhiteSpace(existingEntry.Kind) && !string.IsNullOrWhiteSpace(kind))
+
+            if (bundledFile?.Entries != null &&
+                bundledFile.Entries.TryGetValue(visibleText, out var bundledEntry) &&
+                bundledEntry != null &&
+                !string.IsNullOrWhiteSpace(bundledEntry.Translation))
             {
-                existingEntry.Kind = kind;
+                continue;
             }
+
+            userEntries[visibleText] = new TranslationEntry
+            {
+                Kind = kind ?? string.Empty,
+                Translation = string.Empty,
+            };
         }
 
-        // Append newly captured patterns without overwriting existing replacements
-        var patternMap = new Dictionary<string, PatternTranslationEntry>(StringComparer.Ordinal);
-        for (var i = 0; i < mergedPatterns.Count; i++)
-        {
-            var p = mergedPatterns[i];
-            var key = p.EffectiveKey;
-            if (!string.IsNullOrWhiteSpace(key))
-            {
-                patternMap[key] = p.Clone();
-            }
-        }
-
+        // Append newly captured patterns only when not already translated in bundled
         if (capturedPatterns != null)
         {
             for (var i = 0; i < capturedPatterns.Count; i++)
@@ -488,34 +504,78 @@ public sealed class TranslationRepository : IDisposable
                     continue;
                 }
 
-                if (!patternMap.TryGetValue(key, out var existingPattern))
+                if (userPatternMap.TryGetValue(key, out var existingPattern))
                 {
-                    var cloned = captured.Clone();
-                    if (cloned.IsTemplate)
+                    if (string.IsNullOrWhiteSpace(existingPattern.Kind) && !string.IsNullOrWhiteSpace(captured.Kind))
                     {
-                        cloned.Translation = string.Empty;
-                    }
-                    else
-                    {
-                        cloned.Replace = string.Empty;
+                        existingPattern.Kind = captured.Kind;
                     }
 
-                    patternMap[key] = cloned;
+                    continue;
                 }
-                else if (string.IsNullOrWhiteSpace(existingPattern.Kind) && !string.IsNullOrWhiteSpace(captured.Kind))
+
+                if (bundledPatternMap.TryGetValue(key, out var bundledPattern) && bundledPattern.HasTranslation)
                 {
-                    existingPattern.Kind = captured.Kind;
+                    continue;
                 }
+
+                var cloned = captured.Clone();
+                if (cloned.IsTemplate)
+                {
+                    cloned.Translation = string.Empty;
+                }
+                else
+                {
+                    cloned.Replace = string.Empty;
+                }
+
+                userPatternMap[key] = cloned;
             }
         }
 
-        resultFile.Entries = SortEntriesByKey(resultFile.Entries);
-        resultFile.Patterns = patternMap.Count > 0 ? SortPatternsByKey(patternMap.Values) : null;
+        var deltaEntries = FilterDeltaEntries(userEntries, bundledFile);
+        var deltaPatterns = FilterDeltaPatterns(userPatternMap.Values, bundledFile);
+
+        if (bundledFile != null && deltaEntries.Count == 0 && deltaPatterns.Count == 0)
+        {
+            if (existingUserPath != null && File.Exists(existingUserPath))
+            {
+                try
+                {
+                    _ = this.BackupUserOverrideToArchive(canonicalName, existingUserPath);
+                    File.Delete(existingUserPath);
+                }
+                catch
+                {
+                    // Keep existing file if archive/delete fails
+                }
+            }
+
+            this.AcknowledgeCurrentBundledHashIfUnset(canonicalName, bundledPath);
+            this.ReloadPlugin(canonicalName);
+            return targetPath;
+        }
+
+        var resultFile = new TranslationFile
+        {
+            SchemaVersion = 1,
+            InternalName = canonicalName,
+            PluginVersion = !string.IsNullOrWhiteSpace(pluginVersion)
+                ? pluginVersion
+                : existingUserFile?.PluginVersion ?? bundledFile?.PluginVersion ?? string.Empty,
+            Entries = SortEntriesByKey(deltaEntries),
+            Patterns = deltaPatterns.Count > 0 ? SortPatternsByKey(deltaPatterns) : null,
+        };
 
         var json = JsonSerializer.Serialize(resultFile, JsonOptions);
         File.WriteAllText(targetPath, json, Utf8NoBom);
 
-        this.ReloadPlugin(internalName);
+        if (existingUserPath is null && bundledPath != null)
+        {
+            this.AcknowledgeCurrentBundledHashIfUnset(canonicalName, bundledPath);
+        }
+
+        this.ReloadPlugin(canonicalName);
         return targetPath;
     }
 
@@ -549,17 +609,12 @@ public sealed class TranslationRepository : IDisposable
             ? pluginVersion
             : existingUserFile?.PluginVersion ?? bundledFile?.PluginVersion ?? string.Empty;
 
-        var mergedPatterns = MergePatterns(bundledFile, existingUserFile);
-        var patternMap = new Dictionary<string, PatternTranslationEntry>(StringComparer.Ordinal);
-        for (var i = 0; i < mergedPatterns.Count; i++)
-        {
-            var p = mergedPatterns[i];
-            var key = p.EffectiveKey;
-            if (!string.IsNullOrWhiteSpace(key))
-            {
-                patternMap[key] = p.Clone();
-            }
-        }
+        var priorityMode = this.GetPriorityMode(canonicalName);
+        var mergedPatterns = MergePatterns(bundledFile, existingUserFile, priorityMode);
+        var existingTranslatedRegexPatterns = CompileTranslatedRegexPatternsOnly(mergedPatterns);
+
+        var bundledPatternMap = BuildPatternMap(bundledFile?.Patterns);
+        var userPatternMap = BuildPatternMap(existingUserFile?.Patterns);
 
         var addedPatterns = 0;
         for (var i = 0; i < scannedPatterns.Count; i++)
@@ -571,31 +626,69 @@ public sealed class TranslationRepository : IDisposable
                 continue;
             }
 
-            if (!patternMap.TryGetValue(key, out var existingPattern))
+            if (userPatternMap.TryGetValue(key, out var existingPattern))
             {
-                var cloned = scanned.Clone();
-                if (cloned.IsTemplate)
+                if (string.IsNullOrWhiteSpace(existingPattern.Kind) && !string.IsNullOrWhiteSpace(scanned.Kind))
                 {
-                    cloned.Translation = string.Empty;
-                }
-                else
-                {
-                    cloned.Replace = string.Empty;
+                    existingPattern.Kind = scanned.Kind;
                 }
 
-                patternMap[key] = cloned;
-                addedPatterns++;
+                continue;
             }
-            else if (string.IsNullOrWhiteSpace(existingPattern.Kind) && !string.IsNullOrWhiteSpace(scanned.Kind))
+
+            if (bundledPatternMap.TryGetValue(key, out var bundledPattern) && bundledPattern.HasTranslation)
             {
-                existingPattern.Kind = scanned.Kind;
+                continue;
+            }
+
+            if (scanned.IsTemplate &&
+                IsTemplateCoveredByTranslatedPatterns(scanned.Template!, existingTranslatedRegexPatterns))
+            {
+                continue;
+            }
+
+            var cloned = scanned.Clone();
+            if (cloned.IsTemplate)
+            {
+                cloned.Translation = string.Empty;
+            }
+            else
+            {
+                cloned.Replace = string.Empty;
+            }
+
+            userPatternMap[key] = cloned;
+            addedPatterns++;
+        }
+
+        var effectivePatterns = new List<PatternTranslationEntry>(mergedPatterns.Count + userPatternMap.Count);
+        effectivePatterns.AddRange(mergedPatterns);
+        foreach (var p in userPatternMap.Values)
+        {
+            effectivePatterns.Add(p);
+        }
+
+        var finalPatternRegexes = CompilePatternRegexes(effectivePatterns, translatedOnly: false);
+
+        var userEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
+        if (existingUserFile?.Entries != null)
+        {
+            foreach (var (key, entry) in existingUserFile.Entries)
+            {
+                if (string.IsNullOrEmpty(key) || entry is null)
+                {
+                    continue;
+                }
+
+                userEntries[key] = new TranslationEntry
+                {
+                    Kind = entry.Kind ?? string.Empty,
+                    Translation = entry.Translation ?? string.Empty,
+                };
             }
         }
 
-        var finalPatternRegexes = CompilePatternRegexes(patternMap.Values.ToList(), translatedOnly: false);
-        var entries = MergeEntries(bundledFile, existingUserFile);
         var addedEntries = 0;
-
         foreach (var (visibleText, kind) in scannedEntries)
         {
             if (string.IsNullOrEmpty(visibleText))
@@ -603,24 +696,65 @@ public sealed class TranslationRepository : IDisposable
                 continue;
             }
 
-            if (!entries.TryGetValue(visibleText, out var existingEntry))
+            if (userEntries.TryGetValue(visibleText, out var existingEntry))
             {
-                if (MatchesAnyRegex(visibleText, finalPatternRegexes))
+                if (string.IsNullOrWhiteSpace(existingEntry.Kind) && !string.IsNullOrWhiteSpace(kind))
                 {
-                    continue;
+                    existingEntry.Kind = kind;
                 }
 
-                entries[visibleText] = new TranslationEntry
-                {
-                    Kind = kind ?? string.Empty,
-                    Translation = string.Empty,
-                };
-                addedEntries++;
+                continue;
             }
-            else if (string.IsNullOrWhiteSpace(existingEntry.Kind) && !string.IsNullOrWhiteSpace(kind))
+
+            if (bundledFile?.Entries != null &&
+                bundledFile.Entries.TryGetValue(visibleText, out var bundledEntry) &&
+                bundledEntry != null &&
+                !string.IsNullOrWhiteSpace(bundledEntry.Translation))
             {
-                existingEntry.Kind = kind;
+                continue;
             }
+
+            if (MatchesAnyRegex(visibleText, finalPatternRegexes))
+            {
+                continue;
+            }
+
+            userEntries[visibleText] = new TranslationEntry
+            {
+                Kind = kind ?? string.Empty,
+                Translation = string.Empty,
+            };
+            addedEntries++;
+        }
+
+        var deltaEntries = FilterDeltaEntries(userEntries, bundledFile);
+        var deltaPatterns = FilterDeltaPatterns(userPatternMap.Values, bundledFile);
+
+        if (bundledFile != null && deltaEntries.Count == 0 && deltaPatterns.Count == 0)
+        {
+            if (existingUserPath != null && File.Exists(existingUserPath))
+            {
+                try
+                {
+                    _ = this.BackupUserOverrideToArchive(canonicalName, existingUserPath);
+                    File.Delete(existingUserPath);
+                }
+                catch
+                {
+                    // Keep existing file if archive/delete fails
+                }
+            }
+
+            this.AcknowledgeCurrentBundledHashIfUnset(canonicalName, bundledPath);
+            this.ReloadPlugin(canonicalName);
+            return new StaticScanMergeResult(
+                true,
+                existingUserPath,
+                0,
+                0,
+                0,
+                0,
+                "静态扫描完成：所有扫描词条均已被当前内置翻译覆盖，未生成多余的本地覆盖文件。");
         }
 
         var resultFile = new TranslationFile
@@ -628,8 +762,8 @@ public sealed class TranslationRepository : IDisposable
             SchemaVersion = 1,
             InternalName = canonicalName,
             PluginVersion = resolvedVersion,
-            Entries = SortEntriesByKey(entries),
-            Patterns = patternMap.Count > 0 ? SortPatternsByKey(patternMap.Values) : null,
+            Entries = SortEntriesByKey(deltaEntries),
+            Patterns = deltaPatterns.Count > 0 ? SortPatternsByKey(deltaPatterns) : null,
         };
 
         try
@@ -644,9 +778,14 @@ public sealed class TranslationRepository : IDisposable
                 targetPath,
                 0,
                 0,
-                entries.Count,
-                patternMap.Count,
+                deltaEntries.Count,
+                deltaPatterns.Count,
                 $"静态扫描保存失败：{ex.Message}");
+        }
+
+        if (existingUserPath is null && bundledPath != null)
+        {
+            this.AcknowledgeCurrentBundledHashIfUnset(canonicalName, bundledPath);
         }
 
         this.ReloadPlugin(canonicalName);
@@ -657,8 +796,8 @@ public sealed class TranslationRepository : IDisposable
             targetPath,
             addedEntries,
             addedPatterns,
-            entries.Count,
-            patternMap.Count,
+            deltaEntries.Count,
+            deltaPatterns.Count,
             msg);
     }
 
@@ -675,10 +814,10 @@ public sealed class TranslationRepository : IDisposable
             return new CleanupResult(false, 0, 0, null, $"{internalName} 当前没有可清理的用户词典文件。");
         }
 
-        var backupPath = userPath + ".bak";
+        string backupPath;
         try
         {
-            File.Copy(userPath, backupPath, overwrite: true);
+            backupPath = this.BackupUserOverrideToArchive(internalName, userPath);
         }
         catch (Exception ex)
         {
@@ -693,9 +832,15 @@ public sealed class TranslationRepository : IDisposable
 
         var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
         var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
-        var allMergedPatterns = MergePatterns(bundledFile, userFile);
+        var allMergedPatterns = MergePatterns(bundledFile, userFile, this.GetPriorityMode(internalName));
         var translatedPatternRules = CompileTranslatedPatternRules(allMergedPatterns);
+        var translatedTemplateRules = CompileTranslatedTemplateRules(allMergedPatterns);
         var allPatternRegexes = CompilePatternRegexes(allMergedPatterns, translatedOnly: false);
+
+        var removedCount = 0;
+        var preservedTranslatedCount = 0;
+        var convertedToPatternCount = 0;
+        var removedRedundantByPatternCount = 0;
 
         var patternMap = new Dictionary<string, PatternTranslationEntry>(StringComparer.Ordinal);
         if (userFile.Patterns != null)
@@ -709,15 +854,18 @@ public sealed class TranslationRepository : IDisposable
                     continue;
                 }
 
+                if (!p.IsTemplate && IsRegexPatternRedundantUnderTemplates(p, translatedTemplateRules))
+                {
+                    removedCount++;
+                    removedRedundantByPatternCount++;
+                    continue;
+                }
+
                 patternMap[key] = p.Clone();
             }
         }
 
         var cleanedEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
-        var removedCount = 0;
-        var preservedTranslatedCount = 0;
-        var convertedToPatternCount = 0;
-        var removedRedundantByPatternCount = 0;
 
         foreach (var (key, entry) in userFile.Entries)
         {
@@ -848,8 +996,8 @@ public sealed class TranslationRepository : IDisposable
             ? $"（已保留 {preservedTranslatedCount} 条含人工译文的条目）"
             : string.Empty;
         var message = removedCount > 0
-            ? $"已清理 {removedCount} 条无效/重复词条{detailNote}，原文件已备份为 .bak{preservedNote}"
-            : $"未发现需要清理的无效或重复词条，原文件已备份为 .bak{preservedNote}";
+            ? $"已清理 {removedCount} 条无效/重复词条{detailNote}，原文件已备份至 _backup{preservedNote}"
+            : $"未发现需要清理的无效或重复词条，原文件已备份至 _backup{preservedNote}";
 
         return new CleanupResult(
             true,
@@ -882,13 +1030,13 @@ public sealed class TranslationRepository : IDisposable
             return new ReleaseExportResult(false, null, 0, 0, 0, $"{internalName} 暂无可导出的词典文件。");
         }
 
-        var mergedEntries = MergeEntries(bundledFile, userFile);
+        var mergedEntries = MergeEntries(bundledFile, userFile, TranslationPriorityMode.LocalFirst);
         var releaseEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
         var filteredInvalid = 0;
         var filteredUntranslated = 0;
         var filteredRedundantByPattern = 0;
 
-        var mergedPatterns = MergePatterns(bundledFile, userFile);
+        var mergedPatterns = MergePatterns(bundledFile, userFile, TranslationPriorityMode.LocalFirst);
         var releasePatterns = new List<PatternTranslationEntry>();
         for (var i = 0; i < mergedPatterns.Count; i++)
         {
@@ -1360,8 +1508,9 @@ public sealed class TranslationRepository : IDisposable
         var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
         var userFile = userPath != null ? TryLoadJsonWithRetry(userPath) : null;
 
-        var mergedEntries = MergeEntries(bundledFile, userFile);
-        var mergedPatterns = MergePatterns(bundledFile, userFile);
+        var priorityMode = this.GetPriorityMode(internalName);
+        var mergedEntries = MergeEntries(bundledFile, userFile, priorityMode);
+        var mergedPatterns = MergePatterns(bundledFile, userFile, priorityMode);
         var allPatternRegexes = CompilePatternRegexes(mergedPatterns, translatedOnly: false);
 
         var untranslatedEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
@@ -1707,13 +1856,45 @@ public sealed class TranslationRepository : IDisposable
         var totalAdded = addedCount + patternAddedCount;
         var totalUpdated = updatedCount + patternUpdatedCount;
 
+        var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, canonicalName);
+        var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
+        var finalUserEntries = FilterDeltaEntries(mergedUserEntries, bundledFile);
+        var finalUserPatterns = FilterDeltaPatterns(mergedUserPatterns.Values, bundledFile);
+
+        if (bundledFile != null && finalUserEntries.Count == 0 && finalUserPatterns.Count == 0)
+        {
+            if (existingUserPath != null && File.Exists(existingUserPath))
+            {
+                try
+                {
+                    _ = this.BackupUserOverrideToArchive(canonicalName, existingUserPath);
+                    File.Delete(existingUserPath);
+                }
+                catch
+                {
+                    // Keep existing file if archive/delete fails
+                }
+            }
+
+            this.AcknowledgeCurrentBundledHashIfUnset(canonicalName, bundledPath);
+            this.ReloadPlugin(canonicalName);
+
+            return new ImportResult(
+                true,
+                $"已导入 {canonicalName}：所有有效译文均与当前内置一致，已保持纯内置状态。",
+                totalAdded,
+                totalUpdated,
+                skippedEmptyCount,
+                importedTranslatedKeys);
+        }
+
         var updatedUserFile = new TranslationFile
         {
             SchemaVersion = 1,
             InternalName = canonicalName,
             PluginVersion = pluginVersion,
-            Entries = SortEntriesByKey(mergedUserEntries),
-            Patterns = mergedUserPatterns.Count > 0 ? SortPatternsByKey(mergedUserPatterns.Values) : null,
+            Entries = SortEntriesByKey(finalUserEntries),
+            Patterns = finalUserPatterns.Count > 0 ? SortPatternsByKey(finalUserPatterns) : null,
         };
 
         try
@@ -1724,6 +1905,11 @@ public sealed class TranslationRepository : IDisposable
         catch (Exception ex)
         {
             return new ImportResult(false, $"导入失败：写入内部词典失败（{ex.Message}）。", 0, 0, 0);
+        }
+
+        if (existingUserPath is null && bundledPath != null)
+        {
+            this.AcknowledgeCurrentBundledHashIfUnset(canonicalName, bundledPath);
         }
 
         this.ReloadPlugin(canonicalName);
@@ -1752,8 +1938,8 @@ public sealed class TranslationRepository : IDisposable
         var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
         var userFile = userPath != null ? TryLoadJsonWithRetry(userPath) : null;
 
-        var mergedEntries = MergeEntries(bundledFile, userFile);
-        var mergedPatterns = MergePatterns(bundledFile, userFile);
+        var mergedEntries = MergeEntries(bundledFile, userFile, TranslationPriorityMode.LocalFirst);
+        var mergedPatterns = MergePatterns(bundledFile, userFile, TranslationPriorityMode.LocalFirst);
 
         var canonicalName = !string.IsNullOrWhiteSpace(userFile?.InternalName)
             ? userFile.InternalName
@@ -1780,9 +1966,729 @@ public sealed class TranslationRepository : IDisposable
         return outputPath;
     }
 
+    public UserOverrideActionResult AdoptBundledAndArchiveUserOverride(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return new UserOverrideActionResult(false, "切回内置失败：插件名不能为空。");
+        }
+
+        var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
+        if (bundledPath is null || !File.Exists(bundledPath))
+        {
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有内置翻译，无法切回内置。");
+        }
+
+        var bundledFile = TryLoadJsonWithRetry(bundledPath);
+        var canonicalName = !string.IsNullOrWhiteSpace(bundledFile?.InternalName)
+            ? bundledFile.InternalName
+            : internalName;
+
+        var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, internalName);
+        string? backupPath = null;
+        if (userPath != null && File.Exists(userPath))
+        {
+            try
+            {
+                backupPath = this.BackupUserOverrideToArchive(canonicalName, userPath);
+                File.Delete(userPath);
+            }
+            catch (Exception ex)
+            {
+                return new UserOverrideActionResult(false, $"切回内置失败：归档本地覆盖文件失败（{ex.Message}）。", backupPath);
+            }
+        }
+
+        var bundledHash = ComputeFileSha256Hex(bundledPath);
+        if (this.configuration != null)
+        {
+            this.configuration.SetPriorityMode(canonicalName, TranslationPriorityMode.BundledFirst);
+            if (!string.IsNullOrEmpty(bundledHash))
+            {
+                this.configuration.SetAcknowledgedBundledHash(canonicalName, bundledHash);
+            }
+
+            this.configuration.Save();
+        }
+
+        this.ReloadPlugin(canonicalName);
+
+        var msg = backupPath != null
+            ? $"已将 {canonicalName} 切回内置翻译，原本地覆盖已归档至 _backup/{Path.GetFileName(backupPath)}。"
+            : $"已将 {canonicalName} 设为内置优先并重载。";
+        return new UserOverrideActionResult(true, msg, backupPath);
+    }
+
+    public UserOverrideActionResult CleanUserOverrideAgainstBundled(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return new UserOverrideActionResult(false, "清洗失败：插件名不能为空。");
+        }
+
+        var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
+        if (bundledPath is null || !File.Exists(bundledPath))
+        {
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有内置翻译，无法对比清洗。");
+        }
+
+        var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, internalName);
+        if (userPath is null || !File.Exists(userPath))
+        {
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有本地覆盖文件。");
+        }
+
+        var bundledFile = TryLoadJsonWithRetry(bundledPath);
+        var userFile = TryLoadJsonWithRetry(userPath);
+        if (bundledFile is null || userFile is null)
+        {
+            return new UserOverrideActionResult(false, $"清洗失败：无法解析 {internalName} 的词典文件。");
+        }
+
+        var canonicalName = !string.IsNullOrWhiteSpace(userFile.InternalName)
+            ? userFile.InternalName
+            : !string.IsNullOrWhiteSpace(bundledFile.InternalName)
+                ? bundledFile.InternalName
+                : internalName;
+
+        string backupPath;
+        try
+        {
+            backupPath = this.BackupUserOverrideToArchive(canonicalName, userPath);
+        }
+        catch (Exception ex)
+        {
+            return new UserOverrideActionResult(false, $"清洗失败：备份本地文件失败（{ex.Message}）。");
+        }
+
+        var bundledPatternMap = BuildPatternMap(bundledFile.Patterns);
+        var bundledTranslatedRules = CompileTranslatedPatternRules(bundledFile.Patterns);
+        var mergedPatternsForTemplates = MergePatterns(bundledFile, userFile, TranslationPriorityMode.BundledFirst);
+        var translatedTemplateRules = CompileTranslatedTemplateRules(mergedPatternsForTemplates);
+
+        var keptEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
+        var removedCount = 0;
+
+        if (userFile.Entries != null)
+        {
+            foreach (var (key, entry) in userFile.Entries)
+            {
+                if (string.IsNullOrEmpty(key) || entry is null)
+                {
+                    removedCount++;
+                    continue;
+                }
+
+                var translation = entry.Translation ?? string.Empty;
+                if (bundledFile.Entries != null &&
+                    bundledFile.Entries.TryGetValue(key, out var bundledEntry) &&
+                    bundledEntry != null &&
+                    !string.IsNullOrWhiteSpace(bundledEntry.Translation))
+                {
+                    if (string.IsNullOrWhiteSpace(translation) ||
+                        AreTranslationsEquivalent(translation, bundledEntry.Translation))
+                    {
+                        removedCount++;
+                        continue;
+                    }
+                }
+
+                if (IsRedundantUnderTranslatedPatterns(key, translation, bundledTranslatedRules))
+                {
+                    removedCount++;
+                    continue;
+                }
+
+                keptEntries[key] = new TranslationEntry
+                {
+                    Kind = entry.Kind ?? string.Empty,
+                    Translation = translation,
+                };
+            }
+        }
+
+        var keptPatterns = new List<PatternTranslationEntry>();
+        if (userFile.Patterns != null)
+        {
+            for (var i = 0; i < userFile.Patterns.Count; i++)
+            {
+                var p = userFile.Patterns[i];
+                var key = p?.EffectiveKey ?? string.Empty;
+                if (p is null || string.IsNullOrWhiteSpace(key))
+                {
+                    removedCount++;
+                    continue;
+                }
+
+                if (bundledPatternMap.TryGetValue(key, out var bundledPattern) && bundledPattern.HasTranslation)
+                {
+                    if (!p.HasTranslation ||
+                        AreTranslationsEquivalent(p.EffectiveTranslation, bundledPattern.EffectiveTranslation))
+                    {
+                        removedCount++;
+                        continue;
+                    }
+                }
+
+                if (!p.IsTemplate && IsRegexPatternRedundantUnderTemplates(p, translatedTemplateRules))
+                {
+                    removedCount++;
+                    continue;
+                }
+
+                keptPatterns.Add(p.Clone());
+            }
+        }
+
+        var preservedCount = keptEntries.Count + keptPatterns.Count;
+        try
+        {
+            if (preservedCount == 0)
+            {
+                File.Delete(userPath);
+            }
+            else
+            {
+                var cleanedFile = new TranslationFile
+                {
+                    SchemaVersion = userFile.SchemaVersion == 0 ? 1 : userFile.SchemaVersion,
+                    InternalName = canonicalName,
+                    PluginVersion = userFile.PluginVersion ?? string.Empty,
+                    Entries = SortEntriesByKey(keptEntries),
+                    Patterns = keptPatterns.Count > 0 ? SortPatternsByKey(keptPatterns) : null,
+                };
+
+                var json = JsonSerializer.Serialize(cleanedFile, JsonOptions);
+                File.WriteAllText(userPath, json, Utf8NoBom);
+            }
+        }
+        catch (Exception ex)
+        {
+            return new UserOverrideActionResult(false, $"清洗失败：更新本地覆盖文件失败（{ex.Message}）。", backupPath);
+        }
+
+        var bundledHash = ComputeFileSha256Hex(bundledPath);
+        if (this.configuration != null)
+        {
+            if (!string.IsNullOrEmpty(bundledHash))
+            {
+                this.configuration.SetAcknowledgedBundledHash(canonicalName, bundledHash);
+            }
+
+            this.configuration.Save();
+        }
+
+        this.ReloadPlugin(canonicalName);
+
+        var msg = preservedCount == 0
+            ? $"清洗完成：已清理 {removedCount} 条冗余项，本地已无差量（原文件已备份至 _backup/{Path.GetFileName(backupPath)}）。"
+            : $"清洗完成：清理 {removedCount} 条冗余项，保留 {preservedCount} 条本地差量（已备份至 _backup/{Path.GetFileName(backupPath)}）。";
+        return new UserOverrideActionResult(true, msg, backupPath, removedCount, preservedCount);
+    }
+
+    public UserOverrideActionResult AcknowledgeBundledUpdate(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return new UserOverrideActionResult(false, "操作失败：插件名不能为空。");
+        }
+
+        var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
+        if (bundledPath is null || !File.Exists(bundledPath))
+        {
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有内置翻译文件。");
+        }
+
+        var bundledHash = ComputeFileSha256Hex(bundledPath);
+        if (string.IsNullOrEmpty(bundledHash))
+        {
+            return new UserOverrideActionResult(false, $"无法读取 {internalName} 内置翻译校验值。");
+        }
+
+        if (this.configuration != null)
+        {
+            this.configuration.SetAcknowledgedBundledHash(internalName, bundledHash);
+            this.configuration.Save();
+        }
+
+        this.ReloadPlugin(internalName);
+        return new UserOverrideActionResult(true, $"已忽略 {internalName} 本次内置翻译更新提示。");
+    }
+
+    private TranslationPriorityMode GetPriorityMode(string internalName)
+    {
+        return this.configuration?.GetPriorityMode(internalName) ?? TranslationPriorityMode.BundledFirst;
+    }
+
+    private void AcknowledgeCurrentBundledHashIfUnset(string canonicalName, string? bundledPath)
+    {
+        if (this.configuration is null || string.IsNullOrWhiteSpace(bundledPath))
+        {
+            return;
+        }
+
+        if (!string.IsNullOrWhiteSpace(this.configuration.GetAcknowledgedBundledHash(canonicalName)))
+        {
+            return;
+        }
+
+        var bundledHash = ComputeFileSha256Hex(bundledPath);
+        if (!string.IsNullOrEmpty(bundledHash))
+        {
+            this.configuration.SetAcknowledgedBundledHash(canonicalName, bundledHash);
+            this.configuration.Save();
+        }
+    }
+
+    private string BackupUserOverrideToArchive(string internalName, string userPath)
+    {
+        Directory.CreateDirectory(this.backupDir);
+        var timestamp = DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        var baseName = $"{internalName}_{timestamp}";
+        var backupPath = Path.Combine(this.backupDir, $"{baseName}.json");
+        var suffix = 1;
+        while (File.Exists(backupPath))
+        {
+            backupPath = Path.Combine(this.backupDir, $"{baseName}_{suffix}.json");
+            suffix++;
+        }
+
+        File.Copy(userPath, backupPath, overwrite: false);
+        return backupPath;
+    }
+
+    private static string? ComputeFileSha256Hex(string filePath)
+    {
+        for (var attempt = 0; attempt < FileReadMaxAttempts; attempt++)
+        {
+            try
+            {
+                if (!File.Exists(filePath))
+                {
+                    return null;
+                }
+
+                using var stream = new FileStream(filePath, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
+                var hashBytes = SHA256.HashData(stream);
+                return Convert.ToHexString(hashBytes).ToLowerInvariant();
+            }
+            catch (IOException) when (attempt + 1 < FileReadMaxAttempts)
+            {
+                Thread.Sleep(FileReadRetryDelayMs);
+            }
+            catch (UnauthorizedAccessException) when (attempt + 1 < FileReadMaxAttempts)
+            {
+                Thread.Sleep(FileReadRetryDelayMs);
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        return null;
+    }
+
+    private static string ResolvePluginVersion(
+        string? bundledVersion,
+        string? userVersion,
+        TranslationPriorityMode mode)
+    {
+        var bVer = bundledVersion?.Trim() ?? string.Empty;
+        var uVer = userVersion?.Trim() ?? string.Empty;
+
+        if (mode == TranslationPriorityMode.BundledOnly)
+        {
+            return bVer;
+        }
+
+        if (string.IsNullOrEmpty(bVer))
+        {
+            return uVer;
+        }
+
+        if (string.IsNullOrEmpty(uVer))
+        {
+            return bVer;
+        }
+
+        if (TryParseNormalizedVersion(bVer, out var parsedB) &&
+            TryParseNormalizedVersion(uVer, out var parsedU))
+        {
+            var cmp = CompareNormalizedVersions(parsedB, parsedU);
+            if (cmp > 0)
+            {
+                return bVer;
+            }
+
+            if (cmp < 0)
+            {
+                return uVer;
+            }
+        }
+
+        return mode == TranslationPriorityMode.LocalFirst ? uVer : bVer;
+    }
+
+    private static bool TryParseNormalizedVersion(string raw, out Version version)
+    {
+        var trimmed = raw.Trim().Trim('v', 'V');
+        if (Version.TryParse(trimmed, out var parsed) && parsed is not null)
+        {
+            version = parsed;
+            return true;
+        }
+
+        version = new Version(0, 0);
+        return false;
+    }
+
+    private static int CompareNormalizedVersions(Version a, Version b)
+    {
+        var majorCmp = a.Major.CompareTo(b.Major);
+        if (majorCmp != 0)
+        {
+            return majorCmp;
+        }
+
+        var minorCmp = a.Minor.CompareTo(b.Minor);
+        if (minorCmp != 0)
+        {
+            return minorCmp;
+        }
+
+        var buildCmp = Math.Max(0, a.Build).CompareTo(Math.Max(0, b.Build));
+        if (buildCmp != 0)
+        {
+            return buildCmp;
+        }
+
+        return Math.Max(0, a.Revision).CompareTo(Math.Max(0, b.Revision));
+    }
+
+    private static Dictionary<string, PatternTranslationEntry> BuildPatternMap(
+        IReadOnlyList<PatternTranslationEntry>? patterns)
+    {
+        var map = new Dictionary<string, PatternTranslationEntry>(StringComparer.Ordinal);
+        if (patterns is null)
+        {
+            return map;
+        }
+
+        for (var i = 0; i < patterns.Count; i++)
+        {
+            var p = patterns[i];
+            var key = p?.EffectiveKey ?? string.Empty;
+            if (p is null || string.IsNullOrWhiteSpace(key))
+            {
+                continue;
+            }
+
+            map[key] = p.Clone();
+        }
+
+        return map;
+    }
+
+    private static Dictionary<string, TranslationEntry> FilterDeltaEntries(
+        Dictionary<string, TranslationEntry> userEntries,
+        TranslationFile? bundledFile)
+    {
+        if (bundledFile?.Entries is null || bundledFile.Entries.Count == 0)
+        {
+            return userEntries;
+        }
+
+        var delta = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
+        foreach (var (key, entry) in userEntries)
+        {
+            if (string.IsNullOrEmpty(key) || entry is null)
+            {
+                continue;
+            }
+
+            if (bundledFile.Entries.TryGetValue(key, out var bundledEntry) &&
+                bundledEntry != null &&
+                !string.IsNullOrWhiteSpace(bundledEntry.Translation))
+            {
+                if (string.IsNullOrWhiteSpace(entry.Translation) ||
+                    AreTranslationsEquivalent(entry.Translation, bundledEntry.Translation))
+                {
+                    continue;
+                }
+            }
+
+            delta[key] = entry;
+        }
+
+        return delta;
+    }
+
+    private static List<PatternTranslationEntry> FilterDeltaPatterns(
+        IEnumerable<PatternTranslationEntry> userPatterns,
+        TranslationFile? bundledFile)
+    {
+        var bundledMap = BuildPatternMap(bundledFile?.Patterns);
+        var delta = new List<PatternTranslationEntry>();
+        foreach (var p in userPatterns)
+        {
+            var key = p?.EffectiveKey ?? string.Empty;
+            if (p is null || string.IsNullOrWhiteSpace(key))
+            {
+                continue;
+            }
+
+            if (bundledMap.TryGetValue(key, out var bundledPattern) && bundledPattern.HasTranslation)
+            {
+                if (!p.HasTranslation ||
+                    AreTranslationsEquivalent(p.EffectiveTranslation, bundledPattern.EffectiveTranslation))
+                {
+                    continue;
+                }
+            }
+
+            delta.Add(p);
+        }
+
+        return delta;
+    }
+
+    private static Regex[] CompileTranslatedRegexPatternsOnly(IReadOnlyList<PatternTranslationEntry>? patterns)
+    {
+        if (patterns is null || patterns.Count == 0)
+        {
+            return Array.Empty<Regex>();
+        }
+
+        var list = new List<Regex>();
+        for (var i = 0; i < patterns.Count; i++)
+        {
+            var entry = patterns[i];
+            if (entry is null || entry.IsTemplate || !entry.HasTranslation || string.IsNullOrWhiteSpace(entry.Pattern))
+            {
+                continue;
+            }
+
+            try
+            {
+                list.Add(new Regex(
+                    entry.Pattern,
+                    RegexOptions.Compiled | RegexOptions.CultureInvariant,
+                    PatternValidationTimeout));
+            }
+            catch
+            {
+                // Skip invalid regex safely
+            }
+        }
+
+        return list.Count > 0 ? list.ToArray() : Array.Empty<Regex>();
+    }
+
+    private static CompiledTranslatedRule[] CompileTranslatedTemplateRules(IReadOnlyList<PatternTranslationEntry>? patterns)
+    {
+        if (patterns is null || patterns.Count == 0)
+        {
+            return Array.Empty<CompiledTranslatedRule>();
+        }
+
+        var list = new List<CompiledTranslatedRule>();
+        for (var i = 0; i < patterns.Count; i++)
+        {
+            var entry = patterns[i];
+            if (entry is null || !entry.IsTemplate || !entry.HasTranslation)
+            {
+                continue;
+            }
+
+            if (TranslationSnapshot.TryCompileTemplate(
+                    entry.Template!,
+                    entry.Translation!,
+                    out var templateRegex,
+                    out var templateReplace,
+                    out _) &&
+                templateRegex is not null)
+            {
+                list.Add(new CompiledTranslatedRule(templateRegex, templateReplace));
+            }
+        }
+
+        return list.Count > 0 ? list.ToArray() : Array.Empty<CompiledTranslatedRule>();
+    }
+
+    private static bool IsTemplateCoveredByTranslatedPatterns(string template, IReadOnlyList<Regex> translatedRegexPatterns)
+    {
+        if (translatedRegexPatterns.Count == 0 ||
+            !TranslationSnapshot.TryBuildTemplateProbes(template, out var numericProbe, out var wordProbe))
+        {
+            return false;
+        }
+
+        for (var i = 0; i < translatedRegexPatterns.Count; i++)
+        {
+            var regex = translatedRegexPatterns[i];
+            try
+            {
+                if (regex.IsMatch(numericProbe) && regex.IsMatch(wordProbe))
+                {
+                    return true;
+                }
+            }
+            catch
+            {
+                // Skip timed-out or failing regex safely
+            }
+        }
+
+        return false;
+    }
+
+    private static readonly Regex ProbeNumericGroupRegex = new(
+        @"(?<!\\)\(\?(?:<[^>]+>|:)?-?\\d\+(?:[^)]*)\)|(?<!\\)-?\\d\+(?:\(\?:[.,]\\d\+\)\?)?|(?<!\\)\[0-9\]\+",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex ProbeCaptureGroupRegex = new(
+        @"(?<!\\)\(\?(?:<[^>]+>|:)?[^)]+\)|(?<!\\)\([^)]+\)|(?<!\\)\[[^\]]+\][+*]|(?<!\\)\.\+\??|(?<!\\)\.\*\??",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex ProbeUnescapeRegex = new(
+        @"\\([.*+?^${}()|\[\]\\ ])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static bool TryBuildProbesForRegexPattern(
+        Regex compiledPattern,
+        string patternText,
+        out string numericProbe,
+        out string wordProbe)
+    {
+        numericProbe = string.Empty;
+        wordProbe = string.Empty;
+
+        if (string.IsNullOrWhiteSpace(patternText))
+        {
+            return false;
+        }
+
+        var body = patternText;
+        if (body.StartsWith('^'))
+        {
+            body = body[1..];
+        }
+
+        if (body.EndsWith('$') && !IsEscapedBackslashOdd(body, body.Length - 1))
+        {
+            body = body[..^1];
+        }
+
+        var numCandidate = ProbeNumericGroupRegex.Replace(body, "12345");
+        numCandidate = ProbeCaptureGroupRegex.Replace(numCandidate, "12345");
+        numCandidate = ProbeUnescapeRegex.Replace(numCandidate, "$1");
+
+        var wordCandidate = ProbeNumericGroupRegex.Replace(body, "12345");
+        wordCandidate = ProbeCaptureGroupRegex.Replace(wordCandidate, "MogProbeWord");
+        wordCandidate = ProbeUnescapeRegex.Replace(wordCandidate, "$1");
+
+        try
+        {
+            if (!compiledPattern.IsMatch(numCandidate) || !compiledPattern.IsMatch(wordCandidate))
+            {
+                return false;
+            }
+        }
+        catch
+        {
+            return false;
+        }
+
+        numericProbe = numCandidate;
+        wordProbe = wordCandidate;
+        return true;
+    }
+
+    private static bool IsEscapedBackslashOdd(string text, int index)
+    {
+        var count = 0;
+        for (var i = index - 1; i >= 0 && text[i] == '\\'; i--)
+        {
+            count++;
+        }
+
+        return (count & 1) == 1;
+    }
+
+    private static bool IsRegexPatternRedundantUnderTemplates(
+        PatternTranslationEntry regexEntry,
+        IReadOnlyList<CompiledTranslatedRule> translatedTemplates)
+    {
+        if (regexEntry is null ||
+            regexEntry.IsTemplate ||
+            string.IsNullOrWhiteSpace(regexEntry.Pattern) ||
+            translatedTemplates.Count == 0)
+        {
+            return false;
+        }
+
+        Regex patternRegex;
+        try
+        {
+            patternRegex = new Regex(
+                regexEntry.Pattern,
+                RegexOptions.Compiled | RegexOptions.CultureInvariant,
+                PatternValidationTimeout);
+        }
+        catch
+        {
+            return false;
+        }
+
+        if (!TryBuildProbesForRegexPattern(patternRegex, regexEntry.Pattern, out var numericProbe, out var wordProbe))
+        {
+            return false;
+        }
+
+        for (var i = 0; i < translatedTemplates.Count; i++)
+        {
+            var templateRule = translatedTemplates[i];
+            try
+            {
+                if (!templateRule.Regex.IsMatch(numericProbe) || !templateRule.Regex.IsMatch(wordProbe))
+                {
+                    continue;
+                }
+
+                if (!regexEntry.HasTranslation)
+                {
+                    return true;
+                }
+
+                var patternNumOut = patternRegex.Replace(numericProbe, regexEntry.Replace!);
+                var templateNumOut = templateRule.Regex.Replace(numericProbe, templateRule.Replace);
+                var patternWordOut = patternRegex.Replace(wordProbe, regexEntry.Replace!);
+                var templateWordOut = templateRule.Regex.Replace(wordProbe, templateRule.Replace);
+
+                if (!string.IsNullOrWhiteSpace(patternNumOut) &&
+                    !string.IsNullOrWhiteSpace(templateNumOut) &&
+                    !string.IsNullOrWhiteSpace(patternWordOut) &&
+                    !string.IsNullOrWhiteSpace(templateWordOut) &&
+                    AreTranslationsEquivalent(patternNumOut, templateNumOut) &&
+                    AreTranslationsEquivalent(patternWordOut, templateWordOut))
+                {
+                    return true;
+                }
+            }
+            catch
+            {
+                // Ignore matching/replacement errors safely
+            }
+        }
+
+        return false;
+    }
+
     private static Dictionary<string, TranslationEntry> MergeEntries(
         TranslationFile? bundledFile,
-        TranslationFile? userFile)
+        TranslationFile? userFile,
+        TranslationPriorityMode priorityMode = TranslationPriorityMode.BundledFirst)
     {
         var merged = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
 
@@ -1803,35 +2709,48 @@ public sealed class TranslationRepository : IDisposable
             }
         }
 
-        if (userFile?.Entries != null)
+        if (priorityMode == TranslationPriorityMode.BundledOnly || userFile?.Entries is null)
         {
-            foreach (var (key, entry) in userFile.Entries)
-            {
-                if (string.IsNullOrEmpty(key) || entry is null)
-                {
-                    continue;
-                }
+            return merged;
+        }
 
-                if (merged.TryGetValue(key, out var existing))
+        var bundledFirst = priorityMode == TranslationPriorityMode.BundledFirst;
+        foreach (var (key, entry) in userFile.Entries)
+        {
+            if (string.IsNullOrEmpty(key) || entry is null)
+            {
+                continue;
+            }
+
+            if (merged.TryGetValue(key, out var existing))
+            {
+                if (bundledFirst)
+                {
+                    if (string.IsNullOrWhiteSpace(existing.Translation) && !string.IsNullOrWhiteSpace(entry.Translation))
+                    {
+                        existing.Translation = entry.Translation;
+                    }
+                }
+                else
                 {
                     if (!string.IsNullOrWhiteSpace(entry.Translation))
                     {
                         existing.Translation = entry.Translation;
                     }
+                }
 
-                    if (!string.IsNullOrWhiteSpace(entry.Kind))
-                    {
-                        existing.Kind = entry.Kind;
-                    }
-                }
-                else
+                if (string.IsNullOrWhiteSpace(existing.Kind) && !string.IsNullOrWhiteSpace(entry.Kind))
                 {
-                    merged[key] = new TranslationEntry
-                    {
-                        Kind = entry.Kind ?? string.Empty,
-                        Translation = entry.Translation ?? string.Empty,
-                    };
+                    existing.Kind = entry.Kind;
                 }
+            }
+            else
+            {
+                merged[key] = new TranslationEntry
+                {
+                    Kind = entry.Kind ?? string.Empty,
+                    Translation = entry.Translation ?? string.Empty,
+                };
             }
         }
 
@@ -1840,9 +2759,16 @@ public sealed class TranslationRepository : IDisposable
 
     private static List<PatternTranslationEntry> MergePatterns(
         TranslationFile? bundledFile,
-        TranslationFile? userFile)
+        TranslationFile? userFile,
+        TranslationPriorityMode priorityMode = TranslationPriorityMode.BundledFirst)
     {
         var merged = new Dictionary<string, PatternTranslationEntry>(StringComparer.Ordinal);
+        var hasBundled = bundledFile?.Patterns != null && bundledFile.Patterns.Count > 0;
+        var hasUser = priorityMode != TranslationPriorityMode.BundledOnly &&
+                      userFile?.Patterns != null &&
+                      userFile.Patterns.Count > 0;
+
+        var bundledTier = (hasBundled && hasUser && priorityMode == TranslationPriorityMode.LocalFirst) ? 1 : 0;
 
         if (bundledFile?.Patterns != null)
         {
@@ -1855,22 +2781,48 @@ public sealed class TranslationRepository : IDisposable
                     continue;
                 }
 
-                merged[key] = entry.Clone();
+                var cloned = entry.Clone();
+                cloned.PriorityTier = bundledTier;
+                merged[key] = cloned;
             }
         }
 
-        if (userFile?.Patterns != null)
+        if (priorityMode == TranslationPriorityMode.BundledOnly || userFile?.Patterns is null)
         {
-            for (var i = 0; i < userFile.Patterns.Count; i++)
-            {
-                var entry = userFile.Patterns[i];
-                var key = entry?.EffectiveKey ?? string.Empty;
-                if (entry is null || string.IsNullOrWhiteSpace(key))
-                {
-                    continue;
-                }
+            return merged.Count > 0 ? SortPatternsByKey(merged.Values) : new List<PatternTranslationEntry>();
+        }
 
-                if (merged.TryGetValue(key, out var existing))
+        var bundledFirst = priorityMode == TranslationPriorityMode.BundledFirst;
+        var userOnlyTier = (hasBundled && hasUser && bundledFirst) ? 1 : 0;
+
+        for (var i = 0; i < userFile.Patterns.Count; i++)
+        {
+            var entry = userFile.Patterns[i];
+            var key = entry?.EffectiveKey ?? string.Empty;
+            if (entry is null || string.IsNullOrWhiteSpace(key))
+            {
+                continue;
+            }
+
+            if (merged.TryGetValue(key, out var existing))
+            {
+                if (bundledFirst)
+                {
+                    if (!existing.HasTranslation && entry.HasTranslation)
+                    {
+                        if (existing.IsTemplate)
+                        {
+                            existing.Translation = entry.EffectiveTranslation;
+                        }
+                        else
+                        {
+                            existing.Replace = entry.EffectiveTranslation;
+                        }
+
+                        existing.PriorityTier = userOnlyTier;
+                    }
+                }
+                else
                 {
                     if (entry.HasTranslation)
                     {
@@ -1882,17 +2834,21 @@ public sealed class TranslationRepository : IDisposable
                         {
                             existing.Replace = entry.EffectiveTranslation;
                         }
-                    }
 
-                    if (!string.IsNullOrWhiteSpace(entry.Kind))
-                    {
-                        existing.Kind = entry.Kind;
+                        existing.PriorityTier = 0;
                     }
                 }
-                else
+
+                if (string.IsNullOrWhiteSpace(existing.Kind) && !string.IsNullOrWhiteSpace(entry.Kind))
                 {
-                    merged[key] = entry.Clone();
+                    existing.Kind = entry.Kind;
                 }
+            }
+            else
+            {
+                var cloned = entry.Clone();
+                cloned.PriorityTier = userOnlyTier;
+                merged[key] = cloned;
             }
         }
 

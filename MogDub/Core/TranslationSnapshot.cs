@@ -221,6 +221,82 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         @"\{(\d+)(:num)?\}",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
+    private static readonly Regex RegexGroupSegmentRegex = new(
+        @"(?<!\\)\(\?(?:<[^>]+>|:)?[^)]*\)|(?<!\\)\([^)]*\)",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex RegexWildcardSegmentRegex = new(
+        @"(?<!\\)\[[^\]]+\][+*?]?|(?<!\\)\\[dDwWsS][+*?]?|(?<!\\)\.[+*]\??",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex RegexUnescapeCommonRegex = new(
+        @"\\([.*+?^${}()|\[\]\\ ])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    internal static int ComputeStaticLiteralLength(PatternTranslationEntry entry)
+    {
+        if (entry is null)
+        {
+            return 0;
+        }
+
+        if (entry.IsTemplate)
+        {
+            var template = entry.Template ?? string.Empty;
+            return TemplatePlaceholderRegex.Replace(template, string.Empty).Length;
+        }
+
+        var pattern = entry.Pattern ?? string.Empty;
+        if (string.IsNullOrEmpty(pattern))
+        {
+            return 0;
+        }
+
+        var stripped = pattern;
+        if (stripped.StartsWith('^'))
+        {
+            stripped = stripped[1..];
+        }
+
+        if (stripped.EndsWith('$') && !IsEscapedAt(stripped, stripped.Length - 1))
+        {
+            stripped = stripped[..^1];
+        }
+
+        stripped = RegexGroupSegmentRegex.Replace(stripped, string.Empty);
+        stripped = RegexWildcardSegmentRegex.Replace(stripped, string.Empty);
+        stripped = RegexUnescapeCommonRegex.Replace(stripped, "$1");
+        return stripped.Length;
+    }
+
+    internal static bool TryBuildTemplateProbes(string template, out string numericProbe, out string wordProbe)
+    {
+        numericProbe = string.Empty;
+        wordProbe = string.Empty;
+
+        if (string.IsNullOrWhiteSpace(template) || !TemplatePlaceholderRegex.IsMatch(template))
+        {
+            return false;
+        }
+
+        numericProbe = TemplatePlaceholderRegex.Replace(template, static _ => "12345");
+        wordProbe = TemplatePlaceholderRegex.Replace(
+            template,
+            static m => m.Groups[2].Success ? "12345" : "MogProbeWord");
+        return true;
+    }
+
+    private static bool IsEscapedAt(string text, int index)
+    {
+        var backslashCount = 0;
+        for (var i = index - 1; i >= 0 && text[i] == '\\'; i--)
+        {
+            backslashCount++;
+        }
+
+        return (backslashCount & 1) == 1;
+    }
+
     public static bool TryCompileTemplate(
         string template,
         string translation,
@@ -316,8 +392,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return (Array.Empty<CompiledPatternRule>(), Array.Empty<Regex>());
         }
 
-        var compiled = new List<CompiledPatternRule>(patterns.Count);
-        var allValid = new List<Regex>(patterns.Count);
+        var orderedEntries = new List<(PatternTranslationEntry Entry, int PriorityTier, int LiteralLength, bool IsTemplate, string Key)>(patterns.Count);
         for (var i = 0; i < patterns.Count; i++)
         {
             var entry = patterns[i];
@@ -325,6 +400,43 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             {
                 continue;
             }
+
+            orderedEntries.Add((
+                entry,
+                entry.PriorityTier,
+                ComputeStaticLiteralLength(entry),
+                entry.IsTemplate,
+                entry.EffectiveKey));
+        }
+
+        orderedEntries.Sort(static (a, b) =>
+        {
+            var tierCmp = a.PriorityTier.CompareTo(b.PriorityTier);
+            if (tierCmp != 0)
+            {
+                return tierCmp;
+            }
+
+            var lenCmp = b.LiteralLength.CompareTo(a.LiteralLength);
+            if (lenCmp != 0)
+            {
+                return lenCmp;
+            }
+
+            var templateCmp = b.IsTemplate.CompareTo(a.IsTemplate);
+            if (templateCmp != 0)
+            {
+                return templateCmp;
+            }
+
+            return string.CompareOrdinal(a.Key, b.Key);
+        });
+
+        var compiled = new List<CompiledPatternRule>(orderedEntries.Count);
+        var allValid = new List<Regex>(orderedEntries.Count);
+        for (var i = 0; i < orderedEntries.Count; i++)
+        {
+            var entry = orderedEntries[i].Entry;
 
             if (entry.IsTemplate)
             {
