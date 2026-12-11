@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.967",
+  "pluginVersion": "0.1.983",
   "entries": {
     "(Experimental)": {
       "kind": "Text",
@@ -287,10 +287,6 @@
       "kind": "Text",
       "translation": "自动拒绝：直接拒绝他们的请求，不再询问你。"
     },
-    "Auto-Pairs (0)": {
-      "kind": "CollapsingHeader",
-      "translation": "自动配对 (0)"
-    },
     "Auto-pair with sync plugin pairs around you": {
       "kind": "Checkbox",
       "translation": "与附近的同步插件配对玩家自动配对"
@@ -302,6 +298,10 @@
     "BACK - where the camera is": {
       "kind": "CollapsingHeader",
       "translation": "后置模式 - 镜头位置"
+    },
+    "BOT": {
+      "kind": "Text",
+      "translation": "受方"
     },
     "Back": {
       "kind": "Button",
@@ -386,6 +386,10 @@
     "Bot": {
       "kind": "Text",
       "translation": "受方"
+    },
+    "Bot: theirs into yours. Click: Top.": {
+      "kind": "Tooltip",
+      "translation": "受方：对方进入你。点击切换为攻方。"
     },
     "Both hands": {
       "kind": "Text",
@@ -599,9 +603,9 @@
       "kind": "Text",
       "translation": "颜色"
     },
-    "Configured Auto-Pairs (0/1)": {
-      "kind": "CollapsingHeader",
-      "translation": "已配置的自动配对 (0/1)"
+    "Command:": {
+      "kind": "Text",
+      "translation": "命令："
     },
     "Connect to sync": {
       "kind": "Checkbox",
@@ -614,74 +618,6 @@
     "Connected  ·  ...": {
       "kind": "Text",
       "translation": "已连接  ·  ..."
-    },
-    "Connected  ·  1936 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  1936 人在线"
-    },
-    "Connected  ·  2025 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2025 人在线"
-    },
-    "Connected  ·  2027 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2027 人在线"
-    },
-    "Connected  ·  2031 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2031 人在线"
-    },
-    "Connected  ·  2035 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2035 人在线"
-    },
-    "Connected  ·  2041 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2041 人在线"
-    },
-    "Connected  ·  2043 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2043 人在线"
-    },
-    "Connected  ·  2044 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2044 人在线"
-    },
-    "Connected  ·  2048 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2048 人在线"
-    },
-    "Connected  ·  2159 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2159 人在线"
-    },
-    "Connected  ·  2218 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2218 人在线"
-    },
-    "Connected  ·  2220 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2220 人在线"
-    },
-    "Connected  ·  2221 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2221 人在线"
-    },
-    "Connected  ·  2223 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2223 人在线"
-    },
-    "Connected  ·  2224 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2224 人在线"
-    },
-    "Connected  ·  2338 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2338 人在线"
-    },
-    "Connected  ·  2342 online": {
-      "kind": "Text",
-      "translation": "已连接  ·  2342 人在线"
     },
     "Connected to sync:": {
       "kind": "Text",
@@ -795,6 +731,14 @@
       "kind": "Checkbox",
       "translation": "DPS"
     },
+    "DPS (18+)": {
+      "kind": "Text",
+      "translation": "DPS (18+)"
+    },
+    "DPS (18+) sounds": {
+      "kind": "Checkbox",
+      "translation": "DPS (18+) 音效"
+    },
     "DPS configurations": {
       "kind": "Button",
       "translation": "DPS 详细配置"
@@ -867,10 +811,6 @@
       "kind": "Tooltip",
       "translation": "开发者工具"
     },
-    "Direct Pairs (2)": {
-      "kind": "CollapsingHeader",
-      "translation": "直接配对 (2)"
-    },
     "Discord": {
       "kind": "DrawListText",
       "translation": "Discord"
@@ -878,6 +818,10 @@
     "Distance": {
       "kind": "Text",
       "translation": "距离"
+    },
+    "Distance (Away from camera)": {
+      "kind": "Text",
+      "translation": "距离（远离镜头）"
     },
     "Distance and placement": {
       "kind": "Text",
@@ -930,18 +874,6 @@
     "Dynamic penetration system": {
       "kind": "Checkbox",
       "translation": "动态插入系统 (DPS)"
-    },
-    "EARLY BETA 0.1.894": {
-      "kind": "DrawListText",
-      "translation": "早期测试版 0.1.894"
-    },
-    "EARLY BETA 0.1.919": {
-      "kind": "DrawListText",
-      "translation": "早期测试版 0.1.919"
-    },
-    "EARLY BETA 0.1.934": {
-      "kind": "DrawListText",
-      "translation": "早期测试版 0.1.934"
     },
     "Each turns only its own part - the wrist ones and the forearm twist turn the hand (fingers and phone with it), the upper arm twist only that bone; the rest of the arm doesn't move:": {
       "kind": "Text",
@@ -1287,6 +1219,10 @@
       "kind": "Text",
       "translation": "抓取、拍打、牵手以及配对对象在你身上的手部互动。\n关闭：以上全部禁用——同步、你自己的牵引绳和手机功能仍可用。\n在战斗或 PvP 中始终禁用。"
     },
+    "Grabbing, slapping, hand holding and pairs' hands on you.\nOff: the whole plugin stops - everything lets go and sync disconnects.\nNever in combat or PvP.": {
+      "kind": "Tooltip",
+      "translation": "抓取、拍打、牵手以及搭档的手部互动。\n关闭：整个插件停止运行——松开所有动作并断开同步。\n绝不会在战斗或 PvP 中生效。"
+    },
     "Grabs and slaps work on NSFW parts too. And the 18+ DPS system makes existing NSFW animations better: things go into the right holes, with jiggle, sounds, expressions and bulges.": {
       "kind": "Text",
       "translation": "抓取和拍打同样适用于 NSFW 部位。18+ 的 DPS 系统还能让现有的 NSFW 动作更逼真：精准对准对应部位，并附带物理抖动、音效、表情与腹部凸起。"
@@ -1466,6 +1402,10 @@
     "Hold it: you kiss your target on the lips - no click (nobody targeted: whoever's nearest). Let go: the kiss ends.\nKissing mode on or not.": {
       "kind": "Tooltip",
       "translation": "按住即可亲吻目标双唇——无需点击（无目标时亲吻最近的人）。松开结束亲吻。\n无论是否开启亲吻模式均可使用。"
+    },
+    "Hold it: you kiss your target on the lips.": {
+      "kind": "Tooltip",
+      "translation": "按住：亲吻目标的嘴唇。"
     },
     "Hold: on while the key's held. Toggle: press once on, once off. Click to switch.": {
       "kind": "Tooltip",
@@ -1791,6 +1731,10 @@
       "kind": "Text",
       "translation": "离身间距"
     },
+    "Keybind": {
+      "kind": "Text",
+      "translation": "快捷键"
+    },
     "Keybind job/s": {
       "kind": "Text",
       "translation": "按键绑定适用职业"
@@ -1822,6 +1766,10 @@
     "Kiss and touch": {
       "kind": "Text",
       "translation": "亲吻与触碰"
+    },
+    "Kiss sounds": {
+      "kind": "Checkbox",
+      "translation": "亲吻音效"
     },
     "Kiss their lips (hold)": {
       "kind": "Button",
@@ -1875,6 +1823,10 @@
       "kind": "CollapsingHeader",
       "translation": "牵引绳外观（金属质感）"
     },
+    "Leash sounds": {
+      "kind": "Checkbox",
+      "translation": "牵引绳音效"
+    },
     "Leash stand-in: a different, plain minion (none of our files)": {
       "kind": "Checkbox",
       "translation": "牵引绳替身：使用其他普通宠物（不加载本插件文件）"
@@ -1886,6 +1838,10 @@
     "Leash.\nTicked: they can put you on their leash without asking.\nUnticked: you get asked each time.": {
       "kind": "Text",
       "translation": "牵引绳。\n勾选：对方无需询问即可为你系上牵引绳。\n未勾选：每次都会询问你。"
+    },
+    "Leash/Chain sounds": {
+      "kind": "Checkbox",
+      "translation": "牵引绳/锁链音效"
     },
     "Leashed": {
       "kind": "Combo",
@@ -2095,6 +2051,10 @@
       "kind": "CollapsingHeader",
       "translation": "喘息声（语音音量）"
     },
+    "Moans, impacts, sucks and gags.": {
+      "kind": "Tooltip",
+      "translation": "呻吟、撞击、吮吸和哽咽声。"
+    },
     "Mode:": {
       "kind": "Text",
       "translation": "模式："
@@ -2187,6 +2147,10 @@
       "kind": "Selectable",
       "translation": "无染色"
     },
+    "No keybind for this one.": {
+      "kind": "Text",
+      "translation": "此项无快捷键。"
+    },
     "No one can grab your hair - hands go to the head under it.": {
       "kind": "Text",
       "translation": "其他人无法抓取你的头发——手会直接抓到头发下方的头部。"
@@ -2235,9 +2199,17 @@
       "kind": "Text",
       "translation": "当前无进行中的互动。"
     },
+    "OFF": {
+      "kind": "Text",
+      "translation": "关"
+    },
     "OK": {
       "kind": "Button",
       "translation": "确定"
+    },
+    "ON": {
+      "kind": "Text",
+      "translation": "开"
     },
     "OTHERS SEE - where the phone's held": {
       "kind": "CollapsingHeader",
@@ -2803,6 +2775,10 @@
       "kind": "Text",
       "translation": "已预设默认值——展开任一项即可调整，修改将同步给你的配对玩家。"
     },
+    "Settings": {
+      "kind": "Tooltip",
+      "translation": "设置"
+    },
     "Settings - consent, undress, sound, kissing, hand holding...": {
       "kind": "Text",
       "translation": "设置——同意权限、脱衣、音效、亲吻、牵手等..."
@@ -2854,6 +2830,10 @@
     "Show hand debug": {
       "kind": "Checkbox",
       "translation": "显示手部调试信息"
+    },
+    "Show in the server info bar": {
+      "kind": "Checkbox",
+      "translation": "在服务器信息栏中显示"
     },
     "Show my spots": {
       "kind": "Checkbox",
@@ -2911,6 +2891,10 @@
       "kind": "Text",
       "translation": "拍打 / 抓取判定时间"
     },
+    "Slap sounds": {
+      "kind": "Checkbox",
+      "translation": "拍打音效"
+    },
     "Slap with hands": {
       "kind": "Checkbox",
       "translation": "用手拍打"
@@ -2922,10 +2906,6 @@
     "Slappy & Grabby - Dev": {
       "kind": "WindowTitle",
       "translation": "Slappy & Grabby - 开发者"
-    },
-    "Slappy & Grabby - GPose": {
-      "kind": "WindowTitle",
-      "translation": "Slappy & Grabby - GPose"
     },
     "Slappy & Grabby - Settings": {
       "kind": "WindowTitle",
@@ -2942,6 +2922,10 @@
     "Slappy also has lots of commands:": {
       "kind": "Text",
       "translation": "Slappy 还提供了许多聊天命令："
+    },
+    "Slappy has sounds that it plays for slaps, kisses, moving chains and 18+ features - feel free to configure them:": {
+      "kind": "Text",
+      "translation": "Slappy 为拍打、亲吻、锁链移动以及 18+ 功能配备了音效，你可以按需配置："
     },
     "Slaps": {
       "kind": "DrawListText",
@@ -3094,6 +3078,10 @@
     "TOGETHER": {
       "kind": "DrawListText",
       "translation": "双人互动"
+    },
+    "TOP": {
+      "kind": "Text",
+      "translation": "攻方"
     },
     "Take another leash out (to clip on someone).": {
       "kind": "Tooltip",
@@ -3579,6 +3567,10 @@
       "kind": "Text",
       "translation": "攻方"
     },
+    "Top: yours into theirs. Click: Bot.": {
+      "kind": "Tooltip",
+      "translation": "攻方：你进入对方。点击切换为受方。"
+    },
     "Torso": {
       "kind": "Checkbox",
       "translation": "躯干"
@@ -3927,6 +3919,10 @@
       "kind": "Text",
       "translation": "手臂向后猛扯"
     },
+    "Your arms round your target - again: let go.": {
+      "kind": "Tooltip",
+      "translation": "双臂环抱目标——再次触发：松开。"
+    },
     "Your arms round your target, from wherever you stand by them - again: let go.  (/slappy hug)": {
       "kind": "Text",
       "translation": "无论站在目标身旁何处，都能伸手抱住对方——再次使用即可松开。  (/slappy hug)"
@@ -3994,6 +3990,10 @@
     "Your target: picked up - or put down.": {
       "kind": "Tooltip",
       "translation": "抱起或放下你的目标。"
+    },
+    "Your target: their hand taken - again: let go.": {
+      "kind": "Tooltip",
+      "translation": "牵起目标的手——再次触发：松开。"
     },
     "Yours into your target's - /slappy top <spot>": {
       "kind": "Text",
@@ -4379,6 +4379,11 @@
     },
     {
       "kind": "Text",
+      "template": "SYNC ({0:num})",
+      "translation": "同步 ({0:num})"
+    },
+    {
+      "kind": "Text",
       "template": "Set: {0}",
       "translation": "配置组：{0}"
     },
@@ -4386,6 +4391,11 @@
       "kind": "Button",
       "template": "Skip ({0:num})",
       "translation": "跳过 ({0:num})"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Slappy & Grabby {0}",
+      "translation": "Slappy & Grabby {0}"
     },
     {
       "kind": "Text",
@@ -4401,6 +4411,11 @@
       "kind": "Tooltip",
       "template": "The hand loop shorter / longer (now {0:num} cm).",
       "translation": "缩短 / 加长手环长度（当前长 {0:num} cm）。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "The whole plugin on or off.  (version {0})",
+      "translation": "开关整个插件。（版本 {0}）"
     },
     {
       "kind": "Tooltip",

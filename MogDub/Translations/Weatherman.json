@@ -1,0 +1,453 @@
+{
+  "schemaVersion": 1,
+  "internalName": "Weatherman",
+  "pluginVersion": "2.5.0.8",
+  "entries": {
+    "Additional offset, hours: ": {
+      "kind": "Text",
+      "translation": "额外偏移（小时）： "
+    },
+    "Always display real weather": {
+      "kind": "Checkbox",
+      "translation": "始终显示真实天气"
+    },
+    "Always show plugin interface in gpose": {
+      "kind": "Checkbox",
+      "translation": "在集体动作中始终显示插件界面"
+    },
+    "Apply weather changes": {
+      "kind": "Button",
+      "translation": "应用天气更改"
+    },
+    "Area": {
+      "kind": "Text",
+      "translation": "地区"
+    },
+    "BGM override": {
+      "kind": "Text",
+      "translation": "BGM 覆盖"
+    },
+    "Can't use now": {
+      "kind": "Text",
+      "translation": "当前不可用"
+    },
+    "Change time flow speed": {
+      "kind": "Checkbox",
+      "translation": "更改时间流速"
+    },
+    "Click action:": {
+      "kind": "Text",
+      "translation": "点击操作："
+    },
+    "Current weather is yellow (normal)": {
+      "kind": "Text",
+      "translation": "当前天气显示为黄色（正常）"
+    },
+    "Current zone on top": {
+      "kind": "Checkbox",
+      "translation": "置顶当前区域"
+    },
+    "Cutscenes only": {
+      "kind": "RadioButton",
+      "translation": "仅过场动画"
+    },
+    "Date: ": {
+      "kind": "Text",
+      "translation": "日期： "
+    },
+    "Debug": {
+      "kind": "TabItem",
+      "translation": "调试"
+    },
+    "Disable \"Stop Time/Weather\" in gpose to control them with Weatherman.": {
+      "kind": "Text",
+      "translation": "在集体动作中关闭“停止时间/天气”，即可使用 Weatherman 进行控制。"
+    },
+    "Disable clock out of sync check": {
+      "kind": "Checkbox",
+      "translation": "禁用时钟不同步检查"
+    },
+    "Disable plugin in cutscenes": {
+      "kind": "Checkbox",
+      "translation": "在过场动画中禁用插件"
+    },
+    "Dump all": {
+      "kind": "Button",
+      "translation": "导出全部"
+    },
+    "Either click this button or change your zone for settings to become effective.": {
+      "kind": "Text",
+      "translation": "点击此按钮或切换区域后，设置即可生效。"
+    },
+    "Either click this button or change your zone for weather settings to become effective.": {
+      "kind": "Text",
+      "translation": "点击此按钮或切换区域后，天气设置即可生效。"
+    },
+    "Enable": {
+      "kind": "Checkbox",
+      "translation": "启用"
+    },
+    "Enable music control": {
+      "kind": "Checkbox",
+      "translation": "启用音乐控制"
+    },
+    "Enable time control": {
+      "kind": "Checkbox",
+      "translation": "启用时间控制"
+    },
+    "Enable weather control": {
+      "kind": "Checkbox",
+      "translation": "启用天气控制"
+    },
+    "Everywhere": {
+      "kind": "RadioButton",
+      "translation": "所有场景"
+    },
+    "Everywhere except cutscenes": {
+      "kind": "RadioButton",
+      "translation": "除过场动画外的所有场景"
+    },
+    "Filter:": {
+      "kind": "Text",
+      "translation": "筛选："
+    },
+    "Global setting": {
+      "kind": "TabItem",
+      "translation": "全局设置"
+    },
+    "Global time control: ": {
+      "kind": "Text",
+      "translation": "全局时间控制： "
+    },
+    "Hours:": {
+      "kind": "Text",
+      "translation": "小时："
+    },
+    "ID": {
+      "kind": "Text",
+      "translation": "ID"
+    },
+    "ID, partial area or zone name": {
+      "kind": "Text",
+      "translation": "ID、部分地区或区域名称"
+    },
+    "If there will be no non-blacklisted weather left to choose from, original weather will be kept.": {
+      "kind": "Text",
+      "translation": "如果没有非黑名单天气可供选择，将保留原始天气。"
+    },
+    "Location": {
+      "kind": "Text",
+      "translation": "地点"
+    },
+    "Minutes:": {
+      "kind": "Text",
+      "translation": "分钟："
+    },
+    "Music is not enabled": {
+      "kind": "Text",
+      "translation": "未启用音乐"
+    },
+    "New mult": {
+      "kind": "Text",
+      "translation": "新倍率"
+    },
+    "No override - time controlled by game;\nNormal - time controlled by plugin, normal flow; \nFixed - time is fixed to specified value;\nInfiniDay - instead of night, another day cycle will begin\nInfiniDay reversed - instead of night, day cycle rewinds backward\nInfiniNight/InfiniNight reversed - same as day options": {
+      "kind": "Text",
+      "translation": "No override（不覆盖）- 由游戏控制时间；\nNormal（正常）- 由插件控制时间，正常流逝；\nFixed（固定）- 时间固定为指定值；\nInfiniDay（永昼）- 不会进入夜晚，而是开始新的白天循环\nInfiniDay reversed（永昼倒流）- 不会进入夜晚，白天循环会向后倒流\nInfiniNight/InfiniNight reversed（永夜/永夜倒流）- 与永昼选项相同"
+    },
+    "Normally occurring weathers in current zone are highlighted green.": {
+      "kind": "Text",
+      "translation": "当前区域正常出现的天气会以绿色高亮显示。"
+    },
+    "Occurs normally": {
+      "kind": "Text",
+      "translation": "正常出现"
+    },
+    "Only fully customizable zones": {
+      "kind": "Checkbox",
+      "translation": "仅显示可完全自定义的区域"
+    },
+    "Only modified": {
+      "kind": "Checkbox",
+      "translation": "仅显示已修改"
+    },
+    "Orchestrion not found": {
+      "kind": "Text",
+      "translation": "未找到 Orchestrion 插件"
+    },
+    "Original": {
+      "kind": "Combo",
+      "translation": "原始"
+    },
+    "Override weather": {
+      "kind": "Checkbox",
+      "translation": "覆盖天气"
+    },
+    "Pause Weatherman": {
+      "kind": "Checkbox",
+      "translation": "暂停 Weatherman"
+    },
+    "Pause plugin execution": {
+      "kind": "Checkbox",
+      "translation": "暂停插件运行"
+    },
+    "Precise editing": {
+      "kind": "Text",
+      "translation": "精确编辑"
+    },
+    "Print configuration string": {
+      "kind": "Button",
+      "translation": "输出配置字符串"
+    },
+    "Profiling": {
+      "kind": "Checkbox",
+      "translation": "性能分析"
+    },
+    "Quick control": {
+      "kind": "TabItem",
+      "translation": "快捷控制"
+    },
+    "Random normally occurring non-blacklisted weather will be selected to replace blacklisted one.": {
+      "kind": "Text",
+      "translation": "将随机选择一个正常出现且不在黑名单中的天气来替换黑名单天气。"
+    },
+    "Reload zone settings": {
+      "kind": "Button",
+      "translation": "重新加载区域设置"
+    },
+    "Requires Orchestrion plugin installed and enabled.": {
+      "kind": "Text",
+      "translation": "需要安装并启用 Orchestrion 插件。"
+    },
+    "Reset": {
+      "kind": "Button",
+      "translation": "重置"
+    },
+    "Reset weather": {
+      "kind": "Button",
+      "translation": "重置天气"
+    },
+    "Right click me instead!": {
+      "kind": "Text",
+      "translation": "请改用右键点击！"
+    },
+    "Seconds:": {
+      "kind": "Text",
+      "translation": "秒："
+    },
+    "Select weathers which you do not want to ever see again in any zone.": {
+      "kind": "Text",
+      "translation": "选择你在任何区域都不想再看到的天气。"
+    },
+    "Server info bar:": {
+      "kind": "Text",
+      "translation": "服务器信息栏："
+    },
+    "Set": {
+      "kind": "Button",
+      "translation": "设置"
+    },
+    "Set desired time of day in seconds. Double-click to edit field manually.": {
+      "kind": "Text",
+      "translation": "以秒为单位设置一天中的目标时间。双击可手动输入。"
+    },
+    "Show unnamed zones": {
+      "kind": "Checkbox",
+      "translation": "显示未命名区域"
+    },
+    "Supported weathers:": {
+      "kind": "Text",
+      "translation": "支持的天气："
+    },
+    "These controls will allow you to temporarily adjust weather and time. They are reset on zone change.": {
+      "kind": "Text",
+      "translation": "这些控件可让你临时调整天气和时间。切换区域后将会重置。"
+    },
+    "This setting is not effective for zones that have their weathers overriden in zone-specific settings.": {
+      "kind": "Text",
+      "translation": "此设置对已在“区域专属设置”中覆盖天气的区域无效。"
+    },
+    "Time allowed zones": {
+      "kind": "CollapsingHeader",
+      "translation": "允许控制时间的区域"
+    },
+    "Time control": {
+      "kind": "Text",
+      "translation": "时间控制"
+    },
+    "Time flow speed multiplier": {
+      "kind": "Text",
+      "translation": "时间流速倍率"
+    },
+    "Time: ": {
+      "kind": "Checkbox",
+      "translation": "时间： "
+    },
+    "To unblacklist specific zone without overriding it's weather, go to zone-specific settings and check \"Weather control\"": {
+      "kind": "Text",
+      "translation": "如需将特定区域移出黑名单而不覆盖其天气，请前往“区域专属设置”并勾选“天气控制”"
+    },
+    "Unsupported": {
+      "kind": "Text",
+      "translation": "不支持"
+    },
+    "Use local PC time": {
+      "kind": "RadioButton",
+      "translation": "使用本地电脑时间"
+    },
+    "Use server time (GMT time)": {
+      "kind": "RadioButton",
+      "translation": "使用服务器时间（GMT 时间）"
+    },
+    "Weather allowed zones": {
+      "kind": "CollapsingHeader",
+      "translation": "允许控制天气的区域"
+    },
+    "Weather blacklist": {
+      "kind": "TabItem",
+      "translation": "天气黑名单"
+    },
+    "Weather blacklist effective:": {
+      "kind": "Text",
+      "translation": "天气黑名单生效范围："
+    },
+    "Weather control": {
+      "kind": "Text",
+      "translation": "天气控制"
+    },
+    "Weather list": {
+      "kind": "Text",
+      "translation": "天气列表"
+    },
+    "Weatherman 2.0": {
+      "kind": "WindowTitle",
+      "translation": "Weatherman 2.0"
+    },
+    "Zone has no supported weathers": {
+      "kind": "Text",
+      "translation": "该区域没有支持的天气"
+    },
+    "Zone-specific settings": {
+      "kind": "TabItem",
+      "translation": "区域专属设置"
+    },
+    "[custom]": {
+      "kind": "Text",
+      "translation": "[自定义]"
+    },
+    "checkbox on chosen zone without selecting any weathers for it.": {
+      "kind": "Text",
+      "translation": "复选框（针对所选区域），且不为其选择任何天气。"
+    },
+    "envb files": {
+      "kind": "CollapsingHeader",
+      "translation": "envb 文件"
+    },
+    "or red (abnormal).": {
+      "kind": "Text",
+      "translation": "或红色（异常）。"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "Calculated time: {0:num} / {1}",
+      "translation": "计算时间：{0:num} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Current zone: {0:num} / {1}",
+      "translation": "当前区域：{0:num} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Day from asm: {0:num} / {1:num}",
+      "translation": "ASM 读取日期：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Difference: {0:num}",
+      "translation": "差值：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Displayed weather: {0:num} / {1}",
+      "translation": "显示天气：{0:num} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "MS avg: {0:num} ms",
+      "translation": "平均耗时：{0:num} ms"
+    },
+    {
+      "kind": "Text",
+      "template": "Mult: {0:num}",
+      "translation": "倍率：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "RenderMoonPatch asm: {0}",
+      "translation": "RenderMoonPatch asm：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Selected weather: {0:num}",
+      "translation": "已选天气：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Sunlight shadow asm: {0}",
+      "translation": "日光阴影 asm：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Tick avg: {0:num}",
+      "translation": "平均 Tick：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Time asm: {0}",
+      "translation": "时间 asm：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Time from asm: {0:num} / {1}",
+      "translation": "ASM 读取时间：{0:num} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Total ticks: {0:num}",
+      "translation": "总 Tick 数：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Total time: {0:num}",
+      "translation": "总耗时：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "True time: {0:num} / {1}",
+      "translation": "真实时间：{0:num} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "True weather: {0:num} / {1}",
+      "translation": "真实天气：{0:num} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Unblacklisted weather: {0:num}",
+      "translation": "非黑名单天气：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Weather asm: {0}",
+      "translation": "天气 asm：{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0:num} weathers",
+      "translation": "{0:num} 种天气"
+    }
+  ]
+}

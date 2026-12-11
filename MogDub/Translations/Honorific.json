@@ -1,0 +1,741 @@
+{
+  "schemaVersion": 1,
+  "internalName": "Honorific",
+  "pluginVersion": "1.7.5.1",
+  "entries": {
+    " - Another plugin may be hiding the title.": {
+      "kind": "Text",
+      "translation": " - 可能有其他插件隐藏了该称号。"
+    },
+    " - Another plugin may be setting the title causing a conflict.": {
+      "kind": "Text",
+      "translation": " - 可能有其他插件正在设置称号，导致冲突。"
+    },
+    " - Ensure game options are set to allow this character's title to be displayed.": {
+      "kind": "Text",
+      "translation": " - 请确保游戏设置允许显示该角色的称号。"
+    },
+    " - PlayerTags configuration may be set to hide titles.": {
+      "kind": "Text",
+      "translation": " - PlayerTags 的配置可能设置为隐藏称号。"
+    },
+    " - PlayerTags configuration may be set to override titles.": {
+      "kind": "Text",
+      "translation": " - PlayerTags 的配置可能设置为覆盖称号。"
+    },
+    " <enable|disable|toggle>": {
+      "kind": "Text",
+      "translation": " <enable|disable|toggle>"
+    },
+    " <title>": {
+      "kind": "Text",
+      "translation": " <称号>"
+    },
+    " may be used to target all titles configured on active character.": {
+      "kind": "Text",
+      "translation": " 可用于指定当前角色配置的所有称号。"
+    },
+    " may be used to target the 'default' title of the active character": {
+      "kind": "Text",
+      "translation": " 可用于指定当前角色的“默认”称号"
+    },
+    "#<HexColor>": {
+      "kind": "Text",
+      "translation": "#<十六进制颜色>"
+    },
+    "#<HexGlow>": {
+      "kind": "Text",
+      "translation": "#<十六进制发光颜色>"
+    },
+    "' button or command '": {
+      "kind": "Text",
+      "translation": "”按钮或命令“"
+    },
+    "' will force it to pick a new random title.": {
+      "kind": "Text",
+      "translation": "”将强制重新随机选择一个新称号。"
+    },
+    "(Optional) #RRGGBB hex colour code for the glow colour of the title.\nCan only be used if the main colour is set.": {
+      "kind": "Tooltip",
+      "translation": "（可选）称号发光颜色的 #RRGGBB 十六进制颜色代码。\n仅在设置了主颜色时可用。"
+    },
+    "(Optional) #RRGGBB hex colour code for the main colour of the title.": {
+      "kind": "Tooltip",
+      "translation": "（可选）称号主颜色的 #RRGGBB 十六进制颜色代码。"
+    },
+    "(Optional) Prefix or Suffix\nSets the title to prefix or suffix position.": {
+      "kind": "Tooltip",
+      "translation": "（可选）Prefix（前缀）或 Suffix（后缀）\n设置称号显示在前缀或后缀位置。"
+    },
+    "/honorific force clear": {
+      "kind": "Text",
+      "translation": "/honorific force clear"
+    },
+    "/honorific force set": {
+      "kind": "Text",
+      "translation": "/honorific force set"
+    },
+    "/honorific random": {
+      "kind": "Text",
+      "translation": "/honorific random"
+    },
+    "/honorific title": {
+      "kind": "Text",
+      "translation": "/honorific title"
+    },
+    "A titles Unique ID may also be used, which can be obtained by right clicking the enable checkbox.": {
+      "kind": "Text",
+      "translation": "也可以使用称号的唯一 ID，右键点击启用复选框即可获取。"
+    },
+    "According to Dalamud": {
+      "kind": "Text",
+      "translation": "根据 Dalamud"
+    },
+    "Add current character": {
+      "kind": "Tooltip",
+      "translation": "添加当前角色"
+    },
+    "Add targeted character": {
+      "kind": "Tooltip",
+      "translation": "添加目标角色"
+    },
+    "Alliance Members": {
+      "kind": "Checkbox",
+      "translation": "团队成员"
+    },
+    "Allow title animations": {
+      "kind": "Checkbox",
+      "translation": "允许称号动画"
+    },
+    "Any World": {
+      "kind": "Combo",
+      "translation": "任意服务器"
+    },
+    "Any configured title on the active character.": {
+      "kind": "Text",
+      "translation": "当前角色配置的任意称号。"
+    },
+    "Any one of Enable, Disable, or Toggle": {
+      "kind": "Tooltip",
+      "translation": "Enable（启用）、Disable（禁用）或 Toggle（切换）之一"
+    },
+    "Attempt to reduce nameplate flashing": {
+      "kind": "Checkbox",
+      "translation": "尝试减少铭牌闪烁"
+    },
+    "Average": {
+      "kind": "Text",
+      "translation": "平均值"
+    },
+    "Character Name": {
+      "kind": "Selectable",
+      "translation": "角色名"
+    },
+    "Character is not currently in world.": {
+      "kind": "Text",
+      "translation": "角色当前不在服务器中。"
+    },
+    "Class / Job": {
+      "kind": "Enum",
+      "translation": "职业 / 特职"
+    },
+    "Clear": {
+      "kind": "Button",
+      "translation": "清除"
+    },
+    "Clear IPC Assignment": {
+      "kind": "Button",
+      "translation": "清除 IPC 分配"
+    },
+    "Clear Preview": {
+      "kind": "Button",
+      "translation": "清除预览"
+    },
+    "Clear selected colour": {
+      "kind": "Tooltip",
+      "translation": "清除所选颜色"
+    },
+    "Clear the forced title.": {
+      "kind": "Tooltip",
+      "translation": "清除强制称号。"
+    },
+    "Colour": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "Colours": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "Command Generator": {
+      "kind": "CollapsingHeader",
+      "translation": "命令生成器"
+    },
+    "Commands": {
+      "kind": "CollapsingHeader",
+      "translation": "命令"
+    },
+    "Condition": {
+      "kind": "Text",
+      "translation": "条件"
+    },
+    "Confirm": {
+      "kind": "Text",
+      "translation": "确认"
+    },
+    "Count": {
+      "kind": "Text",
+      "translation": "计数"
+    },
+    "Crafter / Gatherer": {
+      "kind": "Enum",
+      "translation": "能工巧匠 / 大地使者"
+    },
+    "Current Identity:": {
+      "kind": "Text",
+      "translation": "当前身份："
+    },
+    "Current Title:": {
+      "kind": "Text",
+      "translation": "当前称号："
+    },
+    "Current Title: ": {
+      "kind": "Text",
+      "translation": "当前称号： "
+    },
+    "DEBUG INFO": {
+      "kind": "CollapsingHeader",
+      "translation": "调试信息"
+    },
+    "Data": {
+      "kind": "Text",
+      "translation": "数据"
+    },
+    "Debugging": {
+      "kind": "CollapsingHeader",
+      "translation": "调试"
+    },
+    "Default Glow": {
+      "kind": "Combo",
+      "translation": "默认发光"
+    },
+    "Default Title": {
+      "kind": "Text",
+      "translation": "默认称号"
+    },
+    "Delete Node": {
+      "kind": "Button",
+      "translation": "删除节点"
+    },
+    "Display Coloured Titles": {
+      "kind": "Checkbox",
+      "translation": "显示彩色称号"
+    },
+    "Display Type": {
+      "kind": "Combo",
+      "translation": "显示类型"
+    },
+    "Display preview in config window.": {
+      "kind": "Checkbox",
+      "translation": "在配置窗口中显示预览。"
+    },
+    "Display titles in 'Examine' window.": {
+      "kind": "Checkbox",
+      "translation": "在“查看”窗口中显示称号。"
+    },
+    "Displayed Title:": {
+      "kind": "Text",
+      "translation": "显示的称号："
+    },
+    "Division": {
+      "kind": "Text",
+      "translation": "分区"
+    },
+    "Enable": {
+      "kind": "Text",
+      "translation": "启用"
+    },
+    "Enable, Disable, or Toggle a title on the current character.": {
+      "kind": "Text",
+      "translation": "启用、禁用或切换当前角色的某个称号。"
+    },
+    "Expected Title:": {
+      "kind": "Text",
+      "translation": "预期称号："
+    },
+    "Export JSON": {
+      "kind": "Button",
+      "translation": "导出 JSON"
+    },
+    "Export Steps": {
+      "kind": "Text",
+      "translation": "导出步数"
+    },
+    "Export Titles to Clipboard": {
+      "kind": "Button",
+      "translation": "导出称号到剪贴板"
+    },
+    "Export for Production": {
+      "kind": "Button",
+      "translation": "导出用于正式版"
+    },
+    "Forced Titles": {
+      "kind": "CollapsingHeader",
+      "translation": "强制称号"
+    },
+    "Friends": {
+      "kind": "Checkbox",
+      "translation": "好友"
+    },
+    "Gear Set": {
+      "kind": "Enum",
+      "translation": "套装"
+    },
+    "Glow": {
+      "kind": "Text",
+      "translation": "发光"
+    },
+    "Gradient Builder": {
+      "kind": "CollapsingHeader",
+      "translation": "渐变生成器"
+    },
+    "Hide Ko-fi Support button": {
+      "kind": "Checkbox",
+      "translation": "隐藏 Ko-fi 赞助按钮"
+    },
+    "Hide Vanilla Titles": {
+      "kind": "CollapsingHeader",
+      "translation": "隐藏原版称号"
+    },
+    "Hide 《 and 》 from honorific titles.": {
+      "kind": "Checkbox",
+      "translation": "隐藏 Honorific 称号中的《和》。"
+    },
+    "Hides titles that were not set by honorific.": {
+      "kind": "Tooltip",
+      "translation": "隐藏非 Honorific 设置的称号。"
+    },
+    "Hits per Second": {
+      "kind": "Text",
+      "translation": "每秒命中次数"
+    },
+    "Hold CTRL and ALT to import titles, replacing existing titles.": {
+      "kind": "Text",
+      "translation": "按住 CTRL 和 ALT 导入称号（替换现有称号）。"
+    },
+    "Hold SHIFT to delete.": {
+      "kind": "Tooltip",
+      "translation": "按住 SHIFT 点击以删除。"
+    },
+    "Hold SHIFT to import titles, keeping existing titles.": {
+      "kind": "Text",
+      "translation": "按住 SHIFT 导入称号（保留现有称号）。"
+    },
+    "Honorific Options": {
+      "kind": "Text",
+      "translation": "Honorific 选项"
+    },
+    "Honorific appears to be failing to set this characters title.": {
+      "kind": "Text",
+      "translation": "Honorific 似乎未能成功设置该角色的称号。"
+    },
+    "Honorific | Config": {
+      "kind": "WindowTitle",
+      "translation": "Honorific | 配置"
+    },
+    "If multiple titles are configured with the same text, only the first listed will be used.": {
+      "kind": "Text",
+      "translation": "如果配置了多个相同文本的称号，将仅使用列表中的第一个。"
+    },
+    "If this is unexpected, please check the following:": {
+      "kind": "Text",
+      "translation": "如果这不符合预期，请检查以下内容："
+    },
+    "Import Style": {
+      "kind": "Button",
+      "translation": "导入样式"
+    },
+    "Import Titles from Clipboard": {
+      "kind": "Button",
+      "translation": "从剪贴板导入称号"
+    },
+    "Index": {
+      "kind": "Text",
+      "translation": "索引"
+    },
+    "Key": {
+      "kind": "Text",
+      "translation": "键"
+    },
+    "Last Check": {
+      "kind": "Text",
+      "translation": "上次检查"
+    },
+    "Location": {
+      "kind": "Enum",
+      "translation": "位置"
+    },
+    "Maximum": {
+      "kind": "Text",
+      "translation": "最大值"
+    },
+    "Melee DPS": {
+      "kind": "Enum",
+      "translation": "近战物理职业"
+    },
+    "Mode": {
+      "kind": "Text",
+      "translation": "模式"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Next Random": {
+      "kind": "Text",
+      "translation": "下一个随机"
+    },
+    "No Object": {
+      "kind": "Text",
+      "translation": "无对象"
+    },
+    "No Reported Data": {
+      "kind": "Text",
+      "translation": "无上报数据"
+    },
+    "Note: The default title will never be included in the random title selection.": {
+      "kind": "Text",
+      "translation": "注意：默认称号永远不会被包含在随机称号选择中。"
+    },
+    "ObjectID": {
+      "kind": "Text",
+      "translation": "对象 ID"
+    },
+    "Original Title": {
+      "kind": "Enum",
+      "translation": "原版称号"
+    },
+    "Other Players": {
+      "kind": "Checkbox",
+      "translation": "其他玩家"
+    },
+    "Override Title": {
+      "kind": "Text",
+      "translation": "覆盖称号"
+    },
+    "Party Members": {
+      "kind": "Checkbox",
+      "translation": "小队成员"
+    },
+    "Per Second": {
+      "kind": "Text",
+      "translation": "每秒"
+    },
+    "Player not visible": {
+      "kind": "Text",
+      "translation": "玩家不可见"
+    },
+    "PlayerTags is another plugin known to cause issues with certain configurations and has been detected as installed.\n\nIt is possible to configure PlayerTags in a way that does not conflict with Honorific.": {
+      "kind": "Tooltip",
+      "translation": "检测到已安装 PlayerTags 插件，该插件在特定配置下已知会引发问题。\n\n你可以调整 PlayerTags 的配置，使其不与 Honorific 冲突。"
+    },
+    "PlayerTags is another plugin you have installed.\nAdjust the 'Title Visibility' options.": {
+      "kind": "Tooltip",
+      "translation": "PlayerTags 是你已安装的另一个插件。\n请调整其中的“称号可见性（Title Visibility）”选项。"
+    },
+    "Plot": {
+      "kind": "Text",
+      "translation": "地块"
+    },
+    "Plugin Options": {
+      "kind": "Tooltip",
+      "translation": "插件选项"
+    },
+    "Position": {
+      "kind": "Text",
+      "translation": "位置"
+    },
+    "Prefix": {
+      "kind": "Text",
+      "translation": "前缀"
+    },
+    "Preview Animation Style": {
+      "kind": "Combo",
+      "translation": "预览动画样式"
+    },
+    "Preview Colour": {
+      "kind": "Text",
+      "translation": "预览颜色"
+    },
+    "Preview Text": {
+      "kind": "Text",
+      "translation": "预览文本"
+    },
+    "Preview on Self": {
+      "kind": "Button",
+      "translation": "在自身预览"
+    },
+    "Pulse": {
+      "kind": "TabItem",
+      "translation": "脉冲"
+    },
+    "Ranged Magical DPS": {
+      "kind": "Enum",
+      "translation": "远程魔法职业"
+    },
+    "Ranged Physical DPS": {
+      "kind": "Enum",
+      "translation": "远程物理职业"
+    },
+    "Reported IPC Data": {
+      "kind": "CollapsingHeader",
+      "translation": "已上报的 IPC 数据"
+    },
+    "Reset": {
+      "kind": "Button",
+      "translation": "重置"
+    },
+    "Reset All": {
+      "kind": "Button",
+      "translation": "全部重置"
+    },
+    "Revert to previous selection": {
+      "kind": "Tooltip",
+      "translation": "恢复上一次选择"
+    },
+    "Right click to copy toggle command.": {
+      "kind": "Text",
+      "translation": "右键点击复制切换命令。"
+    },
+    "Role": {
+      "kind": "Enum",
+      "translation": "职能"
+    },
+    "Room": {
+      "kind": "Text",
+      "translation": "房间"
+    },
+    "Select a new random title after": {
+      "kind": "Checkbox",
+      "translation": "超过以下时间后选择新随机称号"
+    },
+    "Select a new random title on zone change": {
+      "kind": "Checkbox",
+      "translation": "切换区域时选择新随机称号"
+    },
+    "Self": {
+      "kind": "Checkbox",
+      "translation": "自己"
+    },
+    "Set to current location": {
+      "kind": "Text",
+      "translation": "设为当前位置"
+    },
+    "Set to current title": {
+      "kind": "Text",
+      "translation": "设为当前称号"
+    },
+    "Sets a title that will override all other configured titles.": {
+      "kind": "Text",
+      "translation": "设置一个将覆盖所有其他已配置称号的称号。"
+    },
+    "Spread": {
+      "kind": "Button",
+      "translation": "均匀分布"
+    },
+    "Static": {
+      "kind": "TabItem",
+      "translation": "静态"
+    },
+    "Support": {
+      "kind": "Button",
+      "translation": "赞助"
+    },
+    "Support Caraxi on Ko-Fi": {
+      "kind": "Button",
+      "translation": "在 Ko-Fi 上赞助 Caraxi"
+    },
+    "Support on Ko-fi": {
+      "kind": "Tooltip",
+      "translation": "在 Ko-fi 上赞助"
+    },
+    "Supporter Options": {
+      "kind": "CollapsingHeader",
+      "translation": "赞助者选项"
+    },
+    "Supporting me on Ko-fi will allow access to extra features within honorific. I can make no guarantee these features will remain available, but I will do my best.": {
+      "kind": "Text",
+      "translation": "在 Ko-fi 上赞助我将允许你在 Honorific 中使用额外功能。我无法保证这些功能会永久可用，但我会尽力维护。"
+    },
+    "The selected random title will be locked in until its condition is no longer met, allowing another title to be picked.": {
+      "kind": "Text",
+      "translation": "选定的随机称号将被锁定，直到其条件不再满足时才会重新选择其他称号。"
+    },
+    "This character's title is currently assigned by another plugin.": {
+      "kind": "Text",
+      "translation": "该角色的称号当前由其他插件分配。"
+    },
+    "This is the current active title.": {
+      "kind": "Text",
+      "translation": "这是当前生效的称号。"
+    },
+    "This title will not be used as another title with the same condition precedes it.": {
+      "kind": "Text",
+      "translation": "此称号不会被使用，因为前方已有相同条件的其他称号。"
+    },
+    "This window does not support 'Click Through' and was somehow enabled accidentally. Please disable Click Through by clicking the three lines on the top right of the window.": {
+      "kind": "Text",
+      "translation": "此窗口不支持“点击穿透”，但似乎被意外启用了。请点击窗口右上角的三条横线以禁用点击穿透。"
+    },
+    "Tick this box to enable supporter only features": {
+      "kind": "Checkbox",
+      "translation": "勾选此框以启用赞助者专属功能"
+    },
+    "Title": {
+      "kind": "Text",
+      "translation": "称号"
+    },
+    "Title Text": {
+      "kind": "Tooltip",
+      "translation": "称号文本"
+    },
+    "Title has been assigned using \"/honorific force set\" command.": {
+      "kind": "Tooltip",
+      "translation": "称号已通过 \"/honorific force set\" 命令分配。"
+    },
+    "Title is Hidden": {
+      "kind": "Text",
+      "translation": "称号已隐藏"
+    },
+    "Title is currently not visible.": {
+      "kind": "Text",
+      "translation": "称号当前不可见。"
+    },
+    "Title not currently visible.": {
+      "kind": "Text",
+      "translation": "称号当前不可见。"
+    },
+    "Toggle Titles": {
+      "kind": "CollapsingHeader",
+      "translation": "切换称号"
+    },
+    "Toggle this title": {
+      "kind": "Text",
+      "translation": "切换此称号"
+    },
+    "Two Colour Gradient": {
+      "kind": "Selectable",
+      "translation": "双色渐变"
+    },
+    "Use Random Titles": {
+      "kind": "Checkbox",
+      "translation": "使用随机称号"
+    },
+    "Using random titles allows your title to be picked from all titles that currently meet their conditions.": {
+      "kind": "Text",
+      "translation": "使用随机称号可从当前满足条件的所有称号中随机选取。"
+    },
+    "Using the '": {
+      "kind": "Text",
+      "translation": "使用“"
+    },
+    "Ward": {
+      "kind": "Text",
+      "translation": "住宅区"
+    },
+    "Wave": {
+      "kind": "TabItem",
+      "translation": "波浪"
+    },
+    "World": {
+      "kind": "Combo",
+      "translation": "服务器"
+    },
+    "World Name": {
+      "kind": "Text",
+      "translation": "服务器名"
+    },
+    "[DEBUG] IPC Assignments": {
+      "kind": "Text",
+      "translation": "[调试] IPC 分配"
+    },
+    "[prefix|suffix]": {
+      "kind": "Text",
+      "translation": "[prefix|suffix]"
+    },
+    "meta:all": {
+      "kind": "Text",
+      "translation": "meta:all"
+    },
+    "meta:default": {
+      "kind": "Text",
+      "translation": "meta:default"
+    },
+    "minutes": {
+      "kind": "Text",
+      "translation": "分钟"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "\t{0}\n\t\t@ UnknownWorld#{1:num}",
+      "translation": "\t{0}\n\t\t@ 未知服务器#{1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Active Object: {0}",
+      "translation": "活动对象：{0}"
+    },
+    {
+      "kind": "Selectable",
+      "template": "Identify as '{0} @ {1}'",
+      "translation": "识别为“{0} @ {1}”"
+    },
+    {
+      "kind": "Text",
+      "template": "NamePlateStruct: [{0:num}] for {1:num}",
+      "translation": "NamePlateStruct：[{0:num}] 对应 {1:num}"
+    },
+    {
+      "kind": "Selectable",
+      "template": "Remove '{0} @ {1}' from Config",
+      "translation": "从配置中移除“{0} @ {1}”"
+    },
+    {
+      "kind": "Button",
+      "template": "Test CLEAR IPC for '{0}'",
+      "translation": "测试为“{0}”清除 IPC"
+    },
+    {
+      "kind": "Button",
+      "template": "Test SET IPC for '{0}'",
+      "translation": "测试为“{0}”设置 IPC"
+    },
+    {
+      "kind": "Button",
+      "template": "Test SET IPC for '{0}' with Gradient",
+      "translation": "测试为“{0}”设置渐变 IPC"
+    },
+    {
+      "kind": "Text",
+      "template": "The title of this character is currently hidden by the game options:\n\t{0} / {1}",
+      "translation": "该角色的称号当前被游戏选项隐藏：\n\t{0} / {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Titles Match?: {0}",
+      "translation": "称号是否匹配？：{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Unknown({0:num}",
+      "translation": "未知({0:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "[{0:num}] Gear Set #{1:num}",
+      "translation": "[{0:num}] 套装 #{1:num}"
+    }
+  ]
+}
