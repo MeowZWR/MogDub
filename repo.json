@@ -1,0 +1,27 @@
+[
+  {
+    "Author": "MogDub",
+    "Name": "MogDub",
+    "Description": "纯运行时、零源码侵入的 FFXIV Dalamud 第三方插件 UI 实时汉化工具，支持文本录制、双层 JSON 词典热重载与词条级合并。",
+    "InternalName": "MogDub",
+    "AssemblyVersion": "0.1.0",
+    "TestingAssemblyVersion": "0.1.0",
+    "RepoUrl": "https://github.com/MeowZWR/MogDub",
+    "ApplicableVersion": "any",
+    "Tags": [
+      "ui",
+      "localization",
+      "translation",
+      "utility",
+      "mogdub"
+    ],
+    "DalamudApiLevel": 15,
+    "IsHide": "False",
+    "IsTestingExclusive": "False",
+    "DownloadLinkInstall": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0-cn/MogDub.zip",
+    "DownloadLinkTesting": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0-cn/MogDub.zip",
+    "DownloadLinkUpdate": "https://meowrs.com/https://github.com/MeowZWR/MogDub/releases/download/0.1.0-cn/MogDub.zip",
+    "IconUrl": "https://static.meowrs.com/Plugins/MogDub/icon.png",
+    "Changelog": ""
+  }
+]
