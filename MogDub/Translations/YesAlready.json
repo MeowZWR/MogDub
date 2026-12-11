@@ -3,6 +3,10 @@
   "internalName": "YesAlready",
   "pluginVersion": "1.15.8.0",
   "entries": {
+    "(100%) Add some text here!": {
+      "kind": "TreeNode",
+      "translation": "(100%) 在此输入文本！"
+    },
     "(none)": {
       "kind": "Combo",
       "translation": "(无)"
@@ -47,9 +51,25 @@
       "kind": "Button",
       "translation": "添加新条目"
     },
+    "Add some text here!": {
+      "kind": "TreeNode",
+      "translation": "在此输入文本！"
+    },
+    "Add some text here! ()": {
+      "kind": "TreeNode",
+      "translation": "在此输入文本！ ()"
+    },
     "Addon Name:": {
       "kind": "Text",
       "translation": "界面名称:"
+    },
+    "AirShipExplorationResult - Finalize": {
+      "kind": "Checkbox",
+      "translation": "潜水艇探索结果 - 结算"
+    },
+    "AirShipExplorationResult - Redeploy": {
+      "kind": "Checkbox",
+      "translation": "潜水艇探索结果 - 再次出航"
     },
     "All": {
       "kind": "Button",
@@ -71,6 +91,10 @@
       "kind": "Checkbox",
       "translation": "自动确认"
     },
+    "Auto-fill and confirm Materia Transmutation.": {
+      "kind": "Text",
+      "translation": "自动填充并确认魔晶石合成。"
+    },
     "Auto-select fertilizer": {
       "kind": "Checkbox",
       "translation": "自动选择肥料"
@@ -79,17 +103,145 @@
       "kind": "Text",
       "translation": "自动接收达到提交标准的收藏品，并拒绝收藏价值不足的物品。"
     },
+    "Automatically accept quests.": {
+      "kind": "Text",
+      "translation": "自动接取任务。"
+    },
+    "Automatically accept the Data Center travel confirmation.": {
+      "kind": "Text",
+      "translation": "自动确认跨大区传送提示。"
+    },
+    "Automatically cast glamours when using Glamour Prisms.": {
+      "kind": "Text",
+      "translation": "使用幻想棱晶时自动进行投影。"
+    },
+    "Automatically close the Cosmic Exploration rewards window.": {
+      "kind": "Text",
+      "translation": "自动关闭宇宙探索奖励窗口。"
+    },
+    "Automatically closes the PurifyResult window when done reducing.": {
+      "kind": "Text",
+      "translation": "精选完成后自动关闭精选结果窗口。"
+    },
+    "Automatically closes the RetainerItemTransferProgress window when finished entrusting items.": {
+      "kind": "Text",
+      "translation": "道具托付完成后自动关闭雇员物品转移进度窗口。"
+    },
+    "Automatically closes the SalvageResults window when done desynthesizing.": {
+      "kind": "Text",
+      "translation": "分解完成后自动关闭分解结果窗口。"
+    },
+    "Automatically commence duties when ready, but only once. Requires Contents Finder Confirm, and disables both after activation.": {
+      "kind": "Text",
+      "translation": "副本准备就绪时自动出击，但仅生效一次。需同时启用“副本准备确认”，触发后两者均会自动关闭。"
+    },
+    "Automatically commence duties when ready.": {
+      "kind": "Text",
+      "translation": "副本准备就绪时自动出击。"
+    },
     "Automatically confirm any Yesno dialogs that are part of the GimmickYesNo sheet.\nThese are mostly the dungeon Yesnos like \"Unlock this door?\" or \"Pickup this item?\"": {
       "kind": "Text",
       "translation": "自动确认所有属于 GimmickYesNo 表的确认弹窗。\n这类弹窗大多出现在副本中，例如“要打开这扇门吗？”或“要拾取该物品吗？”。"
+    },
+    "Automatically confirm quest reward acceptance when there is nothing to choose.": {
+      "kind": "Text",
+      "translation": "当没有可选任务奖励时，自动确认领取奖励。"
+    },
+    "Automatically confirm selling Triple Triad cards in the saucer.": {
+      "kind": "Text",
+      "translation": "在金碟游乐场出售九宫幻卡时自动确认。"
+    },
+    "Automatically confirm the Fashion Reports results.": {
+      "kind": "Text",
+      "translation": "自动确认时尚品鉴评分结果。"
+    },
+    "Automatically confirm the exit prompt when leaving Blunderville.": {
+      "kind": "Text",
+      "translation": "离开金碟巨豆中心时自动确认退出提示。"
     },
     "Automatically confirm when joining a party finder group.": {
       "kind": "Text",
       "translation": "加入队员招募队伍时自动确认。"
     },
+    "Automatically confirms guild leves upon initiation at the highest difficulty.": {
+      "kind": "Text",
+      "translation": "开始理符任务时自动以最高难度确认。"
+    },
+    "Automatically dispel glamours when using Glamour Dispellers.": {
+      "kind": "Text",
+      "translation": "使用幻想清除剂时自动解除投影。"
+    },
+    "Automatically exchange items/currencies in various shops (e.g., scrip vendors).": {
+      "kind": "Text",
+      "translation": "在各类商店（例如票据交易员）中自动兑换物品/货币。"
+    },
+    "Automatically fill requested items.": {
+      "kind": "Text",
+      "translation": "自动提交所需物品。"
+    },
+    "Automatically finalize submersible reports when the AirShipExplorationResult window opens.": {
+      "kind": "Text",
+      "translation": "打开探索结果窗口时，自动结算潜水艇航行报告。"
+    },
+    "Automatically leave the Crystalline Conflict match when the results appear.": {
+      "kind": "Text",
+      "translation": "水晶冲突结算界面出现时自动退出比赛。"
+    },
+    "Automatically leave the Frontline match when the results appear.": {
+      "kind": "Text",
+      "translation": "纷争前线结算界面出现时自动退出战场。"
+    },
+    "Automatically purchase a Jumbo Cactpot ticket with a random number.": {
+      "kind": "Text",
+      "translation": "自动使用随机号码购买仙人彩彩票。"
+    },
+    "Automatically quit Chocobo Racing when the results menu appears.": {
+      "kind": "Text",
+      "translation": "陆行鸟竞赛结算界面出现时自动退出。"
+    },
+    "Automatically quit Lord of Verminion when the results menu appears.": {
+      "kind": "Text",
+      "translation": "萌宠之王结算界面出现时自动退出。"
+    },
+    "Automatically redeploy submersibles when the AirShipExplorationResult window opens.": {
+      "kind": "Text",
+      "translation": "打开探索结果窗口时，自动重新派遣潜水艇。"
+    },
+    "Automatically register for Blunderville when speaking with the Blunderville Registrar.": {
+      "kind": "Text",
+      "translation": "与金碟巨豆中心报名员对话时自动报名参加。"
+    },
+    "Automatically select a kupo of fortune reward. This will instantly complete a single kupo ticket but is unable to continue to the next automatically.": {
+      "kind": "Text",
+      "translation": "自动选择库啵好运道奖励。此功能会立即刮完单张奖券，但无法自动继续刮下一张。"
+    },
+    "Automatically select soil and seed in the gardening window.": {
+      "kind": "Text",
+      "translation": "在栽培窗口中自动选择土壤与种子。"
+    },
     "Automatically select the first string that's a quest name": {
       "kind": "Text",
       "translation": "自动选择第一个属于任务名称的选项"
+    },
+    "Automatically send a retainer on the same venture as before when receiving an item.": {
+      "kind": "Text",
+      "translation": "收取雇员探险物品后，自动派遣雇员再次执行相同的探险任务。"
+    },
+    "Automatically store glamours. Only activates if you have all pieces.": {
+      "kind": "Text",
+      "translation": "自动将套装收入投影台。仅在集齐整套装备时生效。"
+    },
+    "Automatically turn in any available collectibles for Custom Deliveries.": {
+      "kind": "Text",
+      "translation": "自动向老主顾提交所有可用的收藏品。"
+    },
+    "Automatically update portraits.": {
+      "kind": "Text",
+      "translation": "自动更新肖像。"
+    },
+    "BannerPreview": {
+      "kind": "Checkbox",
+      "translation": "肖像更新确认"
     },
     "Battle": {
       "kind": "Button",
@@ -127,6 +279,18 @@
       "kind": "Tooltip",
       "translation": "状态条件可填写名称（区分大小写）或 ID，多个条件需用英文逗号分隔。启用“限定状态条件”后，仅当满足所有条件时才会触发匹配。如需对某个条件取反，请在其前面加上“!”。"
     },
+    "Confirm glamour outfit conversion.": {
+      "kind": "Text",
+      "translation": "自动确认套装幻化收纳转换。"
+    },
+    "ContentsFinderConfirm": {
+      "kind": "Checkbox",
+      "translation": "副本准备确认"
+    },
+    "ContentsFinderConfirm - One Time": {
+      "kind": "Checkbox",
+      "translation": "副本准备确认 - 仅一次"
+    },
     "Currently only supports number extraction": {
       "kind": "Text",
       "translation": "当前仅支持提取数字"
@@ -138,6 +302,10 @@
     "DTR": {
       "kind": "Checkbox",
       "translation": "服务器信息栏 (DTR)"
+    },
+    "Debug": {
+      "kind": "ComboPreview",
+      "translation": "调试"
     },
     "Decline S-Rank Teleports": {
       "kind": "Checkbox",
@@ -183,17 +351,41 @@
       "kind": "Checkbox",
       "translation": "已启用"
     },
+    "Enter into the input all or part of the selected taret name while in a talk dialog.\r\nFor example: \"Moyce\" in the Crystarium.\r\n\r\nAlternatively, wrap your text in forward slashes to use as a regex.\r\nAs such: \"/(Moyce|Eirikur)/\"\r\n\r\nTo skip your retainers, add the summoning bell.\r\n\r\nRight click a line to view options.\r\nDouble click an entry for quick enable/disable.\r\nCtrl-Shift right click a line to delete it and any children.\r\n\r\nCurrently supported list addons:\r\n  - Talk\r\n": {
+      "kind": "Text",
+      "translation": "在输入框中填写处于对话弹窗时所选中目标的全部或部分名称。\r\n例如：水晶都的“莫伊斯”。\r\n\r\n也可以用正斜杠将文本包裹起来以使用正则表达式。\r\n例如：“/(莫伊斯|埃里库尔)/”\r\n\r\n如需跳过雇员对话，请添加“传唤铃”。\r\n\r\n右键点击某一行可查看选项。\r\n双击条目可快速启用/禁用。\r\n按住 Ctrl-Shift 并右键点击某一行可删除该行及其所有子项。\r\n\r\n当前支持的界面：\r\n  - Talk\r\n"
+    },
+    "Enter into the input all or part of the text inside a dialog.\r\nFor example: \"Remove how many from stack?\" for the split stack dialog.\r\n\r\nAlternatively, wrap your text in forward slashes to use as a regex.\r\nAs such: \"/Remove .*/\"\r\n\r\nIf it matches, the ok button will be clicked.\r\n\r\nRight click a line to view options.\r\nDouble click an entry for quick enable/disable.\r\nCtrl-Shift right click a line to delete it and any children.\r\n\r\n\"Add last seen as new entry\" button modifiers:\r\n   Shift-Click to add to a new or first existing folder.\r\n   Ctrl-Click to create an entry restricted to the current zone.\r\n\r\nCurrently supported numeric addons:\r\n  - InputNumeric\r\n": {
+      "kind": "Text",
+      "translation": "在输入框中填写弹窗内的全部或部分文本。\r\n例如：拆分堆叠弹窗中的“要拆分多少个？”。\r\n\r\n也可以用正斜杠将文本包裹起来以使用正则表达式。\r\n例如：“/要拆分.*/”\r\n\r\n匹配成功后，插件将自动点击确定按钮。\r\n\r\n右键点击某一行可查看选项。\r\n双击条目可快速启用/禁用。\r\n按住 Ctrl-Shift 并右键点击某一行可删除该行及其所有子项。\r\n\r\n“将最近触发项添加为新条目”按钮的修饰键操作：\r\n   Shift+点击：添加到新建或第一个已有文件夹中。\r\n   Ctrl+点击：创建一个限定当前区域的条目。\r\n\r\n当前支持的数字输入界面：\r\n  - InputNumeric\r\n"
+    },
     "Equal": {
       "kind": "Combo",
       "translation": "等于"
+    },
+    "Eureka/Bozja lockboxes, forgotten fragments, and more. Warning: this does not check if you are maxed on items. Rate limiter (pause after N items).": {
+      "kind": "Text",
+      "translation": "适用于优雷卡/博兹雅宝箱、失传碎晶等鉴定操作。警告：此功能不会检查物品是否已达上限。可配合频率限制（处理 N 个物品后暂停）使用。"
     },
     "Expanded View": {
       "kind": "Text",
       "translation": "展开视图"
     },
+    "FGSEnterDialog": {
+      "kind": "Checkbox",
+      "translation": "金碟巨豆中心 - 报名确认"
+    },
+    "FGSExitDialog": {
+      "kind": "Checkbox",
+      "translation": "金碟巨豆中心 - 退出确认"
+    },
     "Fallback to first available": {
       "kind": "Checkbox",
       "translation": "回退至首个可用物品"
+    },
+    "FashionCheck": {
+      "kind": "Checkbox",
+      "translation": "时尚品鉴结算"
     },
     "Fertilizer": {
       "kind": "Combo",
@@ -227,6 +419,10 @@
       "kind": "Combo",
       "translation": "强制确认热键"
     },
+    "FrontlineRecord": {
+      "kind": "Checkbox",
+      "translation": "纷争前线结算退出"
+    },
     "Glamour": {
       "kind": "CollapsingHeader",
       "translation": "投影"
@@ -234,6 +430,10 @@
     "Grade": {
       "kind": "Text",
       "translation": "等级"
+    },
+    "GrandCompanySupplyReward": {
+      "kind": "Checkbox",
+      "translation": "军队稀有品筹备确认"
     },
     "Greater than": {
       "kind": "Combo",
@@ -243,9 +443,21 @@
       "kind": "Combo",
       "translation": "大于或等于"
     },
+    "GuildLeveDifficulty": {
+      "kind": "Checkbox",
+      "translation": "理符难度自动确认"
+    },
+    "HWDLottery": {
+      "kind": "Checkbox",
+      "translation": "库啵好运道自动抽签"
+    },
     "Hide when already enabled": {
       "kind": "Checkbox",
       "translation": "已启用时隐藏"
+    },
+    "HousingGardening": {
+      "kind": "Checkbox",
+      "translation": "房屋栽培自动选择"
     },
     "ID": {
       "kind": "Text",
@@ -262,6 +474,10 @@
     "If the preferred soil/seed is missing, use the first matching item in inventory.": {
       "kind": "Text",
       "translation": "若首选的土壤/种子不存在，则使用背包中第一个匹配的物品。"
+    },
+    "InclusionShop": {
+      "kind": "Checkbox",
+      "translation": "票据商店记忆上次分页"
     },
     "Invalid Target Regex": {
       "kind": "Text",
@@ -287,6 +503,18 @@
       "kind": "Checkbox",
       "translation": "启用条件判断"
     },
+    "ItemInspectionResult": {
+      "kind": "Checkbox",
+      "translation": "宝箱/碎晶连续鉴定"
+    },
+    "JournalAccept": {
+      "kind": "Checkbox",
+      "translation": "自动接取任务"
+    },
+    "JournalResult": {
+      "kind": "Checkbox",
+      "translation": "自动完成任务"
+    },
     "Less than": {
       "kind": "Combo",
       "translation": "小于"
@@ -307,6 +535,10 @@
       "kind": "Selectable",
       "translation": "列表选择"
     },
+    "LobbyDKTCheck": {
+      "kind": "Checkbox",
+      "translation": "跨大区传送确认"
+    },
     "Log": {
       "kind": "TabItem",
       "translation": "日志"
@@ -315,9 +547,29 @@
       "kind": "Checkbox",
       "translation": "队员招募自动确认"
     },
+    "LotteryWeeklyInput": {
+      "kind": "Checkbox",
+      "translation": "仙人彩随机购票"
+    },
+    "LovmResult": {
+      "kind": "Checkbox",
+      "translation": "萌宠之王结算退出"
+    },
+    "MKSRecord": {
+      "kind": "Checkbox",
+      "translation": "水晶冲突结算退出"
+    },
     "Materia": {
       "kind": "CollapsingHeader",
       "translation": "魔晶石"
+    },
+    "MateriaAttachDialog": {
+      "kind": "Checkbox",
+      "translation": "魔晶石镶嵌确认"
+    },
+    "MateriaRetrieveDialog": {
+      "kind": "Checkbox",
+      "translation": "魔晶石拆卸确认"
     },
     "Minigames and Special Events": {
       "kind": "CollapsingHeader",
@@ -326,6 +578,22 @@
     "Minimal View": {
       "kind": "Text",
       "translation": "精简视图"
+    },
+    "MiragePrismExecute": {
+      "kind": "Checkbox",
+      "translation": "装备投影确认"
+    },
+    "MiragePrismPrismSetConvert": {
+      "kind": "Checkbox",
+      "translation": "套装收纳自动存入"
+    },
+    "MiragePrismPrismSetConvertC": {
+      "kind": "Checkbox",
+      "translation": "套装收纳转换确认"
+    },
+    "MiragePrismRemove": {
+      "kind": "Checkbox",
+      "translation": "解除投影确认"
     },
     "Mode": {
       "kind": "Combo",
@@ -403,17 +671,61 @@
       "kind": "Text",
       "translation": "插件当前已关闭或已暂停"
     },
+    "PurifyResult": {
+      "kind": "Checkbox",
+      "translation": "自动关闭精选结果"
+    },
     "PvP": {
       "kind": "CollapsingHeader",
       "translation": "PvP"
+    },
+    "RaceChocoboResult": {
+      "kind": "Checkbox",
+      "translation": "陆行鸟竞赛结算退出"
     },
     "Rate limiter (pause after N items, 0 to disable).": {
       "kind": "Text",
       "translation": "频率限制（处理 N 个物品后暂停，设为 0 则禁用）。"
     },
+    "Remember the last panel visited on the scrip exchange window.": {
+      "kind": "Text",
+      "translation": "记住上次在票据兑换窗口中打开的分类页面。"
+    },
+    "Remove the Desynthesis menu confirmation.": {
+      "kind": "Text",
+      "translation": "跳过分解菜单的确认提示。"
+    },
+    "Remove the materia melding confirmation menu.": {
+      "kind": "Text",
+      "translation": "跳过魔晶石镶嵌的确认弹窗。"
+    },
+    "Remove the retrieve materia confirmation.": {
+      "kind": "Text",
+      "translation": "跳过拆卸魔晶石的确认弹窗。"
+    },
+    "Request": {
+      "kind": "Checkbox",
+      "translation": "任务物品自动提交"
+    },
     "Require all different": {
       "kind": "Checkbox",
       "translation": "要求全部不同"
+    },
+    "RetainerItemTransferList": {
+      "kind": "Checkbox",
+      "translation": "雇员一键托付确认"
+    },
+    "RetainerItemTransferProgress": {
+      "kind": "Checkbox",
+      "translation": "关闭雇员托付进度"
+    },
+    "RetainerTaskAsk": {
+      "kind": "Checkbox",
+      "translation": "雇员探险派遣确认"
+    },
+    "RetainerTaskResult": {
+      "kind": "Checkbox",
+      "translation": "雇员探险自动续派"
     },
     "Retainers and Submersibles": {
       "kind": "CollapsingHeader",
@@ -422,6 +734,18 @@
     "Right-click to clear filters.": {
       "kind": "Tooltip",
       "translation": "右键点击清空筛选条件。"
+    },
+    "SalvageDialog": {
+      "kind": "Checkbox",
+      "translation": "装备分解确认"
+    },
+    "SalvageResult": {
+      "kind": "Checkbox",
+      "translation": "自动关闭分解结果"
+    },
+    "SatisfactionSupply": {
+      "kind": "Checkbox",
+      "translation": "老主顾自动提交"
     },
     "Search:": {
       "kind": "Text",
@@ -438,6 +762,14 @@
     "Settings": {
       "kind": "TabItem",
       "translation": "设置"
+    },
+    "ShopCardDialog": {
+      "kind": "Checkbox",
+      "translation": "九宫幻卡出售确认"
+    },
+    "ShopExchangeItemDialog": {
+      "kind": "Checkbox",
+      "translation": "商店物品兑换确认"
     },
     "Shops": {
       "kind": "CollapsingHeader",
@@ -467,6 +799,18 @@
       "kind": "Combo",
       "translation": "方向"
     },
+    "Skip the confirmation in the RetainerItemTransferList window to entrust all items to the retainer.": {
+      "kind": "Text",
+      "translation": "跳过雇员物品转移列表窗口中将全部物品托付给雇员的确认提示。"
+    },
+    "Skip the confirmation in the final dialog before sending out a retainer.": {
+      "kind": "Text",
+      "translation": "跳过派遣雇员探险前的最终确认弹窗。"
+    },
+    "Skip the confirmation when submitting Grand Company expert delivery items.": {
+      "kind": "Text",
+      "translation": "跳过提交大国防联军稀有品筹备物品时的确认提示。"
+    },
     "Soil": {
       "kind": "Combo",
       "translation": "土壤"
@@ -494,6 +838,18 @@
     "This is not used for anything, it's just a note to help remember what this bother does.": {
       "kind": "Tooltip",
       "translation": "此项无实际功能，仅用作备注以方便记住该规则的作用。"
+    },
+    "This section allows you to build custom \"Bothers\".\r\nMany bothers are very simple, consisting of a single callback parameter to a given addon when it appears. This is for those types of bothers.\r\n\r\nCallback parameter parsing works the same as in Something Need Doing.\r\nCustom bothers are registered via AddonLifeCycle on the PostSetup event.\r\n\r\nSome bothers may require infeasible parameters, waits, or different AddonEvents. Those can still be requested for the normal bother system.\r\n\r\nExample:\r\n   AddonName: Character\r\n   Parameters: -1\r\n   Effect: When opening the Character addon, it will instantly be closed. Probably not useful.\r\n": {
+      "kind": "Text",
+      "translation": "此区域允许你构建自定义的“内置规则”。\r\n许多规则非常简单，只需在指定界面（Addon）出现时发送单个回调参数即可实现，此类规则均可通过此处配置。\r\n\r\n回调参数的解析方式与 Something Need Doing 插件相同。\r\n自定义规则通过 AddonLifeCycle 注册在 PostSetup 事件上。\r\n\r\n部分规则可能需要复杂参数、等待延迟或不同的 AddonEvents，这类需求仍可向常规内置规则系统提交功能请求。\r\n\r\n示例：\r\n   界面名称 (AddonName): Character\r\n   参数 (Parameters): -1\r\n   效果：打开角色界面（Character）后会立即将其关闭。大概没什么实用价值。\r\n"
+    },
+    "TradeMultiple": {
+      "kind": "Checkbox",
+      "translation": "魔晶石合成自动填充"
+    },
+    "WKSReward": {
+      "kind": "Checkbox",
+      "translation": "关闭宇宙探索奖励"
     },
     "When the fertilize inventory opens, select the preferred fertilizer.": {
       "kind": "Text",
