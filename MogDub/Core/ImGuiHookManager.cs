@@ -1,9 +1,11 @@
 using System;
+using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
 using System.Runtime.CompilerServices;
 using System.Runtime.InteropServices;
+using System.Text;
 using System.Threading;
 using Dalamud.Bindings.ImGui;
 using Dalamud.Hooking;
@@ -171,6 +173,21 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         nint callback,
         void* userData);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate nint IgFindWindowByNameDelegate(byte* name);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgSetWindowPosStrDelegate(byte* name, Vector2 pos, ImGuiCond cond);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgSetWindowSizeStrDelegate(byte* name, Vector2 size, ImGuiCond cond);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgSetWindowCollapsedStrDelegate(byte* name, byte collapsed, ImGuiCond cond);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgSetWindowFocusStrDelegate(byte* name);
+
     private sealed class ManagedHookEntry : IDisposable
     {
         public readonly HookEntryStatus Status;
@@ -213,14 +230,21 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     }
 
     private const int MaxNullTerminatedProbeBytes = 4096;
+    private const int MaxTrackedWindowNames = 512;
 
     [ThreadStatic]
     private static int highLevelHookDepth;
 
+    [ThreadStatic]
+    private static bool inWindowNameLookup;
+
     public static void ResetThreadState()
     {
         highLevelHookDepth = 0;
+        inWindowNameLookup = false;
     }
+
+    private readonly ConcurrentDictionary<string, byte[]> translatedWindowNames = new(StringComparer.Ordinal);
 
     private readonly Configuration configuration;
     private readonly TextRecorder recorder;
@@ -253,6 +277,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private Hook<IgTableSetupColumnDelegate>? tableSetupColumnHook;
     private Hook<IgTableHeaderDelegate>? tableHeaderHook;
     private Hook<IgInputTextWithHintDelegate>? inputTextWithHintHook;
+    private Hook<IgFindWindowByNameDelegate>? findWindowByNameHook;
+    private Hook<IgSetWindowPosStrDelegate>? setWindowPosStrHook;
+    private Hook<IgSetWindowSizeStrDelegate>? setWindowSizeStrHook;
+    private Hook<IgSetWindowCollapsedStrDelegate>? setWindowCollapsedStrHook;
+    private Hook<IgSetWindowFocusStrDelegate>? setWindowFocusStrHook;
 
     private readonly HookEntryStatus textUnformattedStatus;
     private readonly HookEntryStatus buttonStatus;
@@ -278,6 +307,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private readonly HookEntryStatus tableSetupColumnStatus;
     private readonly HookEntryStatus tableHeaderStatus;
     private readonly HookEntryStatus inputTextWithHintStatus;
+    private readonly HookEntryStatus findWindowByNameStatus;
+    private readonly HookEntryStatus setWindowPosStrStatus;
+    private readonly HookEntryStatus setWindowSizeStrStatus;
+    private readonly HookEntryStatus setWindowCollapsedStrStatus;
+    private readonly HookEntryStatus setWindowFocusStrStatus;
 
     private int disposed;
 
@@ -316,6 +350,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         this.tableSetupColumnStatus = this.CreateStatus("TableColumn", "igTableSetupColumn");
         this.tableHeaderStatus = this.CreateStatus("TableHeader", "igTableHeader");
         this.inputTextWithHintStatus = this.CreateStatus("InputTextWithHint", "igInputTextWithHint");
+        this.findWindowByNameStatus = this.CreateStatus("FindWindowByName", "igFindWindowByName");
+        this.setWindowPosStrStatus = this.CreateStatus("SetWindowPos", "igSetWindowPos_Str");
+        this.setWindowSizeStrStatus = this.CreateStatus("SetWindowSize", "igSetWindowSize_Str");
+        this.setWindowCollapsedStrStatus = this.CreateStatus("SetWindowCollapsed", "igSetWindowCollapsed_Str");
+        this.setWindowFocusStrStatus = this.CreateStatus("SetWindowFocus", "igSetWindowFocus_Str");
 
         var moduleHandle = GetModuleHandleW("cimgui.dll");
         if (moduleHandle == 0)
@@ -469,6 +508,31 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             moduleHandle,
             this.inputTextWithHintStatus,
             this.DetourInputTextWithHint);
+
+        this.findWindowByNameHook = this.InstallHook<IgFindWindowByNameDelegate>(
+            moduleHandle,
+            this.findWindowByNameStatus,
+            this.DetourFindWindowByName);
+
+        this.setWindowPosStrHook = this.InstallHook<IgSetWindowPosStrDelegate>(
+            moduleHandle,
+            this.setWindowPosStrStatus,
+            this.DetourSetWindowPosStr);
+
+        this.setWindowSizeStrHook = this.InstallHook<IgSetWindowSizeStrDelegate>(
+            moduleHandle,
+            this.setWindowSizeStrStatus,
+            this.DetourSetWindowSizeStr);
+
+        this.setWindowCollapsedStrHook = this.InstallHook<IgSetWindowCollapsedStrDelegate>(
+            moduleHandle,
+            this.setWindowCollapsedStrStatus,
+            this.DetourSetWindowCollapsedStr);
+
+        this.setWindowFocusStrHook = this.InstallHook<IgSetWindowFocusStrDelegate>(
+            moduleHandle,
+            this.setWindowFocusStrStatus,
+            this.DetourSetWindowFocusStr);
 
         this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
     }
@@ -762,6 +826,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             !PluginContextTracker.TryGetCurrent(out var ctx) ||
             ctx.IsBypassed)
         {
+            if (name != null && !this.translatedWindowNames.IsEmpty)
+            {
+                this.RemoveTranslatedWindowName(name);
+            }
+
             this.beginStatus.IncrementPassthrough();
             return original(name, pOpen, flags);
         }
@@ -772,6 +841,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             if (this.TryTranslateIdSafeControl(ctx, name, "WindowTitle", this.beginStatus, out var transPtr))
             {
                 callName = transPtr;
+                this.RecordTranslatedWindowName(name, transPtr);
+            }
+            else if (!this.translatedWindowNames.IsEmpty)
+            {
+                this.RemoveTranslatedWindowName(name);
             }
         }
         catch
@@ -1957,5 +2031,246 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         this.entries.Clear();
+        this.translatedWindowNames.Clear();
+    }
+
+    private nint DetourFindWindowByName(byte* name)
+    {
+        var original = this.findWindowByNameHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(name);
+        }
+
+        this.findWindowByNameStatus.IncrementIntercept();
+
+        var found = original(name);
+        if (found != 0 || name == null || inWindowNameLookup || this.translatedWindowNames.IsEmpty)
+        {
+            this.findWindowByNameStatus.IncrementPassthrough();
+            return found;
+        }
+
+        inWindowNameLookup = true;
+        try
+        {
+            if (this.TryGetTranslatedWindowName(name, out var translatedUtf8))
+            {
+                fixed (byte* transPtr = translatedUtf8)
+                {
+                    var remapped = original(transPtr);
+                    if (remapped != 0)
+                    {
+                        this.findWindowByNameStatus.IncrementTranslationHit();
+                        return remapped;
+                    }
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original result
+        }
+        finally
+        {
+            inWindowNameLookup = false;
+        }
+
+        this.findWindowByNameStatus.IncrementPassthrough();
+        return 0;
+    }
+
+    private void DetourSetWindowPosStr(byte* name, Vector2 pos, ImGuiCond cond)
+    {
+        var original = this.setWindowPosStrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 || name == null || this.translatedWindowNames.IsEmpty)
+        {
+            original(name, pos, cond);
+            return;
+        }
+
+        this.setWindowPosStrStatus.IncrementIntercept();
+        try
+        {
+            if (this.TryGetTranslatedWindowName(name, out var translatedUtf8))
+            {
+                this.setWindowPosStrStatus.IncrementTranslationHit();
+                fixed (byte* transPtr = translatedUtf8)
+                {
+                    original(transPtr, pos, cond);
+                    return;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        this.setWindowPosStrStatus.IncrementPassthrough();
+        original(name, pos, cond);
+    }
+
+    private void DetourSetWindowSizeStr(byte* name, Vector2 size, ImGuiCond cond)
+    {
+        var original = this.setWindowSizeStrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 || name == null || this.translatedWindowNames.IsEmpty)
+        {
+            original(name, size, cond);
+            return;
+        }
+
+        this.setWindowSizeStrStatus.IncrementIntercept();
+        try
+        {
+            if (this.TryGetTranslatedWindowName(name, out var translatedUtf8))
+            {
+                this.setWindowSizeStrStatus.IncrementTranslationHit();
+                fixed (byte* transPtr = translatedUtf8)
+                {
+                    original(transPtr, size, cond);
+                    return;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        this.setWindowSizeStrStatus.IncrementPassthrough();
+        original(name, size, cond);
+    }
+
+    private void DetourSetWindowCollapsedStr(byte* name, byte collapsed, ImGuiCond cond)
+    {
+        var original = this.setWindowCollapsedStrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 || name == null || this.translatedWindowNames.IsEmpty)
+        {
+            original(name, collapsed, cond);
+            return;
+        }
+
+        this.setWindowCollapsedStrStatus.IncrementIntercept();
+        try
+        {
+            if (this.TryGetTranslatedWindowName(name, out var translatedUtf8))
+            {
+                this.setWindowCollapsedStrStatus.IncrementTranslationHit();
+                fixed (byte* transPtr = translatedUtf8)
+                {
+                    original(transPtr, collapsed, cond);
+                    return;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        this.setWindowCollapsedStrStatus.IncrementPassthrough();
+        original(name, collapsed, cond);
+    }
+
+    private void DetourSetWindowFocusStr(byte* name)
+    {
+        var original = this.setWindowFocusStrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 || name == null || this.translatedWindowNames.IsEmpty)
+        {
+            original(name);
+            return;
+        }
+
+        this.setWindowFocusStrStatus.IncrementIntercept();
+        try
+        {
+            if (this.TryGetTranslatedWindowName(name, out var translatedUtf8))
+            {
+                this.setWindowFocusStrStatus.IncrementTranslationHit();
+                fixed (byte* transPtr = translatedUtf8)
+                {
+                    original(transPtr);
+                    return;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        this.setWindowFocusStrStatus.IncrementPassthrough();
+        original(name);
+    }
+
+    private void RecordTranslatedWindowName(byte* originalPtr, byte* translatedPtr)
+    {
+        if (originalPtr == null || translatedPtr == null || originalPtr == translatedPtr)
+        {
+            return;
+        }
+
+        if (!TryCreateSpanFromNullTerminated(originalPtr, out var origSpan) ||
+            !TryCreateSpanFromNullTerminated(translatedPtr, out var transSpan))
+        {
+            return;
+        }
+
+        if (origSpan.SequenceEqual(transSpan))
+        {
+            return;
+        }
+
+        var origKey = Encoding.UTF8.GetString(origSpan);
+        if (this.translatedWindowNames.TryGetValue(origKey, out var existing) &&
+            existing.Length == transSpan.Length + 1 &&
+            existing.AsSpan(0, transSpan.Length).SequenceEqual(transSpan))
+        {
+            return;
+        }
+
+        if (this.translatedWindowNames.Count >= MaxTrackedWindowNames &&
+            !this.translatedWindowNames.ContainsKey(origKey))
+        {
+            return;
+        }
+
+        var nullTerminated = new byte[transSpan.Length + 1];
+        transSpan.CopyTo(nullTerminated);
+        nullTerminated[transSpan.Length] = 0;
+        this.translatedWindowNames[origKey] = nullTerminated;
+    }
+
+    private void RemoveTranslatedWindowName(byte* originalPtr)
+    {
+        if (originalPtr == null || this.translatedWindowNames.IsEmpty)
+        {
+            return;
+        }
+
+        if (TryCreateSpanFromNullTerminated(originalPtr, out var origSpan))
+        {
+            var origKey = Encoding.UTF8.GetString(origSpan);
+            this.translatedWindowNames.TryRemove(origKey, out _);
+        }
+    }
+
+    private bool TryGetTranslatedWindowName(byte* originalPtr, out byte[] translatedUtf8)
+    {
+        if (originalPtr != null &&
+            !this.translatedWindowNames.IsEmpty &&
+            TryCreateSpanFromNullTerminated(originalPtr, out var origSpan))
+        {
+            var origKey = Encoding.UTF8.GetString(origSpan);
+            if (this.translatedWindowNames.TryGetValue(origKey, out var mapped) && mapped.Length > 1)
+            {
+                translatedUtf8 = mapped;
+                return true;
+            }
+        }
+
+        translatedUtf8 = Array.Empty<byte>();
+        return false;
     }
 }

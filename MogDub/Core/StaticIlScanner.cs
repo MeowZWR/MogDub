@@ -26,6 +26,9 @@ public static partial class StaticIlScanner
     private const int MaxChoiceBranches = 24;
     private const int MaxWrapperDiscoveryIterations = 8;
     private const int MaxStringPassThroughIterations = 4;
+    private const int MaxParameterizedTemplateBranches = 8;
+    private const int MaxParameterizedTemplateHelpers = 4096;
+    private const int MaxTupleArity = 7;
     private const int MaxReturnSummaryValuesPerMethod = 32;
     private const int MaxReturnSummaryMethods = 8192;
     private const int MaxArrayElements = 64;
@@ -155,7 +158,8 @@ public static partial class StaticIlScanner
         string Literal,
         bool IsNumeric,
         int ArgParamIndex = -1,
-        bool IsFromStringCollection = false);
+        bool IsFromStringCollection = false,
+        List<EvalValue>? ChoiceBranches = null);
 
     private abstract class EvalValue
     {
@@ -188,6 +192,26 @@ public static partial class StaticIlScanner
     private sealed class InlineArrayElemRefValue(int localIndex) : EvalValue
     {
         public int LocalIndex { get; } = localIndex;
+    }
+
+    private sealed class TupleValue(EvalValue[] items) : EvalValue
+    {
+        public EvalValue[] Items { get; } = items;
+    }
+
+    private sealed class ArrayElemAddrValue(ArrayValue array) : EvalValue
+    {
+        public ArrayValue Array { get; } = array;
+    }
+
+    private sealed class TupleArrayFieldRefValue(string fieldFullName) : EvalValue
+    {
+        public string FieldFullName { get; } = fieldFullName;
+    }
+
+    private sealed class TupleArrayElemRefValue(string fieldFullName) : EvalValue
+    {
+        public string FieldFullName { get; } = fieldFullName;
     }
 
     private sealed class FieldRefValue(string fieldFullName, bool isStringCollection, bool isFuncReturningString) : EvalValue
@@ -249,7 +273,10 @@ public static partial class StaticIlScanner
     {
         public readonly Dictionary<string, string> StaticStringFields = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<string>> StaticStringArrayFields = new(StringComparer.Ordinal);
+        public readonly Dictionary<(string FieldFullName, int ItemIndex), List<EvalValue>> StaticTupleArrayColumns = new();
+        public readonly HashSet<string> StaticTupleArrayFieldNames = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<int>> StringPassThroughParams = new(StringComparer.Ordinal);
+        public readonly Dictionary<string, List<EvalValue>> ParameterizedTemplateHelpers = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<EvalValue>> MethodReturnSummaries = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<UiParamTarget>> WrapperSinks = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<UiParamTarget>> WrapperDelegateSinks = new(StringComparer.Ordinal);
@@ -500,7 +527,9 @@ public static partial class StaticIlScanner
                         continue;
                     }
 
-                    if (context.StringPassThroughParams.ContainsKey(GetCanonicalMethodKey(m)))
+                    var methodKey = GetCanonicalMethodKey(m);
+                    if (context.StringPassThroughParams.ContainsKey(methodKey) ||
+                        context.ParameterizedTemplateHelpers.ContainsKey(methodKey))
                     {
                         continue;
                     }
@@ -782,7 +811,10 @@ public static partial class StaticIlScanner
         {
             var prop = type.Properties[i];
             var propType = prop.PropertyType;
-            if (!IsUiTextType(propType) && !IsUiTextCollectionType(propType) && !IsFuncReturningUiText(propType))
+            if (!IsUiTextType(propType) &&
+                !IsUiTextCollectionType(propType) &&
+                !IsFuncReturningUiText(propType) &&
+                !IsValueTupleCollectionType(propType))
             {
                 continue;
             }
@@ -806,7 +838,10 @@ public static partial class StaticIlScanner
                         var opCode = getterIns[k].OpCode.Code;
                         if (opCode is Code.Ldfld or Code.Ldsfld && getterIns[k].Operand is FieldReference fr)
                         {
-                            if (IsUiTextType(fr.FieldType) || IsUiTextCollectionType(fr.FieldType) || IsFuncReturningUiText(fr.FieldType))
+                            if (IsUiTextType(fr.FieldType) ||
+                                IsUiTextCollectionType(fr.FieldType) ||
+                                IsFuncReturningUiText(fr.FieldType) ||
+                                IsValueTupleCollectionType(fr.FieldType))
                             {
                                 backingField = fr;
                                 break;
@@ -869,6 +904,7 @@ public static partial class StaticIlScanner
         var locals = new EvalValue[Math.Max(body.Variables.Count, 1)];
         var handlerParts = new Dictionary<int, List<TemplatePart>>();
         var targetStates = new Dictionary<Instruction, BranchState>();
+        var methodReturns = mode == Mode.DiscoverStringPassThrough ? new List<EvalValue>() : null;
         var flowBroken = false;
 
         for (var i = 0; i < body.Variables.Count; i++)
@@ -1082,7 +1118,7 @@ public static partial class StaticIlScanner
                 case Code.Stelem_R4:
                 case Code.Stelem_R8:
                 {
-                    var elemVal = Pop(stack);
+                    var elemVal = ResolveArgValue(Pop(stack), locals, handlerParts);
                     Pop(stack); // index
                     var arrVal = Pop(stack);
                     if (arrVal is ArrayValue arr && arr.Elements.Count < MaxArrayElements)
@@ -1096,15 +1132,22 @@ public static partial class StaticIlScanner
                 case Code.Stind_I:
                 case Code.Stobj:
                 {
-                    var elemVal = Pop(stack);
+                    var elemVal = ResolveArgValue(Pop(stack), locals, handlerParts);
                     var addr = Pop(stack);
-                    if (addr is InlineArrayElemRefValue inlineRef &&
+                    if (addr is ArrayElemAddrValue elemAddr)
+                    {
+                        if (elemAddr.Array.Elements.Count < MaxArrayElements)
+                        {
+                            elemAddr.Array.Elements.Add(elemVal);
+                        }
+                    }
+                    else if (addr is InlineArrayElemRefValue inlineRef &&
                         inlineRef.LocalIndex >= 0 &&
                         inlineRef.LocalIndex < locals.Length)
                     {
                         if (locals[inlineRef.LocalIndex] is not ArrayValue inlineArr)
                         {
-                            inlineArr = new ArrayValue(new List<EvalValue>(), isStringArray: true);
+                            inlineArr = new ArrayValue(new List<EvalValue>(), isStringArray: elemVal is not TupleValue);
                             locals[inlineRef.LocalIndex] = inlineArr;
                         }
 
@@ -1121,6 +1164,7 @@ public static partial class StaticIlScanner
                 }
 
                 case Code.Ldind_Ref:
+                case Code.Ldobj:
                 {
                     var addr = Pop(stack);
                     stack.Add(ResolveArgValue(addr, locals, handlerParts));
@@ -1145,6 +1189,12 @@ public static partial class StaticIlScanner
                     var arrVal = ResolveArgValue(Pop(stack), locals, handlerParts);
                     if (code is Code.Ldelem_Ref or Code.Ldelem_Any or Code.Ldelema)
                     {
+                        if (arrVal is TupleArrayFieldRefValue tupleArrRef)
+                        {
+                            stack.Add(new TupleArrayElemRefValue(tupleArrRef.FieldFullName));
+                            break;
+                        }
+
                         if (arrVal is ArgRefValue argRef && argRef.IsFromStringCollection)
                         {
                             stack.Add(argRef);
@@ -1163,16 +1213,31 @@ public static partial class StaticIlScanner
                             break;
                         }
 
-                        if (arrVal is ArrayValue av && av.Elements.Count > 0)
+                        if (arrVal is ArrayValue av)
                         {
-                            EvalValue merged = EvalValue.Unknown;
-                            for (var e = 0; e < av.Elements.Count && e < MaxChoiceBranches; e++)
+                            if (code == Code.Ldelema && !(av.IsStringArray && av.Elements.Count > 0))
                             {
-                                merged = MergeBranchValues(merged, av.Elements[e]);
+                                stack.Add(new ArrayElemAddrValue(av));
+                                break;
                             }
 
-                            stack.Add(merged);
-                            break;
+                            if (av.Elements.Count > 0)
+                            {
+                                if (HasAnyTupleElement(av.Elements))
+                                {
+                                    stack.Add(new ArrayElemAddrValue(av));
+                                    break;
+                                }
+
+                                EvalValue merged = EvalValue.Unknown;
+                                for (var e = 0; e < av.Elements.Count && e < MaxChoiceBranches; e++)
+                                {
+                                    merged = MergeBranchValues(merged, av.Elements[e]);
+                                }
+
+                                stack.Add(merged);
+                                break;
+                            }
                         }
                     }
 
@@ -1217,8 +1282,14 @@ public static partial class StaticIlScanner
                 case Code.Ldfld:
                 case Code.Ldflda:
                 {
-                    Pop(stack); // instance
+                    var instanceVal = ResolveArgValue(Pop(stack), locals, handlerParts);
                     var field = ins.Operand as FieldReference;
+                    if (field is not null && TryResolveValueTupleFieldLoad(instanceVal, field, context, out var tupleFieldVal))
+                    {
+                        stack.Add(tupleFieldVal);
+                        break;
+                    }
+
                     PushFieldValue(field, context, stack, mode);
                     break;
                 }
@@ -1412,7 +1483,10 @@ public static partial class StaticIlScanner
                         var retVal = ResolveArgValue(stack[^1], locals, handlerParts);
                         if (mode == Mode.DiscoverStringPassThrough)
                         {
-                            changed |= RecordPassThroughFromReturn(method, retVal, context);
+                            if (methodReturns is not null && methodReturns.Count < MaxChoiceBranches)
+                            {
+                                methodReturns.Add(retVal);
+                            }
                         }
                         else if (mode == Mode.CollectReturnSummaries)
                         {
@@ -1437,6 +1511,11 @@ public static partial class StaticIlScanner
                     ApplyGenericStackEffect(op, stack);
                     break;
             }
+        }
+
+        if (mode == Mode.DiscoverStringPassThrough && methodReturns is { Count: > 0 })
+        {
+            changed |= FinalizeStringHelperDiscovery(method, methodReturns, context);
         }
 
         return changed;
@@ -1591,6 +1670,12 @@ public static partial class StaticIlScanner
                 methodName.Equals("get_Current", StringComparison.Ordinal))
             {
                 var resolvedThis = thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown;
+                if (resolvedThis is TupleArrayFieldRefValue tupleArrRef)
+                {
+                    stack.Add(new TupleArrayElemRefValue(tupleArrRef.FieldFullName));
+                    return false;
+                }
+
                 if (resolvedThis is ArgRefValue { IsFromStringCollection: true } or FieldRefValue { IsStringCollection: true } or PropGetterRefValue { IsStringCollection: true })
                 {
                     stack.Add(resolvedThis);
@@ -1599,6 +1684,12 @@ public static partial class StaticIlScanner
 
                 if (resolvedThis is ArrayValue av && av.Elements.Count > 0)
                 {
+                    if (HasAnyTupleElement(av.Elements))
+                    {
+                        stack.Add(new ArrayElemAddrValue(av));
+                        return false;
+                    }
+
                     EvalValue merged = EvalValue.Unknown;
                     for (var e = 0; e < av.Elements.Count && e < MaxChoiceBranches; e++)
                     {
@@ -1669,6 +1760,65 @@ public static partial class StaticIlScanner
             }
         }
 
+        // 1g. System.ValueTuple`N construction and ValueTuple.Create
+        if (methodName.Equals(".ctor", StringComparison.Ordinal) && IsValueTupleTypeName(declaringFullName))
+        {
+            var tupleItems = new EvalValue[args.Length];
+            for (var i = 0; i < args.Length; i++)
+            {
+                tupleItems[i] = ResolveArgValue(args[i], locals, handlerParts);
+            }
+
+            var tupleVal = new TupleValue(tupleItems);
+            if (isNewObj)
+            {
+                stack.Add(tupleVal);
+            }
+            else if (thisArg is ArrayElemAddrValue elemAddr)
+            {
+                if (elemAddr.Array.Elements.Count < MaxArrayElements)
+                {
+                    elemAddr.Array.Elements.Add(tupleVal);
+                }
+            }
+            else if (thisArg is InlineArrayElemRefValue inlineRef &&
+                     inlineRef.LocalIndex >= 0 &&
+                     inlineRef.LocalIndex < locals.Length)
+            {
+                if (locals[inlineRef.LocalIndex] is not ArrayValue inlineArr)
+                {
+                    inlineArr = new ArrayValue(new List<EvalValue>(), isStringArray: false);
+                    locals[inlineRef.LocalIndex] = inlineArr;
+                }
+
+                if (inlineArr.Elements.Count < MaxArrayElements)
+                {
+                    inlineArr.Elements.Add(tupleVal);
+                }
+            }
+            else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+            {
+                locals[la.LocalIndex] = tupleVal;
+            }
+
+            return false;
+        }
+
+        if (!isNewObj &&
+            declaringFullName.Equals("System.ValueTuple", StringComparison.Ordinal) &&
+            methodName.Equals("Create", StringComparison.Ordinal) &&
+            args.Length > 0)
+        {
+            var tupleItems = new EvalValue[args.Length];
+            for (var i = 0; i < args.Length; i++)
+            {
+                tupleItems[i] = ResolveArgValue(args[i], locals, handlerParts);
+            }
+
+            stack.Add(new TupleValue(tupleItems));
+            return false;
+        }
+
         // 2. System.String pure transform methods, Concat, Format, AsSpan, new string(ReadOnlySpan<char>)
         if (declaringFullName.Equals("System.String", StringComparison.Ordinal))
         {
@@ -1722,7 +1872,7 @@ public static partial class StaticIlScanner
             }
         }
 
-        // 4. Discovered string pass-through / transform helper propagation
+        // 4. Discovered string pass-through & parameterized template helper propagation
         var calleeKey = GetCanonicalMethodKey(callee);
         if (!isNewObj &&
             context.StringPassThroughParams.TryGetValue(calleeKey, out var passThroughParamIndices) &&
@@ -1740,6 +1890,14 @@ public static partial class StaticIlScanner
             }
 
             stack.Add(propagated);
+            return false;
+        }
+
+        if (!isNewObj &&
+            context.ParameterizedTemplateHelpers.TryGetValue(calleeKey, out var paramTemplateBranches) &&
+            paramTemplateBranches.Count > 0)
+        {
+            stack.Add(EvaluateParameterizedTemplateCall(paramTemplateBranches, args, locals, handlerParts));
             return false;
         }
 
@@ -1824,6 +1982,17 @@ public static partial class StaticIlScanner
         }
         else if (callee.ReturnType is not null && !callee.ReturnType.FullName.Equals("System.Void", StringComparison.Ordinal))
         {
+            // Property getter backed by a static/instance ValueTuple array field
+            if (paramCount == 0 &&
+                methodName.StartsWith("get_", StringComparison.Ordinal) &&
+                methodName.Length > 4 &&
+                context.PropertyBackingFields.TryGetValue((declaringFullName, methodName[4..]), out var tupleBackingField) &&
+                context.StaticTupleArrayFieldNames.Contains(tupleBackingField))
+            {
+                stack.Add(new TupleArrayFieldRefValue(tupleBackingField));
+                return changed;
+            }
+
             // Property getter tracking during DiscoverWrappers
             if (mode == Mode.DiscoverWrappers &&
                 paramCount == 0 &&
@@ -1874,7 +2043,7 @@ public static partial class StaticIlScanner
         {
             if (handlerParts.TryGetValue(la.LocalIndex, out var parts) && parts.Count > 0)
             {
-                return new TemplateValue(new List<TemplatePart>(parts));
+                return MaterializeTemplateParts(parts);
             }
 
             if (la.LocalIndex >= 0 && la.LocalIndex < locals.Length && locals[la.LocalIndex] is not null)
@@ -1885,7 +2054,7 @@ public static partial class StaticIlScanner
 
         if (value is HandlerValue hv && hv.Parts.Count > 0)
         {
-            return new TemplateValue(new List<TemplatePart>(hv.Parts));
+            return MaterializeTemplateParts(hv.Parts);
         }
 
         return value;
@@ -2008,6 +2177,22 @@ public static partial class StaticIlScanner
                     isNumeric = false;
                 }
 
+                if (formattedVal is ChoiceValue cv &&
+                    TryCollectExpandableChoices(cv, out var expandableBranches))
+                {
+                    if (expandableBranches.Count == 1)
+                    {
+                        AppendSingleExpandableValue(parts, expandableBranches[0]);
+                        return;
+                    }
+
+                    if (expandableBranches.Count <= MaxChoiceBranches)
+                    {
+                        parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: isNumeric, ChoiceBranches: expandableBranches));
+                        return;
+                    }
+                }
+
                 var argParamIdx = -1;
                 var isFromColl = false;
                 if (formattedVal is ArgRefValue ar)
@@ -2033,7 +2218,7 @@ public static partial class StaticIlScanner
                 handlerParts.TryGetValue(localAddr.LocalIndex, out var parts) &&
                 parts.Count > 0)
             {
-                stack.Add(new TemplateValue(new List<TemplatePart>(parts)));
+                stack.Add(MaterializeTemplateParts(parts));
                 if (name.Equals("ToStringAndClear", StringComparison.Ordinal))
                 {
                     handlerParts.Remove(localAddr.LocalIndex);
@@ -2083,6 +2268,21 @@ public static partial class StaticIlScanner
                     parts.Add(tv.Parts[p]);
                 }
             }
+            else if (item is ChoiceValue cv && TryCollectExpandableChoices(cv, out var expandableBranches))
+            {
+                if (expandableBranches.Count == 1)
+                {
+                    AppendSingleExpandableValue(parts, expandableBranches[0]);
+                }
+                else if (expandableBranches.Count <= MaxChoiceBranches)
+                {
+                    parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false, ChoiceBranches: expandableBranches));
+                }
+                else
+                {
+                    parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false));
+                }
+            }
             else if (item is ArgRefValue ar)
             {
                 parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: ar.IsNumeric, ArgParamIndex: ar.ParamIndex, IsFromStringCollection: ar.IsFromStringCollection));
@@ -2097,7 +2297,7 @@ public static partial class StaticIlScanner
             }
         }
 
-        return new TemplateValue(parts);
+        return MaterializeTemplateParts(parts);
     }
 
     private static EvalValue EvaluateStringFormat(
@@ -2190,22 +2390,59 @@ public static partial class StaticIlScanner
                 var isNumeric = !isNonDecimalFormat && !string.IsNullOrEmpty(formatSpec) && IsNumericFormatSpecifier(formatSpec);
                 var argParamIdx = -1;
                 var isFromColl = false;
+                var handledInline = false;
                 if (int.TryParse(indexStr, out var argIdx) && argIdx >= 0 && argIdx < formatArgs.Count)
                 {
                     var fmtArg = formatArgs[argIdx];
-                    if (!isNumeric && !isNonDecimalFormat)
+                    if (string.IsNullOrEmpty(formatSpec))
                     {
-                        isNumeric = IsNumericEvalValue(fmtArg);
+                        if (fmtArg is ConstStringValue constFmtArg)
+                        {
+                            parts.Add(new TemplatePart(IsSlot: false, constFmtArg.Value, IsNumeric: false));
+                            handledInline = true;
+                        }
+                        else if (fmtArg is TemplateValue tvFmtArg)
+                        {
+                            for (var p = 0; p < tvFmtArg.Parts.Count && parts.Count < MaxTemplateParts; p++)
+                            {
+                                parts.Add(tvFmtArg.Parts[p]);
+                            }
+                            handledInline = true;
+                        }
+                        else if (fmtArg is ChoiceValue cvFmtArg && TryCollectExpandableChoices(cvFmtArg, out var fmtChoices))
+                        {
+                            if (fmtChoices.Count == 1)
+                            {
+                                AppendSingleExpandableValue(parts, fmtChoices[0]);
+                                handledInline = true;
+                            }
+                            else if (fmtChoices.Count <= MaxChoiceBranches)
+                            {
+                                parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false, ChoiceBranches: fmtChoices));
+                                handledInline = true;
+                            }
+                        }
                     }
 
-                    if (fmtArg is ArgRefValue ar)
+                    if (!handledInline)
                     {
-                        argParamIdx = ar.ParamIndex;
-                        isFromColl = ar.IsFromStringCollection;
+                        if (!isNumeric && !isNonDecimalFormat)
+                        {
+                            isNumeric = IsNumericEvalValue(fmtArg);
+                        }
+
+                        if (fmtArg is ArgRefValue ar)
+                        {
+                            argParamIdx = ar.ParamIndex;
+                            isFromColl = ar.IsFromStringCollection;
+                        }
                     }
                 }
 
-                parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: isNumeric, ArgParamIndex: argParamIdx, IsFromStringCollection: isFromColl));
+                if (!handledInline)
+                {
+                    parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: isNumeric, ArgParamIndex: argParamIdx, IsFromStringCollection: isFromColl));
+                }
                 pos = closeIdx + 1;
             }
             else if (ch == '}')
@@ -2231,7 +2468,446 @@ public static partial class StaticIlScanner
             parts.Add(new TemplatePart(IsSlot: false, literalSb.ToString(), IsNumeric: false));
         }
 
-        return parts.Count > 0 ? new TemplateValue(parts) : EvalValue.Unknown;
+        return parts.Count > 0 ? MaterializeTemplateParts(parts) : EvalValue.Unknown;
+    }
+
+    private static bool TryCollectExpandableChoices(ChoiceValue choice, out List<EvalValue> branches)
+    {
+        branches = new List<EvalValue>();
+        if (!CollectExpandableChoicesCore(choice, branches, depth: 0))
+        {
+            branches.Clear();
+            return false;
+        }
+
+        return branches.Count > 0;
+    }
+
+    private static bool CollectExpandableChoicesCore(EvalValue value, List<EvalValue> output, int depth)
+    {
+        if (depth >= MaxEvalDepth)
+        {
+            return false;
+        }
+
+        switch (value)
+        {
+            case ConstStringValue cs:
+                if (output.Count <= MaxChoiceBranches)
+                {
+                    for (var i = 0; i < output.Count; i++)
+                    {
+                        if (output[i] is ConstStringValue existing && string.Equals(existing.Value, cs.Value, StringComparison.Ordinal))
+                        {
+                            return true;
+                        }
+                    }
+
+                    output.Add(cs);
+                }
+                return output.Count <= MaxChoiceBranches;
+
+            case TemplateValue tv:
+                if (output.Count <= MaxChoiceBranches)
+                {
+                    for (var i = 0; i < output.Count; i++)
+                    {
+                        if (output[i] is TemplateValue existing && AreEquivalentTemplates(existing, tv))
+                        {
+                            return true;
+                        }
+                    }
+
+                    output.Add(tv);
+                }
+                return output.Count <= MaxChoiceBranches;
+
+            case ChoiceValue cv:
+                if (cv.Branches.Count == 0)
+                {
+                    return false;
+                }
+
+                for (var i = 0; i < cv.Branches.Count; i++)
+                {
+                    if (!CollectExpandableChoicesCore(cv.Branches[i], output, depth + 1))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
+    private static void AppendSingleExpandableValue(List<TemplatePart> parts, EvalValue value)
+    {
+        if (parts.Count >= MaxTemplateParts)
+        {
+            return;
+        }
+
+        if (value is ConstStringValue cs)
+        {
+            parts.Add(new TemplatePart(IsSlot: false, cs.Value, IsNumeric: false));
+        }
+        else if (value is TemplateValue tv)
+        {
+            for (var i = 0; i < tv.Parts.Count && parts.Count < MaxTemplateParts; i++)
+            {
+                parts.Add(tv.Parts[i]);
+            }
+        }
+    }
+
+    private static EvalValue MaterializeTemplateParts(List<TemplatePart> parts)
+    {
+        if (parts.Count == 0)
+        {
+            return EvalValue.Unknown;
+        }
+
+        var choicePartIndices = new List<int>();
+        long totalCombinations = 1;
+        var exceedsBudget = false;
+
+        for (var i = 0; i < parts.Count; i++)
+        {
+            var cb = parts[i].ChoiceBranches;
+            if (cb is { Count: > 0 })
+            {
+                choicePartIndices.Add(i);
+                if (!exceedsBudget)
+                {
+                    totalCombinations *= cb.Count;
+                    if (totalCombinations > MaxChoiceBranches)
+                    {
+                        exceedsBudget = true;
+                    }
+                }
+            }
+        }
+
+        if (choicePartIndices.Count == 0)
+        {
+            return CollapseNormalizedParts(parts);
+        }
+
+        // Select which choice parts fit within MaxChoiceBranches; degrade excess choice parts to plain slots
+        var expandMask = new bool[parts.Count];
+        if (!exceedsBudget)
+        {
+            for (var i = 0; i < choicePartIndices.Count; i++)
+            {
+                expandMask[choicePartIndices[i]] = true;
+            }
+        }
+        else
+        {
+            choicePartIndices.Sort((a, b) =>
+            {
+                var scoreA = ScoreChoiceBranchesForExpansion(parts[a].ChoiceBranches!);
+                var scoreB = ScoreChoiceBranchesForExpansion(parts[b].ChoiceBranches!);
+                var cmp = scoreB.CompareTo(scoreA);
+                return cmp != 0 ? cmp : parts[a].ChoiceBranches!.Count.CompareTo(parts[b].ChoiceBranches!.Count);
+            });
+
+            long running = 1;
+            for (var i = 0; i < choicePartIndices.Count; i++)
+            {
+                var idx = choicePartIndices[i];
+                var count = parts[idx].ChoiceBranches!.Count;
+                if (count > 0 && running * count <= MaxChoiceBranches)
+                {
+                    expandMask[idx] = true;
+                    running *= count;
+                }
+            }
+        }
+
+        var expanded = new List<List<TemplatePart>>(1) { new List<TemplatePart>(parts.Count) };
+        for (var i = 0; i < parts.Count; i++)
+        {
+            var part = parts[i];
+            if (expandMask[i] && part.ChoiceBranches is { Count: > 0 } branches)
+            {
+                var nextExpanded = new List<List<TemplatePart>>(Math.Min(MaxChoiceBranches, expanded.Count * branches.Count));
+                for (var e = 0; e < expanded.Count; e++)
+                {
+                    var prefix = expanded[e];
+                    for (var b = 0; b < branches.Count; b++)
+                    {
+                        if (nextExpanded.Count >= MaxChoiceBranches)
+                        {
+                            break;
+                        }
+
+                        var copy = new List<TemplatePart>(prefix.Count + 4);
+                        copy.AddRange(prefix);
+                        AppendSingleExpandableValue(copy, branches[b]);
+                        nextExpanded.Add(copy);
+                    }
+
+                    if (nextExpanded.Count >= MaxChoiceBranches)
+                    {
+                        break;
+                    }
+                }
+
+                expanded = nextExpanded;
+            }
+            else
+            {
+                var plainPart = part.ChoiceBranches is not null
+                    ? new TemplatePart(IsSlot: true, string.Empty, IsNumeric: part.IsNumeric)
+                    : part;
+
+                for (var e = 0; e < expanded.Count; e++)
+                {
+                    if (expanded[e].Count < MaxTemplateParts)
+                    {
+                        expanded[e].Add(plainPart);
+                    }
+                }
+            }
+        }
+
+        var materialized = new List<EvalValue>(expanded.Count);
+        for (var i = 0; i < expanded.Count; i++)
+        {
+            var item = CollapseNormalizedParts(expanded[i]);
+            if (item is UnknownValue)
+            {
+                continue;
+            }
+
+            var duplicate = false;
+            for (var k = 0; k < materialized.Count; k++)
+            {
+                if (AreEquivalentBranchValues(materialized[k], item))
+                {
+                    duplicate = true;
+                    break;
+                }
+            }
+
+            if (!duplicate)
+            {
+                materialized.Add(item);
+            }
+        }
+
+        if (materialized.Count == 0)
+        {
+            return EvalValue.Unknown;
+        }
+
+        return materialized.Count == 1 ? materialized[0] : new ChoiceValue(materialized);
+    }
+
+    private static int ScoreChoiceBranchesForExpansion(List<EvalValue> branches)
+    {
+        var totalLetters = 0;
+        for (var i = 0; i < branches.Count; i++)
+        {
+            switch (branches[i])
+            {
+                case ConstStringValue cs:
+                    totalLetters += CountAsciiLetters(cs.Value);
+                    break;
+
+                case TemplateValue tv:
+                    for (var p = 0; p < tv.Parts.Count; p++)
+                    {
+                        if (!tv.Parts[p].IsSlot)
+                        {
+                            totalLetters += CountAsciiLetters(tv.Parts[p].Literal);
+                        }
+                    }
+                    break;
+            }
+        }
+
+        return branches.Count > 0 ? totalLetters / branches.Count : 0;
+    }
+
+    private static int CountAsciiLetters(string s)
+    {
+        var count = 0;
+        for (var i = 0; i < s.Length; i++)
+        {
+            if (s[i] is (>= 'A' and <= 'Z') or (>= 'a' and <= 'z'))
+            {
+                count++;
+            }
+        }
+
+        return count;
+    }
+
+    private static EvalValue CollapseNormalizedParts(List<TemplatePart> rawParts)
+    {
+        if (rawParts.Count == 0)
+        {
+            return EvalValue.Unknown;
+        }
+
+        var normalized = new List<TemplatePart>(rawParts.Count);
+        var hasSlot = false;
+        for (var i = 0; i < rawParts.Count && normalized.Count < MaxTemplateParts; i++)
+        {
+            var part = rawParts[i];
+            if (!part.IsSlot)
+            {
+                if (string.IsNullOrEmpty(part.Literal))
+                {
+                    continue;
+                }
+
+                if (normalized.Count > 0 && !normalized[^1].IsSlot)
+                {
+                    normalized[^1] = new TemplatePart(IsSlot: false, normalized[^1].Literal + part.Literal, IsNumeric: false);
+                }
+                else
+                {
+                    normalized.Add(new TemplatePart(IsSlot: false, part.Literal, IsNumeric: false));
+                }
+            }
+            else
+            {
+                hasSlot = true;
+                normalized.Add(new TemplatePart(
+                    IsSlot: true,
+                    string.Empty,
+                    IsNumeric: part.IsNumeric,
+                    ArgParamIndex: part.ArgParamIndex,
+                    IsFromStringCollection: part.IsFromStringCollection));
+            }
+        }
+
+        if (normalized.Count == 0)
+        {
+            return new ConstStringValue(string.Empty);
+        }
+
+        if (!hasSlot)
+        {
+            return new ConstStringValue(normalized[0].Literal);
+        }
+
+        return new TemplateValue(normalized);
+    }
+
+    private static EvalValue EvaluateParameterizedTemplateCall(
+        List<EvalValue> templateBranches,
+        EvalValue[] args,
+        EvalValue[] locals,
+        Dictionary<int, List<TemplatePart>> handlerParts)
+    {
+        var results = new List<EvalValue>(templateBranches.Count);
+        for (var b = 0; b < templateBranches.Count && results.Count < MaxChoiceBranches; b++)
+        {
+            var branch = templateBranches[b];
+            EvalValue evaluated;
+            switch (branch)
+            {
+                case ConstStringValue cs:
+                    evaluated = cs;
+                    break;
+
+                case ArgRefValue ar:
+                    evaluated = ar.ParamIndex >= 0 && ar.ParamIndex < args.Length
+                        ? ResolveArgValue(args[ar.ParamIndex], locals, handlerParts)
+                        : EvalValue.Unknown;
+                    break;
+
+                case TemplateValue tv:
+                {
+                    var substitutedParts = new List<TemplatePart>(tv.Parts.Count);
+                    for (var i = 0; i < tv.Parts.Count && substitutedParts.Count < MaxTemplateParts; i++)
+                    {
+                        var part = tv.Parts[i];
+                        if (!part.IsSlot || part.ArgParamIndex < 0 || part.ArgParamIndex >= args.Length)
+                        {
+                            substitutedParts.Add(part);
+                            continue;
+                        }
+
+                        var actualArg = ResolveArgValue(args[part.ArgParamIndex], locals, handlerParts);
+                        if (actualArg is ConstStringValue csArg)
+                        {
+                            substitutedParts.Add(new TemplatePart(IsSlot: false, csArg.Value, IsNumeric: false));
+                        }
+                        else if (actualArg is TemplateValue tvArg)
+                        {
+                            for (var p = 0; p < tvArg.Parts.Count && substitutedParts.Count < MaxTemplateParts; p++)
+                            {
+                                substitutedParts.Add(tvArg.Parts[p]);
+                            }
+                        }
+                        else if (actualArg is ChoiceValue cvArg && TryCollectExpandableChoices(cvArg, out var choices))
+                        {
+                            if (choices.Count == 1)
+                            {
+                                AppendSingleExpandableValue(substitutedParts, choices[0]);
+                            }
+                            else if (choices.Count <= MaxChoiceBranches)
+                            {
+                                substitutedParts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: part.IsNumeric, ChoiceBranches: choices));
+                            }
+                            else
+                            {
+                                substitutedParts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: part.IsNumeric));
+                            }
+                        }
+                        else if (actualArg is ArgRefValue outerArg)
+                        {
+                            substitutedParts.Add(new TemplatePart(
+                                IsSlot: true,
+                                string.Empty,
+                                IsNumeric: part.IsNumeric || outerArg.IsNumeric,
+                                ArgParamIndex: outerArg.ParamIndex,
+                                IsFromStringCollection: outerArg.IsFromStringCollection));
+                        }
+                        else if (TryExtractSingleArgRef(actualArg, out var nestedAr))
+                        {
+                            substitutedParts.Add(new TemplatePart(
+                                IsSlot: true,
+                                string.Empty,
+                                IsNumeric: part.IsNumeric || nestedAr.IsNumeric,
+                                ArgParamIndex: nestedAr.ParamIndex,
+                                IsFromStringCollection: nestedAr.IsFromStringCollection));
+                        }
+                        else
+                        {
+                            substitutedParts.Add(new TemplatePart(
+                                IsSlot: true,
+                                string.Empty,
+                                IsNumeric: part.IsNumeric || IsNumericEvalValue(actualArg)));
+                        }
+                    }
+
+                    evaluated = MaterializeTemplateParts(substitutedParts);
+                    break;
+                }
+
+                default:
+                    evaluated = EvalValue.Unknown;
+                    break;
+            }
+
+            AddBranch(results, evaluated, depth: 0);
+        }
+
+        if (results.Count == 0)
+        {
+            return EvalValue.Unknown;
+        }
+
+        return results.Count == 1 ? results[0] : new ChoiceValue(results);
     }
 
     private static List<UiParamTarget>? ResolveUiTargets(
@@ -2887,28 +3563,159 @@ public static partial class StaticIlScanner
         }
     }
 
-    private static bool RecordPassThroughFromReturn(MethodDefinition method, EvalValue retVal, ScanContext context)
+    private static bool FinalizeStringHelperDiscovery(
+        MethodDefinition method,
+        List<EvalValue> methodReturns,
+        ScanContext context)
     {
-        var indices = new List<int>(2);
-        CollectStringArgParamIndices(method, retVal, indices, depth: 0);
-        if (indices.Count == 0)
+        var flattened = new List<EvalValue>();
+        for (var i = 0; i < methodReturns.Count; i++)
+        {
+            AddBranch(flattened, methodReturns[i], depth: 0);
+        }
+
+        if (flattened.Count == 0)
         {
             return false;
         }
 
+        var pureArgIndices = new List<int>(2);
+        var templateHelperBranches = new List<EvalValue>(MaxParameterizedTemplateBranches);
+        var hasNonEllipsisParamTemplate = false;
+        var hasAnyParamTemplate = false;
+
+        // First pass: identify direct pure string argument pass-through returns
+        for (var i = 0; i < flattened.Count; i++)
+        {
+            var branch = flattened[i];
+            if (branch is ArgRefValue ar && IsStringParamIndex(method, ar.ParamIndex) && !ar.IsFromStringCollection)
+            {
+                if (!pureArgIndices.Contains(ar.ParamIndex) && pureArgIndices.Count < MaxWrapperSinksPerMethod)
+                {
+                    pureArgIndices.Add(ar.ParamIndex);
+                }
+            }
+            else if (branch is TemplateValue tv && IsPureSingleStringArgTemplate(method, tv, out var pureIdx))
+            {
+                if (!pureArgIndices.Contains(pureIdx) && pureArgIndices.Count < MaxWrapperSinksPerMethod)
+                {
+                    pureArgIndices.Add(pureIdx);
+                }
+            }
+        }
+
+        // Second pass: classify parameterized templates (distinguishing ellipsis-only truncation like Fit(s, w))
+        for (var i = 0; i < flattened.Count; i++)
+        {
+            var branch = flattened[i];
+            if (branch is TemplateValue tv && TemplateHasStringArgRef(method, tv))
+            {
+                if (IsPureSingleStringArgTemplate(method, tv, out _))
+                {
+                    continue;
+                }
+
+                hasAnyParamTemplate = true;
+                if (IsEllipsisOnlyArgTemplate(method, tv, out var ellipsisArgIdx) && pureArgIndices.Contains(ellipsisArgIdx))
+                {
+                    continue;
+                }
+
+                hasNonEllipsisParamTemplate = true;
+            }
+        }
+
         var key = GetCanonicalMethodKey(method);
+
+        // Case 1: Parameterized template helper (wraps string parameter with extra literals or extra slots)
+        if (hasNonEllipsisParamTemplate || (hasAnyParamTemplate && pureArgIndices.Count == 0))
+        {
+            for (var i = 0; i < flattened.Count && templateHelperBranches.Count < MaxParameterizedTemplateBranches; i++)
+            {
+                var branch = flattened[i];
+                switch (branch)
+                {
+                    case TemplateValue tv:
+                        if (IsEllipsisOnlyArgTemplate(method, tv, out var eIdx) && pureArgIndices.Contains(eIdx))
+                        {
+                            continue;
+                        }
+
+                        if (!ContainsEquivalentBranch(templateHelperBranches, tv))
+                        {
+                            templateHelperBranches.Add(tv);
+                        }
+                        break;
+
+                    case ArgRefValue ar when !ar.IsFromStringCollection && IsStringParamIndex(method, ar.ParamIndex):
+                        if (!ContainsEquivalentBranch(templateHelperBranches, ar))
+                        {
+                            templateHelperBranches.Add(ar);
+                        }
+                        break;
+
+                    case ConstStringValue cs when !string.IsNullOrWhiteSpace(cs.Value):
+                        if (!ContainsEquivalentBranch(templateHelperBranches, cs))
+                        {
+                            templateHelperBranches.Add(cs);
+                        }
+                        break;
+                }
+            }
+
+            if (templateHelperBranches.Count == 0)
+            {
+                return false;
+            }
+
+            context.StringPassThroughParams.Remove(key);
+            if (!context.ParameterizedTemplateHelpers.TryGetValue(key, out var existingTemplates))
+            {
+                if (context.ParameterizedTemplateHelpers.Count >= MaxParameterizedTemplateHelpers)
+                {
+                    return false;
+                }
+
+                context.ParameterizedTemplateHelpers[key] = templateHelperBranches;
+                return true;
+            }
+
+            var addedTemplate = false;
+            for (var i = 0; i < templateHelperBranches.Count && existingTemplates.Count < MaxParameterizedTemplateBranches; i++)
+            {
+                if (!ContainsEquivalentBranch(existingTemplates, templateHelperBranches[i]))
+                {
+                    existingTemplates.Add(templateHelperBranches[i]);
+                    addedTemplate = true;
+                }
+            }
+
+            return addedTemplate;
+        }
+
+        // Case 2: Pure string pass-through / transform helper (no extra non-empty literal or extra slot)
+        if (pureArgIndices.Count == 0)
+        {
+            return false;
+        }
+
+        if (context.ParameterizedTemplateHelpers.ContainsKey(key))
+        {
+            return false;
+        }
+
         if (!context.StringPassThroughParams.TryGetValue(key, out var existing))
         {
-            context.StringPassThroughParams[key] = indices;
+            context.StringPassThroughParams[key] = pureArgIndices;
             return true;
         }
 
         var added = false;
-        for (var i = 0; i < indices.Count; i++)
+        for (var i = 0; i < pureArgIndices.Count; i++)
         {
-            if (!existing.Contains(indices[i]) && existing.Count < MaxWrapperSinksPerMethod)
+            if (!existing.Contains(pureArgIndices[i]) && existing.Count < MaxWrapperSinksPerMethod)
             {
-                existing.Add(indices[i]);
+                existing.Add(pureArgIndices[i]);
                 added = true;
             }
         }
@@ -2916,49 +3723,102 @@ public static partial class StaticIlScanner
         return added;
     }
 
-    private static void CollectStringArgParamIndices(MethodDefinition method, EvalValue val, List<int> indices, int depth)
+    private static bool IsStringParamIndex(MethodDefinition method, int paramIndex)
+        => paramIndex >= 0 &&
+           paramIndex < method.Parameters.Count &&
+           IsUiTextType(method.Parameters[paramIndex].ParameterType);
+
+    private static bool TemplateHasStringArgRef(MethodDefinition method, TemplateValue tv)
     {
-        if (depth >= MaxEvalDepth || indices.Count >= MaxWrapperSinksPerMethod)
+        for (var i = 0; i < tv.Parts.Count; i++)
         {
-            return;
+            var p = tv.Parts[i];
+            if (p.IsSlot && !p.IsFromStringCollection && IsStringParamIndex(method, p.ArgParamIndex))
+            {
+                return true;
+            }
         }
 
-        switch (val)
+        return false;
+    }
+
+    private static bool IsPureSingleStringArgTemplate(MethodDefinition method, TemplateValue tv, out int paramIndex)
+    {
+        paramIndex = -1;
+        var slotCount = 0;
+        for (var i = 0; i < tv.Parts.Count; i++)
         {
-            case ArgRefValue ar:
-                if (!ar.IsFromStringCollection &&
-                    ar.ParamIndex >= 0 &&
-                    ar.ParamIndex < method.Parameters.Count &&
-                    IsUiTextType(method.Parameters[ar.ParamIndex].ParameterType) &&
-                    !indices.Contains(ar.ParamIndex))
+            var p = tv.Parts[i];
+            if (p.IsSlot)
+            {
+                slotCount++;
+                if (slotCount > 1 || p.IsFromStringCollection || !IsStringParamIndex(method, p.ArgParamIndex))
                 {
-                    indices.Add(ar.ParamIndex);
+                    return false;
                 }
-                break;
 
-            case TemplateValue tv:
-                for (var i = 0; i < tv.Parts.Count; i++)
-                {
-                    var p = tv.Parts[i];
-                    if (p.IsSlot &&
-                        !p.IsFromStringCollection &&
-                        p.ArgParamIndex >= 0 &&
-                        p.ArgParamIndex < method.Parameters.Count &&
-                        IsUiTextType(method.Parameters[p.ArgParamIndex].ParameterType) &&
-                        !indices.Contains(p.ArgParamIndex))
-                    {
-                        indices.Add(p.ArgParamIndex);
-                    }
-                }
-                break;
-
-            case ChoiceValue cv:
-                for (var i = 0; i < cv.Branches.Count && i < MaxChoiceBranches; i++)
-                {
-                    CollectStringArgParamIndices(method, cv.Branches[i], indices, depth + 1);
-                }
-                break;
+                paramIndex = p.ArgParamIndex;
+            }
+            else if (!string.IsNullOrEmpty(p.Literal))
+            {
+                return false;
+            }
         }
+
+        return slotCount == 1 && paramIndex >= 0;
+    }
+
+    private static bool IsEllipsisOnlyArgTemplate(MethodDefinition method, TemplateValue tv, out int paramIndex)
+    {
+        paramIndex = -1;
+        var slotCount = 0;
+        var hasEllipsis = false;
+        for (var i = 0; i < tv.Parts.Count; i++)
+        {
+            var p = tv.Parts[i];
+            if (p.IsSlot)
+            {
+                slotCount++;
+                if (slotCount > 1 || p.IsFromStringCollection || !IsStringParamIndex(method, p.ArgParamIndex))
+                {
+                    return false;
+                }
+
+                paramIndex = p.ArgParamIndex;
+            }
+            else
+            {
+                var trimmed = p.Literal.Trim();
+                if (trimmed.Length == 0)
+                {
+                    continue;
+                }
+
+                if (trimmed.Equals("...", StringComparison.Ordinal) || trimmed.Equals("…", StringComparison.Ordinal))
+                {
+                    hasEllipsis = true;
+                }
+                else
+                {
+                    return false;
+                }
+            }
+        }
+
+        return slotCount == 1 && paramIndex >= 0 && hasEllipsis;
+    }
+
+    private static bool ContainsEquivalentBranch(List<EvalValue> list, EvalValue candidate)
+    {
+        for (var i = 0; i < list.Count; i++)
+        {
+            if (AreEquivalentBranchValues(list[i], candidate))
+            {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     private static bool RecordReturnSummary(MethodDefinition method, EvalValue retVal, ScanContext context)
@@ -3052,7 +3912,10 @@ public static partial class StaticIlScanner
         {
             var pa = a.Parts[i];
             var pb = b.Parts[i];
-            if (pa.IsSlot != pb.IsSlot || pa.IsNumeric != pb.IsNumeric || !string.Equals(pa.Literal, pb.Literal, StringComparison.Ordinal))
+            if (pa.IsSlot != pb.IsSlot ||
+                pa.IsNumeric != pb.IsNumeric ||
+                pa.ArgParamIndex != pb.ArgParamIndex ||
+                !string.Equals(pa.Literal, pb.Literal, StringComparison.Ordinal))
             {
                 return false;
             }
@@ -3424,7 +4287,7 @@ public static partial class StaticIlScanner
     {
         if (handlerParts.TryGetValue(localIndex, out var parts) && parts.Count > 0)
         {
-            stack.Add(new TemplateValue(new List<TemplatePart>(parts)));
+            stack.Add(MaterializeTemplateParts(parts));
             return;
         }
 
@@ -3487,6 +4350,12 @@ public static partial class StaticIlScanner
             }
         }
 
+        if (context.StaticTupleArrayFieldNames.Contains(field.FullName))
+        {
+            stack.Add(new TupleArrayFieldRefValue(field.FullName));
+            return;
+        }
+
         if (context.StaticStringFields.TryGetValue(field.FullName, out var strVal))
         {
             stack.Add(new ConstStringValue(strVal));
@@ -3514,22 +4383,263 @@ public static partial class StaticIlScanner
         {
             context.StaticStringFields[field.FullName] = cs.Value;
         }
-        else if (val is ArrayValue arr && arr.IsStringArray && arr.Elements.Count > 0)
+        else if (val is ArrayValue arr && arr.Elements.Count > 0)
         {
-            var strings = new List<string>(arr.Elements.Count);
-            for (var i = 0; i < arr.Elements.Count; i++)
+            if (arr.IsStringArray)
             {
-                if (arr.Elements[i] is ConstStringValue elemStr && !string.IsNullOrEmpty(elemStr.Value))
+                var strings = new List<string>(arr.Elements.Count);
+                for (var i = 0; i < arr.Elements.Count; i++)
                 {
-                    strings.Add(elemStr.Value);
+                    if (arr.Elements[i] is ConstStringValue elemStr && !string.IsNullOrEmpty(elemStr.Value))
+                    {
+                        strings.Add(elemStr.Value);
+                    }
+                }
+
+                if (strings.Count > 0)
+                {
+                    context.StaticStringArrayFields[field.FullName] = strings;
+                }
+            }
+            else if (HasAnyTupleElement(arr.Elements))
+            {
+                RecordTupleArrayFieldInitializer(field, arr, context);
+            }
+        }
+    }
+
+    private static void RecordTupleArrayFieldInitializer(FieldReference field, ArrayValue arr, ScanContext context)
+    {
+        var fieldFullName = field.FullName;
+        if (!context.StaticTupleArrayFieldNames.Contains(fieldFullName) &&
+            context.StaticTupleArrayFieldNames.Count >= MaxTrackedFieldsPerScan)
+        {
+            return;
+        }
+
+        var recordedAny = false;
+        for (var i = 0; i < arr.Elements.Count && i < MaxArrayElements; i++)
+        {
+            if (arr.Elements[i] is not TupleValue tv)
+            {
+                continue;
+            }
+
+            var itemLimit = Math.Min(tv.Items.Length, MaxTupleArity);
+            for (var col = 0; col < itemLimit; col++)
+            {
+                var itemVal = tv.Items[col];
+                if (!ContainsExtractableColumnValue(itemVal))
+                {
+                    continue;
+                }
+
+                var colKey = (fieldFullName, col);
+                if (!context.StaticTupleArrayColumns.TryGetValue(colKey, out var colList))
+                {
+                    colList = new List<EvalValue>();
+                    context.StaticTupleArrayColumns[colKey] = colList;
+                }
+
+                if (AddTupleColumnValues(colList, itemVal, depth: 0))
+                {
+                    recordedAny = true;
+                }
+            }
+        }
+
+        if (recordedAny)
+        {
+            context.StaticTupleArrayFieldNames.Add(fieldFullName);
+        }
+    }
+
+    private static bool ContainsExtractableColumnValue(EvalValue val)
+        => val is ConstStringValue { Value.Length: > 0 } or TemplateValue { Parts.Count: > 0 } or ChoiceValue { Branches.Count: > 0 };
+
+    private static bool AddTupleColumnValues(List<EvalValue> colList, EvalValue val, int depth)
+    {
+        if (depth >= MaxEvalDepth || colList.Count >= MaxArrayElements)
+        {
+            return false;
+        }
+
+        switch (val)
+        {
+            case ConstStringValue cs:
+                if (string.IsNullOrWhiteSpace(cs.Value) || ContainsEquivalentBranch(colList, cs))
+                {
+                    return false;
+                }
+
+                colList.Add(cs);
+                return true;
+
+            case TemplateValue tv:
+                if (tv.Parts.Count == 0 || ContainsEquivalentBranch(colList, tv))
+                {
+                    return false;
+                }
+
+                colList.Add(tv);
+                return true;
+
+            case ChoiceValue cv:
+                var added = false;
+                for (var i = 0; i < cv.Branches.Count && colList.Count < MaxArrayElements; i++)
+                {
+                    added |= AddTupleColumnValues(colList, cv.Branches[i], depth + 1);
+                }
+                return added;
+
+            default:
+                return false;
+        }
+    }
+
+    private static bool TryResolveValueTupleFieldLoad(
+        EvalValue instanceVal,
+        FieldReference field,
+        ScanContext context,
+        out EvalValue resolvedValue,
+        int depth = 0)
+    {
+        resolvedValue = EvalValue.Unknown;
+        if (depth >= MaxEvalDepth || !TryParseValueTupleItemIndex(field, out var itemIndex))
+        {
+            return false;
+        }
+
+        if (instanceVal is TupleArrayElemRefValue elemRef)
+        {
+            if (context.StaticTupleArrayColumns.TryGetValue((elemRef.FieldFullName, itemIndex), out var colVals) &&
+                colVals.Count > 0)
+            {
+                resolvedValue = colVals.Count == 1 ? colVals[0] : new ChoiceValue(colVals);
+            }
+            else
+            {
+                resolvedValue = IsNumericType(field.FieldType) ? EvalValue.NumericUnknown : EvalValue.Unknown;
+            }
+
+            return true;
+        }
+
+        if (instanceVal is TupleValue tv)
+        {
+            resolvedValue = itemIndex < tv.Items.Length ? tv.Items[itemIndex] : EvalValue.Unknown;
+            return true;
+        }
+
+        if (instanceVal is ArrayElemAddrValue elemAddr)
+        {
+            var colVals = new List<EvalValue>();
+            for (var i = 0; i < elemAddr.Array.Elements.Count && i < MaxArrayElements; i++)
+            {
+                if (elemAddr.Array.Elements[i] is TupleValue elemTuple && itemIndex < elemTuple.Items.Length)
+                {
+                    AddTupleColumnValues(colVals, elemTuple.Items[itemIndex], depth: 0);
                 }
             }
 
-            if (strings.Count > 0)
+            resolvedValue = colVals.Count switch
             {
-                context.StaticStringArrayFields[field.FullName] = strings;
+                0 => EvalValue.Unknown,
+                1 => colVals[0],
+                _ => new ChoiceValue(colVals),
+            };
+            return true;
+        }
+
+        if (instanceVal is ChoiceValue cv)
+        {
+            var collected = new List<EvalValue>();
+            for (var i = 0; i < cv.Branches.Count && collected.Count < MaxArrayElements; i++)
+            {
+                if (TryResolveValueTupleFieldLoad(cv.Branches[i], field, context, out var subVal, depth + 1))
+                {
+                    AddTupleColumnValues(collected, subVal, depth: 0);
+                }
+            }
+
+            if (collected.Count > 0)
+            {
+                resolvedValue = collected.Count == 1 ? collected[0] : new ChoiceValue(collected);
+                return true;
             }
         }
+
+        return false;
+    }
+
+    private static bool HasAnyTupleElement(List<EvalValue> elements)
+    {
+        for (var i = 0; i < elements.Count; i++)
+        {
+            if (elements[i] is TupleValue)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsValueTupleTypeName(string fullName)
+        => fullName.StartsWith("System.ValueTuple`", StringComparison.Ordinal);
+
+    private static bool TryParseValueTupleItemIndex(FieldReference field, out int itemIndex)
+    {
+        itemIndex = -1;
+        var declaring = field.DeclaringType;
+        if (declaring is null || !IsValueTupleTypeName(declaring.FullName))
+        {
+            return false;
+        }
+
+        var name = field.Name;
+        if (name.Length == 5 &&
+            name.StartsWith("Item", StringComparison.Ordinal) &&
+            name[4] is >= '1' and <= '7')
+        {
+            itemIndex = name[4] - '1';
+            return true;
+        }
+
+        return false;
+    }
+
+    private static bool IsValueTupleCollectionType(TypeReference? type)
+    {
+        if (type is null)
+        {
+            return false;
+        }
+
+        while (type is ByReferenceType or OptionalModifierType or RequiredModifierType)
+        {
+            type = ((TypeSpecification)type).ElementType;
+        }
+
+        if (type is ArrayType at)
+        {
+            return IsValueTupleTypeName(at.ElementType.FullName);
+        }
+
+        if (type is GenericInstanceType git && git.GenericArguments.Count == 1)
+        {
+            var elemName = git.ElementType.FullName;
+            if (elemName.Equals("System.ReadOnlySpan`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Span`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.IReadOnlyList`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.IList`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.List`1", StringComparison.Ordinal))
+            {
+                return IsValueTupleTypeName(git.GenericArguments[0].FullName);
+            }
+        }
+
+        return false;
     }
 
     private static void SaveBranchTargetState(
@@ -3661,6 +4771,8 @@ public static partial class StaticIlScanner
             (PropGetterRefValue pa, PropGetterRefValue pb) => string.Equals(pa.DeclaringTypeFullName, pb.DeclaringTypeFullName, StringComparison.Ordinal) &&
                                                               string.Equals(pa.PropertyName, pb.PropertyName, StringComparison.Ordinal),
             (DelegateTargetValue da, DelegateTargetValue db) => string.Equals(da.TargetMethodFullName, db.TargetMethodFullName, StringComparison.Ordinal),
+            (TupleArrayFieldRefValue ta, TupleArrayFieldRefValue tb) => string.Equals(ta.FieldFullName, tb.FieldFullName, StringComparison.Ordinal),
+            (TupleArrayElemRefValue ea, TupleArrayElemRefValue eb) => string.Equals(ea.FieldFullName, eb.FieldFullName, StringComparison.Ordinal),
             (TemplateValue ta, TemplateValue tb) => AreEquivalentTemplates(ta, tb),
             _ => false,
         };
@@ -3671,7 +4783,8 @@ public static partial class StaticIlScanner
 
     private static bool IsMergeableBranchValue(EvalValue val)
         => val is ConstStringValue or TemplateValue or ChoiceValue or ArrayValue
-            or ArgRefValue or FieldRefValue or PropGetterRefValue or DelegateTargetValue or DelegateInvokeRefValue;
+            or ArgRefValue or FieldRefValue or PropGetterRefValue or DelegateTargetValue or DelegateInvokeRefValue
+            or TupleValue or TupleArrayFieldRefValue or TupleArrayElemRefValue;
 
     private static bool ContainsArgOrModelRef(EvalValue val, int depth = 0)
     {
@@ -3858,7 +4971,9 @@ public static partial class StaticIlScanner
            declaringFullName.StartsWith("System.Span`1", StringComparison.Ordinal) ||
            declaringFullName.StartsWith("System.Collections.Generic.IReadOnlyList`1", StringComparison.Ordinal) ||
            declaringFullName.StartsWith("System.Collections.Generic.IList`1", StringComparison.Ordinal) ||
-           declaringFullName.StartsWith("System.Collections.Generic.List`1", StringComparison.Ordinal);
+           declaringFullName.StartsWith("System.Collections.Generic.List`1", StringComparison.Ordinal) ||
+           declaringFullName.StartsWith("System.Collections.Generic.IEnumerable`1", StringComparison.Ordinal) ||
+           declaringFullName.StartsWith("System.Collections.Generic.IEnumerator`1", StringComparison.Ordinal);
 
     private static bool IsFuncReturningUiText(TypeReference? type)
     {

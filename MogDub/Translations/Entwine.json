@@ -1,0 +1,5192 @@
+{
+  "schemaVersion": 1,
+  "internalName": "Entwine",
+  "pluginVersion": "1.1.1.0",
+  "entries": {
+    "+X": {
+      "kind": "Combo",
+      "translation": "+X"
+    },
+    "+Y": {
+      "kind": "Combo",
+      "translation": "+Y"
+    },
+    "+Z": {
+      "kind": "Combo",
+      "translation": "+Z"
+    },
+    "-X": {
+      "kind": "Combo",
+      "translation": "-X"
+    },
+    "-Y": {
+      "kind": "Combo",
+      "translation": "-Y"
+    },
+    "-Z": {
+      "kind": "Combo",
+      "translation": "-Z"
+    },
+    "/entwine": {
+      "kind": "Text",
+      "translation": "/entwine"
+    },
+    "/entwine changelog": {
+      "kind": "Text",
+      "translation": "/entwine changelog"
+    },
+    "/entwine climax": {
+      "kind": "Text",
+      "translation": "/entwine climax"
+    },
+    "/entwine guide": {
+      "kind": "Text",
+      "translation": "/entwine guide"
+    },
+    "/entwine hide": {
+      "kind": "Text",
+      "translation": "/entwine hide"
+    },
+    "/entwine intimate": {
+      "kind": "Text",
+      "translation": "/entwine intimate"
+    },
+    "/entwine intimate off": {
+      "kind": "Text",
+      "translation": "/entwine intimate off"
+    },
+    "/entwine lineup": {
+      "kind": "Text",
+      "translation": "/entwine lineup"
+    },
+    "/entwine lineup reset": {
+      "kind": "Text",
+      "translation": "/entwine lineup reset"
+    },
+    "/entwine off": {
+      "kind": "Text",
+      "translation": "/entwine off"
+    },
+    "/entwine on": {
+      "kind": "Text",
+      "translation": "/entwine on"
+    },
+    "/entwine part penis": {
+      "kind": "Text",
+      "translation": "/entwine part penis"
+    },
+    "/entwine settings": {
+      "kind": "Text",
+      "translation": "/entwine settings"
+    },
+    "/entwine sync": {
+      "kind": "Text",
+      "translation": "/entwine sync"
+    },
+    "/entwine toggle": {
+      "kind": "Text",
+      "translation": "/entwine toggle"
+    },
+    "/entwine touch": {
+      "kind": "Text",
+      "translation": "/entwine touch"
+    },
+    "/entwine wheel": {
+      "kind": "Text",
+      "translation": "/entwine wheel"
+    },
+    "0 cm": {
+      "kind": "Text",
+      "translation": "0 cm"
+    },
+    "0 follows exactly. Higher trails behind, which reads as weight.": {
+      "kind": "Text",
+      "translation": "0 表示完全同步跟随。数值越高拖尾延迟越明显，能表现出厚重感。"
+    },
+    "0.00 mm": {
+      "kind": "Text",
+      "translation": "0.00 mm"
+    },
+    "1 at once": {
+      "kind": "Combo",
+      "translation": "同时 1 个"
+    },
+    "2 at once": {
+      "kind": "Combo",
+      "translation": "同时 2 个"
+    },
+    "3 at once": {
+      "kind": "Combo",
+      "translation": "同时 3 个"
+    },
+    "4 at once": {
+      "kind": "Combo",
+      "translation": "同时 4 个"
+    },
+    "A Customize+ profile: your active one, one you pick, or none from Entwine.": {
+      "kind": "Text",
+      "translation": "Customize+ 配置文件：使用你当前启用的、手动指定一个，或不由 Entwine 接管。"
+    },
+    "A bone further in, like the middle finger's first. Hands meet halfway between it and the wrist. Empty: at the wrist.": {
+      "kind": "Text",
+      "translation": "更靠内侧的骨骼，例如中指第一节。双手会在该骨骼与手腕的中点处相触。留空则位于手腕处。"
+    },
+    "A ceiling for every toy, whatever its own settings say.": {
+      "kind": "Text",
+      "translation": "所有玩具的全局强度上限，无论其各自如何设置均不会超过此值。"
+    },
+    "A character of your own, summoned beside you.": {
+      "kind": "Text",
+      "translation": "召唤在你身旁的专属角色。"
+    },
+    "A collection": {
+      "kind": "Combo",
+      "translation": "指定集合"
+    },
+    "A correct read keeps the error at 0 while a bone moves. A read a frame late shows an error as large as the movement.": {
+      "kind": "Text",
+      "translation": "正确读取时，骨骼移动过程中的误差会保持为 0；晚一帧读取则会显示出与移动幅度相当的误差。"
+    },
+    "A design": {
+      "kind": "Combo",
+      "translation": "指定设计"
+    },
+    "A face it makes, more the deeper.": {
+      "kind": "Text",
+      "translation": "角色会做出的表情，进入得越深越明显。"
+    },
+    "A finger on the tip of the nose.": {
+      "kind": "Text",
+      "translation": "一根手指轻点在鼻尖上。"
+    },
+    "A free hand rests on a place the other allows when you stand close, by itself. It lets go when you move apart.\nThey pick their places under Where others may touch me; you pick yours in the card below.": {
+      "kind": "Text",
+      "translation": "站近时，空闲的手会自动搭在对方允许触碰的部位上；分开时则会自动松开。\n对方在“允许他人触碰的部位”中选择部位；你在下方卡片中选择你的部位。"
+    },
+    "A hand": {
+      "kind": "Text",
+      "translation": "手部"
+    },
+    "A hand against either cheek.": {
+      "kind": "Text",
+      "translation": "一只手贴在任意一侧脸颊上。"
+    },
+    "A hand between the legs, from the front.": {
+      "kind": "Text",
+      "translation": "一只手从前方放在双腿之间。"
+    },
+    "A hand does one thing at a time. The highest row that wants it gets it, and keeps it until done. Petting and holding take it at once.": {
+      "kind": "Text",
+      "translation": "每只手同一时间只执行一件事。最靠上且需要该手的行会获得控制权，并一直保持到动作结束。抚摸和握持会立即接管。"
+    },
+    "A hand on either buttock.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧臀部上。"
+    },
+    "A hand on either ear.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧耳朵上。"
+    },
+    "A hand on either hip.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧胯部上。"
+    },
+    "A hand on either side of the chest.": {
+      "kind": "Text",
+      "translation": "一只手放在胸部任意一侧。"
+    },
+    "A hand on either side of the waist.": {
+      "kind": "Text",
+      "translation": "一只手放在腰部任意一侧。"
+    },
+    "A hand on the back, either side of the spine.": {
+      "kind": "Text",
+      "translation": "一只手放在背部脊柱任意一侧。"
+    },
+    "A hand on the belly.": {
+      "kind": "Text",
+      "translation": "一只手放在腹部上。"
+    },
+    "A hand on the inside of either thigh, high up.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧大腿内侧偏上的位置。"
+    },
+    "A hand on the outside of either thigh.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧大腿外侧。"
+    },
+    "A hand on the outside of the upper arm, as when walking arm in arm.": {
+      "kind": "Text",
+      "translation": "一只手放在上臂外侧，如同挽着手臂同行一般。"
+    },
+    "A hand on the tail, about halfway along.": {
+      "kind": "Text",
+      "translation": "一只手放在尾巴大约中段的位置。"
+    },
+    "A hand on the top of either foot.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧脚背上。"
+    },
+    "A hand on top of either shoulder.": {
+      "kind": "Text",
+      "translation": "一只手放在任意一侧肩头。"
+    },
+    "A hand on top of the head: a pat.": {
+      "kind": "Text",
+      "translation": "一只手放在头顶：轻拍抚摸。"
+    },
+    "A hand round the penis, to stroke or hold it with the mouse (Pet and hold). It follows the penis as it bends. Hands aren't placed here and don't rest here by themselves. Needs the penis part on.": {
+      "kind": "Text",
+      "translation": "一只手环握阴茎，可用鼠标进行抚摸或握住（需开启“抚摸与按住”）。手部会随阴茎弯曲而跟随。此处不会自动放置或搭放手部。需要开启阴茎部位。"
+    },
+    "A hand you dragged onto someone. It stays while you are close, also in a hug, until you lift it. Your pairs see it too. Off: kept, but not used.": {
+      "kind": "Text",
+      "translation": "你拖放到某人身上的手。只要距离够近（包括拥抱时），它会一直停留在那里，直到你移开它。你的配对对象也能看到。关闭：保留记录，但暂不生效。"
+    },
+    "A key that shows or hides the menu. On the Keys page.": {
+      "kind": "Text",
+      "translation": "用于显示或隐藏菜单的快捷键。位于“按键”页面。"
+    },
+    "A look a friend saved for you: an MCDF file from Lightless. Its mods, glamour and body go on this companion only.": {
+      "kind": "Text",
+      "translation": "好友为你保存的外观：来自 Lightless 的 MCDF 文件。其中的模组、投影和体型仅应用于该同伴。"
+    },
+    "A new companion. It starts out looking like you.": {
+      "kind": "Text",
+      "translation": "新建一名同伴。初始外观与你相同。"
+    },
+    "A pair's companion here has that name right now.": {
+      "kind": "Text",
+      "translation": "此处已有配对对象的伙伴正在使用该名称。"
+    },
+    "A pair's setup is only used for their character, and never saved.": {
+      "kind": "Text",
+      "translation": "配对对象的配置仅用于其角色本身，绝不会保存到本地。"
+    },
+    "A plug": {
+      "kind": "Text",
+      "translation": "插入端"
+    },
+    "A profile": {
+      "kind": "Combo",
+      "translation": "指定配置文件"
+    },
+    "A short while faster, then the climax, for both of you at once.": {
+      "kind": "Text",
+      "translation": "先加速片刻，随后双方同时触发高潮。"
+    },
+    "A small server that holds locked setups until your pair picks them up. Leave the address as it is.": {
+      "kind": "Text",
+      "translation": "一个小型中转服务器，用于暂存已加密的配置，直到你的配对对象取走。保持默认地址即可。"
+    },
+    "A socket": {
+      "kind": "Text",
+      "translation": "受入端"
+    },
+    "A step faster, for both of you.": {
+      "kind": "Text",
+      "translation": "双方节奏同时加快一档。"
+    },
+    "A step slower, for both of you.": {
+      "kind": "Text",
+      "translation": "双方节奏同时放慢一档。"
+    },
+    "A sync plugin picked up your setup.": {
+      "kind": "Text",
+      "translation": "同步插件已获取你的配置。"
+    },
+    "A sync plugin that supports Entwine passes your parts to your pairs there. Pairs made in Entwine don't need this.": {
+      "kind": "Text",
+      "translation": "支持 Entwine 的同步插件会将你的部位配置传递给那边的配对对象。直接在 Entwine 内配对的双方无需此项。"
+    },
+    "A thicker plug (scaled with Customize+, say) opens the socket further.": {
+      "kind": "Text",
+      "translation": "较粗的插入端（例如通过 Customize+ 缩放放大）会使受入端张开得更大。"
+    },
+    "A: no character picked": {
+      "kind": "Text",
+      "translation": "A：未选择角色"
+    },
+    "About": {
+      "kind": "DrawListText",
+      "translation": "关于"
+    },
+    "Accept pair requests": {
+      "kind": "Text",
+      "translation": "接受配对请求"
+    },
+    "Add a bone": {
+      "kind": "Text",
+      "translation": "添加骨骼"
+    },
+    "Add a character on the Scene tab first.": {
+      "kind": "Text",
+      "translation": "请先在“场景”标签页中添加一名角色。"
+    },
+    "Add a hand": {
+      "kind": "Text",
+      "translation": "添加手部"
+    },
+    "Add a part's name, as in /entwine part penis.": {
+      "kind": "Text",
+      "translation": "请附加部位名称，例如 /entwine part penis。"
+    },
+    "Add a plug": {
+      "kind": "Text",
+      "translation": "添加插入端"
+    },
+    "Add a socket": {
+      "kind": "Text",
+      "translation": "添加受入端"
+    },
+    "Add bone": {
+      "kind": "Combo",
+      "translation": "添加骨骼"
+    },
+    "Add character": {
+      "kind": "Text",
+      "translation": "添加角色"
+    },
+    "Add my party automatically": {
+      "kind": "Text",
+      "translation": "自动添加我的小队成员"
+    },
+    "Add myself": {
+      "kind": "Text",
+      "translation": "添加我自己"
+    },
+    "Add one more character: links form between two.": {
+      "kind": "Text",
+      "translation": "请再添加一名角色：需要两人才能形成连接。"
+    },
+    "Add the character to the scene to see it on the body.": {
+      "kind": "Text",
+      "translation": "将角色添加到场景中，即可在身体上查看效果。"
+    },
+    "Add yourself and someone else with the button above.": {
+      "kind": "Text",
+      "translation": "点击上方按钮添加你自己和另一名角色。"
+    },
+    "Added with your party: Add my party automatically, in Settings.": {
+      "kind": "Text",
+      "translation": "随小队自动添加：可在“设置”中调整“自动添加我的小队成员”。"
+    },
+    "Adds your character to the scene.": {
+      "kind": "Text",
+      "translation": "将你的角色添加到场景中。"
+    },
+    "Adjust": {
+      "kind": "Text",
+      "translation": "调整"
+    },
+    "Adult content (18+)": {
+      "kind": "Text",
+      "translation": "成人内容（18+）"
+    },
+    "Adult content is off: wholesome mode": {
+      "kind": "Text",
+      "translation": "成人内容已关闭：纯净模式"
+    },
+    "Adult content is on. Have fun, be nice": {
+      "kind": "Text",
+      "translation": "成人内容已开启。祝你玩得开心，礼貌互动"
+    },
+    "After this many minutes at a pace, with the build-up above. 0: never. The menu counts down.": {
+      "kind": "Text",
+      "translation": "按节奏持续这么多分钟后（含上方蓄势时间）自动触发高潮。设为 0 表示永不自动触发。菜单中会显示倒计时。"
+    },
+    "Again": {
+      "kind": "Text",
+      "translation": "再来一次"
+    },
+    "All bones, A to Z": {
+      "kind": "Text",
+      "translation": "所有骨骼（按 A 到 Z 排序）"
+    },
+    "All three back to 0.": {
+      "kind": "Text",
+      "translation": "将全部三项重置为 0。"
+    },
+    "Already on your spot, facing your way.": {
+      "kind": "Text",
+      "translation": "已在你的位置上，并与你朝向一致。"
+    },
+    "Alt": {
+      "kind": "Combo",
+      "translation": "Alt"
+    },
+    "Always": {
+      "kind": "Combo",
+      "translation": "始终"
+    },
+    "Always the same": {
+      "kind": "Text",
+      "translation": "始终一致"
+    },
+    "Another companion has that name.": {
+      "kind": "Text",
+      "translation": "已有另一个伙伴使用了该名称。"
+    },
+    "Anus": {
+      "kind": "Combo",
+      "translation": "肛门"
+    },
+    "Appears beside you. Only you and your pairs see it.": {
+      "kind": "Text",
+      "translation": "出现在你身旁。仅你和你的配对对象可见。"
+    },
+    "Appears beside you. Only you see it.": {
+      "kind": "Text",
+      "translation": "出现在你身旁。仅你可见。"
+    },
+    "Arms": {
+      "kind": "Text",
+      "translation": "手臂"
+    },
+    "As far as it goes.": {
+      "kind": "Text",
+      "translation": "最远距离。"
+    },
+    "As the button: with the build-up set on the Intimate page. Pressed again while building up: at once.": {
+      "kind": "Text",
+      "translation": "与按钮效果相同：按照亲密页面中设置的蓄势时间执行。蓄势期间再次按下则会立即触发。"
+    },
+    "Ask": {
+      "kind": "Text",
+      "translation": "请求"
+    },
+    "Ask the mailbox whether it is there.": {
+      "kind": "Text",
+      "translation": "测试信箱服务器是否可连接。"
+    },
+    "Ask to pair": {
+      "kind": "Text",
+      "translation": "请求配对"
+    },
+    "At most": {
+      "kind": "Text",
+      "translation": "上限"
+    },
+    "Auto-pair": {
+      "kind": "Text",
+      "translation": "自动配对"
+    },
+    "Auto-pair with people my sync plugin syncs me with": {
+      "kind": "Text",
+      "translation": "与同步插件中的同步对象自动配对"
+    },
+    "Axes: red X, green Y, blue Z. Yellow: the line from A to B.": {
+      "kind": "Text",
+      "translation": "坐标轴：红 X、绿 Y、蓝 Z。黄线：从 A 到 B 的连线。"
+    },
+    "Axis length": {
+      "kind": "Text",
+      "translation": "坐标轴长度"
+    },
+    "B: no character picked": {
+      "kind": "Text",
+      "translation": "B：未选择角色"
+    },
+    "Back": {
+      "kind": "Text",
+      "translation": "返回"
+    },
+    "Back arches, head tilts, toes curl. 0 is off.": {
+      "kind": "Text",
+      "translation": "背部拱起、头部后仰、脚趾蜷缩。0 为关闭。"
+    },
+    "Back to Entwine's own mailbox.": {
+      "kind": "Text",
+      "translation": "恢复为 Entwine 默认信箱。"
+    },
+    "Back to the defaults for IVCS bodies.": {
+      "kind": "Text",
+      "translation": "恢复为 IVCS 身体的默认设置。"
+    },
+    "Back to the parts every new character starts with.": {
+      "kind": "Text",
+      "translation": "恢复为新角色的默认部位配置。"
+    },
+    "Back to ws://127.0.0.1:12345.": {
+      "kind": "Text",
+      "translation": "恢复为 ws://127.0.0.1:12345。"
+    },
+    "Back to your spot, facing your way.": {
+      "kind": "Text",
+      "translation": "回到你的位置，并与你朝向一致。"
+    },
+    "Being entered": {
+      "kind": "Combo",
+      "translation": "被进入时"
+    },
+    "Being held": {
+      "kind": "Combo",
+      "translation": "被握住时"
+    },
+    "Being hugged": {
+      "kind": "Combo",
+      "translation": "被拥抱时"
+    },
+    "Being petted": {
+      "kind": "Combo",
+      "translation": "被抚摸时"
+    },
+    "Being touched": {
+      "kind": "Combo",
+      "translation": "被触碰时"
+    },
+    "Belly": {
+      "kind": "Combo",
+      "translation": "腹部"
+    },
+    "Belly, or throat, bulges where the tip is. 0 is off.": {
+      "kind": "Text",
+      "translation": "腹部或喉部会在顶端位置顶起凸起。0 为关闭。"
+    },
+    "Bend per joint": {
+      "kind": "Text",
+      "translation": "单关节弯曲度"
+    },
+    "Bends against bodies": {
+      "kind": "Text",
+      "translation": "遇身体弯曲避让"
+    },
+    "Bends out of the way when it bumps into a body. Off, it follows its animation.": {
+      "kind": "Text",
+      "translation": "碰到身体时会弯曲避让。关闭时则完全跟随原有动画。"
+    },
+    "Bends toward a socket on another character and goes in. Needs IVCS bones.": {
+      "kind": "Text",
+      "translation": "向另一角色的受入端弯曲并进入。需要 IVCS 骨骼。"
+    },
+    "Body": {
+      "kind": "Text",
+      "translation": "身体"
+    },
+    "Body reacts": {
+      "kind": "Text",
+      "translation": "身体反应"
+    },
+    "Body shape": {
+      "kind": "Text",
+      "translation": "体型"
+    },
+    "Bone": {
+      "kind": "Text",
+      "translation": "骨骼"
+    },
+    "Bone changes stopped after an error": {
+      "kind": "Text",
+      "translation": "发生错误，已停止修改骨骼"
+    },
+    "Bone movement per frame": {
+      "kind": "Text",
+      "translation": "每帧骨骼移动量"
+    },
+    "Bone that is moved": {
+      "kind": "Text",
+      "translation": "被移动的骨骼"
+    },
+    "Both hands": {
+      "kind": "Text",
+      "translation": "双手"
+    },
+    "Both need this on. Stand close, face to face, for a moment to hug. Step back to end it.": {
+      "kind": "Text",
+      "translation": "双方均需开启此项。面对面站近片刻即可拥抱，向后退开即可结束。"
+    },
+    "Both need to be drawn": {
+      "kind": "Text",
+      "translation": "双方都必须已被渲染显示"
+    },
+    "Both of you need to be drawn.": {
+      "kind": "Text",
+      "translation": "你们双方都必须已被渲染显示。"
+    },
+    "Both of you, now.": {
+      "kind": "Text",
+      "translation": "你们双方，现在。"
+    },
+    "Both screens": {
+      "kind": "Text",
+      "translation": "双方画面"
+    },
+    "Both sides alike": {
+      "kind": "Text",
+      "translation": "两侧对称"
+    },
+    "Bring back": {
+      "kind": "Text",
+      "translation": "召回"
+    },
+    "Build-up": {
+      "kind": "Text",
+      "translation": "蓄势"
+    },
+    "Building up": {
+      "kind": "Text",
+      "translation": "蓄势中"
+    },
+    "Bulge": {
+      "kind": "Text",
+      "translation": "顶起凸起"
+    },
+    "Butt": {
+      "kind": "Combo",
+      "translation": "臀部"
+    },
+    "By height": {
+      "kind": "Combo",
+      "translation": "按身高"
+    },
+    "By height: the taller one goes over the shoulders.": {
+      "kind": "Text",
+      "translation": "按身高：较高的一方手臂搭在对方肩上。"
+    },
+    "Calls Entwine.ClearSetup for your target.": {
+      "kind": "Text",
+      "translation": "对你的目标调用 Entwine.ClearSetup。"
+    },
+    "Calls Entwine.SetSetup for your target with the clipboard. Anything but a setup code is refused.": {
+      "kind": "Text",
+      "translation": "使用剪贴板内容对你的目标调用 Entwine.SetSetup。非配置代码将被拒绝。"
+    },
+    "Calls Entwine.SetSetup for your target with the code of your own setup.": {
+      "kind": "Text",
+      "translation": "使用你自己的配置代码对你的目标调用 Entwine.SetSetup。"
+    },
+    "Can't reach the mailbox. Entwine keeps trying.": {
+      "kind": "Text",
+      "translation": "无法连接到信箱。Entwine 将持续重试。"
+    },
+    "Cancel": {
+      "kind": "Text",
+      "translation": "取消"
+    },
+    "Chain bones from base to tip, separated by commas.": {
+      "kind": "Text",
+      "translation": "按从根部到末端的顺序填写骨骼链，使用英文逗号分隔。"
+    },
+    "Changes reach your pairs right away.": {
+      "kind": "Text",
+      "translation": "更改会立即同步给你的配对对象。"
+    },
+    "Character": {
+      "kind": "Text",
+      "translation": "角色"
+    },
+    "Characters of your own, summoned beside you. Only you see them, and your pairs if you let them (Settings, General). Up to four at once.": {
+      "kind": "Text",
+      "translation": "召唤在你身旁的专属角色。仅你可见；若你在“设置 → 常规”中允许，你的配对对象也能看到。最多同时召唤四名。"
+    },
+    "Characters that really touch: hands that hold, a hand on a shoulder, hugs. This takes a minute.": {
+      "kind": "Text",
+      "translation": "让角色之间产生真实的身体接触：牵手、搭肩、拥抱。配置只需一分钟。"
+    },
+    "Characters that send no setup use one you make here, saved on this computer. Only you see it.": {
+      "kind": "Text",
+      "translation": "未发送配置的角色将使用你在此处创建的配置，仅保存于本机且仅你可见。"
+    },
+    "Characters that touch: hands that hold, hugs, parts that fit. It all runs on your computer.": {
+      "kind": "Text",
+      "translation": "让角色之间产生真实触碰：牵手、拥抱、部位贴合。全部运算均在你的本地电脑运行。"
+    },
+    "Check": {
+      "kind": "Text",
+      "translation": "检查"
+    },
+    "Cheeks": {
+      "kind": "Combo",
+      "translation": "脸颊"
+    },
+    "Chest": {
+      "kind": "Combo",
+      "translation": "胸部"
+    },
+    "Choose a character": {
+      "kind": "Text",
+      "translation": "选择角色"
+    },
+    "Choose a key": {
+      "kind": "Text",
+      "translation": "选择按键"
+    },
+    "Choose its bone on the body": {
+      "kind": "Text",
+      "translation": "在身体上选择其骨骼"
+    },
+    "Choose its bones on the body": {
+      "kind": "Text",
+      "translation": "在身体上选择其骨骼链"
+    },
+    "Choose the hand on the body": {
+      "kind": "Text",
+      "translation": "在身体上选择手部"
+    },
+    "Choose your parts.": {
+      "kind": "Text",
+      "translation": "选择你的部位。"
+    },
+    "Clear": {
+      "kind": "Combo",
+      "translation": "清除"
+    },
+    "Click a button, then press the key, with Ctrl, Alt or Shift if you like. Esc or a click stops. The game gets the key too.": {
+      "kind": "Text",
+      "translation": "点击按钮后按下想要的按键（可搭配 Ctrl、Alt 或 Shift）。按 Esc 或再次点击可取消。游戏本体也会同时收到该按键。"
+    },
+    "Click a hand to use its arm.": {
+      "kind": "Text",
+      "translation": "点击一只手以使用其整条手臂。"
+    },
+    "Click a hand. The two bones above it become its arm.": {
+      "kind": "Text",
+      "translation": "点击一只手部骨骼，其上方的两根骨骼将自动设为对应的手臂。"
+    },
+    "Click again to delete it for good.": {
+      "kind": "Text",
+      "translation": "再次点击以永久删除。"
+    },
+    "Click again to remove this pair.": {
+      "kind": "Text",
+      "translation": "再次点击以移除此配对。"
+    },
+    "Click again to remove. It stays away until you turn auto-pair off and on.": {
+      "kind": "Text",
+      "translation": "再次点击以移除。在重新关闭并开启自动配对前，不会再自动配对。"
+    },
+    "Click on someone to pet them, keep the button down to hold. Again to give the mouse back.": {
+      "kind": "Text",
+      "translation": "点击某人即可抚摸对方，按住按键不放即可持续按住。再次按下将鼠标交还游戏。"
+    },
+    "Click the bone where things go in, like a mouth or a hand.": {
+      "kind": "Text",
+      "translation": "点击作为入口的骨骼，例如嘴部或手部。"
+    },
+    "Click the first bone of a chain, like a tail. Shift-click to end it early.": {
+      "kind": "Text",
+      "translation": "点击骨骼链的第一根骨骼（例如尾巴）。按住 Shift 点击可提前结束骨骼链。"
+    },
+    "Click to start the chain here.": {
+      "kind": "Text",
+      "translation": "点击以从此处开始骨骼链。"
+    },
+    "Click to use this bone.": {
+      "kind": "Text",
+      "translation": "点击以使用此骨骼。"
+    },
+    "Click, then press the key you want.": {
+      "kind": "Text",
+      "translation": "点击后按下你想要绑定的按键。"
+    },
+    "Click: start here instead. Shift-click: end the chain here.": {
+      "kind": "Text",
+      "translation": "点击：改从此处开始。按住 Shift 点击：在此处结束骨骼链。"
+    },
+    "Climax": {
+      "kind": "Text",
+      "translation": "高潮"
+    },
+    "Climax by itself": {
+      "kind": "Text",
+      "translation": "自动高潮"
+    },
+    "Climax face": {
+      "kind": "Text",
+      "translation": "高潮表情"
+    },
+    "Cling on the way out": {
+      "kind": "Text",
+      "translation": "退出时贴合"
+    },
+    "Close": {
+      "kind": "Text",
+      "translation": "关闭"
+    },
+    "Common": {
+      "kind": "Text",
+      "translation": "常用"
+    },
+    "Companion Eight": {
+      "kind": "Text",
+      "translation": "八号伙伴"
+    },
+    "Companion Eleven": {
+      "kind": "Text",
+      "translation": "十一号伙伴"
+    },
+    "Companion Five": {
+      "kind": "Text",
+      "translation": "五号伙伴"
+    },
+    "Companion Four": {
+      "kind": "Text",
+      "translation": "四号伙伴"
+    },
+    "Companion Nine": {
+      "kind": "Text",
+      "translation": "九号伙伴"
+    },
+    "Companion One": {
+      "kind": "Text",
+      "translation": "一号伙伴"
+    },
+    "Companion Seven": {
+      "kind": "Text",
+      "translation": "七号伙伴"
+    },
+    "Companion Six": {
+      "kind": "Text",
+      "translation": "六号伙伴"
+    },
+    "Companion Ten": {
+      "kind": "Text",
+      "translation": "十号伙伴"
+    },
+    "Companion Three": {
+      "kind": "Text",
+      "translation": "三号伙伴"
+    },
+    "Companion Twelve": {
+      "kind": "Text",
+      "translation": "十二号伙伴"
+    },
+    "Companion Two": {
+      "kind": "Text",
+      "translation": "二号伙伴"
+    },
+    "Companions": {
+      "kind": "Text",
+      "translation": "同伴"
+    },
+    "Companions your Entwine pairs nearby have out. Only a few show at once; hide one on the Companions tab.": {
+      "kind": "Text",
+      "translation": "附近 Entwine 配对对象召唤出的同伴。同时仅显示少数几个；可在“同伴”标签页中隐藏指定同伴。"
+    },
+    "Connect to Intiface Central": {
+      "kind": "Text",
+      "translation": "连接到 Intiface Central"
+    },
+    "Connected": {
+      "kind": "Text",
+      "translation": "已连接"
+    },
+    "Connecting": {
+      "kind": "Text",
+      "translation": "正在连接"
+    },
+    "Copied. Keep it as a backup, or send it to a friend.": {
+      "kind": "Text",
+      "translation": "已复制。可留作备份，或发送给好友。"
+    },
+    "Copies this setup as one line of text. A friend can paste it to see the same.": {
+      "kind": "Text",
+      "translation": "将此配置复制为单行文本。好友粘贴后即可看到相同效果。"
+    },
+    "Copy code": {
+      "kind": "Text",
+      "translation": "复制代码"
+    },
+    "Could not ask": {
+      "kind": "Text",
+      "translation": "无法发送请求"
+    },
+    "Could not pair": {
+      "kind": "Text",
+      "translation": "无法配对"
+    },
+    "Counts as a sync plugin picking up your setup.": {
+      "kind": "Text",
+      "translation": "将视作同步插件获取了你的配置。"
+    },
+    "Crotch": {
+      "kind": "Combo",
+      "translation": "胯下"
+    },
+    "Ctrl": {
+      "kind": "Combo",
+      "translation": "Ctrl"
+    },
+    "Ctrl-click": {
+      "kind": "Text",
+      "translation": "按住 Ctrl 点击"
+    },
+    "Current": {
+      "kind": "Text",
+      "translation": "当前"
+    },
+    "Customize+ is not here.": {
+      "kind": "Text",
+      "translation": "未检测到 Customize+。"
+    },
+    "Customize+'s own choice": {
+      "kind": "Selectable",
+      "translation": "交由 Customize+ 自行决定"
+    },
+    "Default": {
+      "kind": "Text",
+      "translation": "默认"
+    },
+    "Defaults": {
+      "kind": "Text",
+      "translation": "默认设置"
+    },
+    "Deletes this companion. Its parts stay saved.": {
+      "kind": "Text",
+      "translation": "删除此同伴。其部位配置仍会保留。"
+    },
+    "Diagnostics": {
+      "kind": "Text",
+      "translation": "诊断"
+    },
+    "Dismiss": {
+      "kind": "Text",
+      "translation": "解散"
+    },
+    "Dismiss it first to give it another name.": {
+      "kind": "Text",
+      "translation": "请先解散它再更改名称。"
+    },
+    "Dismiss this companion.": {
+      "kind": "Text",
+      "translation": "解散此同伴。"
+    },
+    "Distance": {
+      "kind": "Text",
+      "translation": "距离"
+    },
+    "Does what I do": {
+      "kind": "Text",
+      "translation": "跟随我的动作"
+    },
+    "Done": {
+      "kind": "Text",
+      "translation": "完成"
+    },
+    "Drag a pink handle onto a blue ring in the game.": {
+      "kind": "Text",
+      "translation": "在游戏画面中将粉色控点拖放到蓝色光环上。"
+    },
+    "Draw line and bone axes": {
+      "kind": "Text",
+      "translation": "绘制连线与骨骼坐标轴"
+    },
+    "Drawn while a plug is linked: its path, its bones and the way into the socket.": {
+      "kind": "Text",
+      "translation": "当插入端建立连接时绘制：显示其路径、骨骼以及进入接收端的方向。"
+    },
+    "Draws them onto your spot, or lets go.": {
+      "kind": "Text",
+      "translation": "将其拉至你的位置对齐，或解除对齐。"
+    },
+    "Each word can have fifteen letters at most.": {
+      "kind": "Text",
+      "translation": "每个单词最多包含 15 个字母。"
+    },
+    "Each word needs at least two letters.": {
+      "kind": "Text",
+      "translation": "每个单词至少需要 2 个字母。"
+    },
+    "Ears": {
+      "kind": "Combo",
+      "translation": "耳朵"
+    },
+    "Easy": {
+      "kind": "Text",
+      "translation": "轻松"
+    },
+    "Either of you can set the pace.": {
+      "kind": "Text",
+      "translation": "你们双方都可以控制节奏。"
+    },
+    "Emote or pose": {
+      "kind": "Text",
+      "translation": "情感动作或姿势"
+    },
+    "Emote wheel": {
+      "kind": "Text",
+      "translation": "情感动作轮盘"
+    },
+    "Emotes": {
+      "kind": "Text",
+      "translation": "情感动作"
+    },
+    "Entering": {
+      "kind": "Combo",
+      "translation": "进入时"
+    },
+    "Entwine": {
+      "kind": "Text",
+      "translation": "Entwine"
+    },
+    "Entwine Notifications": {
+      "kind": "WindowTitle",
+      "translation": "Entwine 通知"
+    },
+    "Entwine Settings": {
+      "kind": "WindowTitle",
+      "translation": "Entwine 设置"
+    },
+    "Entwine connects to nothing unless pairing is on. Through a sync plugin, that plugin passes it on.": {
+      "kind": "Text",
+      "translation": "除非开启配对功能，否则 Entwine 不会进行任何网络连接。若通过同步插件共享，则由该插件负责传递。"
+    },
+    "Entwine guide": {
+      "kind": "WindowTitle",
+      "translation": "Entwine 指南"
+    },
+    "Entwine intimate": {
+      "kind": "WindowTitle",
+      "translation": "Entwine 亲密模式"
+    },
+    "Entwine is off": {
+      "kind": "Text",
+      "translation": "Entwine 已关闭"
+    },
+    "Entwine is off.": {
+      "kind": "Text",
+      "translation": "Entwine 已关闭。"
+    },
+    "Entwine is on": {
+      "kind": "Text",
+      "translation": "Entwine 已开启"
+    },
+    "Entwine is switched off": {
+      "kind": "Text",
+      "translation": "Entwine 已关闭"
+    },
+    "Entwine needs none of these. Each adds something.": {
+      "kind": "Text",
+      "translation": "这些均非必需，但每一项都能提供额外功能。"
+    },
+    "Entwine users with pairing on right now, you included.": {
+      "kind": "Text",
+      "translation": "当前开启了配对功能的 Entwine 用户数（包括你自己）。"
+    },
+    "Entwine users with pairing on right now, you included. Counted without names.": {
+      "kind": "Text",
+      "translation": "当前开启了配对功能的 Entwine 用户数（包括你自己）。统计不包含任何名称信息。"
+    },
+    "Entwine wheel": {
+      "kind": "WindowTitle",
+      "translation": "Entwine 轮盘"
+    },
+    "Entwine's windows turn wine red and gold while intimate mode is on. Off: they stay pink and blue.": {
+      "kind": "Text",
+      "translation": "开启亲密模式时，Entwine 窗口会切换为酒红与金色主题。关闭则保持粉蓝配色。"
+    },
+    "Entwine.GetLocalSetup": {
+      "kind": "Text",
+      "translation": "Entwine.GetLocalSetup"
+    },
+    "Esc, right-click": {
+      "kind": "Text",
+      "translation": "Esc、右键点击"
+    },
+    "Evenly": {
+      "kind": "Combo",
+      "translation": "均匀"
+    },
+    "Event log": {
+      "kind": "Text",
+      "translation": "事件日志"
+    },
+    "Every part is off": {
+      "kind": "Text",
+      "translation": "所有部位均已关闭"
+    },
+    "Every part off. This character then links with nothing.": {
+      "kind": "Text",
+      "translation": "关闭所有部位。该角色将不会与任何对象形成连接。"
+    },
+    "Every ready-made part. Parts this body can't use stay idle.": {
+      "kind": "Text",
+      "translation": "启用全部预设部位。当前身体不支持的部位将保持闲置。"
+    },
+    "Every setting": {
+      "kind": "Text",
+      "translation": "全部设置"
+    },
+    "Every setting of every part, bone names too. Rarely needed.": {
+      "kind": "Text",
+      "translation": "包含每个部位的全部参数及骨骼名称，通常很少需要。"
+    },
+    "Every toy stays still while you are in combat.": {
+      "kind": "Text",
+      "translation": "战斗期间所有玩具保持静止。"
+    },
+    "Everyone in my scene": {
+      "kind": "Combo",
+      "translation": "场景中的所有人"
+    },
+    "Everything": {
+      "kind": "Text",
+      "translation": "全部"
+    },
+    "Eyes half closed, brows up in the middle, lips apart in a small smile.": {
+      "kind": "Text",
+      "translation": "双眸微闭，眉头轻挑，双唇微启露出一抹浅笑。"
+    },
+    "Eyes rolled up and half closed, inner brows up, mouth open.": {
+      "kind": "Text",
+      "translation": "双眸半闭上翻，眉头内挑，嘴唇微张。"
+    },
+    "Eyes rolled up and half closed, mouth open, the tongue a little out.": {
+      "kind": "Text",
+      "translation": "双眸半闭上翻，张开嘴，舌尖微微吐出。"
+    },
+    "Eyes shut, brows drawn together, mouth a little open.": {
+      "kind": "Text",
+      "translation": "双眼紧闭，双眉紧锁，嘴唇微张。"
+    },
+    "Eyes shut, brows drawn together, the lower lip pulled up.": {
+      "kind": "Text",
+      "translation": "双眼紧闭，双眉紧锁，下唇微抿。"
+    },
+    "Eyes soft, brows a little up.": {
+      "kind": "Text",
+      "translation": "眼神柔和，双眉轻扬。"
+    },
+    "Eyes wide, brows up, mouth open.": {
+      "kind": "Text",
+      "translation": "双眼睁大，双眉上扬，嘴巴张开。"
+    },
+    "Face": {
+      "kind": "Text",
+      "translation": "面部"
+    },
+    "Fade time": {
+      "kind": "Text",
+      "translation": "淡入淡出时间"
+    },
+    "Faint": {
+      "kind": "Combo",
+      "translation": "微弱"
+    },
+    "Fast": {
+      "kind": "Text",
+      "translation": "较快"
+    },
+    "Faster": {
+      "kind": "Text",
+      "translation": "更快"
+    },
+    "Faster now. Slower holds back.": {
+      "kind": "Text",
+      "translation": "现在已加速。减速将暂缓节奏。"
+    },
+    "Fastest": {
+      "kind": "Text",
+      "translation": "最快"
+    },
+    "Feet": {
+      "kind": "Combo",
+      "translation": "双脚"
+    },
+    "File": {
+      "kind": "Text",
+      "translation": "文件"
+    },
+    "Find it again in Settings, General.": {
+      "kind": "Text",
+      "translation": "可在“设置 → 常规”中再次打开。"
+    },
+    "Find this again in Settings, About, or with /entwine changelog.": {
+      "kind": "Text",
+      "translation": "可在“设置 → 关于”中，或输入 /entwine changelog 再次查看。"
+    },
+    "Fingers close": {
+      "kind": "Text",
+      "translation": "手指合拢"
+    },
+    "Follows": {
+      "kind": "Text",
+      "translation": "跟随"
+    },
+    "Follows me": {
+      "kind": "Text",
+      "translation": "跟随我"
+    },
+    "Follows movement too": {
+      "kind": "Text",
+      "translation": "同时响应移动幅度"
+    },
+    "For characters whose players don't run Entwine. Saved on this computer, and only you see it. Adds the Other characters page.": {
+      "kind": "Text",
+      "translation": "适用于未运行 Entwine 的玩家角色。仅保存在本机且仅你可见。开启后会新增“其他角色”页面。"
+    },
+    "For comparing the two ways of reading over a longer time.": {
+      "kind": "Text",
+      "translation": "用于在较长时间内对比两种读取方式。"
+    },
+    "For the one you're with, else the nearest within 3 m. Add a name for someone else.": {
+      "kind": "Text",
+      "translation": "作用于当前互动对象，否则为 3 米内最近的角色。也可在后面加上角色名指定其他人。"
+    },
+    "Forearm": {
+      "kind": "Text",
+      "translation": "前臂"
+    },
+    "Forward": {
+      "kind": "Text",
+      "translation": "向前"
+    },
+    "Found each other. One moment.": {
+      "kind": "Text",
+      "translation": "已找到对方，请稍候。"
+    },
+    "Found on this body.": {
+      "kind": "Text",
+      "translation": "已在此身体上找到。"
+    },
+    "From a file (MCDF)": {
+      "kind": "Selectable",
+      "translation": "来自文件（MCDF）"
+    },
+    "From pressing Climax to the climax. Longer than 6 s: the pace first steps up to the fastest by itself. Slower holds back.": {
+      "kind": "Text",
+      "translation": "从按下“高潮”到实际触发高潮的时间。超过 6 秒时，节奏会先自动加速至最快；按“更慢”可暂缓克制。"
+    },
+    "Fully in at": {
+      "kind": "Text",
+      "translation": "完全进入深度"
+    },
+    "General": {
+      "kind": "DrawListText",
+      "translation": "常规"
+    },
+    "Gently": {
+      "kind": "Combo",
+      "translation": "轻柔"
+    },
+    "Glamourer is not here.": {
+      "kind": "Text",
+      "translation": "未检测到 Glamourer。"
+    },
+    "Glamourer's own choice": {
+      "kind": "Selectable",
+      "translation": "交由 Glamourer 自行决定"
+    },
+    "Goes over to this one.": {
+      "kind": "Text",
+      "translation": "切换到该角色。"
+    },
+    "Goes over to this one.\nOnly on your screen: they need Entwine 1.0.": {
+      "kind": "Text",
+      "translation": "切换到该角色。\n仅显示在你的屏幕上：对方需要 Entwine 1.0 及以上版本。"
+    },
+    "Got it": {
+      "kind": "Text",
+      "translation": "知道了"
+    },
+    "Ground sit": {
+      "kind": "Text",
+      "translation": "席地而坐"
+    },
+    "Grows and stays: builds up and remains. Comes and goes: peaks mid-range, for a bulge that moves along.": {
+      "kind": "Text",
+      "translation": "渐增并保持：逐步增强并维持。起伏变化：在中段达到峰值，适用于随深浅移动的隆起效果。"
+    },
+    "Guide": {
+      "kind": "Text",
+      "translation": "指南"
+    },
+    "Guide lines": {
+      "kind": "Text",
+      "translation": "辅助线"
+    },
+    "Guide: pairing, touch and hugs": {
+      "kind": "Tooltip",
+      "translation": "指南：配对、触碰与拥抱"
+    },
+    "Hand": {
+      "kind": "Text",
+      "translation": "手部"
+    },
+    "Hand lifted.": {
+      "kind": "Text",
+      "translation": "已移开手部。"
+    },
+    "Hands only": {
+      "kind": "Text",
+      "translation": "仅手部互动"
+    },
+    "Hands only go where the other person allows. They pick places on their Touch card, under \"Where others may touch me\".": {
+      "kind": "Text",
+      "translation": "手部只会伸向对方允许的位置。对方需在其触碰卡片的“允许他人触碰的部位”中进行选择。"
+    },
+    "Hands that come close take hold by themselves. Reaching out rests a free hand on a shoulder or waist when you stand close, where the other allows. For hugs, switch Hug on. Both of you need it; then stand close, face to face.": {
+      "kind": "Text",
+      "translation": "靠近的双手会自动牵起。开启伸手搭靠后，站近时会在对方允许的部位将空闲的手搭在肩上或腰间。想要拥抱请开启拥抱开关，双方都开启后面对面站近即可。"
+    },
+    "Hands that come close take hold, and let go when they drift apart. Off: no holding hands.": {
+      "kind": "Text",
+      "translation": "靠近的手会自动牵起，分开时松开。关闭：不触发牵手。"
+    },
+    "Has a depth: bones react more the deeper it goes. Passes through: they react fully while anything is in it.": {
+      "kind": "Text",
+      "translation": "按深度计算：进入越深，骨骼响应越强。贯穿即触发：只要有物体在其中，骨骼即完全响应。"
+    },
+    "Head": {
+      "kind": "Combo",
+      "translation": "头部"
+    },
+    "Height": {
+      "kind": "Text",
+      "translation": "高度"
+    },
+    "Hide": {
+      "kind": "Text",
+      "translation": "隐藏"
+    },
+    "Hide every setting": {
+      "kind": "Text",
+      "translation": "隐藏所有设置"
+    },
+    "Hide everything": {
+      "kind": "Text",
+      "translation": "隐藏全部界面"
+    },
+    "Hides all of Entwine on screen, for pictures and videos: windows, menus, rings. Bodies still move. Press again to show it.": {
+      "kind": "Text",
+      "translation": "隐藏屏幕上所有 Entwine 界面元素以便截图和录屏：窗口、菜单、圆环。身体动画仍正常运行。再次按下即可恢复显示。"
+    },
+    "Hides the menu. /entwine intimate brings it back.": {
+      "kind": "Text",
+      "translation": "隐藏此菜单。输入 /entwine intimate 可重新呼出。"
+    },
+    "Hides the nudges.": {
+      "kind": "Text",
+      "translation": "隐藏微调选项。"
+    },
+    "Hips": {
+      "kind": "Combo",
+      "translation": "胯部"
+    },
+    "Hitbox position": {
+      "kind": "Text",
+      "translation": "判定区位置"
+    },
+    "Hitbox shift (m)": {
+      "kind": "Text",
+      "translation": "判定区偏移（米）"
+    },
+    "Hold hands and hug": {
+      "kind": "Text",
+      "translation": "牵手与拥抱"
+    },
+    "Hold it and click someone to use both hands.": {
+      "kind": "Text",
+      "translation": "按住此键并点击某人，即可同时使用双手。"
+    },
+    "Hold it and click someone: left button for the left hand, right for the right.": {
+      "kind": "Text",
+      "translation": "按住此键并点击某人：左键控制左手，右键控制右手。"
+    },
+    "Holding hands": {
+      "kind": "Text",
+      "translation": "牵手"
+    },
+    "Holding hands is off": {
+      "kind": "Text",
+      "translation": "牵手已关闭"
+    },
+    "Holding hands is off.": {
+      "kind": "Text",
+      "translation": "牵手功能已关闭。"
+    },
+    "Holding hands is on": {
+      "kind": "Text",
+      "translation": "牵手已开启"
+    },
+    "Holds back: no climax, and a step slower.": {
+      "kind": "Text",
+      "translation": "克制节奏：不触发高潮，且节奏放慢一档。"
+    },
+    "Holds my hand when walking": {
+      "kind": "Text",
+      "translation": "行走时牵着我的手"
+    },
+    "How close a socket must be before the plug reacts, in chain lengths from its base.": {
+      "kind": "Text",
+      "translation": "受入端距离插入端多近时开始产生反应（以根部起的骨骼链长度为单位）。"
+    },
+    "How close a socket must be before the plug reacts.": {
+      "kind": "Text",
+      "translation": "受入端距离插入端多近时开始产生反应。"
+    },
+    "How close another hand must come before this one takes hold.": {
+      "kind": "Text",
+      "translation": "另一只手需要靠近到多近的距离，这只手才会牵住它。"
+    },
+    "How close two hands must come to take hold.": {
+      "kind": "Text",
+      "translation": "两只手距离多近时会自动牵起。"
+    },
+    "How far a hand reaches from where the animation has it.": {
+      "kind": "Text",
+      "translation": "手部可从原动画位置向外伸出的最大距离。"
+    },
+    "How far the bone moves at full effect, in metres along its X, Y and Z.": {
+      "kind": "Text",
+      "translation": "满效果时骨骼沿 X、Y、Z 轴移动的距离（单位：米）。"
+    },
+    "How far the chain stretches before it lets go. 1: never.": {
+      "kind": "Text",
+      "translation": "骨骼链拉伸到何种程度后脱离。1 表示永不脱离。"
+    },
+    "How far the fingers close. 0 leaves them as animated.": {
+      "kind": "Text",
+      "translation": "手指合拢的程度。0 表示保持原动画状态。"
+    },
+    "How far the tip reaches past the last bone. Raise it if the tip pokes through, lower it if it stops short.": {
+      "kind": "Text",
+      "translation": "顶端超出最后一根骨骼的延伸距离。如果穿模刺出请调高，如果距离不够请调低。"
+    },
+    "How far they reach out": {
+      "kind": "Text",
+      "translation": "伸手范围"
+    },
+    "How far to the side of where the chain points a socket may be.": {
+      "kind": "Text",
+      "translation": "受入端允许偏离骨骼链指向方向的最大侧向范围。"
+    },
+    "How long links take to fade in and out.": {
+      "kind": "Text",
+      "translation": "连接效果淡入与淡出所需的时间。"
+    },
+    "How many of your pairs' companions show at once.": {
+      "kind": "Text",
+      "translation": "最多同时显示多少名配对对象的同伴。"
+    },
+    "How much of the plug must be in for the bones to react fully.": {
+      "kind": "Text",
+      "translation": "插入端需要进入多少比例，骨骼才会产生完全反应。"
+    },
+    "How much of the plug must be in for the socket to open fully.": {
+      "kind": "Text",
+      "translation": "插入端需要进入多少比例，受入端才会完全张开。"
+    },
+    "How much this body shows of the climax: a plug pumps, an entered body trembles and opens. 0 is off: it only keeps the pace.": {
+      "kind": "Text",
+      "translation": "此身体表现高潮反应的强度：插入端脉动抽搐，被进入的身体颤抖并张开。0 为关闭：仅保持节奏。"
+    },
+    "How much wider the socket gets with the plug fully in.": {
+      "kind": "Text",
+      "translation": "插入端完全进入时，接收端扩张的幅度。"
+    },
+    "How much your body gives under a hand. 0: not at all.": {
+      "kind": "Text",
+      "translation": "身体在手部按压下的柔软下陷程度。0 表示完全不下陷。"
+    },
+    "How soft": {
+      "kind": "Text",
+      "translation": "柔软度"
+    },
+    "How strongly it runs as soon as anything is felt.": {
+      "kind": "Text",
+      "translation": "一检测到触感时的初始运行强度。"
+    },
+    "How strongly it runs at most.": {
+      "kind": "Text",
+      "translation": "允许达到的最高运行强度。"
+    },
+    "How the strength rises with what is felt.": {
+      "kind": "Text",
+      "translation": "强度随触感增强的变化方式。"
+    },
+    "Hug": {
+      "kind": "Text",
+      "translation": "拥抱"
+    },
+    "Hugs are off": {
+      "kind": "Text",
+      "translation": "拥抱已关闭"
+    },
+    "Hugs are on": {
+      "kind": "Text",
+      "translation": "拥抱已开启"
+    },
+    "IVCS": {
+      "kind": "Text",
+      "translation": "IVCS"
+    },
+    "In Settings, Pairs, turn on pairing. Then stand near your friend, right-click them and pick Send Entwine Pair Request.": {
+      "kind": "Text",
+      "translation": "在“设置 → 配对”中开启配对功能。然后站到好友附近，右键点击对方并选择“发送 Entwine 配对请求”。"
+    },
+    "In chat": {
+      "kind": "Text",
+      "translation": "聊天命令"
+    },
+    "In step": {
+      "kind": "Text",
+      "translation": "步调一致"
+    },
+    "Inner thighs": {
+      "kind": "Combo",
+      "translation": "大腿内侧"
+    },
+    "Intiface Central": {
+      "kind": "Text",
+      "translation": "Intiface Central"
+    },
+    "Intiface Central answered strangely.": {
+      "kind": "Text",
+      "translation": "Intiface Central 返回了异常响应。"
+    },
+    "Intiface Central closed the connection.": {
+      "kind": "Text",
+      "translation": "Intiface Central 已关闭连接。"
+    },
+    "Intiface Central does not answer. Is it running, with its server started?": {
+      "kind": "Text",
+      "translation": "Intiface Central 无响应。请确认它正在运行且已启动服务器。"
+    },
+    "Intiface address": {
+      "kind": "Text",
+      "translation": "Intiface 地址"
+    },
+    "Intimate": {
+      "kind": "Text",
+      "translation": "亲密"
+    },
+    "Intimate menu": {
+      "kind": "Text",
+      "translation": "亲密菜单"
+    },
+    "Intimate mode": {
+      "kind": "Text",
+      "translation": "亲密模式"
+    },
+    "Intimate mode is off. Switch it on in the Touch tab.": {
+      "kind": "Text",
+      "translation": "亲密模式已关闭。请在“触碰”标签页中开启。"
+    },
+    "Intimate mode, and what this body does by itself while something is in it. Seen the same by pairs who have adult content on.": {
+      "kind": "Text",
+      "translation": "亲密模式，以及有物体进入时该身体自动产生的反应。开启了成人内容的配对对象也会看到相同效果。"
+    },
+    "Into": {
+      "kind": "Text",
+      "translation": "进入方向"
+    },
+    "Invite to Party": {
+      "kind": "Text",
+      "translation": "邀请加入小队"
+    },
+    "It all runs on your computer. Nothing is sent until you turn on pairing.": {
+      "kind": "Text",
+      "translation": "所有运算均在你的本地电脑上运行。在你开启配对之前，不会发送任何数据。"
+    },
+    "It changes nothing now.": {
+      "kind": "Text",
+      "translation": "目前不会产生任何变化。"
+    },
+    "It comes back by itself after a zone change. Off: summon it again.": {
+      "kind": "Text",
+      "translation": "切换地图后会自动重新出现。关闭则需要手动再次召唤。"
+    },
+    "It comes back once you're in the world again.": {
+      "kind": "Text",
+      "translation": "重新进入游戏世界后会恢复。"
+    },
+    "It plays the emotes you start, and sits or lies with you.": {
+      "kind": "Text",
+      "translation": "会同步播放你发起的情感动作，并与你一同坐下或躺下。"
+    },
+    "It rejoins when it appears.": {
+      "kind": "Text",
+      "translation": "当其出现时会自动重新加入。"
+    },
+    "It sits or lies here. Stop its pose or call it to make it follow.": {
+      "kind": "Text",
+      "translation": "它会坐下或躺在这里。停止其姿势或呼唤它即可让其跟随。"
+    },
+    "It stands where you stand for your emote, then steps out.": {
+      "kind": "Text",
+      "translation": "它会站在你的位置配合执行情感动作，完成后退回一旁。"
+    },
+    "It starts out looking like you. You pick its name, look and what it does.": {
+      "kind": "Text",
+      "translation": "初始外观与你相同。你可以自定义其名称、外观与行为。"
+    },
+    "It turns its head and eyes to you. \"When I pick it\": while picked with the eye button. Needs Entwine on.": {
+      "kind": "Text",
+      "translation": "会将头部和视线转向你。“当我选中它时”：使用眼睛按钮选中期间生效。需要开启 Entwine。"
+    },
+    "It walks along when you move off. Off: it stays where it is.": {
+      "kind": "Text",
+      "translation": "当你走开时会跟随你移动。关闭则会停留在原地。"
+    },
+    "Its face shows the climax.": {
+      "kind": "Text",
+      "translation": "高潮时会表现出对应的面部表情。"
+    },
+    "Its hands and the places it may be touched, in the settings.": {
+      "kind": "Text",
+      "translation": "在设置中配置其手部及允许被触碰的部位。"
+    },
+    "Its hands can hold once Hands is switched on above.": {
+      "kind": "Text",
+      "translation": "在上方开启“手部”后，其双手即可进行牵手。"
+    },
+    "Its head leans into your hand. With emotes it now and then plays a happy one.": {
+      "kind": "Text",
+      "translation": "头部会迎向你的手掌轻蹭；开启情感动作时，还会不时做出开心的动作。"
+    },
+    "Its look": {
+      "kind": "Text",
+      "translation": "外观"
+    },
+    "Its look and what your partner gets: Settings, Intimate.": {
+      "kind": "Text",
+      "translation": "其外观以及伴侣端同步效果：设置 → 亲密。"
+    },
+    "Its player needs Entwine and must be paired with you. To set it up yourself: Settings, Tools, Set up other characters by hand.": {
+      "kind": "Text",
+      "translation": "该角色对应的玩家需要运行 Entwine 并与你配对。若想自行配置：设置 → 工具 → 手动配置其他角色。"
+    },
+    "Its player switched every part off, or this body lacks their bones.": {
+      "kind": "Text",
+      "translation": "该玩家关闭了所有部位，或此身体缺少相应的骨骼。"
+    },
+    "Jiggle": {
+      "kind": "Text",
+      "translation": "晃动"
+    },
+    "Jiggles when a plug hits home.": {
+      "kind": "Text",
+      "translation": "插入端触底时会产生晃动效果。"
+    },
+    "Just behind the lips. The jaw opens by itself as something goes in.": {
+      "kind": "Text",
+      "translation": "位于双唇内侧。有物体进入时下颌会自动张开。"
+    },
+    "Just the two hands, for holding hands.": {
+      "kind": "Text",
+      "translation": "仅启用双手，用于牵手互动。"
+    },
+    "Keep on: press again to give the mouse back to the game.": {
+      "kind": "Text",
+      "translation": "保持开启：再次按下以将鼠标交还给游戏。"
+    },
+    "Keep on: use the mouse on others without holding a key, until you press it again. It stays on with this window shut.\nAlso /entwine touch, a key (Settings, Keys), or shift-click Entwine in the server info bar.": {
+      "kind": "Text",
+      "translation": "保持开启：无需按住快捷键即可直接用鼠标触碰他人，直到再次按下关闭。关闭此窗口后仍会保持开启。\n也可使用 /entwine touch、快捷键（设置 → 快捷键），或在服务器信息栏中按住 Shift 点击 Entwine。"
+    },
+    "Keys": {
+      "kind": "DrawListText",
+      "translation": "快捷键"
+    },
+    "Kind": {
+      "kind": "Combo",
+      "translation": "类型"
+    },
+    "Last second, peak values": {
+      "kind": "Text",
+      "translation": "最近一秒峰值"
+    },
+    "Leans in": {
+      "kind": "Combo",
+      "translation": "前倾靠近"
+    },
+    "Leans in, emotes": {
+      "kind": "Combo",
+      "translation": "前倾靠近，触发情感动作"
+    },
+    "Leave intimate mode": {
+      "kind": "Text",
+      "translation": "退出亲密模式"
+    },
+    "Leave this off. Only try it if bends don't show or lag a frame. Customize+ may then overwrite them.": {
+      "kind": "Text",
+      "translation": "建议保持关闭。仅在弯曲效果不显示或延迟一帧时尝试开启。开启后 Customize+ 可能会覆盖这些效果。"
+    },
+    "Leaves intimate mode, as /entwine intimate off.": {
+      "kind": "Text",
+      "translation": "退出亲密模式，等同于 /entwine intimate off。"
+    },
+    "Left": {
+      "kind": "Text",
+      "translation": "左"
+    },
+    "Left hand": {
+      "kind": "Text",
+      "translation": "左手"
+    },
+    "Let nearby Entwine users find me": {
+      "kind": "Text",
+      "translation": "允许附近的 Entwine 用户发现我"
+    },
+    "Lift this hand. Dragging it into empty space does the same.": {
+      "kind": "Text",
+      "translation": "移开这只手。将其拖到空白处效果相同。"
+    },
+    "Line up": {
+      "kind": "Text",
+      "translation": "对齐"
+    },
+    "Lined up": {
+      "kind": "Text",
+      "translation": "已对齐"
+    },
+    "Lined up on both screens. Click to let go.": {
+      "kind": "Text",
+      "translation": "已在双方画面对齐。点击解除。"
+    },
+    "Lined up only on your screen. Click to let go.": {
+      "kind": "Text",
+      "translation": "仅在你的画面对齐。点击解除。"
+    },
+    "Lined up. Click to let go.\nTheir screen too, with Entwine 1.0 or newer.": {
+      "kind": "Text",
+      "translation": "已对齐。点击解除。\n若对方使用 Entwine 1.0 或更新版本，对方画面也会同步对齐。"
+    },
+    "Lips and jaw open wide around what is in the mouth. Needs Opens up.": {
+      "kind": "Text",
+      "translation": "嘴唇与下颌会随口中物体大幅张开。需要开启“张开”。"
+    },
+    "Locked boxes it can't open. It is never told a name.": {
+      "kind": "Text",
+      "translation": "信箱无法打开的加密数据包，绝不会得知任何角色名称。"
+    },
+    "Log in to a character first.": {
+      "kind": "Text",
+      "translation": "请先登录一名角色。"
+    },
+    "Log in to carry on with this pair.": {
+      "kind": "Text",
+      "translation": "请登录游戏以继续使用此配对。"
+    },
+    "Log in with a character": {
+      "kind": "Text",
+      "translation": "请登录一个角色"
+    },
+    "Log in with a character first.": {
+      "kind": "Text",
+      "translation": "请先使用角色登录游戏。"
+    },
+    "Log in with a character to pair.": {
+      "kind": "Text",
+      "translation": "请先登录角色以进行配对。"
+    },
+    "Look": {
+      "kind": "Text",
+      "translation": "外观"
+    },
+    "Looking for Intiface Central.": {
+      "kind": "Text",
+      "translation": "正在寻找 Intiface Central。"
+    },
+    "Looking for the mailbox.": {
+      "kind": "Text",
+      "translation": "正在连接信箱。"
+    },
+    "Looks at me": {
+      "kind": "Text",
+      "translation": "注视我"
+    },
+    "Main window": {
+      "kind": "Text",
+      "translation": "主窗口"
+    },
+    "Makes the calls a sync plugin makes, with your target standing in for a pair.": {
+      "kind": "Text",
+      "translation": "模拟同步插件发起的接口调用，并以你当前的目标代替配对对象。"
+    },
+    "Me, as I look now": {
+      "kind": "Selectable",
+      "translation": "我当前的外观"
+    },
+    "Measure between two bones": {
+      "kind": "Text",
+      "translation": "测量两根骨骼之间的距离与角度"
+    },
+    "Mods": {
+      "kind": "Text",
+      "translation": "模组"
+    },
+    "More for a thicker plug": {
+      "kind": "Text",
+      "translation": "粗插入端额外张开"
+    },
+    "Most likely the game was updated and Entwine needs an update too. Until then it changes nothing.": {
+      "kind": "Text",
+      "translation": "很可能是游戏进行了版本更新，Entwine 也需要同步更新。在此之前插件不会对游戏做任何修改。"
+    },
+    "Mouth": {
+      "kind": "Text",
+      "translation": "口腔"
+    },
+    "Mouth face": {
+      "kind": "Text",
+      "translation": "口部表情"
+    },
+    "Move a place, if hands rest too high, too low or inside the body.": {
+      "kind": "Text",
+      "translation": "如果手部搭放得过高、过低或穿入身体内部，可在此微调该部位的位置。"
+    },
+    "Movement counts too, not only depth.": {
+      "kind": "Text",
+      "translation": "不仅计算深度，也会计入移动变化。"
+    },
+    "Moves the point plugs aim for, if the opening sits beside the bone.": {
+      "kind": "Text",
+      "translation": "如果开口位于骨骼一侧，可移动插入端瞄准的目标点。"
+    },
+    "Moves the point plugs aim for, in metres along the bone's X, Y and Z. It shows on the body while the mouse is here.": {
+      "kind": "Text",
+      "translation": "沿骨骼的 X、Y、Z 轴以米为单位移动插入端瞄准的目标点。鼠标悬停于此时会在身体上显示。"
+    },
+    "Moves where a hand rests on this place.": {
+      "kind": "Text",
+      "translation": "调整手部放置在此部位时的落点。"
+    },
+    "Moves where this hand meets the other, if they meet too high, too low or beside each other.": {
+      "kind": "Text",
+      "translation": "如果双手相触时偏高、偏低或错开，可调整此手与另一只手的交汇点。"
+    },
+    "Moves where this hand meets the other, in metres along the hand bone's X, Y and Z. It shows on the body while the mouse is here.": {
+      "kind": "Text",
+      "translation": "沿手部骨骼的 X、Y、Z 轴以米为单位调整双手交汇点。鼠标悬停于此时会在身体上显示。"
+    },
+    "Moving one side moves the other, mirrored.": {
+      "kind": "Text",
+      "translation": "移动一侧时，另一侧会镜像同步移动。"
+    },
+    "My arms go": {
+      "kind": "Text",
+      "translation": "我的手臂位置"
+    },
+    "My character": {
+      "kind": "Text",
+      "translation": "我的角色"
+    },
+    "My collections": {
+      "kind": "Text",
+      "translation": "我的集合"
+    },
+    "My designs": {
+      "kind": "Text",
+      "translation": "我的设计"
+    },
+    "My pairs and party": {
+      "kind": "Combo",
+      "translation": "我的配对对象与小队"
+    },
+    "My pairs may see it": {
+      "kind": "Text",
+      "translation": "允许我的配对对象看到它"
+    },
+    "My parts": {
+      "kind": "Text",
+      "translation": "我的部位"
+    },
+    "My profiles": {
+      "kind": "Text",
+      "translation": "我的配置文件"
+    },
+    "My target (nobody targeted)": {
+      "kind": "MenuItem",
+      "translation": "我的目标（未选中任何目标）"
+    },
+    "Myself": {
+      "kind": "MenuItem",
+      "translation": "我自己"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Nearby": {
+      "kind": "Text",
+      "translation": "附近"
+    },
+    "Nearby with Entwine": {
+      "kind": "Text",
+      "translation": "附近的 Entwine 用户"
+    },
+    "Nearby, but using pairs' setups is off (Sharing page).": {
+      "kind": "Text",
+      "translation": "就在附近，但“使用配对对象的配置”已关闭（共享页面）。"
+    },
+    "Nearby. Their parts are in use.": {
+      "kind": "Text",
+      "translation": "就在附近。正在使用对方的部位配置。"
+    },
+    "Nearby. Their setup is on its way.": {
+      "kind": "Text",
+      "translation": "就在附近。正在接收对方的配置。"
+    },
+    "Nearby. They share nothing with you.": {
+      "kind": "Text",
+      "translation": "就在附近。对方未向你共享任何内容。"
+    },
+    "Nearby. Using pairs' setups is off (Sharing page).": {
+      "kind": "Text",
+      "translation": "就在附近。“使用配对对象的配置”已关闭（共享页面）。"
+    },
+    "Never": {
+      "kind": "Combo",
+      "translation": "从不"
+    },
+    "New": {
+      "kind": "Text",
+      "translation": "新建"
+    },
+    "New companion": {
+      "kind": "Text",
+      "translation": "新建伙伴"
+    },
+    "New hand": {
+      "kind": "Text",
+      "translation": "新建手部"
+    },
+    "New plug": {
+      "kind": "Text",
+      "translation": "新建插入端"
+    },
+    "New socket": {
+      "kind": "Text",
+      "translation": "新建受入端"
+    },
+    "Next": {
+      "kind": "Text",
+      "translation": "下一步"
+    },
+    "No bone is changed.": {
+      "kind": "Text",
+      "translation": "未更改任何骨骼。"
+    },
+    "No companions yet": {
+      "kind": "Text",
+      "translation": "暂无同伴"
+    },
+    "No hand placed yet": {
+      "kind": "Text",
+      "translation": "尚未放置手部"
+    },
+    "No key": {
+      "kind": "Text",
+      "translation": "未绑定"
+    },
+    "No pair nearby sends a setup.": {
+      "kind": "Text",
+      "translation": "附近没有配对对象发送配置。"
+    },
+    "No pair yet": {
+      "kind": "Text",
+      "translation": "尚无配对对象"
+    },
+    "No part that is on fits this body. Use the sliders button to pick others.": {
+      "kind": "Text",
+      "translation": "当前启用的部位均不适配该身体。请点击滑块按钮选择其他部位。"
+    },
+    "No parts in use": {
+      "kind": "Text",
+      "translation": "未启用任何部位"
+    },
+    "No place at all: no other hand rests on, pets or holds this body. Places for adults too.": {
+      "kind": "Text",
+      "translation": "不开放任何部位：其他人的手不会搭放、抚摸或握持此身体，包括成人部位。"
+    },
+    "No setup from its player": {
+      "kind": "Text",
+      "translation": "其玩家未发送配置"
+    },
+    "No sync plugin found: auto-pair needs Lightless, Snowcloak or PlayerSync.": {
+      "kind": "Text",
+      "translation": "未找到同步插件：自动配对需要 Lightless、Snowcloak 或 PlayerSync。"
+    },
+    "No sync plugin has asked for it yet.": {
+      "kind": "Text",
+      "translation": "尚无同步插件请求过此项。"
+    },
+    "No sync plugin has asked for your setup yet.": {
+      "kind": "Text",
+      "translation": "尚无同步插件请求过你的配置。"
+    },
+    "No toy yet": {
+      "kind": "Text",
+      "translation": "暂无玩具"
+    },
+    "Nobody here yet": {
+      "kind": "Text",
+      "translation": "此处尚无角色"
+    },
+    "Nobody is in the scene yet.": {
+      "kind": "Text",
+      "translation": "场景中暂无角色。"
+    },
+    "Nobody may touch you yet": {
+      "kind": "Text",
+      "translation": "尚未允许任何人触碰你"
+    },
+    "Nobody near you lets themselves be found right now.": {
+      "kind": "Text",
+      "translation": "目前你附近没有人开启“允许被发现”。"
+    },
+    "Nobody yet.": {
+      "kind": "Text",
+      "translation": "目前还没有人。"
+    },
+    "Nobody yet. Turn on pairing above first.": {
+      "kind": "Text",
+      "translation": "目前还没有人。请先开启上方的配对功能。"
+    },
+    "None": {
+      "kind": "Text",
+      "translation": "无"
+    },
+    "Normal": {
+      "kind": "Text",
+      "translation": "正常"
+    },
+    "Nose": {
+      "kind": "Combo",
+      "translation": "鼻子"
+    },
+    "Not connected yet": {
+      "kind": "Text",
+      "translation": "尚未连接"
+    },
+    "Not during the climax.": {
+      "kind": "Text",
+      "translation": "高潮期间不可用。"
+    },
+    "Not here right now": {
+      "kind": "Text",
+      "translation": "当前不在附近"
+    },
+    "Not here right now, so its body can't be checked.": {
+      "kind": "Text",
+      "translation": "当前不在附近，因此无法检测其身体骨骼。"
+    },
+    "Not in the scene. Add it on the Scene tab.": {
+      "kind": "Text",
+      "translation": "不在场景中。请在“场景”标签页中添加。"
+    },
+    "Not logged in": {
+      "kind": "Text",
+      "translation": "未登录"
+    },
+    "Not nearby.": {
+      "kind": "Text",
+      "translation": "不在附近。"
+    },
+    "Not nearby. Your setup waits for when you meet.": {
+      "kind": "Text",
+      "translation": "不在附近。你们相遇时将会发送你的配置。"
+    },
+    "Not read yet.": {
+      "kind": "Text",
+      "translation": "尚未读取。"
+    },
+    "Not running": {
+      "kind": "Text",
+      "translation": "未运行"
+    },
+    "Not shared with anyone": {
+      "kind": "Text",
+      "translation": "未与任何人共享"
+    },
+    "Nothing": {
+      "kind": "Combo",
+      "translation": "无"
+    },
+    "Nothing about what your character does.": {
+      "kind": "Text",
+      "translation": "不会包含你角色的任何行为信息。"
+    },
+    "Nothing at all while pairing is off.": {
+      "kind": "Text",
+      "translation": "关闭配对时，不会发送任何数据。"
+    },
+    "Nothing by that name.": {
+      "kind": "Text",
+      "translation": "找不到该名称对应的项。"
+    },
+    "Nothing to link on this body": {
+      "kind": "Text",
+      "translation": "该身体上没有可连接的部位"
+    },
+    "Now.": {
+      "kind": "Text",
+      "translation": "立即。"
+    },
+    "OK": {
+      "kind": "Text",
+      "translation": "确定"
+    },
+    "Off": {
+      "kind": "Text",
+      "translation": "关闭"
+    },
+    "Off is fine: hands, pets and hugs stay, and nothing adult goes to your pairs.": {
+      "kind": "Text",
+      "translation": "保持关闭也完全没问题：牵手、抚摸和拥抱仍可正常使用，且不会向配对对象发送任何成人内容。"
+    },
+    "Off.": {
+      "kind": "Text",
+      "translation": "已关闭。"
+    },
+    "Off: Entwine changes nothing.": {
+      "kind": "Text",
+      "translation": "关闭：Entwine 不会做任何更改。"
+    },
+    "Off: Entwine changes nothing. In chat: /entwine off.": {
+      "kind": "Text",
+      "translation": "关闭：Entwine 不会做任何更改。聊天命令：/entwine off。"
+    },
+    "On My character, switch on what your character has. Only here to hold hands? Press Hands only.": {
+      "kind": "Text",
+      "translation": "在“我的角色”中开启你的角色所拥有的部位。只想牵手互动？点击“仅手部互动”即可。"
+    },
+    "On the emote wheel. Click to take it off.": {
+      "kind": "Text",
+      "translation": "已固定在情感动作轮盘上。点击即可移除。"
+    },
+    "On.": {
+      "kind": "Text",
+      "translation": "已开启。"
+    },
+    "One bone so far. Shift-click where the chain should end.": {
+      "kind": "Text",
+      "translation": "目前已选择 1 根骨骼。按住 Shift 并点击骨骼链应结束的位置。"
+    },
+    "One cycle": {
+      "kind": "Text",
+      "translation": "单次循环"
+    },
+    "One hand": {
+      "kind": "Text",
+      "translation": "单手"
+    },
+    "One more thing... for grown-ups": {
+      "kind": "Text",
+      "translation": "还有一件事……仅限成年人"
+    },
+    "One pace faster.": {
+      "kind": "Text",
+      "translation": "加快一档节奏。"
+    },
+    "One pace slower; during a build-up it holds back.": {
+      "kind": "Text",
+      "translation": "放慢一档节奏；蓄势期间则会暂缓。"
+    },
+    "Only hands, and Hands is off": {
+      "kind": "Text",
+      "translation": "仅配置了手部，且“手部”已关闭"
+    },
+    "Only letters, with a capital at the start of each word.": {
+      "kind": "Text",
+      "translation": "仅限英文字母，且每个单词首字母大写。"
+    },
+    "Only my pairs": {
+      "kind": "Combo",
+      "translation": "仅我的配对对象"
+    },
+    "Only on your screen": {
+      "kind": "Text",
+      "translation": "仅在你的屏幕上显示"
+    },
+    "Only on your screen. For testing: what they sent is what they chose.": {
+      "kind": "Text",
+      "translation": "仅在你的画面生效。用于测试：对方发送的内容即为其所选配置。"
+    },
+    "Only on your screen: they need Entwine 1.0.": {
+      "kind": "Text",
+      "translation": "仅在你的画面生效：对方需要 Entwine 1.0 或更新版本。"
+    },
+    "Only the parts you switched on.": {
+      "kind": "Text",
+      "translation": "仅包含你已开启的部位。"
+    },
+    "Only where the other person allows it. Yours are under Where others may touch me.": {
+      "kind": "Text",
+      "translation": "仅限对方允许的部位。你自己的权限可在“允许他人触碰的部位”中设置。"
+    },
+    "Only you and your pairs see it.": {
+      "kind": "Text",
+      "translation": "仅你和你的配对对象可见。"
+    },
+    "Only your screen": {
+      "kind": "Text",
+      "translation": "仅己方画面"
+    },
+    "Open": {
+      "kind": "Text",
+      "translation": "打开"
+    },
+    "Open Other characters": {
+      "kind": "Text",
+      "translation": "打开“其他角色”"
+    },
+    "Opening": {
+      "kind": "Text",
+      "translation": "张开幅度"
+    },
+    "Opens as a plug goes in. Needs IVCS bones.": {
+      "kind": "Text",
+      "translation": "当插入端进入时张开。需要 IVCS 骨骼。"
+    },
+    "Opens or closes Entwine's window.": {
+      "kind": "Text",
+      "translation": "打开或关闭 Entwine 窗口。"
+    },
+    "Opens the companion wheel at the mouse. Let go over a slice to pick it.": {
+      "kind": "Text",
+      "translation": "在鼠标位置打开伙伴轮盘。将指针移至扇区上松开按键即可选择。"
+    },
+    "Opens up": {
+      "kind": "Text",
+      "translation": "张开"
+    },
+    "Opens what this step is about.": {
+      "kind": "Text",
+      "translation": "打开本步骤对应的界面。"
+    },
+    "Other plugins": {
+      "kind": "Text",
+      "translation": "其他插件"
+    },
+    "Others may touch you: 13 places": {
+      "kind": "Text",
+      "translation": "允许他人触碰你：13 个部位"
+    },
+    "Others may touch you: place": {
+      "kind": "Text",
+      "translation": "允许他人触碰你：放置手部"
+    },
+    "Others nearby with this on see you in their list, and you see them. Anyone who knows your name could look up that you use Entwine.": {
+      "kind": "Text",
+      "translation": "附近同样开启此项的玩家会在列表中看到你，你也能看到他们。任何知道你角色名的人都可能查到你正在使用 Entwine。"
+    },
+    "Out of reach right now.": {
+      "kind": "Text",
+      "translation": "当前超出够得着的范围。"
+    },
+    "Over the shoulders": {
+      "kind": "Combo",
+      "translation": "搭在肩上"
+    },
+    "Pace": {
+      "kind": "Text",
+      "translation": "节奏"
+    },
+    "Pair": {
+      "kind": "Text",
+      "translation": "配对"
+    },
+    "Pair request": {
+      "kind": "Text",
+      "translation": "配对请求"
+    },
+    "Pair request sent": {
+      "kind": "Text",
+      "translation": "配对请求已发送"
+    },
+    "Pair sharing, tried out here": {
+      "kind": "Text",
+      "translation": "在此测试配对共享"
+    },
+    "Pair with a friend": {
+      "kind": "Text",
+      "translation": "与好友配对"
+    },
+    "Pair with a friend, or share through a sync plugin.": {
+      "kind": "Text",
+      "translation": "与好友配对，或通过同步插件共享。"
+    },
+    "Pair with people in Entwine": {
+      "kind": "Text",
+      "translation": "在 Entwine 中与他人配对"
+    },
+    "Pair with someone": {
+      "kind": "Text",
+      "translation": "与他人配对"
+    },
+    "Paired": {
+      "kind": "Text",
+      "translation": "已配对"
+    },
+    "Paired because your sync plugin syncs you and you both accepted. The switch pauses one. A removed one stays away until you turn auto-pair off and on.": {
+      "kind": "Text",
+      "translation": "因同步插件同步且双方均已接受而自动配对。开关可暂停单个配对；移除后在重新开关自动配对前不会恢复。"
+    },
+    "Paired through your sync plugin.": {
+      "kind": "Text",
+      "translation": "通过你的同步插件配对。"
+    },
+    "Pairing did not work": {
+      "kind": "Text",
+      "translation": "配对失败"
+    },
+    "Pairing is not ready yet.": {
+      "kind": "Text",
+      "translation": "配对功能尚未就绪。"
+    },
+    "Pairing is off": {
+      "kind": "Text",
+      "translation": "配对已关闭"
+    },
+    "Pairing is off: nothing goes to or comes from them. They stay on the list.": {
+      "kind": "Text",
+      "translation": "配对功能已关闭：不会与他们收发任何数据，但仍会保留在列表中。"
+    },
+    "Pairing is on": {
+      "kind": "Text",
+      "translation": "配对已开启"
+    },
+    "Pairing is switched off.": {
+      "kind": "Text",
+      "translation": "配对功能已关闭。"
+    },
+    "Pairing, touch and hugs, in eight steps": {
+      "kind": "Text",
+      "translation": "八步上手：配对、触碰与拥抱"
+    },
+    "Pairs": {
+      "kind": "DrawListText",
+      "translation": "配对"
+    },
+    "Pairs see my companions": {
+      "kind": "Text",
+      "translation": "配对对象可见我的同伴"
+    },
+    "Pairs who share a setup join the scene with the parts they chose. Off: what they send is ignored.": {
+      "kind": "Text",
+      "translation": "共享了配置的配对对象会携带他们选择的部位加入场景。关闭：忽略对方发送的配置。"
+    },
+    "Pairs' companions": {
+      "kind": "Text",
+      "translation": "配对对象的同伴"
+    },
+    "Palm": {
+      "kind": "Text",
+      "translation": "手掌"
+    },
+    "Palms touch while holding. Both hands need this on.": {
+      "kind": "Text",
+      "translation": "牵手时掌心相对相贴。双方手部都需要开启此项。"
+    },
+    "Parts": {
+      "kind": "Text",
+      "translation": "部位"
+    },
+    "Parts this body can't use stay idle. No need to remove them.": {
+      "kind": "Text",
+      "translation": "该身体不支持的部位会自动保持闲置，无需移除。"
+    },
+    "Party members nearby join the scene, and leave when they leave the party.": {
+      "kind": "Text",
+      "translation": "附近的小队成员会自动加入场景，离开小队后则自动移出。"
+    },
+    "Paste code": {
+      "kind": "Text",
+      "translation": "粘贴代码"
+    },
+    "Pause in combat": {
+      "kind": "Text",
+      "translation": "战斗时暂停"
+    },
+    "Paused": {
+      "kind": "Text",
+      "translation": "已暂停"
+    },
+    "Paused: they get nothing from you.": {
+      "kind": "Text",
+      "translation": "已暂停：对方不会收到你的任何数据。"
+    },
+    "Penis": {
+      "kind": "Combo",
+      "translation": "阴茎"
+    },
+    "Penis (soft)": {
+      "kind": "Combo",
+      "translation": "阴茎（疲软）"
+    },
+    "Penumbra is not here.": {
+      "kind": "Text",
+      "translation": "未检测到 Penumbra。"
+    },
+    "Penumbra's own choice": {
+      "kind": "Selectable",
+      "translation": "交由 Penumbra 自行决定"
+    },
+    "Pet and hold": {
+      "kind": "Text",
+      "translation": "抚摸与握持"
+    },
+    "Pet and hold is off": {
+      "kind": "Text",
+      "translation": "抚摸与按住已关闭"
+    },
+    "Pet and hold is off. Switch it on in the Touch tab.": {
+      "kind": "Text",
+      "translation": "“抚摸与按住”已关闭。请在“触碰”标签页中开启。"
+    },
+    "Pet and hold is on": {
+      "kind": "Text",
+      "translation": "抚摸与按住已开启"
+    },
+    "Pick a character and a bone on both sides to see the measurements.": {
+      "kind": "Text",
+      "translation": "请在两侧各选择一个角色和一根骨骼以查看测量结果。"
+    },
+    "Pick a file.": {
+      "kind": "Text",
+      "translation": "请选择一个文件。"
+    },
+    "Pick an emote or a pose first.": {
+      "kind": "Text",
+      "translation": "请先选择一个情感动作或姿势。"
+    },
+    "Pick an emote or a pose to pin it to the wheel.": {
+      "kind": "Text",
+      "translation": "选择一个情感动作或姿势，即可将其固定到轮盘上。"
+    },
+    "Pick one": {
+      "kind": "Combo",
+      "translation": "请选择"
+    },
+    "Pick your parts": {
+      "kind": "Text",
+      "translation": "选择你的部位"
+    },
+    "Picked. Click to let it go.": {
+      "kind": "Text",
+      "translation": "已选中。点击以取消选中。"
+    },
+    "Pin it to the emote wheel. Its key is in Settings, Keys.": {
+      "kind": "Text",
+      "translation": "将其固定到情感动作轮盘。快捷键可在“设置 → 按键”中设置。"
+    },
+    "Pin: keeps the menu here.": {
+      "kind": "Text",
+      "translation": "固定：使菜单保持停留在当前位置。"
+    },
+    "Pinned: it stays here. Click to let it go.": {
+      "kind": "Text",
+      "translation": "已固定：保持停留在当前位置。点击取消固定。"
+    },
+    "Place": {
+      "kind": "Text",
+      "translation": "部位"
+    },
+    "Place a hand": {
+      "kind": "Text",
+      "translation": "放置手部"
+    },
+    "Place: press again to stop placing hands.": {
+      "kind": "Text",
+      "translation": "放置模式：再次按下以停止放置手部。"
+    },
+    "Place: shows your hands as pink handles. Drag one onto a blue ring on someone.": {
+      "kind": "Text",
+      "translation": "放置模式：将你的双手显示为粉色手柄。拖动其中一个到他人身上的蓝色圆环上。"
+    },
+    "Placed hand": {
+      "kind": "Text",
+      "translation": "放置的手"
+    },
+    "Placed hands are off": {
+      "kind": "Text",
+      "translation": "放置手部已关闭"
+    },
+    "Placed hands are on": {
+      "kind": "Text",
+      "translation": "放置手部已开启"
+    },
+    "Players near you can send you a pair request, with Accept and Decline. To notice them, Entwine asks the mailbox about players near you.": {
+      "kind": "Text",
+      "translation": "附近的玩家可以向你发送配对请求，你可以选择接受或拒绝。为了发现这些请求，Entwine 会向信箱查询你附近的玩家。"
+    },
+    "Plays at once when picked; the button plays or stops it. A pose lasts until you stop it or call it.": {
+      "kind": "Text",
+      "translation": "选中后会立即播放；点击按钮可播放或停止。姿势会一直保持，直到你停止或呼唤同伴。"
+    },
+    "Plug": {
+      "kind": "Text",
+      "translation": "插入端"
+    },
+    "Plugs, sockets and adult places to touch. Off: hidden, inactive and never sent to pairs.": {
+      "kind": "Text",
+      "translation": "插入端、接收端及成人可触碰部位。关闭：隐藏、停用且绝不发送给配对对象。"
+    },
+    "Press a key...": {
+      "kind": "Text",
+      "translation": "请按下一个按键……"
+    },
+    "Press once: clicks on others pet and hold, no key needed. Press again to give the mouse back.": {
+      "kind": "Text",
+      "translation": "按一次：无需按住快捷键，点击他人即可抚摸和按住。再次按下将鼠标交还游戏。"
+    },
+    "Press the key now. Esc or a click stops.": {
+      "kind": "Text",
+      "translation": "请按下按键。按 Esc 或点击鼠标取消。"
+    },
+    "Press the pointing-hand button on the Placed hand row, then drag a pink handle onto a blue ring on someone. The hand stays there until you lift it.": {
+      "kind": "Text",
+      "translation": "点击“放置手部”一行的手指图标按钮，然后将粉色手柄拖到他人身上的蓝色圆环处。手部会一直停留在那里，直到你将其移开。"
+    },
+    "Problem": {
+      "kind": "Text",
+      "translation": "异常"
+    },
+    "Puts its look on again.": {
+      "kind": "Text",
+      "translation": "重新应用其外观。"
+    },
+    "Puts their animation in step with yours. Yours never jumps.": {
+      "kind": "Text",
+      "translation": "使对方的动作与你的步调保持一致，你的画面绝不会跳帧。"
+    },
+    "Puts their animation in step with yours. Yours never jumps.\nOnly on your screen.": {
+      "kind": "Text",
+      "translation": "使对方的动画与你保持步调一致，你的动画不会跳帧。\n仅在你的画面生效。"
+    },
+    "Puts their animation in step with yours. Yours never jumps.\nTheir screen does the same.": {
+      "kind": "Text",
+      "translation": "使对方的动画与你保持步调一致，你的动画不会跳帧。\n对方画面也会同步生效。"
+    },
+    "Puts their animation in step with yours. Yours never jumps.\nTheir screen too, with Entwine 1.0 or newer.": {
+      "kind": "Text",
+      "translation": "使对方的动画与你保持步调一致，你的动画不会跳帧。\n若对方使用 Entwine 1.0 或更新版本，对方画面也会同步生效。"
+    },
+    "Puts their animation in step with yours: the one you're with, or the nearest within 3 m.": {
+      "kind": "Text",
+      "translation": "使对方（正在互动的对象，或 3 米内最近的角色）的动画与你保持步调一致。"
+    },
+    "Quick access": {
+      "kind": "Text",
+      "translation": "快捷操作"
+    },
+    "Quickly": {
+      "kind": "Combo",
+      "translation": "迅速"
+    },
+    "Reaching out": {
+      "kind": "Text",
+      "translation": "主动伸手"
+    },
+    "Reaching out is off": {
+      "kind": "Text",
+      "translation": "伸手搭靠已关闭"
+    },
+    "Reaching out is on": {
+      "kind": "Text",
+      "translation": "伸手搭靠已开启"
+    },
+    "Reacts from": {
+      "kind": "Text",
+      "translation": "触发范围"
+    },
+    "Read the measuring bones": {
+      "kind": "Text",
+      "translation": "测量骨骼读取时机"
+    },
+    "Ready in a moment.": {
+      "kind": "Text",
+      "translation": "稍后即可就绪。"
+    },
+    "Reload the plugin to try again.": {
+      "kind": "Text",
+      "translation": "请重新加载插件再试。"
+    },
+    "Remove this auto-pair.": {
+      "kind": "Text",
+      "translation": "移除此自动配对。"
+    },
+    "Remove this bone from the reaction.": {
+      "kind": "Text",
+      "translation": "从响应列表中移除此骨骼。"
+    },
+    "Remove this hand": {
+      "kind": "Text",
+      "translation": "移除此手部"
+    },
+    "Remove this pair.": {
+      "kind": "Text",
+      "translation": "移除此配对。"
+    },
+    "Remove this part": {
+      "kind": "Text",
+      "translation": "移除此部位"
+    },
+    "Remove this plug": {
+      "kind": "Text",
+      "translation": "移除此插入端"
+    },
+    "Remove this socket": {
+      "kind": "Text",
+      "translation": "移除此受入端"
+    },
+    "Render hook: not installed": {
+      "kind": "Text",
+      "translation": "渲染钩子：未安装"
+    },
+    "Replaces this setup with the code on the clipboard. Values are kept in safe limits.": {
+      "kind": "Text",
+      "translation": "使用剪贴板中的配置代码替换当前配置。所有数值均会限制在安全范围内。"
+    },
+    "Reset": {
+      "kind": "Text",
+      "translation": "重置"
+    },
+    "Resting": {
+      "kind": "Text",
+      "translation": "休息中"
+    },
+    "Resting.": {
+      "kind": "Text",
+      "translation": "正在休息。"
+    },
+    "Resting. Either of you can go again.": {
+      "kind": "Text",
+      "translation": "正在休息。你们任一方都可以重新开始。"
+    },
+    "Resting. Go again when you like.": {
+      "kind": "Text",
+      "translation": "正在休息。随时可以重新开始。"
+    },
+    "Right": {
+      "kind": "Text",
+      "translation": "右"
+    },
+    "Right hand": {
+      "kind": "Text",
+      "translation": "右手"
+    },
+    "Right-click a friend to send a pair request. Once they accept, you share the parts you chose through a small mailbox online, locked for you two. Off: Entwine connects to nothing.": {
+      "kind": "Text",
+      "translation": "右键点击好友即可发送配对请求。对方接受后，你们将通过一个专为双方加密的在线小型信箱共享各自选择的部位。关闭：Entwine 不会进行任何网络连接。"
+    },
+    "Right-click someone nearby and choose Send Entwine Pair Request, or target them and press Pair.": {
+      "kind": "Text",
+      "translation": "右键点击附近的玩家并选择“发送 Entwine 配对请求”，或选中目标后点击“配对”。"
+    },
+    "Rings while petting": {
+      "kind": "Text",
+      "translation": "抚摸时显示光环"
+    },
+    "Rises": {
+      "kind": "Text",
+      "translation": "增长曲线"
+    },
+    "Rock when still": {
+      "kind": "Text",
+      "translation": "静止时摆动"
+    },
+    "Rotation difference, A to B": {
+      "kind": "Text",
+      "translation": "旋转差值（A 到 B）"
+    },
+    "Round the waist": {
+      "kind": "Combo",
+      "translation": "环住腰部"
+    },
+    "Runs it gently for a second, to see which toy it is.": {
+      "kind": "Text",
+      "translation": "轻柔震动一秒，以便确认是哪一个玩具。"
+    },
+    "Same collection as mine": {
+      "kind": "Selectable",
+      "translation": "与我使用相同集合"
+    },
+    "Same pace on both screens": {
+      "kind": "Text",
+      "translation": "双方画面保持相同节奏"
+    },
+    "Same profile as mine": {
+      "kind": "Selectable",
+      "translation": "与我使用相同配置文件"
+    },
+    "Scene": {
+      "kind": "Text",
+      "translation": "场景"
+    },
+    "Send Entwine Pair Request": {
+      "kind": "Text",
+      "translation": "发送 Entwine 配对请求"
+    },
+    "Send Tell": {
+      "kind": "Text",
+      "translation": "发送悄悄话"
+    },
+    "Send it my setup": {
+      "kind": "Text",
+      "translation": "向其发送我的配置"
+    },
+    "Send it the code I copied": {
+      "kind": "Text",
+      "translation": "向其发送我复制的代码"
+    },
+    "Sends a setup, but you use the one you made instead.": {
+      "kind": "Text",
+      "translation": "对方发送了配置，但你当前改用了自己创建的本地配置。"
+    },
+    "Sends it away. It keeps its name, look and parts.": {
+      "kind": "Text",
+      "translation": "将其解散。其名称、外观和部位配置仍会保留。"
+    },
+    "Sends no setup, so it takes no part.": {
+      "kind": "Text",
+      "translation": "未发送配置，因此不参与互动。"
+    },
+    "Sent, but not used": {
+      "kind": "Text",
+      "translation": "已收到但未使用"
+    },
+    "Set it up by hand.": {
+      "kind": "Text",
+      "translation": "手动为其配置。"
+    },
+    "Set up": {
+      "kind": "Text",
+      "translation": "配置"
+    },
+    "Set up other characters by hand": {
+      "kind": "Text",
+      "translation": "手动配置其他角色"
+    },
+    "Setting up by hand is on": {
+      "kind": "Text",
+      "translation": "手动配置已开启"
+    },
+    "Settings": {
+      "kind": "Text",
+      "translation": "设置"
+    },
+    "Shakes a little, more when deep or touched. 0 is off.": {
+      "kind": "Text",
+      "translation": "产生轻微颤抖，深入或被触碰时更明显。0 为关闭。"
+    },
+    "Shape": {
+      "kind": "Combo",
+      "translation": "形状"
+    },
+    "Share my setup through a sync plugin": {
+      "kind": "Text",
+      "translation": "通过同步插件共享我的配置"
+    },
+    "Share with my partner": {
+      "kind": "Text",
+      "translation": "与伴侣同步共享"
+    },
+    "Shared with": {
+      "kind": "Text",
+      "translation": "共享对象"
+    },
+    "Sharing": {
+      "kind": "DrawListText",
+      "translation": "共享"
+    },
+    "Shift": {
+      "kind": "Combo",
+      "translation": "Shift"
+    },
+    "Shift (m)": {
+      "kind": "Text",
+      "translation": "偏移（米）"
+    },
+    "Shift-click": {
+      "kind": "Text",
+      "translation": "按住 Shift 点击"
+    },
+    "Shoulders": {
+      "kind": "Combo",
+      "translation": "肩膀"
+    },
+    "Shoulders, upper arms, waist, back and head. Places for adults stay as they are.": {
+      "kind": "Text",
+      "translation": "肩部、上臂、腰部、背部与头部。成人部位保持现状不变。"
+    },
+    "Show": {
+      "kind": "Text",
+      "translation": "显示"
+    },
+    "Show in the server info bar": {
+      "kind": "Text",
+      "translation": "在服务器信息栏中显示"
+    },
+    "Show me": {
+      "kind": "Text",
+      "translation": "带我看看"
+    },
+    "Show my pairs' companions": {
+      "kind": "Text",
+      "translation": "显示配对对象的同伴"
+    },
+    "Shows it again.": {
+      "kind": "Text",
+      "translation": "重新显示。"
+    },
+    "Shows or hides the menu while intimate mode is on.": {
+      "kind": "Text",
+      "translation": "在亲密模式开启时显示或隐藏菜单。"
+    },
+    "Shows the nudges.": {
+      "kind": "Text",
+      "translation": "显示微调选项。"
+    },
+    "Shows the skeleton. Click a bone instead of typing its name.": {
+      "kind": "Text",
+      "translation": "显示骨骼视图。可直接点击骨骼，无需手动输入名称。"
+    },
+    "Sideways": {
+      "kind": "Text",
+      "translation": "横向"
+    },
+    "Sit (chair)": {
+      "kind": "Text",
+      "translation": "坐下（椅子）"
+    },
+    "Size": {
+      "kind": "Text",
+      "translation": "缩放"
+    },
+    "Skip the guide": {
+      "kind": "Text",
+      "translation": "跳过引导"
+    },
+    "Sleep (doze)": {
+      "kind": "Text",
+      "translation": "打盹（睡觉）"
+    },
+    "Slides one character toward its partner and back, to watch a link without posing. Only bones move.": {
+      "kind": "Text",
+      "translation": "使一名角色朝伴侣来回滑动，无需摆姿势即可观察连接效果。仅移动骨骼。"
+    },
+    "Slow": {
+      "kind": "Text",
+      "translation": "较慢"
+    },
+    "Slower": {
+      "kind": "Text",
+      "translation": "更慢"
+    },
+    "Slowest": {
+      "kind": "Text",
+      "translation": "最慢"
+    },
+    "Snapshot error vs the drawn pose": {
+      "kind": "Text",
+      "translation": "快照与实际渲染姿势的误差"
+    },
+    "Socket": {
+      "kind": "Text",
+      "translation": "受入端"
+    },
+    "Softness": {
+      "kind": "Text",
+      "translation": "柔软度"
+    },
+    "Something else? Add it by clicking on the body": {
+      "kind": "Text",
+      "translation": "需要其他部位？在身体上点击添加"
+    },
+    "Source and help": {
+      "kind": "Text",
+      "translation": "源码与帮助"
+    },
+    "Spot": {
+      "kind": "Text",
+      "translation": "点位"
+    },
+    "Stand pose": {
+      "kind": "Text",
+      "translation": "站立姿势"
+    },
+    "Stand up.": {
+      "kind": "Text",
+      "translation": "站起身。"
+    },
+    "Stands in me for emotes": {
+      "kind": "Text",
+      "translation": "做情感动作时与我重叠站位"
+    },
+    "Start": {
+      "kind": "Text",
+      "translation": "开始"
+    },
+    "Start Intiface Central and press Start Server.": {
+      "kind": "Text",
+      "translation": "请启动 Intiface Central 并点击 Start Server。"
+    },
+    "Start the guide": {
+      "kind": "Text",
+      "translation": "开始引导"
+    },
+    "Starts again after resting.": {
+      "kind": "Text",
+      "translation": "休息结束后重新开始。"
+    },
+    "Starts again, for both of you.": {
+      "kind": "Text",
+      "translation": "双方同时重新开始。"
+    },
+    "Starts at": {
+      "kind": "Text",
+      "translation": "起始强度"
+    },
+    "Starts by itself while you are joined. A small menu sets the pace and the climax, for both of you.": {
+      "kind": "Text",
+      "translation": "结合期间会自动启动。弹出小菜单供双方调整节奏与触发高潮。"
+    },
+    "Stay here: it stays where it is until you call it.": {
+      "kind": "Text",
+      "translation": "留在原地：它会一直待在原地，直到你呼唤它。"
+    },
+    "Stays through zone changes": {
+      "kind": "Text",
+      "translation": "切换地图后保持存在"
+    },
+    "Stop": {
+      "kind": "Text",
+      "translation": "停止"
+    },
+    "Stop all toys": {
+      "kind": "Text",
+      "translation": "停止所有玩具"
+    },
+    "Stop what it is playing.": {
+      "kind": "Text",
+      "translation": "停止当前正在播放的动作。"
+    },
+    "Stops every toy and switches the link off. In chat: /entwine toys stop.": {
+      "kind": "Text",
+      "translation": "停止所有玩具并关闭玩具连接。聊天命令：/entwine toys stop。"
+    },
+    "Strongest any toy runs": {
+      "kind": "Text",
+      "translation": "玩具最高运行强度"
+    },
+    "Summon": {
+      "kind": "Text",
+      "translation": "召唤"
+    },
+    "Summon it first.": {
+      "kind": "Text",
+      "translation": "请先将其召唤出来。"
+    },
+    "Switch Entwine on to see it on the body.": {
+      "kind": "Text",
+      "translation": "请先开启 Entwine 以在身体上查看效果。"
+    },
+    "Switch in Tools": {
+      "kind": "Text",
+      "translation": "在“工具”中切换"
+    },
+    "Switch it on": {
+      "kind": "Text",
+      "translation": "开启它"
+    },
+    "Switch on a socket under My character first.": {
+      "kind": "Text",
+      "translation": "请先在“我的角色”中开启一个接收端。"
+    },
+    "Switch your toy on. It shows here once Intiface Central finds it.": {
+      "kind": "Text",
+      "translation": "请打开你的玩具。Intiface Central 搜索到后会自动显示在此处。"
+    },
+    "Switched on.": {
+      "kind": "Text",
+      "translation": "已开启。"
+    },
+    "Switches Entwine on or off, as the switch in its window.": {
+      "kind": "Text",
+      "translation": "开启或关闭 Entwine，效果与窗口中的开关相同。"
+    },
+    "Sync": {
+      "kind": "Text",
+      "translation": "同步"
+    },
+    "Sync puts their animation in step with yours. Yours never jumps. Line up draws them on your spot, facing your way. Nobody really moves.\nFor the one you're with, else the nearest within 3 m. Also /entwine sync and /entwine lineup.": {
+      "kind": "Text",
+      "translation": "“同步”会使对方的动作与你的步调一致，你的画面绝不会跳帧；“对齐”会将对方拉到你的位置并与你朝向一致，实际上没有人真正移动。\n作用于当前互动对象，否则为 3 米内最近的角色。也可使用 /entwine sync 和 /entwine lineup。"
+    },
+    "Sync stopped working. The log says why.": {
+      "kind": "Text",
+      "translation": "同步已停止工作。具体原因请查看日志。"
+    },
+    "Synced": {
+      "kind": "Text",
+      "translation": "已同步"
+    },
+    "Tail": {
+      "kind": "Combo",
+      "translation": "尾巴"
+    },
+    "Take it away": {
+      "kind": "Text",
+      "translation": "移开"
+    },
+    "Take out of the scene.": {
+      "kind": "Text",
+      "translation": "从场景中移除。"
+    },
+    "Takes hold of another hand that comes close.": {
+      "kind": "Text",
+      "translation": "自动牵住靠近的另一只手。"
+    },
+    "Takes hold within": {
+      "kind": "Text",
+      "translation": "牵手触发距离"
+    },
+    "Target another character to stand in for a pair.": {
+      "kind": "Text",
+      "translation": "请选中另一名角色以代替配对对象。"
+    },
+    "Test motion": {
+      "kind": "Text",
+      "translation": "测试动作"
+    },
+    "That address won't work. It must start with https://.": {
+      "kind": "Text",
+      "translation": "该地址无效，必须以 https:// 开头。"
+    },
+    "That bone has no arm above it. Click a hand.": {
+      "kind": "Text",
+      "translation": "该骨骼上方没有手臂骨骼。请点击手部。"
+    },
+    "That character has no name.": {
+      "kind": "Text",
+      "translation": "该角色没有名字。"
+    },
+    "That is not an address on this computer. It has to look like ws://127.0.0.1:12345.": {
+      "kind": "Text",
+      "translation": "这不是本机地址。格式应类似于 ws://127.0.0.1:12345。"
+    },
+    "That is your own character's name.": {
+      "kind": "Text",
+      "translation": "那是你自己的角色名称。"
+    },
+    "That part changed while you were picking. Nothing was done.": {
+      "kind": "Text",
+      "translation": "在你选择期间该部位发生了变动，未执行任何操作。"
+    },
+    "The Penumbra collection for its mods: yours, one you pick, or left to Penumbra.": {
+      "kind": "Text",
+      "translation": "用于其模组的 Penumbra 集合：使用你的集合、手动指定一个，或交由 Penumbra 自行决定。"
+    },
+    "The address has to be a ws:// address on this computer, such as ws://127.0.0.1:12345.": {
+      "kind": "Text",
+      "translation": "地址必须是本机的 ws:// 地址，例如 ws://127.0.0.1:12345。"
+    },
+    "The bone's size at full effect, along its X, Y and Z. 1: unchanged.": {
+      "kind": "Text",
+      "translation": "满效果时骨骼沿 X、Y、Z 轴的缩放比例。1 表示不变。"
+    },
+    "The character must be in the scene and on screen.": {
+      "kind": "Text",
+      "translation": "该角色必须位于场景中且出现在画面内。"
+    },
+    "The climax": {
+      "kind": "Text",
+      "translation": "高潮设置"
+    },
+    "The dots are its bones. Hover one to see its name. The camera works as usual.": {
+      "kind": "Text",
+      "translation": "圆点代表其骨骼，悬停可查看骨骼名称。镜头可照常操作。"
+    },
+    "The emotes could not be read.": {
+      "kind": "Text",
+      "translation": "无法读取情感动作列表。"
+    },
+    "The game does not draw it again. Dismiss it and summon it anew.": {
+      "kind": "Text",
+      "translation": "游戏未重新渲染该伙伴。请先解散再重新召唤。"
+    },
+    "The game is making it.": {
+      "kind": "Text",
+      "translation": "游戏正在生成中。"
+    },
+    "The game's animations cannot be read.": {
+      "kind": "Text",
+      "translation": "无法读取游戏动画。"
+    },
+    "The hand bone sits at the wrist.": {
+      "kind": "Text",
+      "translation": "手部骨骼位于手腕处。"
+    },
+    "The list of changes couldn't be read. See github.com/Kyuwu/Entwine, under Releases.": {
+      "kind": "Text",
+      "translation": "无法读取更新日志。请前往 github.com/Kyuwu/Entwine 的 Releases 页面查看。"
+    },
+    "The mailbox": {
+      "kind": "Text",
+      "translation": "信箱"
+    },
+    "The mailbox address must start with https://.": {
+      "kind": "Text",
+      "translation": "信箱地址必须以 https:// 开头。"
+    },
+    "The mailbox did not take your setup.": {
+      "kind": "Text",
+      "translation": "中转信箱未能接收你的配置。"
+    },
+    "The menu": {
+      "kind": "Text",
+      "translation": "菜单"
+    },
+    "The most each joint may bend. Lower keeps the chain from folding sharply.": {
+      "kind": "Text",
+      "translation": "每个关节允许弯曲的最大角度。调低可避免骨骼链出现生硬折角。"
+    },
+    "The mouse is the game's again.": {
+      "kind": "Text",
+      "translation": "鼠标已交还给游戏。"
+    },
+    "The penis has no ring: hands aren't placed there. Pet or hold it with the mouse instead (Pet and hold, above).": {
+      "kind": "Text",
+      "translation": "该部位不显示光环：不会自动放置手部。请改用鼠标进行抚摸或握持（见上方“抚摸与握持”）。"
+    },
+    "The scene is full, so it takes no part.": {
+      "kind": "Text",
+      "translation": "场景已满，因此该角色无法参与。"
+    },
+    "The soft, hanging one. Only one of the two can be on.": {
+      "kind": "Text",
+      "translation": "自然下垂的疲软形态。两者只能开启其一。"
+    },
+    "The switch at the top starts Entwine.": {
+      "kind": "Text",
+      "translation": "顶部的开关用于启动 Entwine。"
+    },
+    "The tongue as a short plug, for a socket a few centimetres away.": {
+      "kind": "Text",
+      "translation": "将舌头作为较短的插入端，用于几厘米外的受入端。"
+    },
+    "The usual places": {
+      "kind": "Text",
+      "translation": "常见部位"
+    },
+    "Their setup just arrived.": {
+      "kind": "Text",
+      "translation": "刚刚收到对方的配置。"
+    },
+    "Then switch Entwine on at the top.": {
+      "kind": "Text",
+      "translation": "然后点击顶部开启 Entwine。"
+    },
+    "They get nothing from you.": {
+      "kind": "Text",
+      "translation": "对方不会收到你的任何数据。"
+    },
+    "They get your setup. Off pauses it; you still get theirs.": {
+      "kind": "Text",
+      "translation": "对方会收到你的配置。关闭将暂停发送，但你仍会接收对方的配置。"
+    },
+    "They get your setup. Off stops it; you still get theirs.": {
+      "kind": "Text",
+      "translation": "对方会收到你的配置。关闭将停止发送，但你仍会接收对方的配置。"
+    },
+    "They need Entwine with pairing on. What you share is locked: only you two can read it.": {
+      "kind": "Text",
+      "translation": "对方也需要安装 Entwine 并开启配对功能。你们共享的内容经过加密：仅你们双方可以读取。"
+    },
+    "They need a looping emote or pose.": {
+      "kind": "Text",
+      "translation": "对方需要使用循环播放的情感动作或姿势。"
+    },
+    "They were just told you share nothing.": {
+      "kind": "Text",
+      "translation": "已通知对方你不再共享任何配置。"
+    },
+    "They're no longer near, or you have the most pairs that fit.": {
+      "kind": "Text",
+      "translation": "对方已不在附近，或者你的配对数量已达上限。"
+    },
+    "Thighs": {
+      "kind": "Combo",
+      "translation": "大腿"
+    },
+    "This body has no plug or socket bones. Its hands can hold once Hands is switched on above.": {
+      "kind": "Text",
+      "translation": "该身体没有插入端或接收端骨骼。在上方开启“手部”后，其双手可以进行牵手。"
+    },
+    "This body lacks that bone, so the socket stays idle.": {
+      "kind": "Text",
+      "translation": "该身体缺少此骨骼，因此接收端保持闲置。"
+    },
+    "This body lacks that upper arm bone, so the hand stays idle.": {
+      "kind": "Text",
+      "translation": "该身体缺少此上臂骨骼，因此手部保持闲置。"
+    },
+    "This body lacks the first bone, so the plug stays idle.": {
+      "kind": "Text",
+      "translation": "该身体缺少起始骨骼，因此插入端保持闲置。"
+    },
+    "This character is not here right now.": {
+      "kind": "Text",
+      "translation": "该角色当前不在附近。"
+    },
+    "Tip length": {
+      "kind": "Text",
+      "translation": "末端长度"
+    },
+    "Together": {
+      "kind": "Text",
+      "translation": "双人同步"
+    },
+    "Tongue": {
+      "kind": "Combo",
+      "translation": "舌头"
+    },
+    "Tools": {
+      "kind": "DrawListText",
+      "translation": "工具"
+    },
+    "Touch": {
+      "kind": "Text",
+      "translation": "触碰"
+    },
+    "Touch off": {
+      "kind": "Text",
+      "translation": "触碰已关闭"
+    },
+    "Touch on": {
+      "kind": "Text",
+      "translation": "触碰已开启"
+    },
+    "Touch without a key": {
+      "kind": "Text",
+      "translation": "免按键触碰"
+    },
+    "Toy": {
+      "kind": "Text",
+      "translation": "玩具"
+    },
+    "Toys. An app on your computer, not a plugin.": {
+      "kind": "Text",
+      "translation": "玩具支持。这是运行在你电脑上的独立软件，而非游戏插件。"
+    },
+    "Travel": {
+      "kind": "Text",
+      "translation": "移动距离"
+    },
+    "Trembles": {
+      "kind": "Text",
+      "translation": "颤抖"
+    },
+    "Try again": {
+      "kind": "Text",
+      "translation": "重试"
+    },
+    "Try it": {
+      "kind": "Text",
+      "translation": "试一试"
+    },
+    "Turn": {
+      "kind": "Text",
+      "translation": "转向"
+    },
+    "Turn the palm toward the other hand": {
+      "kind": "Text",
+      "translation": "将掌心朝向另一只手"
+    },
+    "Twenty letters at most.": {
+      "kind": "Text",
+      "translation": "最多 20 个字母。"
+    },
+    "Two words, like a character's name: Mira Sol.": {
+      "kind": "Text",
+      "translation": "两个单词，类似角色名称：Mira Sol。"
+    },
+    "Two words, like any character's name. Glamourer and Penumbra know it by this name too.": {
+      "kind": "Text",
+      "translation": "由两个词组成，与普通角色名格式相同。Glamourer 和 Penumbra 也会以此名称识别它。"
+    },
+    "Unnamed": {
+      "kind": "Text",
+      "translation": "未命名"
+    },
+    "Upper arm": {
+      "kind": "Text",
+      "translation": "上臂"
+    },
+    "Upper arms": {
+      "kind": "Combo",
+      "translation": "上臂"
+    },
+    "Use the setups my pairs send": {
+      "kind": "Text",
+      "translation": "使用配对对象发送的配置"
+    },
+    "Uses a setup you made on this computer.": {
+      "kind": "Text",
+      "translation": "使用你在此电脑上创建的本地配置。"
+    },
+    "Uses the parts its player chose.": {
+      "kind": "Text",
+      "translation": "使用其玩家选择的部位配置。"
+    },
+    "Vagina": {
+      "kind": "Combo",
+      "translation": "阴道"
+    },
+    "Waist": {
+      "kind": "Combo",
+      "translation": "腰部"
+    },
+    "Walk hand in hand, or make a ring of three or four. Companions join in.": {
+      "kind": "Text",
+      "translation": "手牵手散步，或三四人围成一圈。伙伴也能加入其中。"
+    },
+    "Walk round walls": {
+      "kind": "Text",
+      "translation": "绕开墙壁行走"
+    },
+    "Way in": {
+      "kind": "Combo",
+      "translation": "进入方向"
+    },
+    "Ways to pair": {
+      "kind": "Text",
+      "translation": "配对方式"
+    },
+    "Website": {
+      "kind": "Text",
+      "translation": "网站"
+    },
+    "Welcome to Entwine": {
+      "kind": "Text",
+      "translation": "欢迎使用 Entwine"
+    },
+    "What each version brought.": {
+      "kind": "Text",
+      "translation": "查看各版本的更新内容。"
+    },
+    "What is in this pair's box could not be opened.": {
+      "kind": "Text",
+      "translation": "无法打开该配对对象的信箱内容。"
+    },
+    "What is passed on, and what is not": {
+      "kind": "Text",
+      "translation": "会传递与不会传递的内容"
+    },
+    "What makes it run. Everything: the strongest of all. A pet is a short pulse, a hand holding you a steady level.": {
+      "kind": "Text",
+      "translation": "触发运行的信号源。“全部”将取所有信号中的最大值。抚摸表现为短暂脉冲，手部握持表现为持续稳定的强度。"
+    },
+    "What my hands do": {
+      "kind": "Text",
+      "translation": "我的手部行为"
+    },
+    "What the calls answer right now": {
+      "kind": "Text",
+      "translation": "当前接口调用返回结果"
+    },
+    "What the mailbox gets to see": {
+      "kind": "Text",
+      "translation": "信箱可见的信息"
+    },
+    "What this body does by itself while something is in it. Seen the same by pairs who have adult content on.": {
+      "kind": "Text",
+      "translation": "有物体进入时，该身体自动产生的反应。开启了成人内容的配对对象也会看到相同效果。"
+    },
+    "What's new": {
+      "kind": "Text",
+      "translation": "更新日志"
+    },
+    "What's new in Entwine": {
+      "kind": "WindowTitle",
+      "translation": "Entwine 更新日志"
+    },
+    "Wheel full": {
+      "kind": "Text",
+      "translation": "轮盘已满"
+    },
+    "When I pick it": {
+      "kind": "Combo",
+      "translation": "仅在我选择时"
+    },
+    "When petted": {
+      "kind": "Text",
+      "translation": "被抚摸时"
+    },
+    "When someone holds or pets you, your other pairs nearby see it too. Off: only the two of you.": {
+      "kind": "Text",
+      "translation": "当有人握持或抚摸你时，附近的其他配对对象也能看到。关闭：仅限你们两人可见。"
+    },
+    "When you start an emote it stands where you are, so emotes for two line up. Needs Does what I do or a picked emote.": {
+      "kind": "Text",
+      "translation": "当你使用情感动作时，同伴会站到你所在的位置，以便双人情感动作对齐。需要开启“跟随我的动作”或指定情感动作。"
+    },
+    "Where Intiface Central listens. Only change it if you changed its port.": {
+      "kind": "Text",
+      "translation": "Intiface Central 的监听地址。仅在你修改过端口号时更改。"
+    },
+    "Where a hand rests": {
+      "kind": "Text",
+      "translation": "手部搭放位置"
+    },
+    "Where along the depth this bone reacts: 0 is the entrance, 1 fully in. Ranges that follow each other make an effect that travels inward.": {
+      "kind": "Text",
+      "translation": "该骨骼在深度上的响应区间：0 为入口，1 为完全进入。依次衔接多个区间即可产生向内推进的连锁效果。"
+    },
+    "Which way is into the socket. Automatic works for most. The bone axes are for sockets that need an exact direction.": {
+      "kind": "Text",
+      "translation": "指向接收端内部的方向。大多数情况下“自动”即可适用；骨骼坐标轴选项适用于需要精确方向的接收端。"
+    },
+    "While it follows, it walks beside your free hand and holds it, also when you stop.": {
+      "kind": "Text",
+      "translation": "跟随时，它会走在你空闲的手旁并牵着你的手，停下脚步时也会继续牵着。"
+    },
+    "While pairing is on: a random number about once a minute, to count who is online. Kept a few minutes, in memory.": {
+      "kind": "Text",
+      "translation": "开启配对时：约每分钟发送一个随机数用于统计在线人数，仅在内存中保留数分钟。"
+    },
+    "While your pet key is held, rings show the places others allow.": {
+      "kind": "Text",
+      "translation": "按住抚摸键期间，会用光环显示对方允许触碰的部位。"
+    },
+    "Who can link with me": {
+      "kind": "Text",
+      "translation": "谁可以与我连接"
+    },
+    "Who gets your setup.": {
+      "kind": "Text",
+      "translation": "谁会收到你的配置。"
+    },
+    "Who joins in": {
+      "kind": "Text",
+      "translation": "参与对象"
+    },
+    "Who your hands and parts link with. Everyone else just passes by.": {
+      "kind": "Text",
+      "translation": "你的手部和部位可与谁产生连接。其余角色经过时互不干扰。"
+    },
+    "Widens": {
+      "kind": "Text",
+      "translation": "扩张"
+    },
+    "Widens as something goes in. A mouth opens. Off, it stays shut.": {
+      "kind": "Text",
+      "translation": "有物体进入时会随之扩张（例如嘴部张开）。关闭则保持闭合。"
+    },
+    "Widest angle": {
+      "kind": "Text",
+      "translation": "最大角度"
+    },
+    "Wine red and gold look": {
+      "kind": "Text",
+      "translation": "酒红与金色外观"
+    },
+    "With": {
+      "kind": "Text",
+      "translation": "对象"
+    },
+    "With a pair made in Entwine, what you press goes to them and what they press comes to you. Off: only your screen.": {
+      "kind": "Text",
+      "translation": "与 Entwine 内配对的对象互动时，双方的按键操作会互相实时同步。关闭：仅在你的屏幕上生效。"
+    },
+    "With a partner": {
+      "kind": "Text",
+      "translation": "与搭档一起"
+    },
+    "With me": {
+      "kind": "Text",
+      "translation": "与我同行"
+    },
+    "With no looping animation to slow, the hips rock at the pace.": {
+      "kind": "Text",
+      "translation": "在没有可调速的循环动画时，臀部会随节奏自动摆动。"
+    },
+    "With pair requests, being found or auto-pair on: lookups for players near you. These come from names, so whoever runs the mailbox and has a list of names could tell who is near you.": {
+      "kind": "Text",
+      "translation": "开启配对请求、允许被发现或自动配对时：会查询你附近的玩家。由于查询基于角色名生成，持有角色名列表的信箱运营者可能借此推知你附近有哪些玩家。"
+    },
+    "With the vnavmesh plugin they take the stairs too. Without it they come straight.": {
+      "kind": "Text",
+      "translation": "安装 vnavmesh 插件后，同伴会沿寻路走楼梯并绕开障碍；未安装时则会直线走向你。"
+    },
+    "Write bones just before the game's function instead of after": {
+      "kind": "Text",
+      "translation": "在游戏函数执行之前（而非之后）写入骨骼数据"
+    },
+    "Write these numbers to the plugin log once per second": {
+      "kind": "Text",
+      "translation": "每秒将这些数值写入一次插件日志"
+    },
+    "You are not in the scene yet.": {
+      "kind": "Text",
+      "translation": "你尚未加入场景。"
+    },
+    "You both accepted. One moment.": {
+      "kind": "Text",
+      "translation": "双方均已接受，请稍候。"
+    },
+    "You have no designs yet.": {
+      "kind": "Text",
+      "translation": "你还没有任何设计。"
+    },
+    "You have no profiles yet.": {
+      "kind": "Text",
+      "translation": "你还没有任何配置文件。"
+    },
+    "You installed a plugin tagged NSFW. If you are 18 or over, the switch is right here. We won't tell anyone.": {
+      "kind": "Text",
+      "translation": "你安装了一个标记为 NSFW 的插件。如果你已满 18 周岁，开关就在这里。我们不会告诉任何人的。"
+    },
+    "You installed a plugin tagged NSFW. If you are 18 or over, the switch is right here. We won't tell anyone.\n\nOnce you are in, intimate mode starts by itself. You both set the pace, then finish together.": {
+      "kind": "Text",
+      "translation": "你安装了一个标记为 NSFW 的插件。如果你已满 18 周岁，开关就在这里。我们不会告诉任何人的。\n\n一旦进入，亲密模式将自动启动。你们双方共同掌控节奏，最后一起达到高潮。"
+    },
+    "You need a looping emote or pose.": {
+      "kind": "Text",
+      "translation": "你需要使用循环播放的情感动作或姿势。"
+    },
+    "You set the pace.": {
+      "kind": "Text",
+      "translation": "由你掌控节奏。"
+    },
+    "Your IP address, as any website does, and when you read or write.": {
+      "kind": "Text",
+      "translation": "与访问任何网站一样，会记录你的 IP 地址以及读写请求时间。"
+    },
+    "Your box for this pair is held by another computer. Pair again to get a new one.": {
+      "kind": "Text",
+      "translation": "你为此配对对象建立的信箱正被另一台电脑占用。请重新配对以获取新的信箱。"
+    },
+    "Your change hasn't reached your pairs yet. Entwine keeps trying.": {
+      "kind": "Text",
+      "translation": "你的更改尚未送达配对对象。Entwine 正在持续重试。"
+    },
+    "Your character, with the parts from My character.": {
+      "kind": "Text",
+      "translation": "你的角色，使用“我的角色”中配置的部位。"
+    },
+    "Your companion. Only you see it.": {
+      "kind": "Text",
+      "translation": "你的同伴。仅你可见。"
+    },
+    "Your companion. Your pairs nearby see it too.": {
+      "kind": "Text",
+      "translation": "你的同伴。附近的配对对象也能看到。"
+    },
+    "Your look now, glamour included, a Glamourer design of yours, a look file, or left to Glamourer.": {
+      "kind": "Text",
+      "translation": "你当前的外观（含投影）、你的某个 Glamourer 设计、外观文件，或交由 Glamourer 自行决定。"
+    },
+    "Your own parts": {
+      "kind": "Text",
+      "translation": "你自己的部位"
+    },
+    "Your pairs": {
+      "kind": "Text",
+      "translation": "你的配对"
+    },
+    "Your pairs don't see this: your mailbox is too old for it. It still works on your screen.": {
+      "kind": "Text",
+      "translation": "你的配对对象看不到此效果：当前信箱服务器版本过旧。不过在你的屏幕上仍可正常运作。"
+    },
+    "Your pairs nearby see your companions, without your mods. Off: they see none.": {
+      "kind": "Text",
+      "translation": "附近的配对对象可以看到你的同伴（不含你的模组）。关闭：对方不可见。"
+    },
+    "Your setup is on its way to pair nearby.": {
+      "kind": "Text",
+      "translation": "正在将你的配置发送给附近的配对对象。"
+    },
+    "Your setup just went to them.": {
+      "kind": "Text",
+      "translation": "你的配置刚刚已发送给对方。"
+    },
+    "Your target, yourself, or anyone nearby. Up to eight.": {
+      "kind": "Text",
+      "translation": "你的目标、你自己或附近的任何人。最多八名。"
+    },
+    "address": {
+      "kind": "Text",
+      "translation": "地址"
+    },
+    "after pose edits, before drawing (render hook)": {
+      "kind": "RadioButton",
+      "translation": "在姿势修改之后、画面绘制之前（渲染钩子）"
+    },
+    "appearing": {
+      "kind": "Text",
+      "translation": "正在出现"
+    },
+    "as the button; also faster, slower, again": {
+      "kind": "Text",
+      "translation": "与按钮效果相同；也支持 faster、slower、again"
+    },
+    "at the framework update (one frame late, for comparison)": {
+      "kind": "RadioButton",
+      "translation": "在框架更新时（延迟一帧，仅用于对比）"
+    },
+    "automatic": {
+      "kind": "Combo",
+      "translation": "自动"
+    },
+    "away": {
+      "kind": "Text",
+      "translation": "离开"
+    },
+    "bone +X": {
+      "kind": "Combo",
+      "translation": "骨骼 +X"
+    },
+    "bone +Y": {
+      "kind": "Combo",
+      "translation": "骨骼 +Y"
+    },
+    "bone +Z": {
+      "kind": "Combo",
+      "translation": "骨骼 +Z"
+    },
+    "bone -X": {
+      "kind": "Combo",
+      "translation": "骨骼 -X"
+    },
+    "bone -Y": {
+      "kind": "Combo",
+      "translation": "骨骼 -Y"
+    },
+    "bone -Z": {
+      "kind": "Combo",
+      "translation": "骨骼 -Z"
+    },
+    "bone not found on this character": {
+      "kind": "Text",
+      "translation": "未在此角色上找到该骨骼"
+    },
+    "brings it back": {
+      "kind": "Text",
+      "translation": "重新显示"
+    },
+    "brings the intimate menu back": {
+      "kind": "Text",
+      "translation": "重新打开亲密模式菜单"
+    },
+    "by hand": {
+      "kind": "Text",
+      "translation": "手动"
+    },
+    "character has no model loaded": {
+      "kind": "Text",
+      "translation": "角色尚未加载模型"
+    },
+    "character is gone": {
+      "kind": "Text",
+      "translation": "角色已离开"
+    },
+    "character not here": {
+      "kind": "Text",
+      "translation": "角色不在此处"
+    },
+    "choose who": {
+      "kind": "Combo",
+      "translation": "选择对象"
+    },
+    "choose who moves": {
+      "kind": "Text",
+      "translation": "选择由谁移动"
+    },
+    "clears the nudges": {
+      "kind": "Text",
+      "translation": "清除所有微调"
+    },
+    "click a hand. Its arm comes along by itself.": {
+      "kind": "Text",
+      "translation": "点击一只手，其整条手臂会自动关联。"
+    },
+    "click on someone": {
+      "kind": "Text",
+      "translation": "点击某人"
+    },
+    "click the bone where things should go in.": {
+      "kind": "Text",
+      "translation": "点击用于进入的受入端骨骼。"
+    },
+    "click the first bone of the chain. Shift-click to end it early.": {
+      "kind": "Text",
+      "translation": "点击骨骼链的第一根骨骼。按住 Shift 点击可提前结束。"
+    },
+    "closes the emote wheel": {
+      "kind": "Text",
+      "translation": "关闭情感动作轮盘"
+    },
+    "comes and goes": {
+      "kind": "Combo",
+      "translation": "起伏变化"
+    },
+    "coming back": {
+      "kind": "Text",
+      "translation": "正在返回"
+    },
+    "companion": {
+      "kind": "Text",
+      "translation": "同伴"
+    },
+    "connected": {
+      "kind": "Text",
+      "translation": "已连接"
+    },
+    "connecting": {
+      "kind": "Text",
+      "translation": "正在连接"
+    },
+    "draws them on your spot, or lets go": {
+      "kind": "Text",
+      "translation": "将对方拉到你的位置对齐，或取消对齐"
+    },
+    "ends a plug's chain early when picking bones": {
+      "kind": "Text",
+      "translation": "拾取骨骼时提前结束插入端的骨骼链"
+    },
+    "every part is off": {
+      "kind": "Text",
+      "translation": "所有部位均已关闭"
+    },
+    "face to face, close": {
+      "kind": "Text",
+      "translation": "面对面靠近"
+    },
+    "free": {
+      "kind": "Text",
+      "translation": "空闲"
+    },
+    "github.com/Kyuwu/Entwine": {
+      "kind": "Text",
+      "translation": "github.com/Kyuwu/Entwine"
+    },
+    "grows and stays": {
+      "kind": "Combo",
+      "translation": "渐增并保持"
+    },
+    "hand": {
+      "kind": "Text",
+      "translation": "手部"
+    },
+    "hand placed": {
+      "kind": "Text",
+      "translation": "已放置手部"
+    },
+    "hands": {
+      "kind": "Text",
+      "translation": "手部"
+    },
+    "has a depth": {
+      "kind": "Combo",
+      "translation": "按深度计算"
+    },
+    "here": {
+      "kind": "Text",
+      "translation": "在此处"
+    },
+    "holds": {
+      "kind": "Text",
+      "translation": "握持"
+    },
+    "hour ago": {
+      "kind": "Text",
+      "translation": "1 小时前"
+    },
+    "in your place": {
+      "kind": "Text",
+      "translation": "位于你的位置"
+    },
+    "into the body": {
+      "kind": "Combo",
+      "translation": "朝向体内"
+    },
+    "j_asi_b_l": {
+      "kind": "Selectable",
+      "translation": "j_asi_b_l（左小腿）"
+    },
+    "j_asi_b_r": {
+      "kind": "Selectable",
+      "translation": "j_asi_b_r（右小腿）"
+    },
+    "j_asi_d_l": {
+      "kind": "Selectable",
+      "translation": "j_asi_d_l（左脚）"
+    },
+    "j_asi_d_r": {
+      "kind": "Selectable",
+      "translation": "j_asi_d_r（右脚）"
+    },
+    "j_kao": {
+      "kind": "Selectable",
+      "translation": "j_kao（头部）"
+    },
+    "j_kosi": {
+      "kind": "Selectable",
+      "translation": "j_kosi（骨盆）"
+    },
+    "j_kubi": {
+      "kind": "Selectable",
+      "translation": "j_kubi（颈部）"
+    },
+    "j_sebo_a": {
+      "kind": "Selectable",
+      "translation": "j_sebo_a（脊椎A/下背）"
+    },
+    "j_sebo_b": {
+      "kind": "Selectable",
+      "translation": "j_sebo_b（脊椎B/中背）"
+    },
+    "j_sebo_c": {
+      "kind": "Selectable",
+      "translation": "j_sebo_c（脊椎C/上背）"
+    },
+    "j_te_l": {
+      "kind": "Selectable",
+      "translation": "j_te_l（左手）"
+    },
+    "j_te_r": {
+      "kind": "Selectable",
+      "translation": "j_te_r（右手）"
+    },
+    "j_ude_b_l": {
+      "kind": "Selectable",
+      "translation": "j_ude_b_l（左前臂）"
+    },
+    "j_ude_b_r": {
+      "kind": "Selectable",
+      "translation": "j_ude_b_r（右前臂）"
+    },
+    "just now": {
+      "kind": "Text",
+      "translation": "刚刚"
+    },
+    "leaning in": {
+      "kind": "Text",
+      "translation": "前倾靠近中"
+    },
+    "leaning in, hands placed": {
+      "kind": "Text",
+      "translation": "前倾靠近中，已放置手部"
+    },
+    "leaves intimate mode": {
+      "kind": "Text",
+      "translation": "退出亲密模式"
+    },
+    "level": {
+      "kind": "Text",
+      "translation": "水平"
+    },
+    "lineup": {
+      "kind": "Text",
+      "translation": "对齐"
+    },
+    "linked": {
+      "kind": "Text",
+      "translation": "已连接"
+    },
+    "list at least two chain bones, base first": {
+      "kind": "Text",
+      "translation": "请至少列出两根链式骨骼（从根部开始）"
+    },
+    "logged out": {
+      "kind": "Text",
+      "translation": "已登出"
+    },
+    "minute ago": {
+      "kind": "Text",
+      "translation": "1 分钟前"
+    },
+    "moves": {
+      "kind": "Combo",
+      "translation": "移动"
+    },
+    "n_hara": {
+      "kind": "Selectable",
+      "translation": "n_hara（腹部/中心）"
+    },
+    "n_hara moves the whole body. Any other bone moves only what hangs below it.": {
+      "kind": "Text",
+      "translation": "n_hara 会移动整个身体。其他任何骨骼仅移动其下级附属部分。"
+    },
+    "nearest within 3 m": {
+      "kind": "Text",
+      "translation": "3 米内最近角色"
+    },
+    "next": {
+      "kind": "Text",
+      "translation": "下一个"
+    },
+    "no answer": {
+      "kind": "Text",
+      "translation": "无响应"
+    },
+    "no bone chosen": {
+      "kind": "Text",
+      "translation": "未选择骨骼"
+    },
+    "no bone matches": {
+      "kind": "Text",
+      "translation": "没有匹配的骨骼"
+    },
+    "no character picked": {
+      "kind": "Text",
+      "translation": "未选择角色"
+    },
+    "no hand is on": {
+      "kind": "Text",
+      "translation": "未启用手部"
+    },
+    "no places": {
+      "kind": "Text",
+      "translation": "无开放部位"
+    },
+    "no setup": {
+      "kind": "Text",
+      "translation": "无配置"
+    },
+    "no socket on another character": {
+      "kind": "Text",
+      "translation": "其他角色上没有受入端"
+    },
+    "no upper arm bone chosen": {
+      "kind": "Text",
+      "translation": "未选择上臂骨骼"
+    },
+    "nobody": {
+      "kind": "Text",
+      "translation": "无"
+    },
+    "nobody close": {
+      "kind": "Text",
+      "translation": "附近无人"
+    },
+    "nobody near allows it": {
+      "kind": "Text",
+      "translation": "附近无人允许此操作"
+    },
+    "nobody with a name is in sight": {
+      "kind": "Text",
+      "translation": "视野内没有带名称的角色"
+    },
+    "none": {
+      "kind": "Text",
+      "translation": "无"
+    },
+    "not a character model": {
+      "kind": "Text",
+      "translation": "不是角色模型"
+    },
+    "not here": {
+      "kind": "Text",
+      "translation": "不在此处"
+    },
+    "not on this body": {
+      "kind": "Text",
+      "translation": "不在此身体上"
+    },
+    "not sent": {
+      "kind": "Text",
+      "translation": "未发送"
+    },
+    "not sent yet": {
+      "kind": "Text",
+      "translation": "尚未发送"
+    },
+    "not started": {
+      "kind": "Text",
+      "translation": "未启动"
+    },
+    "not used": {
+      "kind": "Text",
+      "translation": "未使用"
+    },
+    "nothing of Entwine on screen, or back": {
+      "kind": "Text",
+      "translation": "隐藏屏幕上所有 Entwine 元素，或恢复显示"
+    },
+    "off": {
+      "kind": "Text",
+      "translation": "关"
+    },
+    "ok": {
+      "kind": "Text",
+      "translation": "正常"
+    },
+    "on": {
+      "kind": "Text",
+      "translation": "开"
+    },
+    "on or off, for a macro": {
+      "kind": "Text",
+      "translation": "切换开关，适用于宏命令"
+    },
+    "on your spot, facing your way": {
+      "kind": "Text",
+      "translation": "位于你的位置，与你朝向一致"
+    },
+    "opens or closes the main window": {
+      "kind": "Text",
+      "translation": "打开或关闭主窗口"
+    },
+    "opens the companion emote wheel": {
+      "kind": "Text",
+      "translation": "打开同伴情感动作轮盘"
+    },
+    "opens this window": {
+      "kind": "Text",
+      "translation": "打开此窗口"
+    },
+    "other character": {
+      "kind": "Text",
+      "translation": "其他角色"
+    },
+    "pair": {
+      "kind": "Text",
+      "translation": "配对"
+    },
+    "pair's companion": {
+      "kind": "Text",
+      "translation": "配对对象的同伴"
+    },
+    "paired": {
+      "kind": "Text",
+      "translation": "已配对"
+    },
+    "party": {
+      "kind": "Text",
+      "translation": "小队"
+    },
+    "passes through": {
+      "kind": "Combo",
+      "translation": "贯穿即触发"
+    },
+    "path to a .mcdf file": {
+      "kind": "Text",
+      "translation": ".mcdf 文件路径"
+    },
+    "paused": {
+      "kind": "Text",
+      "translation": "已暂停"
+    },
+    "pet and hold without a key, or stop": {
+      "kind": "Text",
+      "translation": "无需按键即可抚摸与握持，或停止"
+    },
+    "placing": {
+      "kind": "Text",
+      "translation": "放置中"
+    },
+    "plug": {
+      "kind": "Text",
+      "translation": "插入端"
+    },
+    "plug, socket, hand": {
+      "kind": "Text",
+      "translation": "插入端、受入端、手部"
+    },
+    "plugs": {
+      "kind": "Text",
+      "translation": "插入端"
+    },
+    "pose not ready": {
+      "kind": "Text",
+      "translation": "姿势未就绪"
+    },
+    "press the fist button": {
+      "kind": "Text",
+      "translation": "按下拳头图标按钮"
+    },
+    "problem": {
+      "kind": "Text",
+      "translation": "异常"
+    },
+    "puts their animation in step with yours": {
+      "kind": "Text",
+      "translation": "使对方的动作与你的步调保持一致"
+    },
+    "ready": {
+      "kind": "Text",
+      "translation": "就绪"
+    },
+    "received": {
+      "kind": "Text",
+      "translation": "已接收"
+    },
+    "resting": {
+      "kind": "Text",
+      "translation": "休息中"
+    },
+    "search": {
+      "kind": "Text",
+      "translation": "搜索"
+    },
+    "search, e.g. head, hand or kao": {
+      "kind": "Text",
+      "translation": "搜索，例如 head、hand 或 kao"
+    },
+    "search, e.g. wave or ground": {
+      "kind": "Text",
+      "translation": "搜索，例如 挥手 或 席地而坐"
+    },
+    "second": {
+      "kind": "Text",
+      "translation": "秒"
+    },
+    "seconds": {
+      "kind": "Text",
+      "translation": "秒"
+    },
+    "sending": {
+      "kind": "Text",
+      "translation": "发送中"
+    },
+    "sent": {
+      "kind": "Text",
+      "translation": "已发送"
+    },
+    "shared": {
+      "kind": "Text",
+      "translation": "已共享"
+    },
+    "shows or hides it": {
+      "kind": "Text",
+      "translation": "显示或隐藏"
+    },
+    "shows what's new": {
+      "kind": "Text",
+      "translation": "查看更新日志"
+    },
+    "skeleton not loaded": {
+      "kind": "Text",
+      "translation": "骨骼未加载"
+    },
+    "socket": {
+      "kind": "Text",
+      "translation": "受入端"
+    },
+    "sockets": {
+      "kind": "Text",
+      "translation": "受入端"
+    },
+    "starts the guide": {
+      "kind": "Text",
+      "translation": "启动新手指南"
+    },
+    "straight": {
+      "kind": "Text",
+      "translation": "笔直"
+    },
+    "straight in": {
+      "kind": "Combo",
+      "translation": "径直进入"
+    },
+    "switch Entwine on first": {
+      "kind": "Text",
+      "translation": "请先开启 Entwine"
+    },
+    "switches Entwine on": {
+      "kind": "Text",
+      "translation": "开启 Entwine"
+    },
+    "switches it off at once": {
+      "kind": "Text",
+      "translation": "立即关闭"
+    },
+    "switches one of your parts on or off": {
+      "kind": "Text",
+      "translation": "开启或关闭你的某一个部位"
+    },
+    "sync": {
+      "kind": "Text",
+      "translation": "同步"
+    },
+    "sync plugin": {
+      "kind": "Text",
+      "translation": "同步插件"
+    },
+    "target": {
+      "kind": "Text",
+      "translation": "目标"
+    },
+    "the bone's own three directions": {
+      "kind": "Text",
+      "translation": "骨骼自身的三个方向"
+    },
+    "the character's own left, up and front": {
+      "kind": "Text",
+      "translation": "角色自身的左、上、前方向"
+    },
+    "the render hook signature could not be resolved. The game was probably patched; Entwine needs an update.": {
+      "kind": "Text",
+      "translation": "无法解析渲染钩子特征码。游戏可能已更新，Entwine 需要更新。"
+    },
+    "the three bones must hang below one another: upper arm, forearm, hand": {
+      "kind": "Text",
+      "translation": "这三根骨骼必须依次从属：上臂、前臂、手部"
+    },
+    "toy": {
+      "kind": "Text",
+      "translation": "玩具"
+    },
+    "turned round": {
+      "kind": "Text",
+      "translation": "反向"
+    },
+    "two chain bones sit at the same place": {
+      "kind": "Text",
+      "translation": "两根链式骨骼位于同一位置"
+    },
+    "two of the arm bones sit at the same place": {
+      "kind": "Text",
+      "translation": "两根手臂骨骼位于同一位置"
+    },
+    "types a number into a slider": {
+      "kind": "Text",
+      "translation": "在滑块中直接输入数值"
+    },
+    "updated": {
+      "kind": "Text",
+      "translation": "已更新"
+    },
+    "value": {
+      "kind": "Text",
+      "translation": "数值"
+    },
+    "vnavmesh is not installed.": {
+      "kind": "Text",
+      "translation": "未安装 vnavmesh。"
+    },
+    "waiting": {
+      "kind": "Text",
+      "translation": "等待中"
+    },
+    "what": {
+      "kind": "Text",
+      "translation": "内容"
+    },
+    "when its player does": {
+      "kind": "Text",
+      "translation": "随其玩家同步"
+    },
+    "you": {
+      "kind": "Text",
+      "translation": "你"
+    },
+    "your sync plugin": {
+      "kind": "Text",
+      "translation": "你的同步插件"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "    model  {0:num}, {1:num}, {2:num}",
+      "translation": "    模型  {0:num}, {1:num}, {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "    model  {0}",
+      "translation": "    模型  {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "    world  {0:num}, {1:num}, {2:num}",
+      "translation": "    世界  {0:num}, {1:num}, {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "    world  {0}",
+      "translation": "    世界  {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: {1}, {2}",
+      "translation": "#{0:num} 正在等待角色出现：{1}，{2}"
+    },
+    {
+      "kind": "Text",
+      "template": "(unnamed)  #{0:num}",
+      "translation": "（未命名） #{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "A hand {0}'s player dragged onto someone. Off: not used.",
+      "translation": "{0} 的玩家拖放到某人身上的手。关闭：暂不生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "A sync plugin picked up your setup {0}.",
+      "translation": "同步插件获取了你的配置（{0}）。"
+    },
+    {
+      "kind": "Text",
+      "template": "All set with {0}: your free hands reach out when you stand close.",
+      "translation": "与 {0} 已准备就绪：你们站近时，空闲的手会自动伸出。"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's {0} axis to B's {1} axis",
+      "translation": "夹角，A 的 {0} 轴与 B 的 {1} 轴"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's {0} axis to the line",
+      "translation": "夹角，A 的 {0} 轴与连线"
+    },
+    {
+      "kind": "Text",
+      "template": "Asked {0}. Waiting for them to accept, up to three minutes.",
+      "translation": "已向 {0} 发送请求。等待对方接受，最多等待三分钟。"
+    },
+    {
+      "kind": "Text",
+      "template": "Asked {0}. You're paired once they accept.",
+      "translation": "已向 {0} 发送请求。对方接受后即完成配对。"
+    },
+    {
+      "kind": "Text",
+      "template": "Auto-paired ({0:num})",
+      "translation": "自动配对（{0:num}）"
+    },
+    {
+      "kind": "Text",
+      "template": "Back, {0} side",
+      "translation": "背部{0}侧"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Bones that react ({0:num})",
+      "translation": "响应骨骼（{0:num}）"
+    },
+    {
+      "kind": "Text",
+      "template": "Chain: {0}",
+      "translation": "骨骼链：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Changes only what you see, not what {0} sees.",
+      "translation": "仅更改你看到的画面，不影响 {0} 看到的画面。"
+    },
+    {
+      "kind": "Text",
+      "template": "Companions your pairs nearby have out. Touch them where their owner allows; it stays on your screen. At most {0:num} show at once (Settings, General).",
+      "translation": "附近配对对象召唤出的同伴。你可以在其主人允许的部位触碰他们；效果仅显示在你的屏幕上。最多同时显示 {0:num} 个（设置 → 常规）。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Alt+Shift+Mouse {0:num}",
+      "translation": "Ctrl+Alt+Shift+鼠标键 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Alt+Shift+{0}",
+      "translation": "Ctrl+Alt+Shift+{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Draws them on your spot, facing your way. Nobody really moves.\n{0}",
+      "translation": "将其拉至你的位置并与你朝向一致（角色实际并未移动）。\n{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Entwine {0}",
+      "translation": "Entwine {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Entwine.ApiVersion failed: {0}",
+      "translation": "Entwine.ApiVersion 调用失败：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Entwine.ApiVersion: {0:num}.{1:num}",
+      "translation": "Entwine.ApiVersion：{0:num}.{1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Every toy is still: {0}.",
+      "translation": "所有玩具已停止：{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Found on this body: {0:num} bones.",
+      "translation": "在该身体上找到：{0:num} 根骨骼。"
+    },
+    {
+      "kind": "Text",
+      "template": "Frames: {0:num}, without a read: {1:num}",
+      "translation": "帧数：{0:num}，未读取帧数：{1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Hand on {0}",
+      "translation": "手放在 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Hand on {0}'s {1}",
+      "translation": "手放在 {0} 的{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Hand on {0}'s {1}\n\nNot there now: {2}.",
+      "translation": "手放在 {0} 的{1}\n\n当前未放置：{2}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hand on {0}'s {1}.",
+      "translation": "手放在 {0} 的{1}。"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Hand: {0}",
+      "translation": "手部：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands that come close take hold. Off: {0}'s hands hold nobody's.",
+      "translation": "靠近的手会自动牵起。关闭：{0} 的手不会与任何人牵手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Held besides, from pairs made in Entwine itself: {0:num}",
+      "translation": "此外还保留来自 Entwine 内配对对象的配置：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Hides it until Entwine restarts. {0} is not told.",
+      "translation": "隐藏至 Entwine 重启。不会通知 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hold {0} and click someone to pet, where they allow it. Keep the mouse button down to hold, and drag to move your hand.\nLeft button: left hand. Right button: right hand. {1}: both hands. Keys: Settings, Keys.",
+      "translation": "按住 {0} 并点击对方允许触碰的部位即可抚摸。按住鼠标不放可保持握持，拖动可移动手部。\n左键：左手。右键：右手。{1}：双手。按键设置：设置 → 按键。"
+    },
+    {
+      "kind": "Text",
+      "template": "How much {0}'s body gives under a hand. 0: not at all.",
+      "translation": "{0} 的身体在手部按压下的柔软下陷程度。0 表示完全不下陷。"
+    },
+    {
+      "kind": "Text",
+      "template": "In GPose: {0}",
+      "translation": "集体动作（GPose）中：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Inside of the {0} thigh",
+      "translation": "{0}大腿内侧"
+    },
+    {
+      "kind": "Text",
+      "template": "Left out because you removed them: {0}",
+      "translation": "因已被你移除而排除：{0}"
+    },
+    {
+      "kind": "MenuItem",
+      "template": "My target: {0}",
+      "translation": "我的目标：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "No part called \"{0}\".",
+      "translation": "没有名为“{0}”的部位。"
+    },
+    {
+      "kind": "Text",
+      "template": "No places yet: {0}",
+      "translation": "尚无允许触碰的部位：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "No places yet: {0}.\n\nHands only go where the other person allows. They pick places on their Touch card, under \"Where others may touch me\".",
+      "translation": "尚未设置允许触碰的部位：{0}。\n\n手部只会伸向对方允许的位置。对方需在其触碰卡片的“允许他人触碰的部位”中进行选择。"
+    },
+    {
+      "kind": "Text",
+      "template": "Not there now: {0}. It goes back when it can.",
+      "translation": "当前不在该位置：{0}。条件满足时会重新放回。"
+    },
+    {
+      "kind": "Text",
+      "template": "Paired as {0}. It counts while you play that character.",
+      "translation": "已以 {0} 的身份配对。仅在游玩该角色时生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "Paired with {0} and other",
+      "translation": "已与 {0} 及其他角色配对"
+    },
+    {
+      "kind": "Text",
+      "template": "Pairing with {0} did not work",
+      "translation": "与 {0} 配对失败"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: {0}.",
+      "translation": "已粘贴：{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "People Lightless, Snowcloak or PlayerSync syncs you with can pair here too, if they have this on. Each of you accepts once: only accept people you expect. Off removes all auto-pairs. {0}",
+      "translation": "如果与你通过 Lightless、Snowcloak 或 PlayerSync 同步的玩家也开启了此项，你们也会在此配对。双方只需各接受一次：请只接受你预期中的对象。关闭将移除所有自动配对。{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Pick it{0} Only Entwine knows; the game is not told.",
+      "translation": "选中它{0} 仅 Entwine 可知，不会告知游戏客户端。"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: the default parts",
+      "translation": "已识别 {0}：默认部位"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: {1}",
+      "translation": "已获取 {0}：{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked: {0}",
+      "translation": "已选择：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Picking on {0}",
+      "translation": "正在 {0} 上拾取骨骼"
+    },
+    {
+      "kind": "Text",
+      "template": "Play {0}.",
+      "translation": "播放 {0}。"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Plug: {0}",
+      "translation": "插入端：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with {0}.",
+      "translation": "与 {0} 已就绪。"
+    },
+    {
+      "kind": "Text",
+      "template": "Render hook: ffxiv_dx11.exe+{0:num}, called {1:num} times",
+      "translation": "渲染钩子：ffxiv_dx11.exe+{0:num}，已调用 {1:num} 次"
+    },
+    {
+      "kind": "Text",
+      "template": "Render hook: ffxiv_dx11.exe+{0}, called {1:num} times",
+      "translation": "渲染钩子：ffxiv_dx11.exe+{0}，已调用 {1:num} 次"
+    },
+    {
+      "kind": "Text",
+      "template": "STEP {0:num} OF {1:num}",
+      "translation": "第 {0:num} 步 / 共 {1:num} 步"
+    },
+    {
+      "kind": "Text",
+      "template": "Send {0} a pair request.",
+      "translation": "向 {0} 发送配对请求。"
+    },
+    {
+      "kind": "Text",
+      "template": "Set {0} up myself instead",
+      "translation": "改为手动配置 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Setups held for other characters: {0:num}",
+      "translation": "为其他角色保留的配置数量：{0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Socket: {0}",
+      "translation": "接收端：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Switch on Pet and hold. Then {0} to pet them. Keep the mouse button down to hold, and drag to move your hand. {1} uses both hands.",
+      "translation": "开启“抚摸与按住”。然后{0}即可抚摸对方。按住鼠标按键不放即可持续按住，拖动可移动手部。{1}可同时使用双手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Switches your {0} on or off. /entwine part {1} does too.",
+      "translation": "开启或关闭你的 {0}。使用 /entwine part {1} 效果相同。"
+    },
+    {
+      "kind": "Text",
+      "template": "Sync puts {0}'s animation in step with yours. Yours never jumps. Line up draws them on your spot, facing your way. Nobody really moves.",
+      "translation": "“同步”会使 {0} 的动作与你的步调一致，你的画面绝不会跳帧；“对齐”会将对方拉到你的位置并与你朝向一致，实际上没有人真正移动。"
+    },
+    {
+      "kind": "Text",
+      "template": "That's {0:num} bones; a chain has at most {1:num}.",
+      "translation": "已选择 {0:num} 根骨骼；一条骨骼链最多包含 {1:num} 根。"
+    },
+    {
+      "kind": "Text",
+      "template": "The call failed: {0}",
+      "translation": "调用失败：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "The last setup handed over was refused: {0}",
+      "translation": "上一次传入的配置被拒绝：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "The scene holds at most {0:num} characters.",
+      "translation": "场景中最多容纳 {0:num} 名角色。"
+    },
+    {
+      "kind": "Text",
+      "template": "The scene is full ({0:num}). Take someone out on the Scene tab.",
+      "translation": "场景人数已满（{0:num}）。请在“场景”标签页中移除一名角色。"
+    },
+    {
+      "kind": "Text",
+      "template": "The toy link stopped: {0}.",
+      "translation": "玩具连接已停止：{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: {0}.",
+      "translation": "刚刚收到对方的配置：{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Through {0}.",
+      "translation": "通过 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Through {0}: synced player near you.",
+      "translation": "通过 {0}：附近已同步的玩家。"
+    },
+    {
+      "kind": "Text",
+      "template": "Through {0}: {1} near you.",
+      "translation": "通过 {0}：你附近有 {1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Version {0}",
+      "translation": "版本 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "What {0}'s hands do",
+      "translation": "{0} 的手部行为"
+    },
+    {
+      "kind": "Text",
+      "template": "Where other hands may rest, pet and hold {0}. A place lights up while a hand is on it.",
+      "translation": "其他人的手可以搭放、抚摸和握持 {0} 的部位。有手在上面时对应部位会高亮显示。"
+    },
+    {
+      "kind": "Text",
+      "template": "Where others may touch {0}",
+      "translation": "允许他人触碰 {0} 的部位"
+    },
+    {
+      "kind": "Text",
+      "template": "Why your hands don't reach out to {0}:",
+      "translation": "你的手没有伸向 {0} 的原因："
+    },
+    {
+      "kind": "Text",
+      "template": "You accepted. Waiting for {0}, up to three minutes.",
+      "translation": "你已接受。正在等待 {0}，最多等待三分钟。"
+    },
+    {
+      "kind": "Text",
+      "template": "You and {0} are paired.",
+      "translation": "你和 {0} 已完成配对。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your pairs ({0:num})",
+      "translation": "你的配对（{0:num}）"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: {0}",
+      "translation": "你的部位：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Your setup goes to {0}. None is nearby: it waits for when you meet.",
+      "translation": "你的配置将发送给 {0}。目前附近无配对对象：将在相遇时生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your setup goes to {0}. {1:num} nearby {2} changes right away.",
+      "translation": "你的配置将发送给 {0}。附近的 {1:num} 位 {2} 会立即同步更改。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your setup reached {0}.",
+      "translation": "你的配置已送达 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "an error occurred before the game's function ({0}: {1}).",
+      "translation": "在执行游戏函数前发生错误（{0}：{1}）。"
+    },
+    {
+      "kind": "Text",
+      "template": "an error occurred while reading bones ({0}: {1}).",
+      "translation": "读取骨骼时发生错误（{0}：{1}）。"
+    },
+    {
+      "kind": "Text",
+      "template": "at most {0:num} chain bones",
+      "translation": "最多 {0:num} 根链式骨骼"
+    },
+    {
+      "kind": "Text",
+      "template": "hold {0}, click someone",
+      "translation": "按住 {0} 并点击某人"
+    },
+    {
+      "kind": "Text",
+      "template": "holding {0}",
+      "translation": "正握着 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "holding {0}'s {1}",
+      "translation": "正握着 {0} 的{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "hugging {0}",
+      "translation": "正在拥抱 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "leaning in with {0} (hands placed)",
+      "translation": "正与 {0} 靠近（手部已放置）"
+    },
+    {
+      "kind": "Text",
+      "template": "lined up with {0}",
+      "translation": "已与 {0} 对齐"
+    },
+    {
+      "kind": "Text",
+      "template": "not pointing at {0} ({1:num} degrees off, at most {2:num})",
+      "translation": "未指向 {0}（偏差 {1:num} 度，最大允许 {2:num} 度）"
+    },
+    {
+      "kind": "Text",
+      "template": "reacting to {0} ({1:num} %)",
+      "translation": "正在对 {0} 产生反应（{1:num} %）"
+    },
+    {
+      "kind": "Text",
+      "template": "synced with {0}",
+      "translation": "已与 {0} 同步"
+    },
+    {
+      "kind": "Text",
+      "template": "the render hook could not be installed ({0}: {1}).",
+      "translation": "无法安装渲染钩子（{0}：{1}）。"
+    },
+    {
+      "kind": "Text",
+      "template": "the render hook signature matched {0:num} places instead of 1. The game was probably patched; Entwine needs an update.",
+      "translation": "渲染钩子特征码匹配到了 {0:num} 处而非 1 处。游戏可能已更新，Entwine 需要更新。"
+    },
+    {
+      "kind": "Text",
+      "template": "too far from {0} ({1:num} cm away, reaches {2:num} cm)",
+      "translation": "距离 {0} 太远（相距 {1:num} cm，可达范围 {2:num} cm）"
+    },
+    {
+      "kind": "Text",
+      "template": "waiting: {0}",
+      "translation": "等待中：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "with {0}",
+      "translation": "与 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "within {0:num} cm",
+      "translation": "{0:num} cm 以内"
+    },
+    {
+      "kind": "Text",
+      "template": "within {0:num} to {1:num} cm",
+      "translation": "{0:num} 至 {1:num} cm 之间"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} bones, base first. Shift-click to end the chain elsewhere, or press Done.",
+      "translation": "共 {0:num} 根骨骼（从根部开始）。按住 Shift 点击可在他处结束骨骼链，或点击“完成”。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm deep",
+      "translation": "深入 {0:num} 厘米"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm to go",
+      "translation": "还差 {0:num} 厘米"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} companions can be saved.",
+      "translation": "最多可保存 {0:num} 名同伴。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} deg",
+      "translation": "{0:num} 度"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} fit. Take one off first.",
+      "translation": "最多容纳 {0:num} 个。请先移除一个。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} hands",
+      "translation": "{0:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} hands on",
+      "translation": "已启用 {0:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} online",
+      "translation": "{0:num} 人在线"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} seconds ago",
+      "translation": "{0:num} 秒前"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} updates since you last looked",
+      "translation": "自上次查看以来有 {0:num} 次更新"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} waiting",
+      "translation": "{0:num} 个等待中"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\nClick to type or paste another path.",
+      "translation": "{0}\n点击以输入或粘贴其他路径。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\nHand on {1}'s {2}",
+      "translation": "{0}\n手放在 {1} 的{2}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\nHand on {1}'s {2}\n\nNot there now: {3}. It goes back when it can.",
+      "translation": "{0}\n手放在 {1} 的{2}\n\n当前未放置：{3}。条件满足时会自动恢复。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\nHand on {1}'s {2}\n\nSaved for when you switch this on.",
+      "translation": "{0}\n手放在 {1} 的{2}\n\n已保存，开启此功能后将生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\n{1}, your companion",
+      "translation": "{0}\n{1}，你的同伴"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0}  (not in the scene)",
+      "translation": "{0}  （不在场景中）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} (off: switch it on in the Touch tab)",
+      "translation": "{0}（已关闭：请在“触碰”标签页中开启）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} ({1}) isn't below {2} ({3}), so they can't form a chain.",
+      "translation": "{0}（{1}）不在 {2}（{3}）之下，因此无法组成骨骼链。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Right now: {1}.",
+      "translation": "{0} 当前：{1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} The pink ring shows where; red, green and blue are X, Y and Z, {1}. Ctrl-click a slider to type a number.",
+      "translation": "{0} 粉色光环表示位置；红、绿、蓝分别代表 X、Y、Z 轴，{1}。按住 Ctrl 点击滑块可直接输入数值。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Then it follows you again.",
+      "translation": "{0} 之后它会再次跟随你。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} This body lacks the bones for it.",
+      "translation": "{0} 该身体缺少所需骨骼。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} allows no places yet",
+      "translation": "{0} 尚未允许任何部位"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} and {1:num} more allow no places yet",
+      "translation": "{0} 及另外 {1:num} 人尚未允许任何部位"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} and {1} allow no places yet",
+      "translation": "{0} 和 {1} 尚未允许任何部位"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} back when it can.",
+      "translation": "{0} 将在条件满足时恢复。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} buttock",
+      "translation": "{0}臀"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} changes right away.",
+      "translation": "{0} 立即生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} cheek",
+      "translation": "{0}脸颊"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} ear",
+      "translation": "{0}耳"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} foot",
+      "translation": "{0}脚"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} from {1} wants to pair with you in Entwine.",
+      "translation": "来自 {1} 的 {0} 希望在 Entwine 中与你配对。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} has pair requests switched off.",
+      "translation": "{0} 已关闭接收配对请求。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} has the same key: it does both.",
+      "translation": "{0} 绑定了相同的按键：会同时触发两者。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} held back.",
+      "translation": "{0} 暂缓了节奏。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} hip",
+      "translation": "{0}胯"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} is not here.",
+      "translation": "{0} 不在此处。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} is turned away from it",
+      "translation": "{0} 背对着它"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} is your companion: its parts and where it may be touched.",
+      "translation": "{0} 是你的同伴：设置其部位及允许被触碰的位置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} on {1}'s {2}",
+      "translation": "{0} 位于 {1} 的 {2} 上"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} on {1}'s {2}\n\nNot there now: {3}.",
+      "translation": "{0} 位于 {1} 的 {2} 上\n\n当前不在该位置：{3}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup ({1}). Nothing to set here.",
+      "translation": "{0} 发送了自己的配置（{1}）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup, but using pairs' setups is off (Sharing page). You see this instead.",
+      "translation": "{0} 发送了自己的配置，但“使用配对对象发送的配置”已关闭（共享页面）。你将改用此处的配置显示。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup, but you set it aside. You see this instead.",
+      "translation": "{0} 发送了自己的配置，但你已将其搁置。你将改用此处的配置显示。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} shoulder",
+      "translation": "{0}肩"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} side of the chest",
+      "translation": "胸部{0}侧"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} side of the waist",
+      "translation": "腰部{0}侧"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} slowed down.",
+      "translation": "{0} 放慢了节奏。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sped up.",
+      "translation": "{0} 加快了节奏。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} started again.",
+      "translation": "{0} 重新开始了。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} that Entwine drives.",
+      "translation": "由 Entwine 驱动的 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} thigh",
+      "translation": "{0}大腿"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} updated",
+      "translation": "{0} 已更新"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} upper arm",
+      "translation": "{0}上臂"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s arms go",
+      "translation": "{0} 的手臂位置"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s companion {1}, called {2} here because its own name is taken here.",
+      "translation": "{0} 的同伴 {1}，因原名在此已被占用，现显示为 {2}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s companion.",
+      "translation": "{0} 的同伴。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s companion. It uses {1}'s places and has no plug or socket. What you do to it stays on your screen.",
+      "translation": "{0} 的同伴。它沿用 {1} 的可触碰部位设置，且没有插入端或接收端。你对它所做的互动仅显示在你的屏幕上。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s free hands rest on places others allow, when close.",
+      "translation": "靠近时，{0} 空闲的手会自动搭在对方允许触碰的部位上。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s parts",
+      "translation": "{0} 的部位"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s player petting and holding with the mouse.",
+      "translation": "{0} 的玩家正在使用鼠标进行抚摸和握持。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: {1}.",
+      "translation": "已收到 {0} 的配置：{1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, fully bent",
+      "translation": "{0}，完全弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, link active",
+      "translation": "{0}，连接已激活"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, nothing linked",
+      "translation": "{0}，未连接任何设备"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, your companion",
+      "translation": "{0}，你的同伴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, {1:num} waiting",
+      "translation": "{0}，{1:num} 个等待中"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}: drag onto a blue ring on someone.",
+      "translation": "{0}：拖动到某人身上的蓝色光环上。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}: drag onto another blue ring to move it, or into empty space to lift it.",
+      "translation": "{0}：拖动到另一个蓝色光环以移动位置，或拖到空白处以移开。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: leaning in, hands stay where they were put.",
+      "translation": "{0}：身体前倾靠近，手部保持在原放置位置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: object #{1:num}, partial skeleton {2:num}, bone {3:num}",
+      "translation": "{0}：对象 #{1:num}，部分骨骼 {2:num}，骨骼 {3:num}"
+    }
+  ]
+}
