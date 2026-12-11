@@ -111,6 +111,38 @@
       "kind": "Combo",
       "translation": "同时 1 个"
     },
+    "1 character here, 1 link active": {
+      "kind": "Text",
+      "translation": "此处有 1 名角色，1 个连接已激活"
+    },
+    "1 hand": {
+      "kind": "Text",
+      "translation": "1 只手"
+    },
+    "1 hand placed": {
+      "kind": "Text",
+      "translation": "已放置 1 只手"
+    },
+    "1 hour ago": {
+      "kind": "Text",
+      "translation": "1 小时前"
+    },
+    "1 minute ago": {
+      "kind": "Text",
+      "translation": "1 分钟前"
+    },
+    "1 pair": {
+      "kind": "Text",
+      "translation": "1 个配对"
+    },
+    "1 plug, 1 socket, 1 hand": {
+      "kind": "Text",
+      "translation": "1 个插入端、1 个受入端、1 只手"
+    },
+    "1 toy": {
+      "kind": "Text",
+      "translation": "1 个玩具"
+    },
     "2 at once": {
       "kind": "Combo",
       "translation": "同时 2 个"
@@ -303,10 +335,6 @@
       "kind": "Text",
       "translation": "较粗的插入端（例如通过 Customize+ 缩放放大）会使受入端张开得更大。"
     },
-    "A: no character picked": {
-      "kind": "Text",
-      "translation": "A：未选择角色"
-    },
     "About": {
       "kind": "DrawListText",
       "translation": "关于"
@@ -423,6 +451,10 @@
       "kind": "Text",
       "translation": "始终一致"
     },
+    "Animations synced.": {
+      "kind": "Text",
+      "translation": "动画已同步。"
+    },
     "Another companion has that name.": {
       "kind": "Text",
       "translation": "已有另一个伙伴使用了该名称。"
@@ -430,6 +462,10 @@
     "Anus": {
       "kind": "Combo",
       "translation": "肛门"
+    },
+    "App": {
+      "kind": "Text",
+      "translation": "应用"
     },
     "Appears beside you. Only you and your pairs see it.": {
       "kind": "Text",
@@ -482,10 +518,6 @@
     "Axis length": {
       "kind": "Text",
       "translation": "坐标轴长度"
-    },
-    "B: no character picked": {
-      "kind": "Text",
-      "translation": "B：未选择角色"
     },
     "Back": {
       "kind": "Text",
@@ -803,6 +835,10 @@
       "kind": "Text",
       "translation": "关闭"
     },
+    "Clothes and gear": {
+      "kind": "Text",
+      "translation": "服装与装备"
+    },
     "Common": {
       "kind": "Text",
       "translation": "常用"
@@ -855,9 +891,21 @@
       "kind": "Text",
       "translation": "二号伙伴"
     },
+    "Companion body shapes.": {
+      "kind": "Text",
+      "translation": "伙伴的体型。"
+    },
+    "Companion looks.": {
+      "kind": "Text",
+      "translation": "伙伴的外观。"
+    },
     "Companions": {
       "kind": "Text",
       "translation": "同伴"
+    },
+    "Companions walk round walls.": {
+      "kind": "Text",
+      "translation": "让伙伴能够绕过墙壁行走。"
     },
     "Companions your Entwine pairs nearby have out. Only a few show at once; hide one on the Companions tab.": {
       "kind": "Text",
@@ -915,6 +963,10 @@
       "kind": "Text",
       "translation": "当前"
     },
+    "Customize+": {
+      "kind": "Text",
+      "translation": "Customize+"
+    },
     "Customize+ is not here.": {
       "kind": "Text",
       "translation": "未检测到 Customize+。"
@@ -930,6 +982,10 @@
     "Defaults": {
       "kind": "Text",
       "translation": "默认设置"
+    },
+    "Delete": {
+      "kind": "Text",
+      "translation": "删除"
     },
     "Deletes this companion. Its parts stay saved.": {
       "kind": "Text",
@@ -962,6 +1018,10 @@
     "Done": {
       "kind": "Text",
       "translation": "完成"
+    },
+    "Download it from intiface.com.": {
+      "kind": "Text",
+      "translation": "可从 intiface.com 下载。"
     },
     "Drag a pink handle onto a blue ring in the game.": {
       "kind": "Text",
@@ -1091,6 +1151,10 @@
       "kind": "Text",
       "translation": "事件日志"
     },
+    "Every key Entwine uses.": {
+      "kind": "Text",
+      "translation": "Entwine 使用的所有快捷键。"
+    },
     "Every part is off": {
       "kind": "Text",
       "translation": "所有部位均已关闭"
@@ -1219,6 +1283,10 @@
       "kind": "Text",
       "translation": "用于在较长时间内对比两种读取方式。"
     },
+    "For testing and finding faults.": {
+      "kind": "Text",
+      "translation": "用于测试和排查故障。"
+    },
     "For the one you're with, else the nearest within 3 m. Add a name for someone else.": {
       "kind": "Text",
       "translation": "作用于当前互动对象，否则为 3 米内最近的角色。也可在后面加上角色名指定其他人。"
@@ -1259,6 +1327,10 @@
       "kind": "Combo",
       "translation": "轻柔"
     },
+    "Glamourer": {
+      "kind": "Text",
+      "translation": "Glamourer"
+    },
     "Glamourer is not here.": {
       "kind": "Text",
       "translation": "未检测到 Glamourer。"
@@ -1298,6 +1370,10 @@
     "Guide: pairing, touch and hugs": {
       "kind": "Tooltip",
       "translation": "指南：配对、触碰与拥抱"
+    },
+    "Hair": {
+      "kind": "Text",
+      "translation": "发型"
     },
     "Hand": {
       "kind": "Text",
@@ -1382,6 +1458,10 @@
     "Hold it and click someone: left button for the left hand, right for the right.": {
       "kind": "Text",
       "translation": "按住此键并点击某人：左键控制左手，右键控制右手。"
+    },
+    "Hold no key and click someone to pet, where they allow it. Keep the mouse button down to hold, and drag to move your hand.\nLeft button: left hand. Right button: right hand. no key: both hands. Keys: Settings, Keys.": {
+      "kind": "Text",
+      "translation": "无需按住按键，直接点击他人允许的部位即可抚摸。按住鼠标按键不放即可持续按住，拖动可移动手部。\n左键：左手。右键：右手。不按键：双手。快捷键设置：设置 → 快捷键。"
     },
     "Holding hands": {
       "kind": "Text",
@@ -1527,6 +1607,18 @@
       "kind": "Combo",
       "translation": "大腿内侧"
     },
+    "Install it from /xlplugins to use this.": {
+      "kind": "Text",
+      "translation": "请先在 /xlplugins 中安装此插件以使用该功能。"
+    },
+    "Installed and on.": {
+      "kind": "Text",
+      "translation": "已安装并开启。"
+    },
+    "Installed but switched off in /xlplugins.": {
+      "kind": "Text",
+      "translation": "已安装，但在 /xlplugins 中处于关闭状态。"
+    },
     "Intiface Central": {
       "kind": "Text",
       "translation": "Intiface Central"
@@ -1567,6 +1659,10 @@
       "kind": "Text",
       "translation": "亲密模式，以及有物体进入时该身体自动产生的反应。开启了成人内容的配对对象也会看到相同效果。"
     },
+    "Intimate mode: its look, and what your partner gets.": {
+      "kind": "Text",
+      "translation": "亲密模式：界面外观以及搭档接收的内容。"
+    },
     "Into": {
       "kind": "Text",
       "translation": "进入方向"
@@ -1591,6 +1687,14 @@
       "kind": "Text",
       "translation": "重新进入游戏世界后会恢复。"
     },
+    "It is on its way to you.": {
+      "kind": "Text",
+      "translation": "正在向你走来。"
+    },
+    "It keeps its spot beside you.": {
+      "kind": "Text",
+      "translation": "它会一直待在你身旁的位置。"
+    },
     "It plays the emotes you start, and sits or lies with you.": {
       "kind": "Text",
       "translation": "会同步播放你发起的情感动作，并与你一同坐下或躺下。"
@@ -1610,6 +1714,10 @@
     "It starts out looking like you. You pick its name, look and what it does.": {
       "kind": "Text",
       "translation": "初始外观与你相同。你可以自定义其名称、外观与行为。"
+    },
+    "It stays where it is until you call it.": {
+      "kind": "Text",
+      "translation": "它会停留在原地，直到你呼唤它。"
     },
     "It turns its head and eyes to you. \"When I pick it\": while picked with the eye button. Needs Entwine on.": {
       "kind": "Text",
@@ -1715,6 +1823,10 @@
       "kind": "Text",
       "translation": "左手"
     },
+    "Let go.": {
+      "kind": "Text",
+      "translation": "已解除。"
+    },
     "Let nearby Entwine users find me": {
       "kind": "Text",
       "translation": "允许附近的 Entwine 用户发现我"
@@ -1722,6 +1834,10 @@
     "Lift this hand. Dragging it into empty space does the same.": {
       "kind": "Text",
       "translation": "移开这只手。将其拖到空白处效果相同。"
+    },
+    "Lightless": {
+      "kind": "Text",
+      "translation": "Lightless"
     },
     "Line up": {
       "kind": "Text",
@@ -1738,6 +1854,10 @@
     "Lined up only on your screen. Click to let go.": {
       "kind": "Text",
       "translation": "仅在你的画面对齐。点击解除。"
+    },
+    "Lined up.": {
+      "kind": "Text",
+      "translation": "已对齐。"
     },
     "Lined up. Click to let go.\nTheir screen too, with Entwine 1.0 or newer.": {
       "kind": "Text",
@@ -1806,6 +1926,10 @@
     "Mods": {
       "kind": "Text",
       "translation": "模组"
+    },
+    "Mods on companions. Real body shapes for touch.": {
+      "kind": "Text",
+      "translation": "在伙伴身上应用 Mod，提供真实的触碰体型。"
     },
     "More for a thicker plug": {
       "kind": "Text",
@@ -2027,6 +2151,10 @@
       "kind": "Text",
       "translation": "目前你附近没有人开启“允许被发现”。"
     },
+    "Nobody within 3 m.": {
+      "kind": "Text",
+      "translation": "3 米内没有其他角色。"
+    },
     "Nobody yet.": {
       "kind": "Text",
       "translation": "目前还没有人。"
@@ -2066,6 +2194,10 @@
     "Not in the scene. Add it on the Scene tab.": {
       "kind": "Text",
       "translation": "不在场景中。请在“场景”标签页中添加。"
+    },
+    "Not installed": {
+      "kind": "Text",
+      "translation": "未安装"
     },
     "Not logged in": {
       "kind": "Text",
@@ -2138,6 +2270,10 @@
     "Off: Entwine changes nothing. In chat: /entwine off.": {
       "kind": "Text",
       "translation": "关闭：Entwine 不会做任何更改。聊天命令：/entwine off。"
+    },
+    "On": {
+      "kind": "Text",
+      "translation": "开启"
     },
     "On My character, switch on what your character has. Only here to hold hands? Press Hands only.": {
       "kind": "Text",
@@ -2247,13 +2383,17 @@
       "kind": "Text",
       "translation": "打开本步骤对应的界面。"
     },
+    "Other characters": {
+      "kind": "Text",
+      "translation": "其他角色"
+    },
     "Other plugins": {
       "kind": "Text",
       "translation": "其他插件"
     },
-    "Others may touch you: 13 places": {
+    "Others may touch you: 1 place": {
       "kind": "Text",
-      "translation": "允许他人触碰你：13 个部位"
+      "translation": "允许他人触碰你：1 个部位"
     },
     "Others may touch you: place": {
       "kind": "Text",
@@ -2299,9 +2439,17 @@
       "kind": "Text",
       "translation": "与好友配对，或通过同步插件共享。"
     },
+    "Pair with friends. No other plugin needed.": {
+      "kind": "Text",
+      "translation": "与好友配对。无需其他插件。"
+    },
     "Pair with people in Entwine": {
       "kind": "Text",
       "translation": "在 Entwine 中与他人配对"
+    },
+    "Pair with people you already sync with. Snowcloak and PlayerSync work too.": {
+      "kind": "Text",
+      "translation": "与你已同步的玩家配对。也支持 Snowcloak 和 PlayerSync。"
     },
     "Pair with someone": {
       "kind": "Text",
@@ -2375,6 +2523,10 @@
       "kind": "Text",
       "translation": "部位"
     },
+    "Parts of your companions, and of characters you set up by hand.": {
+      "kind": "Text",
+      "translation": "伙伴的部位，以及你手动配置的角色部位。"
+    },
     "Parts this body can't use stay idle. No need to remove them.": {
       "kind": "Text",
       "translation": "该身体不支持的部位会自动保持闲置，无需移除。"
@@ -2406,6 +2558,10 @@
     "Penis (soft)": {
       "kind": "Combo",
       "translation": "阴茎（疲软）"
+    },
+    "Penumbra": {
+      "kind": "Text",
+      "translation": "Penumbra"
     },
     "Penumbra is not here.": {
       "kind": "Text",
@@ -2591,6 +2747,10 @@
       "kind": "Text",
       "translation": "稍后即可就绪。"
     },
+    "Really delete?": {
+      "kind": "Text",
+      "translation": "确定要删除吗？"
+    },
     "Reload the plugin to try again.": {
       "kind": "Text",
       "translation": "请重新加载插件再试。"
@@ -2758,6 +2918,10 @@
     "Settings": {
       "kind": "Text",
       "translation": "设置"
+    },
+    "Settings for every character.": {
+      "kind": "Text",
+      "translation": "适用于所有角色的设置。"
     },
     "Shakes a little, more when deep or touched. 0 is off.": {
       "kind": "Text",
@@ -3259,6 +3423,14 @@
       "kind": "Text",
       "translation": "玩具"
     },
+    "Toys": {
+      "kind": "Text",
+      "translation": "玩具"
+    },
+    "Toys through Intiface Central, following what your character feels.": {
+      "kind": "Text",
+      "translation": "通过 Intiface Central 连接玩具，随角色的感受联动。"
+    },
     "Toys. An app on your computer, not a plugin.": {
       "kind": "Text",
       "translation": "玩具支持。这是运行在你电脑上的独立软件，而非游戏插件。"
@@ -3386,6 +3558,14 @@
     "What this body does by itself while something is in it. Seen the same by pairs who have adult content on.": {
       "kind": "Text",
       "translation": "有物体进入时，该身体自动产生的反应。开启了成人内容的配对对象也会看到相同效果。"
+    },
+    "What this is, and where to find more.": {
+      "kind": "Text",
+      "translation": "关于此插件的介绍，以及获取更多信息的途径。"
+    },
+    "What your pairs get from you, and what you use of theirs.": {
+      "kind": "Text",
+      "translation": "配对对象从你这里接收的内容，以及你使用对方的哪些设置。"
     },
     "What's new": {
       "kind": "Text",
@@ -3527,6 +3707,10 @@
       "kind": "Text",
       "translation": "你还没有任何配置文件。"
     },
+    "You hid it. Show brings it back.": {
+      "kind": "Text",
+      "translation": "你已将其隐藏。点击“显示”可将其恢复。"
+    },
     "You installed a plugin tagged NSFW. If you are 18 or over, the switch is right here. We won't tell anyone.": {
       "kind": "Text",
       "translation": "你安装了一个标记为 NSFW 的插件。如果你已满 18 周岁，开关就在这里。我们不会告诉任何人的。"
@@ -3586,6 +3770,10 @@
     "Your pairs nearby see your companions, without your mods. Off: they see none.": {
       "kind": "Text",
       "translation": "附近的配对对象可以看到你的同伴（不含你的模组）。关闭：对方不可见。"
+    },
+    "Your setup is on its way to 1 pair nearby.": {
+      "kind": "Text",
+      "translation": "正在将你的配置发送给附近 1 个配对对象。"
     },
     "Your setup is on its way to pair nearby.": {
       "kind": "Text",
@@ -3715,6 +3903,10 @@
       "kind": "Combo",
       "translation": "起伏变化"
     },
+    "coming": {
+      "kind": "Text",
+      "translation": "正在过来"
+    },
     "coming back": {
       "kind": "Text",
       "translation": "正在返回"
@@ -3746,6 +3938,10 @@
     "face to face, close": {
       "kind": "Text",
       "translation": "面对面靠近"
+    },
+    "following": {
+      "kind": "Text",
+      "translation": "跟随中"
     },
     "free": {
       "kind": "Text",
@@ -3779,6 +3975,10 @@
       "kind": "Text",
       "translation": "在此处"
     },
+    "hidden": {
+      "kind": "Text",
+      "translation": "已隐藏"
+    },
     "holds": {
       "kind": "Text",
       "translation": "握持"
@@ -3786,6 +3986,10 @@
     "hour ago": {
       "kind": "Text",
       "translation": "1 小时前"
+    },
+    "in their place": {
+      "kind": "Text",
+      "translation": "位于对方位置"
     },
     "in your place": {
       "kind": "Text",
@@ -3867,6 +4071,10 @@
       "kind": "Text",
       "translation": "退出亲密模式"
     },
+    "left": {
+      "kind": "Text",
+      "translation": "左"
+    },
     "level": {
       "kind": "Text",
       "translation": "水平"
@@ -3910,6 +4118,10 @@
     "next": {
       "kind": "Text",
       "translation": "下一个"
+    },
+    "no": {
+      "kind": "Text",
+      "translation": "否"
     },
     "no answer": {
       "kind": "Text",
@@ -3986,6 +4198,10 @@
     "not sent yet": {
       "kind": "Text",
       "translation": "尚未发送"
+    },
+    "not shown": {
+      "kind": "Text",
+      "translation": "未显示"
     },
     "not started": {
       "kind": "Text",
@@ -4111,6 +4327,10 @@
       "kind": "Text",
       "translation": "休息中"
     },
+    "right": {
+      "kind": "Text",
+      "translation": "右"
+    },
     "search": {
       "kind": "Text",
       "translation": "搜索"
@@ -4139,6 +4359,18 @@
       "kind": "Text",
       "translation": "已发送"
     },
+    "sent 1 hour ago": {
+      "kind": "Text",
+      "translation": "发送于 1 小时前"
+    },
+    "sent 1 minute ago": {
+      "kind": "Text",
+      "translation": "发送于 1 分钟前"
+    },
+    "sent just now": {
+      "kind": "Text",
+      "translation": "刚刚发送"
+    },
     "shared": {
       "kind": "Text",
       "translation": "已共享"
@@ -4166,6 +4398,10 @@
     "starts the guide": {
       "kind": "Text",
       "translation": "启动新手指南"
+    },
+    "staying": {
+      "kind": "Text",
+      "translation": "原地停留"
     },
     "straight": {
       "kind": "Text",
@@ -4247,6 +4483,10 @@
       "kind": "Text",
       "translation": "数值"
     },
+    "vnavmesh": {
+      "kind": "Text",
+      "translation": "vnavmesh"
+    },
     "vnavmesh is not installed.": {
       "kind": "Text",
       "translation": "未安装 vnavmesh。"
@@ -4262,6 +4502,10 @@
     "when its player does": {
       "kind": "Text",
       "translation": "随其玩家同步"
+    },
+    "yes": {
+      "kind": "Text",
+      "translation": "是"
     },
     "you": {
       "kind": "Text",
@@ -4295,6 +4539,61 @@
     },
     {
       "kind": "Text",
+      "template": "#{0:num} waiting for its character: 1 hand, {1}",
+      "translation": "#{0:num} 正在等待其角色：1 只手，{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: 1 plug, 1 socket, 1 hand, {1}",
+      "translation": "#{0:num} 正在等待其角色：1 个插入端、1 个受入端、1 只手，{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: 1 plug, 1 socket, {1:num} hands, {2}",
+      "translation": "#{0:num} 正在等待其角色：1 个插入端、1 个受入端、{1:num} 只手，{2}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: 1 plug, {1:num} sockets, 1 hand, {2}",
+      "translation": "#{0:num} 正在等待其角色：1 个插入端、{1:num} 个受入端、1 只手，{2}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: 1 plug, {1:num} sockets, {2:num} hands, {3}",
+      "translation": "#{0:num} 正在等待其角色：1 个插入端、{1:num} 个受入端、{2:num} 只手，{3}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: every part is off, {1}",
+      "translation": "#{0:num} 正在等待其角色：所有部位均已关闭，{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: {1:num} hands, {2}",
+      "translation": "#{0:num} 正在等待其角色：{1:num} 只手，{2}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: {1:num} plugs, 1 socket, 1 hand, {2}",
+      "translation": "#{0:num} 正在等待其角色：{1:num} 个插入端、1 个受入端、1 只手，{2}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: {1:num} plugs, 1 socket, {2:num} hands, {3}",
+      "translation": "#{0:num} 正在等待其角色：{1:num} 个插入端、1 个受入端、{2:num} 只手，{3}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: {1:num} plugs, {2:num} sockets, 1 hand, {3}",
+      "translation": "#{0:num} 正在等待其角色：{1:num} 个插入端、{2:num} 个受入端、1 只手，{3}"
+    },
+    {
+      "kind": "Text",
+      "template": "#{0:num} waiting for its character: {1:num} plugs, {2:num} sockets, {3:num} hands, {4}",
+      "translation": "#{0:num} 正在等待其角色：{1:num} 个插入端、{2:num} 个受入端、{3:num} 只手，{4}"
+    },
+    {
+      "kind": "Text",
       "template": "#{0:num} waiting for its character: {1}, {2}",
       "translation": "#{0:num} 正在等待角色出现：{1}，{2}"
     },
@@ -4305,8 +4604,43 @@
     },
     {
       "kind": "Text",
+      "template": "1 character here, {0:num} links active",
+      "translation": "此处有 1 名角色，{0:num} 个连接已激活"
+    },
+    {
+      "kind": "Text",
+      "template": "1 plug, 1 socket, {0:num} hands",
+      "translation": "1 个插入端、1 个受入端、{0:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "1 plug, {0:num} sockets, 1 hand",
+      "translation": "1 个插入端、{0:num} 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "1 plug, {0:num} sockets, {1:num} hands",
+      "translation": "1 个插入端、{0:num} 个受入端、{1:num} 只手"
+    },
+    {
+      "kind": "Text",
       "template": "A hand {0}'s player dragged onto someone. Off: not used.",
       "translation": "{0} 的玩家拖放到某人身上的手。关闭：暂不生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "A sync plugin picked up your setup {0:num} hours ago.",
+      "translation": "同步插件在 {0:num} 小时前获取了你的配置。"
+    },
+    {
+      "kind": "Text",
+      "template": "A sync plugin picked up your setup {0:num} minutes ago.",
+      "translation": "同步插件在 {0:num} 分钟前获取了你的配置。"
+    },
+    {
+      "kind": "Text",
+      "template": "A sync plugin picked up your setup {0:num} seconds ago.",
+      "translation": "同步插件在 {0:num} 秒前获取了你的配置。"
     },
     {
       "kind": "Text",
@@ -4317,6 +4651,36 @@
       "kind": "Text",
       "template": "All set with {0}: your free hands reach out when you stand close.",
       "translation": "与 {0} 已准备就绪：你们站近时，空闲的手会自动伸出。"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's +X axis to B's {0} axis",
+      "translation": "夹角，A 的 +X 轴与 B 的 {0} 轴"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's +Y axis to B's {0} axis",
+      "translation": "夹角，A 的 +Y 轴与 B 的 {0} 轴"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's +Z axis to B's {0} axis",
+      "translation": "夹角，A 的 +Z 轴与 B 的 {0} 轴"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's -X axis to B's {0} axis",
+      "translation": "夹角，A 的 -X 轴与 B 的 {0} 轴"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's -Y axis to B's {0} axis",
+      "translation": "夹角，A 的 -Y 轴与 B 的 {0} 轴"
+    },
+    {
+      "kind": "Text",
+      "template": "Angle, A's -Z axis to B's {0} axis",
+      "translation": "夹角，A 的 -Z 轴与 B 的 {0} 轴"
     },
     {
       "kind": "Text",
@@ -4375,6 +4739,11 @@
     },
     {
       "kind": "Text",
+      "template": "Ctrl+Alt+Shift+Num {0}",
+      "translation": "Ctrl+Alt+Shift+小键盘 {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Ctrl+Alt+Shift+{0}",
       "translation": "Ctrl+Alt+Shift+{0}"
     },
@@ -4412,6 +4781,11 @@
       "kind": "Text",
       "template": "Frames: {0:num}, without a read: {1:num}",
       "translation": "帧数：{0:num}，未读取帧数：{1:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Ground sit {0:num}",
+      "translation": "席地而坐 {0:num}"
     },
     {
       "kind": "Text",
@@ -4475,8 +4849,108 @@
     },
     {
       "kind": "Text",
+      "template": "It already has {0:num} hands, the most it can have.",
+      "translation": "它已有 {0:num} 只手，已达上限。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} plugs, the most it can have.",
+      "translation": "它已有 {0:num} 个插入端，已达上限。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} sockets, the most it can have.",
+      "translation": "它已有 {0:num} 个受入端，已达上限。"
+    },
+    {
+      "kind": "Text",
+      "template": "It appears as soon as you stand in the world. A copy of {0}, wearing the look and mods your sync plugin gives {1}.",
+      "translation": "进入游戏世界后立即出现。它是 {0} 的复制体，应用了同步插件赋予 {1} 的外观和 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It appears as soon as you stand in the world. Its look as the game has it: body, gear and weapons, without {0}'s mods.",
+      "translation": "进入游戏世界后立即出现。外观为游戏原版：体型、装备和武器，不含 {0} 的 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It keeps its spot beside {0}. A copy of {1}, wearing the look and mods your sync plugin gives {2}.",
+      "translation": "它会一直待在 {0} 身旁。它是 {1} 的复制体，应用了同步插件赋予 {2} 的外观和 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It keeps its spot beside {0}. Its look as the game has it: body, gear and weapons, without {1}'s mods.",
+      "translation": "它会一直待在 {0} 身旁。外观为游戏原版：体型、装备和武器，不含 {1} 的 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It sits or lies, as on {0}'s screen. A copy of {1}, wearing the look and mods your sync plugin gives {2}.",
+      "translation": "它如 {0} 画面中一样坐下或躺着。它是 {1} 的复制体，应用了同步插件赋予 {2} 的外观和 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It sits or lies, as on {0}'s screen. Its look as the game has it: body, gear and weapons, without {1}'s mods.",
+      "translation": "它如 {0} 画面中一样坐下或躺着。外观为游戏原版：体型、装备和武器，不含 {1} 的 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It stands in {0} for their emote. A copy of {1}, wearing the look and mods your sync plugin gives {2}.",
+      "translation": "它会站在 {0} 配合执行情感动作。它是 {1} 的复制体，应用了同步插件赋予 {2} 的外观和 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It stands in {0} for their emote. Its look as the game has it: body, gear and weapons, without {1}'s mods.",
+      "translation": "它会站在 {0} 配合执行情感动作。外观为游戏原版：体型、装备和武器，不含 {1} 的 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It stays where it stays on {0}'s screen. A copy of {1}, wearing the look and mods your sync plugin gives {2}.",
+      "translation": "它会停留在 {0} 画面中的原位。它是 {1} 的复制体，应用了同步插件赋予 {2} 的外观和 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "It stays where it stays on {0}'s screen. Its look as the game has it: body, gear and weapons, without {1}'s mods.",
+      "translation": "它会停留在 {0} 画面中的原位。外观为游戏原版：体型、装备和武器，不含 {1} 的 Mod。"
+    },
+    {
+      "kind": "Text",
       "template": "Left out because you removed them: {0}",
       "translation": "因已被你移除而排除：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Let go: {0}.",
+      "translation": "已解除：{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moves {0} 1 cm back. Shift: 10 cm.",
+      "translation": "将 {0} 向后移动 1 cm。按住 Shift：10 cm。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moves {0} 1 cm down. Shift: 5 cm.",
+      "translation": "将 {0} 向下移动 1 cm。按住 Shift：5 cm。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moves {0} 1 cm forward. Shift: 10 cm.",
+      "translation": "将 {0} 向前移动 1 cm。按住 Shift：10 cm。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moves {0} 1 cm to your left. Shift: 10 cm.",
+      "translation": "将 {0} 向你的左侧移动 1 cm。按住 Shift：10 cm。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moves {0} 1 cm to your right. Shift: 10 cm.",
+      "translation": "将 {0} 向你的右侧移动 1 cm。按住 Shift：10 cm。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moves {0} 1 cm up. Shift: 5 cm.",
+      "translation": "将 {0} 向上移动 1 cm。按住 Shift：5 cm。"
     },
     {
       "kind": "MenuItem",
@@ -4500,8 +4974,18 @@
     },
     {
       "kind": "Text",
+      "template": "Not shown: {0}.",
+      "translation": "未显示：{0}。"
+    },
+    {
+      "kind": "Text",
       "template": "Not there now: {0}. It goes back when it can.",
       "translation": "当前不在该位置：{0}。条件满足时会重新放回。"
+    },
+    {
+      "kind": "Text",
+      "template": "Others may touch you: {0:num} places",
+      "translation": "允许他人触碰你：{0:num} 个部位"
     },
     {
       "kind": "Text",
@@ -4510,8 +4994,18 @@
     },
     {
       "kind": "Text",
+      "template": "Paired with {0} and 1 other",
+      "translation": "已与 {0} 及另外 1 人配对"
+    },
+    {
+      "kind": "Text",
       "template": "Paired with {0} and other",
       "translation": "已与 {0} 及其他角色配对"
+    },
+    {
+      "kind": "Text",
+      "template": "Paired with {0} and {1:num} others",
+      "translation": "已与 {0} 及另外 {1:num} 人配对"
     },
     {
       "kind": "Text",
@@ -4520,8 +5014,53 @@
     },
     {
       "kind": "Text",
+      "template": "Pasted: 1 plug, 1 socket, {0:num} hands.",
+      "translation": "已粘贴：1 个插入端、1 个受入端、{0:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: 1 plug, {0:num} sockets, 1 hand.",
+      "translation": "已粘贴：1 个插入端、{0:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: 1 plug, {0:num} sockets, {1:num} hands.",
+      "translation": "已粘贴：1 个插入端、{0:num} 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: {0:num} hands.",
+      "translation": "已粘贴：{0:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: {0:num} plugs, 1 socket, 1 hand.",
+      "translation": "已粘贴：{0:num} 个插入端、1 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: {0:num} plugs, 1 socket, {1:num} hands.",
+      "translation": "已粘贴：{0:num} 个插入端、1 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: {0:num} plugs, {1:num} sockets, 1 hand.",
+      "translation": "已粘贴：{0:num} 个插入端、{1:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pasted: {0:num} plugs, {1:num} sockets, {2:num} hands.",
+      "translation": "已粘贴：{0:num} 个插入端、{1:num} 个受入端、{2:num} 只手。"
+    },
+    {
+      "kind": "Text",
       "template": "Pasted: {0}.",
       "translation": "已粘贴：{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "People Lightless, Snowcloak or PlayerSync syncs you with can pair here too, if they have this on. Each of you accepts once: only accept people you expect. Off removes all auto-pairs. Found: {0}.",
+      "translation": "通过 Lightless、Snowcloak 或 PlayerSync 与你同步的玩家若开启了此项，也可在此自动配对。双方各需确认一次：请仅接受你预期配对的人。关闭将移除所有自动配对。已发现：{0}。"
     },
     {
       "kind": "Text",
@@ -4535,8 +5074,63 @@
     },
     {
       "kind": "Text",
+      "template": "Picked up {0}: 1 hand",
+      "translation": "已获取 {0}：1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: 1 plug, 1 socket, 1 hand",
+      "translation": "已获取 {0}：1 个插入端、1 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: 1 plug, 1 socket, {1:num} hands",
+      "translation": "已获取 {0}：1 个插入端、1 个受入端、{1:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: 1 plug, {1:num} sockets, 1 hand",
+      "translation": "已获取 {0}：1 个插入端、{1:num} 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: 1 plug, {1:num} sockets, {2:num} hands",
+      "translation": "已获取 {0}：1 个插入端、{1:num} 个受入端、{2:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: every part is off",
+      "translation": "已获取 {0}：所有部位均已关闭"
+    },
+    {
+      "kind": "Text",
       "template": "Picked up {0}: the default parts",
       "translation": "已识别 {0}：默认部位"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: {1:num} hands",
+      "translation": "已获取 {0}：{1:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: {1:num} plugs, 1 socket, 1 hand",
+      "translation": "已获取 {0}：{1:num} 个插入端、1 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: {1:num} plugs, 1 socket, {2:num} hands",
+      "translation": "已获取 {0}：{1:num} 个插入端、1 个受入端、{2:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: {1:num} plugs, {2:num} sockets, 1 hand",
+      "translation": "已获取 {0}：{1:num} 个插入端、{2:num} 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Picked up {0}: {1:num} plugs, {2:num} sockets, {3:num} hands",
+      "translation": "已获取 {0}：{1:num} 个插入端、{2:num} 个受入端、{3:num} 只手"
     },
     {
       "kind": "Text",
@@ -4562,6 +5156,46 @@
       "kind": "CollapsingHeader",
       "template": "Plug: {0}",
       "translation": "插入端：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with 1 plug, 1 socket, {0:num} hands.",
+      "translation": "已就绪：1 个插入端、1 个受入端、{0:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with 1 plug, {0:num} sockets, 1 hand.",
+      "translation": "已就绪：1 个插入端、{0:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with 1 plug, {0:num} sockets, {1:num} hands.",
+      "translation": "已就绪：1 个插入端、{0:num} 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with {0:num} hands.",
+      "translation": "已就绪：{0:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with {0:num} plugs, 1 socket, 1 hand.",
+      "translation": "已就绪：{0:num} 个插入端、1 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with {0:num} plugs, 1 socket, {1:num} hands.",
+      "translation": "已就绪：{0:num} 个插入端、1 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with {0:num} plugs, {1:num} sockets, 1 hand.",
+      "translation": "已就绪：{0:num} 个插入端、{1:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready with {0:num} plugs, {1:num} sockets, {2:num} hands.",
+      "translation": "已就绪：{0:num} 个插入端、{1:num} 个受入端、{2:num} 只手。"
     },
     {
       "kind": "Text",
@@ -4599,9 +5233,34 @@
       "translation": "为其他角色保留的配置数量：{0:num}"
     },
     {
+      "kind": "Combo",
+      "template": "Sit (chair) {0:num}",
+      "translation": "坐下（椅子） {0:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Sleep (doze) {0:num}",
+      "translation": "打盹（睡觉） {0:num}"
+    },
+    {
       "kind": "CollapsingHeader",
       "template": "Socket: {0}",
       "translation": "接收端：{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Stand pose {0:num}",
+      "translation": "站立姿势 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Switch on Pet and hold. Then hold {0} and click someone to pet them. Keep the mouse button down to hold, and drag to move your hand. {1} uses both hands.",
+      "translation": "开启“抚摸与按住”。然后按住 {0} 并点击某人即可抚摸对方。按住鼠标按键不放即可持续按住，拖动可移动手部。{1}可同时使用双手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Switch on Pet and hold. Then press the fist button on that row and click someone to pet them. Keep the mouse button down to hold, and drag to move your hand. {0} uses both hands.",
+      "translation": "开启“抚摸与按住”。然后点击该行的拳头图标按钮并点击某人即可抚摸对方。按住鼠标按键不放即可持续按住，拖动可移动手部。{0}可同时使用双手。"
     },
     {
       "kind": "Text",
@@ -4630,6 +5289,16 @@
     },
     {
       "kind": "Text",
+      "template": "The game is making it. A copy of {0}, wearing the look and mods your sync plugin gives {1}.",
+      "translation": "游戏正在生成中。它是 {0} 的复制体，应用了同步插件赋予 {1} 的外观和 Mod。"
+    },
+    {
+      "kind": "Text",
+      "template": "The game is making it. Its look as the game has it: body, gear and weapons, without {0}'s mods.",
+      "translation": "游戏正在生成中。外观为游戏原版：体型、装备和武器，不含 {0} 的 Mod。"
+    },
+    {
+      "kind": "Text",
       "template": "The last setup handed over was refused: {0}",
       "translation": "上一次传入的配置被拒绝：{0}"
     },
@@ -4650,6 +5319,46 @@
     },
     {
       "kind": "Text",
+      "template": "Their setup just arrived: 1 plug, 1 socket, {0:num} hands.",
+      "translation": "刚刚收到对方的配置：1 个插入端、1 个受入端、{0:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: 1 plug, {0:num} sockets, 1 hand.",
+      "translation": "刚刚收到对方的配置：1 个插入端、{0:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: 1 plug, {0:num} sockets, {1:num} hands.",
+      "translation": "刚刚收到对方的配置：1 个插入端、{0:num} 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: {0:num} hands.",
+      "translation": "刚刚收到对方的配置：{0:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: {0:num} plugs, 1 socket, 1 hand.",
+      "translation": "刚刚收到对方的配置：{0:num} 个插入端、1 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: {0:num} plugs, 1 socket, {1:num} hands.",
+      "translation": "刚刚收到对方的配置：{0:num} 个插入端、1 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: {0:num} plugs, {1:num} sockets, 1 hand.",
+      "translation": "刚刚收到对方的配置：{0:num} 个插入端、{1:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Their setup just arrived: {0:num} plugs, {1:num} sockets, {2:num} hands.",
+      "translation": "刚刚收到对方的配置：{0:num} 个插入端、{1:num} 个受入端、{2:num} 只手。"
+    },
+    {
+      "kind": "Text",
       "template": "Their setup just arrived: {0}.",
       "translation": "刚刚收到对方的配置：{0}。"
     },
@@ -4660,13 +5369,33 @@
     },
     {
       "kind": "Text",
+      "template": "Through {0}: 1 synced player near you.",
+      "translation": "通过 {0}：附近有 1 名已同步的玩家。"
+    },
+    {
+      "kind": "Text",
       "template": "Through {0}: synced player near you.",
       "translation": "通过 {0}：附近已同步的玩家。"
     },
     {
       "kind": "Text",
+      "template": "Through {0}: {1:num} synced players near you.",
+      "translation": "通过 {0}：附近有 {1:num} 名已同步的玩家。"
+    },
+    {
+      "kind": "Text",
       "template": "Through {0}: {1} near you.",
       "translation": "通过 {0}：你附近有 {1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Turns {0} 1° to the left. Shift: 15°.",
+      "translation": "将 {0} 向左旋转 1°。按住 Shift：15°。"
+    },
+    {
+      "kind": "Text",
+      "template": "Turns {0} 1° to the right. Shift: 15°.",
+      "translation": "将 {0} 向右旋转 1°。按住 Shift：15°。"
     },
     {
       "kind": "Text",
@@ -4710,8 +5439,53 @@
     },
     {
       "kind": "Text",
+      "template": "Your parts: 1 plug, 1 socket, {0:num} hands",
+      "translation": "你的部位：1 个插入端、1 个受入端、{0:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: 1 plug, {0:num} sockets, 1 hand",
+      "translation": "你的部位：1 个插入端、{0:num} 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: 1 plug, {0:num} sockets, {1:num} hands",
+      "translation": "你的部位：1 个插入端、{0:num} 个受入端、{1:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: {0:num} hands",
+      "translation": "你的部位：{0:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: {0:num} plugs, 1 socket, 1 hand",
+      "translation": "你的部位：{0:num} 个插入端、1 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: {0:num} plugs, 1 socket, {1:num} hands",
+      "translation": "你的部位：{0:num} 个插入端、1 个受入端、{1:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: {0:num} plugs, {1:num} sockets, 1 hand",
+      "translation": "你的部位：{0:num} 个插入端、{1:num} 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "Your parts: {0:num} plugs, {1:num} sockets, {2:num} hands",
+      "translation": "你的部位：{0:num} 个插入端、{1:num} 个受入端、{2:num} 只手"
+    },
+    {
+      "kind": "Text",
       "template": "Your parts: {0}",
       "translation": "你的部位：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Your setup goes to {0:num} pairs. None is nearby: it waits for when you meet.",
+      "translation": "你的配置将发送给 {0:num} 个配对对象。目前无人在附近：相遇时将会发送。"
     },
     {
       "kind": "Text",
@@ -4722,6 +5496,11 @@
       "kind": "Text",
       "template": "Your setup goes to {0}. {1:num} nearby {2} changes right away.",
       "translation": "你的配置将发送给 {0}。附近的 {1:num} 位 {2} 会立即同步更改。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your setup is on its way to {0:num} pairs nearby.",
+      "translation": "正在将你的配置发送给附近 {0:num} 个配对对象。"
     },
     {
       "kind": "Text",
@@ -4755,6 +5534,11 @@
     },
     {
       "kind": "Text",
+      "template": "holding {0}'s Hand",
+      "translation": "正握着 {0} 的手部"
+    },
+    {
+      "kind": "Text",
       "template": "holding {0}'s {1}",
       "translation": "正握着 {0} 的{1}"
     },
@@ -4765,8 +5549,28 @@
     },
     {
       "kind": "Text",
+      "template": "hugging {0}: leaning in, hands stay where they were put.",
+      "translation": "正拥抱 {0}：身体前倾靠近，手部保持在原放置位置。"
+    },
+    {
+      "kind": "Text",
+      "template": "in {0}'s Socket, fully bent",
+      "translation": "已进入 {0} 的受入端，达到最大弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "in {0}'s {1}, fully bent",
+      "translation": "已进入 {0} 的{1}，达到最大弯曲"
+    },
+    {
+      "kind": "Text",
       "template": "leaning in with {0} (hands placed)",
       "translation": "正与 {0} 靠近（手部已放置）"
+    },
+    {
+      "kind": "Text",
+      "template": "leaning in with {0} (hands placed): leaning in, hands stay where they were put.",
+      "translation": "正与 {0} 前倾靠近（已放置手部）：身体前倾靠近，手部保持在原放置位置。"
     },
     {
       "kind": "Text",
@@ -4780,8 +5584,53 @@
     },
     {
       "kind": "Text",
+      "template": "not pointing at {0}'s Socket ({1:num} degrees off, at most {2:num})",
+      "translation": "未指向 {0} 的受入端（偏差 {1:num} 度，最大允许 {2:num} 度）"
+    },
+    {
+      "kind": "Text",
+      "template": "not pointing at {0}'s {1} ({2:num} degrees off, at most {3:num})",
+      "translation": "未指向 {0} 的{1}（偏差 {2:num} 度，最大允许 {3:num} 度）"
+    },
+    {
+      "kind": "Text",
+      "template": "on {0}'s Spot",
+      "translation": "位于 {0} 的点位"
+    },
+    {
+      "kind": "Text",
+      "template": "on {0}'s {1}",
+      "translation": "位于 {0} 的{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "reaching for {0}'s Socket, fully bent",
+      "translation": "正伸向 {0} 的受入端，达到最大弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "reaching for {0}'s {1}, fully bent",
+      "translation": "正伸向 {0} 的{1}，达到最大弯曲"
+    },
+    {
+      "kind": "Text",
       "template": "reacting to {0} ({1:num} %)",
       "translation": "正在对 {0} 产生反应（{1:num} %）"
+    },
+    {
+      "kind": "Text",
+      "template": "sent {0:num} hours ago",
+      "translation": "发送于 {0:num} 小时前"
+    },
+    {
+      "kind": "Text",
+      "template": "sent {0:num} minutes ago",
+      "translation": "发送于 {0:num} 分钟前"
+    },
+    {
+      "kind": "Text",
+      "template": "sent {0:num} seconds ago",
+      "translation": "发送于 {0:num} 秒前"
     },
     {
       "kind": "Text",
@@ -4802,6 +5651,16 @@
       "kind": "Text",
       "template": "too far from {0} ({1:num} cm away, reaches {2:num} cm)",
       "translation": "距离 {0} 太远（相距 {1:num} cm，可达范围 {2:num} cm）"
+    },
+    {
+      "kind": "Text",
+      "template": "too far from {0}'s Socket ({1:num} cm away, reaches {2:num} cm)",
+      "translation": "距离 {0} 的受入端太远（相距 {1:num} cm，可达范围 {2:num} cm）"
+    },
+    {
+      "kind": "Text",
+      "template": "too far from {0}'s {1} ({2:num} cm away, reaches {3:num} cm)",
+      "translation": "距离 {0} 的{1}太远（相距 {2:num} cm，可达范围 {3:num} cm）"
     },
     {
       "kind": "Text",
@@ -4830,13 +5689,58 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num} characters here, 1 link active",
+      "translation": "此处有 {0:num} 名角色，1 个连接已激活"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} characters here, nothing linked",
+      "translation": "此处有 {0:num} 名角色，未连接任何对象"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} characters here, {1:num} links active",
+      "translation": "此处有 {0:num} 名角色，{1:num} 个连接已激活"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm ahead",
+      "translation": "向前 {0:num} cm"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm back",
+      "translation": "向后 {0:num} cm"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} cm deep",
       "translation": "深入 {0:num} 厘米"
     },
     {
       "kind": "Text",
+      "template": "{0:num} cm down",
+      "translation": "向下 {0:num} cm"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm left",
+      "translation": "向左 {0:num} cm"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm right",
+      "translation": "向右 {0:num} cm"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} cm to go",
       "translation": "还差 {0:num} 厘米"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} cm up",
+      "translation": "向上 {0:num} cm"
     },
     {
       "kind": "Text",
@@ -4865,13 +5769,68 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num} hands on, {1:num} waiting",
+      "translation": "已启用 {0:num} 只手，{1:num} 个等待中"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} hands placed",
+      "translation": "已放置 {0:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} hours ago",
+      "translation": "{0:num} 小时前"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} minutes ago",
+      "translation": "{0:num} 分钟前"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} motors that Entwine drives.",
+      "translation": "Entwine 可驱动 {0:num} 个马达。"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} online",
       "translation": "{0:num} 人在线"
     },
     {
       "kind": "Text",
+      "template": "{0:num} pairs",
+      "translation": "{0:num} 个配对"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} plugs, 1 socket, 1 hand",
+      "translation": "{0:num} 个插入端、1 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} plugs, 1 socket, {1:num} hands",
+      "translation": "{0:num} 个插入端、1 个受入端、{1:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} plugs, {1:num} sockets, 1 hand",
+      "translation": "{0:num} 个插入端、{1:num} 个受入端、1 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} plugs, {1:num} sockets, {2:num} hands",
+      "translation": "{0:num} 个插入端、{1:num} 个受入端、{2:num} 只手"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} seconds ago",
       "translation": "{0:num} 秒前"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} toys",
+      "translation": "{0:num} 个玩具"
     },
     {
       "kind": "Text",
@@ -4920,8 +5879,23 @@
     },
     {
       "kind": "Text",
+      "template": "{0} (synced through your sync plugin) also uses Entwine. Pair with them?",
+      "translation": "{0}（已通过你的同步插件同步）也在使用 Entwine。要与对方配对吗？"
+    },
+    {
+      "kind": "Text",
       "template": "{0} ({1}) isn't below {2} ({3}), so they can't form a chain.",
       "translation": "{0}（{1}）不在 {2}（{3}）之下，因此无法组成骨骼链。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Right now: {1} on the {2}.",
+      "translation": "{0} 当前：{1}位于{2}上。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Right now: {1}'s {2} on the Spot.",
+      "translation": "{0} 当前：{1}的{2}位于该点位上。"
     },
     {
       "kind": "Text",
@@ -5015,6 +5989,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0} holds {1}",
+      "translation": "{0} 正握着 {1}"
+    },
+    {
+      "kind": "Text",
       "template": "{0} is not here.",
       "translation": "{0} 不在此处。"
     },
@@ -5030,6 +6009,16 @@
     },
     {
       "kind": "Text",
+      "template": "{0} let go.",
+      "translation": "{0} 已解除。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} lined you up.",
+      "translation": "{0} 已与你对齐。"
+    },
+    {
+      "kind": "Text",
       "template": "{0} on {1}'s {2}",
       "translation": "{0} 位于 {1} 的 {2} 上"
     },
@@ -5037,6 +6026,66 @@
       "kind": "Text",
       "template": "{0} on {1}'s {2}\n\nNot there now: {3}.",
       "translation": "{0} 位于 {1} 的 {2} 上\n\n当前不在该位置：{3}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} on, {1:num} waiting",
+      "translation": "{0} 已启用，{1:num} 个等待中"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup (1 hand). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（1 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup (1 plug, 1 socket, 1 hand). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（1 个插入端、1 个受入端、1 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup (1 plug, 1 socket, {1:num} hands). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（1 个插入端、1 个受入端、{1:num} 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup (1 plug, {1:num} sockets, 1 hand). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（1 个插入端、{1:num} 个受入端、1 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup (1 plug, {1:num} sockets, {2:num} hands). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（1 个插入端、{1:num} 个受入端、{2:num} 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup (every part is off). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（所有部位均已关闭）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup ({1:num} hands). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（{1:num} 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup ({1:num} plugs, 1 socket, 1 hand). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（{1:num} 个插入端、1 个受入端、1 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup ({1:num} plugs, 1 socket, {2:num} hands). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（{1:num} 个插入端、1 个受入端、{2:num} 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup ({1:num} plugs, {2:num} sockets, 1 hand). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（{1:num} 个插入端、{2:num} 个受入端、1 只手）。此处无需设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} sends their own setup ({1:num} plugs, {2:num} sockets, {3:num} hands). Nothing to set here.",
+      "translation": "{0} 会发送自己的配置（{1:num} 个插入端、{2:num} 个受入端、{3:num} 只手）。此处无需设置。"
     },
     {
       "kind": "Text",
@@ -5085,6 +6134,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0} synced the animations.",
+      "translation": "{0} 同步了动画。"
+    },
+    {
+      "kind": "Text",
       "template": "{0} that Entwine drives.",
       "translation": "由 Entwine 驱动的 {0}。"
     },
@@ -5102,6 +6156,46 @@
       "kind": "Text",
       "template": "{0} upper arm",
       "translation": "{0}上臂"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Socket is turned away from it",
+      "translation": "{0} 的受入端背向此处"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: click to pet",
+      "translation": "{0} 的点位：点击抚摸"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: click to pet, hold the button to hold",
+      "translation": "{0} 的点位：点击抚摸，按住按键持续按住"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: click to pet, hold the button to hold, with both hands",
+      "translation": "{0} 的点位：点击抚摸，按住按键持续按住，使用双手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: click to pet, with both hands",
+      "translation": "{0} 的点位：点击抚摸，使用双手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: hold the button to hold",
+      "translation": "{0} 的点位：按住按键持续按住"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: hold the button to hold, with both hands",
+      "translation": "{0} 的点位：按住按键持续按住，使用双手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: too far",
+      "translation": "{0} 的点位：距离太远"
     },
     {
       "kind": "Text",
@@ -5140,8 +6234,68 @@
     },
     {
       "kind": "Text",
+      "template": "{0}'s setup arrived: 1 hand.",
+      "translation": "已收到 {0} 的配置：1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: 1 plug, 1 socket, 1 hand.",
+      "translation": "已收到 {0} 的配置：1 个插入端、1 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: 1 plug, 1 socket, {1:num} hands.",
+      "translation": "已收到 {0} 的配置：1 个插入端、1 个受入端、{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: 1 plug, {1:num} sockets, 1 hand.",
+      "translation": "已收到 {0} 的配置：1 个插入端、{1:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: 1 plug, {1:num} sockets, {2:num} hands.",
+      "translation": "已收到 {0} 的配置：1 个插入端、{1:num} 个受入端、{2:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: every part is off.",
+      "translation": "已收到 {0} 的配置：所有部位均已关闭。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: {1:num} hands.",
+      "translation": "已收到 {0} 的配置：{1:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: {1:num} plugs, 1 socket, 1 hand.",
+      "translation": "已收到 {0} 的配置：{1:num} 个插入端、1 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: {1:num} plugs, 1 socket, {2:num} hands.",
+      "translation": "已收到 {0} 的配置：{1:num} 个插入端、1 个受入端、{2:num} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: {1:num} plugs, {2:num} sockets, 1 hand.",
+      "translation": "已收到 {0} 的配置：{1:num} 个插入端、{2:num} 个受入端、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s setup arrived: {1:num} plugs, {2:num} sockets, {3:num} hands.",
+      "translation": "已收到 {0} 的配置：{1:num} 个插入端、{2:num} 个受入端、{3:num} 只手。"
+    },
+    {
+      "kind": "Text",
       "template": "{0}'s setup arrived: {1}.",
       "translation": "已收到 {0} 的配置：{1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s {1} is turned away from it",
+      "translation": "{0} 的{1}背向此处"
     },
     {
       "kind": "Text",
@@ -5169,6 +6323,21 @@
       "translation": "{0}，{1:num} 个等待中"
     },
     {
+      "kind": "Text",
+      "template": "{0}: bone not found on this character",
+      "translation": "{0}：未在此角色上找到该骨骼"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: character has no model loaded",
+      "translation": "{0}：角色尚未加载模型"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: character is gone",
+      "translation": "{0}：角色已离开"
+    },
+    {
       "kind": "Tooltip",
       "template": "{0}: drag onto a blue ring on someone.",
       "translation": "{0}：拖动到某人身上的蓝色光环上。"
@@ -5185,8 +6354,28 @@
     },
     {
       "kind": "Text",
+      "template": "{0}: no character picked",
+      "translation": "{0}：未选择角色"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: not a character model",
+      "translation": "{0}：不是角色模型"
+    },
+    {
+      "kind": "Text",
       "template": "{0}: object #{1:num}, partial skeleton {2:num}, bone {3:num}",
       "translation": "{0}：对象 #{1:num}，部分骨骼 {2:num}，骨骼 {3:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: pose not ready",
+      "translation": "{0}：姿势未就绪"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: skeleton not loaded",
+      "translation": "{0}：骨骼未加载"
     }
   ]
 }
