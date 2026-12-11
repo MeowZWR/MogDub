@@ -20,36 +20,9 @@ namespace MogDub.UI;
 
 public sealed class MainWindow : Window, IDisposable
 {
+    private const float CardRightIconBtnBaseWidth = 28f;
     private const string VersionMismatchTooltip =
         "目标插件已更新，原有词条的汉化依然自动生效；仅当发现界面新增了未汉化文本时，切到译制模式点击录制增量补充即可，无需重新录制全部内容。";
-
-    private static readonly Vector4 EmeraldColor = new(0.22f, 0.78f, 0.45f, 1.0f);
-    private static readonly Vector4 AmberColor = new(0.95f, 0.68f, 0.20f, 1.0f);
-    private static readonly Vector4 RecordStripColor = new(0.92f, 0.30f, 0.24f, 1.0f);
-    private static readonly Vector4 RecordButtonColor = new(0.78f, 0.18f, 0.18f, 1.0f);
-    private static readonly Vector4 RecordButtonHoverColor = new(0.90f, 0.24f, 0.24f, 1.0f);
-    private static readonly Vector4 RecordButtonActiveColor = new(0.65f, 0.12f, 0.12f, 1.0f);
-    private static readonly Vector4 DisabledStripColor = new(0.45f, 0.48f, 0.52f, 1.0f);
-    private static readonly Vector4 MutedTextColor = new(0.62f, 0.65f, 0.70f, 1.0f);
-    private static readonly Vector4 CardBgColor = new(0.11f, 0.12f, 0.15f, 0.55f);
-    private static readonly Vector4 SubtleBorderColor = new(0.32f, 0.35f, 0.40f, 0.55f);
-    private static readonly Vector4 ModeActiveColor = new(0.20f, 0.48f, 0.80f, 1.0f);
-    private static readonly Vector4 ModeActiveHoverColor = new(0.25f, 0.56f, 0.90f, 1.0f);
-    private static readonly Vector4 ModeInactiveColor = new(0.20f, 0.22f, 0.26f, 0.90f);
-    private static readonly Vector4 ModeInactiveHoverColor = new(0.28f, 0.31f, 0.36f, 0.95f);
-    private static readonly Vector4 SourceBadgeColor = new(0.35f, 0.72f, 0.95f, 1.0f);
-    private static readonly Vector4 IconBtnBgColor = new(0.18f, 0.20f, 0.24f, 0.55f);
-    private static readonly Vector4 IconBtnHoverBgColor = new(0.26f, 0.29f, 0.35f, 0.78f);
-    private static readonly Vector4 IconBtnActiveBgColor = new(0.14f, 0.16f, 0.20f, 0.85f);
-    private static readonly Vector4 IconBtnBorderColor = new(0.46f, 0.50f, 0.58f, 0.45f);
-    private static readonly Vector4 IconGlyphDefaultColor = new(0.80f, 0.83f, 0.88f, 1.0f);
-    private static readonly Vector4 IconGlyphHoverColor = new(1.0f, 1.0f, 1.0f, 1.0f);
-    private static readonly Vector4 DangerTextColor = new(0.94f, 0.42f, 0.40f, 1.0f);
-    private static readonly Vector4 CapsuleOffBgColor = new(0.20f, 0.22f, 0.26f, 0.72f);
-    private static readonly Vector4 CapsuleOffHoverBgColor = new(0.26f, 0.29f, 0.34f, 0.85f);
-    private static readonly Vector4 CapsuleOnHoverColor = new(0.26f, 0.84f, 0.50f, 1.0f);
-    private static readonly Vector4 CapsuleBorderColor = new(0.48f, 0.52f, 0.60f, 0.55f);
-    private static readonly Vector4 CapsuleKnobColor = new(0.95f, 0.96f, 0.98f, 1.0f);
 
     private readonly Configuration configuration;
     private readonly TranslationRepository repository;
@@ -133,58 +106,55 @@ public sealed class MainWindow : Window, IDisposable
             .OrderBy(static n => n, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
+        var theme = UiTheme.Current();
+        var scale = ImGuiHelpers.GlobalScale;
+        var contentStartX = ImGui.GetCursorScreenPos().X;
+        var contentEndX = contentStartX + ImGui.GetContentRegionAvail().X;
+
         // 1. Top Control Bar (single line)
-        this.DrawTopControlBar();
-        ImGui.Separator();
+        this.DrawTopControlBar(theme);
+        UiTheme.DrawHorizontalDivider(contentStartX, contentEndX, UiTheme.BarSeparatorColor, verticalPad: 3f);
 
         // 2. Add Plugin Bar (available in both User Mode and Author Mode)
         this.DrawAddPluginBar(loadedPlugins, managedAndLoadedNames);
-        ImGui.Separator();
+        UiTheme.DrawHorizontalDivider(contentStartX, contentEndX, UiTheme.BarSeparatorColor, verticalPad: 3f);
 
         // 3. Responsive Card Grid
-        var scale = ImGuiHelpers.GlobalScale;
-        var footerHeight = ImGui.GetFrameHeight() + ImGui.GetTextLineHeight() + (16f * scale);
-        this.DrawPluginCardGrid(sortedNames, infoByName, loadedByName, footerHeight);
+        var footerHeight = ImGui.GetFrameHeight() + (14f * scale);
+        this.DrawPluginCardGrid(sortedNames, infoByName, loadedByName, footerHeight, theme);
 
-        // 4. Bottom Status Bar
-        this.DrawBottomStatusBar(loadedPlugins.Count, infos);
+        // 4. Bottom Status Bar (merged single line)
+        this.DrawBottomStatusBar(loadedPlugins.Count, infos, theme);
 
         // 5. Remove Confirmation Modal
-        this.DrawRemoveConfirmModal();
+        this.DrawRemoveConfirmModal(theme);
     }
 
-    private void DrawTopControlBar()
+    private void DrawTopControlBar(UiTheme theme)
     {
         var scale = ImGuiHelpers.GlobalScale;
+        var frameHeight = ImGui.GetFrameHeight();
 
-        // Left: Global enable capsule toggle + label
+        // Left: Global enable power status button
         var globalEnabled = this.configuration.GlobalEnabled;
-        if (DrawCapsuleToggle("###GlobalEnabledToggle", ref globalEnabled))
+        if (DrawGlobalPowerButton("###GlobalEnabledToggle", globalEnabled, frameHeight))
         {
-            this.configuration.GlobalEnabled = globalEnabled;
-            this.configuration.Save();
-            this.contextTracker.SyncPlugins();
-            this.statusNotice = globalEnabled ? "已开启全局汉化。" : "已关闭全局汉化。";
-        }
-
-        SetItemTooltip(globalEnabled ? "点击关闭全局汉化总开关" : "点击开启全局汉化总开关");
-
-        ImGui.SameLine(0f, 8f * scale);
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("全局启用");
-        if (ImGui.IsItemClicked())
-        {
-            this.configuration.GlobalEnabled = !this.configuration.GlobalEnabled;
+            this.configuration.GlobalEnabled = !globalEnabled;
             this.configuration.Save();
             this.contextTracker.SyncPlugins();
             this.statusNotice = this.configuration.GlobalEnabled ? "已开启全局汉化。" : "已关闭全局汉化。";
         }
 
+        var leftEndLocalX = (ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X) + ImGui.GetScrollX();
+        SetItemTooltip(globalEnabled ? "点击关闭全局汉化总开关" : "点击开启全局汉化总开关");
+
         // Right: Segmented Mode Control (用户模式 / 译制模式)
-        var segmentBtnWidth = 82f * scale;
-        var totalSegmentWidth = segmentBtnWidth * 2f;
+        var trackPad = 2f * scale;
+        var segmentBtnWidth = 78f * scale;
+        var segmentBtnHeight = MathF.Max(16f * scale, frameHeight - (trackPad * 2f));
+        var totalSegmentWidth = (segmentBtnWidth * 2f) + (trackPad * 2f);
         var targetX = ImGui.GetWindowContentRegionMax().X - totalSegmentWidth;
-        if (targetX > ImGui.GetCursorPosX() + (12f * scale))
+        if (targetX > leftEndLocalX + (12f * scale))
         {
             ImGui.SameLine();
             ImGui.SetCursorPosX(targetX);
@@ -194,14 +164,27 @@ public sealed class MainWindow : Window, IDisposable
             ImGui.SameLine(0f, 12f * scale);
         }
 
-        var isAuthorMode = this.configuration.IsAuthorMode;
-        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(0f, 0f));
+        var containerMin = ImGui.GetCursorScreenPos();
+        var containerMax = new Vector2(containerMin.X + totalSegmentWidth, containerMin.Y + frameHeight);
+        ImGui.GetWindowDrawList().AddRectFilled(
+            containerMin,
+            containerMax,
+            ImGui.ColorConvertFloat4ToU32(UiTheme.SegmentTrackBg),
+            6f * scale);
 
-        // User Mode button
-        ImGui.PushStyleColor(ImGuiCol.Button, !isAuthorMode ? ModeActiveColor : ModeInactiveColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, !isAuthorMode ? ModeActiveHoverColor : ModeInactiveHoverColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, ModeActiveColor);
-        if (ImGui.Button("用户模式###ModeUser", new Vector2(segmentBtnWidth, 0f)))
+        var isAuthorMode = this.configuration.IsAuthorMode;
+        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, Vector2.Zero);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(6f * scale, 0f));
+
+        // User Mode segment
+        ImGui.SetCursorScreenPos(new Vector2(containerMin.X + trackPad, containerMin.Y + trackPad));
+        ImGui.PushStyleColor(ImGuiCol.Button, !isAuthorMode ? theme.AccentButton : UiTheme.GhostBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, !isAuthorMode ? theme.AccentHover : UiTheme.SegmentInactiveHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, !isAuthorMode ? theme.AccentActive : UiTheme.SegmentInactiveActive);
+        ImGui.PushStyleColor(ImGuiCol.Text, !isAuthorMode ? UiTheme.TextPrimary : UiTheme.TextSecondary);
+        if (ImGui.Button("用户模式###ModeUser", new Vector2(segmentBtnWidth, segmentBtnHeight)))
         {
             if (this.configuration.IsAuthorMode)
             {
@@ -209,16 +192,17 @@ public sealed class MainWindow : Window, IDisposable
                 this.configuration.Save();
             }
         }
-        ImGui.PopStyleColor(3);
+        ImGui.PopStyleColor(4);
         SetItemTooltip("精简视图：查看各插件汉化进度与一键开关");
 
-        ImGui.SameLine();
-
-        // Author Mode button
-        ImGui.PushStyleColor(ImGuiCol.Button, isAuthorMode ? ModeActiveColor : ModeInactiveColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, isAuthorMode ? ModeActiveHoverColor : ModeInactiveHoverColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, ModeActiveColor);
-        if (ImGui.Button("译制模式###ModeAuthor", new Vector2(segmentBtnWidth, 0f)))
+        // Author Mode segment (tightly adjacent, zero gap)
+        ImGui.SameLine(0f, 0f);
+        ImGui.SetCursorScreenPos(new Vector2(containerMin.X + trackPad + segmentBtnWidth, containerMin.Y + trackPad));
+        ImGui.PushStyleColor(ImGuiCol.Button, isAuthorMode ? theme.AccentButton : UiTheme.GhostBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, isAuthorMode ? theme.AccentHover : UiTheme.SegmentInactiveHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, isAuthorMode ? theme.AccentActive : UiTheme.SegmentInactiveActive);
+        ImGui.PushStyleColor(ImGuiCol.Text, isAuthorMode ? UiTheme.TextPrimary : UiTheme.TextSecondary);
+        if (ImGui.Button("译制模式###ModeAuthor", new Vector2(segmentBtnWidth, segmentBtnHeight)))
         {
             if (!this.configuration.IsAuthorMode)
             {
@@ -226,10 +210,13 @@ public sealed class MainWindow : Window, IDisposable
                 this.configuration.Save();
             }
         }
-        ImGui.PopStyleColor(3);
+        ImGui.PopStyleColor(4);
         SetItemTooltip("工作台视图：录制文本、增量导出、清理词条与发版导出");
 
-        ImGui.PopStyleVar();
+        ImGui.PopStyleVar(4);
+
+        ImGui.SetCursorScreenPos(containerMin);
+        ImGui.Dummy(new Vector2(totalSegmentWidth, frameHeight));
     }
 
     private void DrawAddPluginBar(
@@ -269,8 +256,8 @@ public sealed class MainWindow : Window, IDisposable
         });
 
         ImGui.AlignTextToFramePadding();
-        ImGui.TextUnformatted("添加插件：");
-        ImGui.SameLine();
+        ImGui.TextColored(UiTheme.TextSecondary, "添加插件");
+        ImGui.SameLine(0f, 8f * scale);
 
         var preview = candidates.Count == 0
             ? "暂无可添加的已加载第三方插件"
@@ -279,7 +266,20 @@ public sealed class MainWindow : Window, IDisposable
                 : $"选择已加载插件（{candidates.Count} 个可添加）...";
 
         ImGui.SetNextItemWidth(Math.Max(220f * scale, ImGui.GetContentRegionAvail().X));
-        if (ImGui.BeginCombo("###AddLoadedPluginCombo", preview))
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
+        ImGui.PushStyleColor(ImGuiCol.FrameBg, UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.FrameBgHovered, UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.FrameBgActive, UiTheme.FlatBtnActive);
+        ImGui.PushStyleColor(ImGuiCol.Border, UiTheme.CardBorder);
+        ImGui.PushStyleColor(ImGuiCol.Button, UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, UiTheme.FlatBtnActive);
+        var comboOpen = ImGui.BeginCombo("###AddLoadedPluginCombo", preview);
+        ImGui.PopStyleColor(7);
+        ImGui.PopStyleVar(2);
+
+        if (comboOpen)
         {
             ImGui.SetNextItemWidth(-1f);
             if (ImGui.IsWindowAppearing())
@@ -296,7 +296,7 @@ public sealed class MainWindow : Window, IDisposable
             var textFont = ImGui.GetFont();
             var textFontSize = ImGui.GetFontSize();
             var textColorU32 = ImGui.GetColorU32(ImGuiCol.Text);
-            var badgeColorU32 = ImGui.ColorConvertFloat4ToU32(EmeraldColor);
+            var badgeColorU32 = ImGui.ColorConvertFloat4ToU32(UiTheme.MorandiGreen);
             var rowHeight = ImGui.GetTextLineHeightWithSpacing();
             var padX = 4f * scale;
             const string onlineBadgeText = "有在线翻译";
@@ -348,7 +348,7 @@ public sealed class MainWindow : Window, IDisposable
                     {
                         this.configuration.Save();
                         this.statusNotice = hasOnline
-                            ? $"已添加插件：{plugin.DisplayName}，请在卡片上点击「下载在线词库」。"
+                            ? $"已添加插件：{plugin.DisplayName}，请在卡片上点击「下载词库」。"
                             : $"已添加插件：{plugin.DisplayName} ({plugin.InternalName})。";
                     }
 
@@ -359,7 +359,7 @@ public sealed class MainWindow : Window, IDisposable
 
             if (shownCount == 0)
             {
-                ImGui.TextColored(MutedTextColor, "无匹配的已加载插件");
+                ImGui.TextColored(UiTheme.TextSecondary, "无匹配的已加载插件");
             }
 
             ImGui.EndCombo();
@@ -370,7 +370,8 @@ public sealed class MainWindow : Window, IDisposable
         IReadOnlyList<string> sortedNames,
         Dictionary<string, PluginTranslationInfo> infoByName,
         Dictionary<string, DiscoveredPluginInfo> loadedByName,
-        float footerHeight)
+        float footerHeight,
+        UiTheme theme)
     {
         if (ImGui.BeginChild(
             "###PluginCardGrid",
@@ -382,7 +383,7 @@ public sealed class MainWindow : Window, IDisposable
             {
                 ImGui.Spacing();
                 ImGui.TextColored(
-                    MutedTextColor,
+                    UiTheme.TextSecondary,
                     this.configuration.IsAuthorMode
                         ? "当前暂无管理中的插件，请在上方「添加插件」下拉列表中选择已加载的第三方插件开始下载或录制。"
                         : "当前暂无管理中的插件，请在上方「添加插件」下拉列表中选择已加载的第三方插件，并按需下载在线词库。");
@@ -405,11 +406,12 @@ public sealed class MainWindow : Window, IDisposable
                         info,
                         loadedInfo,
                         cardWidth,
-                        isImportBusy);
+                        isImportBusy,
+                        theme);
 
                     if (i < sortedNames.Count - 1)
                     {
-                        ImGui.Dummy(new Vector2(0f, 6f * scale));
+                        ImGui.Dummy(new Vector2(0f, 8f * scale));
                     }
                 }
             }
@@ -423,14 +425,17 @@ public sealed class MainWindow : Window, IDisposable
         PluginTranslationInfo? info,
         DiscoveredPluginInfo? loadedInfo,
         float cardWidth,
-        bool isImportBusy)
+        bool isImportBusy,
+        UiTheme theme)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        var padX = 10f * scale;
-        var padY = 7f * scale;
+        var padX = 12f * scale;
+        var padY = 10f * scale;
         var stripWidth = 3f * scale;
-        var rounding = 6f * scale;
-        var leftContentInset = stripWidth + (8f * scale);
+        var stripInsetY = 7f * scale;
+        var stripInsetX = 2f * scale;
+        var rounding = 7f * scale;
+        var leftContentInset = padX + (2f * scale);
         var contentWidth = MathF.Max(120f * scale, cardWidth - leftContentInset - padX);
 
         var pluginEnabled = !this.configuration.DisabledPlugins.Contains(canonicalName);
@@ -453,12 +458,12 @@ public sealed class MainWindow : Window, IDisposable
         var newCapturedCount = this.recorder.GetNewUntranslatedCount(canonicalName, this.repository);
 
         var stripColor = isRecordingThis
-            ? RecordStripColor
+            ? UiTheme.RecordRed
             : pluginEnabled
-                ? EmeraldColor
-                : DisabledStripColor;
-        var borderColor = isRecordingThis ? RecordStripColor : SubtleBorderColor;
-        var borderSize = (isRecordingThis ? 1.5f : 1.0f) * scale;
+                ? UiTheme.MorandiGreen
+                : UiTheme.DisabledStrip;
+        var borderColor = isRecordingThis ? UiTheme.RecordRed with { W = 0.55f } : UiTheme.CardBorder;
+        var borderSize = (isRecordingThis ? 1.25f : 1.0f) * scale;
 
         ImGui.PushID(canonicalName);
 
@@ -472,30 +477,65 @@ public sealed class MainWindow : Window, IDisposable
 
         ImGui.SetCursorScreenPos(contentOrigin);
         ImGui.BeginGroup();
-        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(5f * scale, 4f * scale));
+        ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(6f * scale, 6f * scale));
 
         var dimmed = !pluginEnabled && !isRecordingThis;
+        var row1Y = ImGui.GetCursorScreenPos().Y;
+        var row1Height = ImGui.GetFrameHeight();
+
+        // Pre-measure Row 1 right-side controls so left header never overlaps them
+        var powerBtnWidth = CardRightIconBtnBaseWidth * scale;
+        var showPriorityDropdown = this.configuration.IsAuthorMode && info?.BundledPath != null;
+        var showUserRemoveBtn = !this.configuration.IsAuthorMode;
+        var priorityWidth = showPriorityDropdown ? MeasurePriorityModeDropdownWidth(info!.PriorityMode) : 0f;
+        var userRemoveWidth = showUserRemoveBtn ? 24f * scale : 0f;
+        var rightGap = 6f * scale;
+        var rightTotalWidth = powerBtnWidth
+            + (showPriorityDropdown ? priorityWidth + rightGap : 0f)
+            + (showUserRemoveBtn ? userRemoveWidth + rightGap : 0f);
+        var leftMaxScreenX = contentRightScreenX - rightTotalWidth - (8f * scale);
+
+        // --- Row 1 Left: Display Name + Pill Source Badge + Neutral Gray Version ---
         if (dimmed)
         {
             ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
         }
 
-        // --- Row 1: Display Name + InternalName + Top-Right Capsule Toggle ---
-        var capsuleWidth = 36f * scale;
+        var sourceText = info is null
+            ? (onlineState.HasOnlinePack ? "未下载" : "未加载")
+            : info.PriorityMode == TranslationPriorityMode.BundledOnly && info.BundledPath != null
+                ? "仅用在线"
+                : FormatSourceLabel(info.Source);
+        var isMutedSourceBadge = info is null || info.Source == TranslationSource.None;
+        var sourcePillWidth = UiTheme.MeasurePillBadge(sourceText).X;
+
+        var (versionText, versionColor, versionTooltip) = GetVersionBadgeInfo(jsonVersion, loadedVersion);
+        var versionWidth = string.IsNullOrEmpty(versionText) ? 0f : ImGui.CalcTextSize(versionText).X;
+
+        var hasDifferentInternalName = !string.Equals(displayName, canonicalName, StringComparison.OrdinalIgnoreCase);
+        var itemGap = 6f * scale;
+
+        var trailingMetaWidth = sourcePillWidth + itemGap + (versionWidth > 0f ? versionWidth + itemGap : 0f);
+        var fullNameWidth = ImGui.CalcTextSize(displayName).X;
+        var availableForNames = MathF.Max(48f * scale, (leftMaxScreenX - contentOrigin.X) - trailingMetaWidth);
+
+        var shownDisplayName = fullNameWidth <= availableForNames
+            ? displayName
+            : TruncateTextWithEllipsis(displayName, availableForNames);
+
         var canOpenUi = loadedInfo is { CanOpenUi: true };
         var nameLinkId = ImGui.GetID("###PluginNameLink");
-
         ImGui.AlignTextToFramePadding();
         if (canOpenUi)
         {
             var wasHovered = this.hoveredIconIds.Contains(nameLinkId);
             if (wasHovered)
             {
-                ImGui.TextColored(SourceBadgeColor, displayName);
+                ImGui.TextColored(theme.Accent, shownDisplayName);
             }
             else
             {
-                ImGui.TextUnformatted(displayName);
+                ImGui.TextUnformatted(shownDisplayName);
             }
 
             var nameHovered = ImGui.IsItemHovered();
@@ -510,7 +550,7 @@ public sealed class MainWindow : Window, IDisposable
                 drawList.AddLine(
                     new Vector2(textMin.X, underlineY),
                     new Vector2(textMax.X, underlineY),
-                    ImGui.ColorConvertFloat4ToU32(SourceBadgeColor),
+                    ImGui.ColorConvertFloat4ToU32(theme.Accent),
                     1f * scale);
             }
             else
@@ -534,21 +574,88 @@ public sealed class MainWindow : Window, IDisposable
                 : loadedInfo.HasMainUi
                     ? "点击打开插件界面"
                     : "点击打开插件设置界面";
+            if (!string.Equals(shownDisplayName, displayName, StringComparison.Ordinal) || hasDifferentInternalName)
+            {
+                openUiTooltip = hasDifferentInternalName
+                    ? $"{displayName} ({canonicalName})\n{openUiTooltip}"
+                    : $"{displayName}\n{openUiTooltip}";
+            }
+
             SetItemTooltip(openUiTooltip);
         }
         else
         {
             this.hoveredIconIds.Remove(nameLinkId);
-            ImGui.TextUnformatted(displayName);
-            SetItemTooltip(loadedInfo is { IsLoaded: true }
+            ImGui.TextUnformatted(shownDisplayName);
+            var fallbackTooltip = loadedInfo is { IsLoaded: true }
                 ? "该插件未提供可打开的主界面或设置界面入口"
-                : "目标插件当前未加载，无法打开界面");
+                : "目标插件当前未加载，无法打开界面";
+            if (!string.Equals(shownDisplayName, displayName, StringComparison.Ordinal) || hasDifferentInternalName)
+            {
+                fallbackTooltip = hasDifferentInternalName
+                    ? $"{displayName} ({canonicalName})\n{fallbackTooltip}"
+                    : $"{displayName}\n{fallbackTooltip}";
+            }
+
+            SetItemTooltip(fallbackTooltip);
         }
 
-        if (!string.Equals(displayName, canonicalName, StringComparison.OrdinalIgnoreCase))
+        if (ImGui.GetItemRectMax().X + itemGap + sourcePillWidth <= leftMaxScreenX + (2f * scale))
         {
-            ImGui.SameLine(0f, 6f * scale);
-            ImGui.TextColored(MutedTextColor, canonicalName);
+            ImGui.SameLine(0f, itemGap);
+            ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
+            if (isMutedSourceBadge)
+            {
+                UiTheme.DrawPillBadge(sourceText, UiTheme.MutedBadgeBg, UiTheme.MutedBadgeText, alignToFrameHeight: true);
+            }
+            else
+            {
+                UiTheme.DrawPillBadge(sourceText, theme.Accent, alignToFrameHeight: true);
+            }
+        }
+
+        if (versionWidth > 0f && ImGui.GetItemRectMax().X + itemGap + versionWidth <= leftMaxScreenX + (2f * scale))
+        {
+            ImGui.SameLine(0f, itemGap);
+            ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
+            ImGui.AlignTextToFramePadding();
+            ImGui.TextColored(versionColor, versionText);
+            if (!string.IsNullOrEmpty(versionTooltip))
+            {
+                SetItemTooltip(versionTooltip);
+            }
+        }
+
+        // Optional live status indicator on Row 1 if there is space; otherwise surfaced inline on Row 2
+        var liveBadgeRendered = false;
+        string? liveBadgeText = null;
+        Vector4 liveBadgeColor = theme.Accent;
+        if (isScanningThis)
+        {
+            liveBadgeText = "扫描中...";
+            liveBadgeColor = theme.Accent;
+        }
+        else if (isRecordingThis)
+        {
+            liveBadgeText = newCapturedCount > 0 ? $"录制 +{newCapturedCount}" : "录制中";
+            liveBadgeColor = UiTheme.RecordRed;
+        }
+        else if (this.configuration.IsAuthorMode && newCapturedCount > 0)
+        {
+            liveBadgeText = $"+{newCapturedCount} 新词条";
+            liveBadgeColor = UiTheme.MorandiGreen;
+        }
+
+        if (liveBadgeText != null)
+        {
+            var livePillWidth = UiTheme.MeasurePillBadge(liveBadgeText).X;
+            if (ImGui.GetItemRectMax().X + itemGap + livePillWidth <= leftMaxScreenX)
+            {
+                ImGui.SameLine(0f, itemGap);
+                ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
+                UiTheme.DrawPillBadge(liveBadgeText, liveBadgeColor, alignToFrameHeight: true);
+                liveBadgeRendered = true;
+            }
         }
 
         if (dimmed)
@@ -556,13 +663,39 @@ public sealed class MainWindow : Window, IDisposable
             ImGui.PopStyleVar();
         }
 
-        ImGui.SameLine();
-        var toggleTargetScreenX = MathF.Max(ImGui.GetCursorScreenPos().X + (6f * scale), contentRightScreenX - capsuleWidth);
-        ImGui.SetCursorScreenPos(new Vector2(toggleTargetScreenX, ImGui.GetCursorScreenPos().Y));
-        var toggledState = pluginEnabled;
-        if (DrawCapsuleToggle("###TogglePluginEnable", ref toggledState))
+        // --- Row 1 Right: Compact Priority Dropdown (Author Mode) / Remove Ghost Icon (User Mode) + Power Icon Button ---
+        var rightCursorX = contentRightScreenX - powerBtnWidth;
+        if (showPriorityDropdown)
         {
-            if (!toggledState)
+            var dropdownX = rightCursorX - rightGap - priorityWidth;
+            ImGui.SameLine();
+            ImGui.SetCursorScreenPos(new Vector2(dropdownX, row1Y));
+            this.DrawPriorityModeDropdown(canonicalName, info!.PriorityMode, priorityWidth, row1Height);
+        }
+        else if (showUserRemoveBtn)
+        {
+            var removeX = rightCursorX - rightGap - userRemoveWidth;
+            ImGui.SameLine();
+            ImGui.SetCursorScreenPos(new Vector2(removeX, row1Y));
+            if (this.DrawThemedIconButton(
+                $"###UserRemove_{canonicalName}",
+                FontAwesomeIcon.TrashAlt,
+                fixedWidth: userRemoveWidth,
+                fixedHeight: row1Height,
+                ghost: true,
+                dangerOnHover: true))
+            {
+                this.OpenRemoveConfirmModal(canonicalName);
+            }
+
+            SetItemTooltip("从管理列表移除该插件（可选择是否同时删除已下载的在线词库）");
+        }
+
+        ImGui.SameLine();
+        ImGui.SetCursorScreenPos(new Vector2(rightCursorX, row1Y));
+        if (DrawCardPowerButton("###TogglePluginEnable", pluginEnabled, powerBtnWidth, row1Height))
+        {
+            if (pluginEnabled)
             {
                 this.configuration.DisabledPlugins.Add(canonicalName);
             }
@@ -575,115 +708,67 @@ public sealed class MainWindow : Window, IDisposable
             this.contextTracker.SyncPlugins();
         }
 
-        SetItemTooltip(pluginEnabled ? "点击禁用该插件汉化" : "点击启用该插件汉化");
+        SetItemTooltip(pluginEnabled ? "点击停用" : "点击启用");
 
-        if (dimmed)
-        {
-            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
-        }
-
-        // --- Row 2: Source Badge + Version Status Badge + Recording Indicator ---
-        var sourceText = info is null
-            ? (onlineState.HasOnlinePack ? "未下载" : "未加载")
-            : info.PriorityMode == TranslationPriorityMode.BundledOnly && info.BundledPath != null
-                ? "仅用在线"
-                : FormatSourceLabel(info.Source);
-        ImGui.TextColored(info is null ? MutedTextColor : SourceBadgeColor, $"[{sourceText}]");
-
-        ImGui.SameLine(0f, 8f * scale);
-        this.DrawVersionBadge(jsonVersion, loadedVersion);
-
-        if (isScanningThis)
-        {
-            ImGui.SameLine(0f, 10f * scale);
-            ImGui.TextColored(SourceBadgeColor, "● 静态扫描中...");
-        }
-        else if (isRecordingThis)
-        {
-            ImGui.SameLine(0f, 10f * scale);
-            var recLabel = newCapturedCount > 0 ? $"● 录制中 (+{newCapturedCount})" : "● 录制中";
-            ImGui.TextColored(RecordStripColor, recLabel);
-        }
-        else if (this.configuration.IsAuthorMode && newCapturedCount > 0)
-        {
-            ImGui.SameLine(0f, 10f * scale);
-            ImGui.TextColored(EmeraldColor, $"+{newCapturedCount} 新词条");
-        }
-        else if (!this.configuration.IsAuthorMode &&
-                 info?.BundledPath != null &&
-                 info?.UserOverridePath != null &&
-                 !info.HasBundledUpdate)
-        {
-            const string switchBackLabel = "切回在线";
-            var btnWidth = ImGui.CalcTextSize(switchBackLabel).X + (14f * scale);
-            var sameLineX = ImGui.GetItemRectMax().X + (8f * scale);
-            if (sameLineX + btnWidth <= contentRightScreenX)
-            {
-                ImGui.SameLine();
-                ImGui.SetCursorScreenPos(new Vector2(contentRightScreenX - btnWidth, ImGui.GetItemRectMin().Y - (2f * scale)));
-            }
-
-            if (DrawCompactActionButton($"{switchBackLabel}###SwitchToBundled_{canonicalName}"))
-            {
-                var result = this.repository.AdoptBundledAndArchiveUserOverride(canonicalName);
-                if (result.Success)
-                {
-                    this.contextTracker.SyncPlugins();
-                }
-
-                this.statusNotice = result.Message;
-            }
-
-            SetItemTooltip("切回在线词库（当前本地覆盖文件将自动备份至 Translations/_backup 目录）");
-        }
-
-        if (this.configuration.IsAuthorMode && info?.BundledPath != null)
-        {
-            this.DrawPriorityModeDropdown(canonicalName, info.PriorityMode, contentRightScreenX);
-        }
-
-        // --- Row 3: Progress Bar (custom centered overlay text for pixel-accurate vertical alignment) ---
+        // --- Row 2: Online Pack Status / Primary Action + Auto-Update Checkbox (Left) + Progress Text (Right) ---
         var fraction = total > 0 ? Math.Clamp((float)translated / total, 0f, 1f) : 0f;
         var percent = total > 0 ? (int)Math.Round(fraction * 100f) : 0;
-        var progressOverlay = total == 0 && onlineState.HasOnlinePack && onlineState.RemotePack != null
+        var hasDownloadedEntries = total > 0;
+        var progressText = !hasDownloadedEntries && onlineState.HasOnlinePack && onlineState.RemotePack != null
             ? $"未下载 · 在线 {onlineState.RemotePack.TranslatedCount} 条"
-            : $"{translated} / {total} ({percent}%)";
-        var barHeight = MathF.Max(16f * scale, ImGui.GetTextLineHeight() + (2f * scale));
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
-        ImGui.ProgressBar(fraction, new Vector2(contentWidth, barHeight), string.Empty);
-        ImGui.PopStyleVar();
+            : !hasDownloadedEntries && info is null
+                ? "未下载"
+                : $"{translated} / {total} ({percent}%)";
 
-        var barMin = ImGui.GetItemRectMin();
-        var barMax = ImGui.GetItemRectMax();
-        var overlaySize = ImGui.CalcTextSize(progressOverlay);
-        var overlayPos = new Vector2(
-            barMin.X + ((barMax.X - barMin.X) - overlaySize.X) * 0.5f,
-            barMin.Y + ((barMax.Y - barMin.Y) - overlaySize.Y) * 0.5f);
-        drawList.AddText(overlayPos, ImGui.GetColorU32(ImGuiCol.Text), progressOverlay);
-
-        if (dimmed)
+        if (liveBadgeText != null && !liveBadgeRendered)
         {
-            ImGui.PopStyleVar();
+            progressText = $"{liveBadgeText} · {progressText}";
         }
 
-        // --- Online Translation Controls (Download / Update / Auto-Update / User-Mode Remove) ---
-        if (!this.configuration.IsAuthorMode ||
-            onlineState.HasOnlinePack ||
-            onlineState.IsOfficialDownloaded ||
-            !string.IsNullOrEmpty(onlineState.LastError))
+        this.DrawCardSecondRow(
+            canonicalName,
+            info,
+            onlineState,
+            progressText,
+            dimmed,
+            contentOrigin.X,
+            contentRightScreenX,
+            theme);
+
+        // --- Thin Progress Bar (4.5px) directly below Row 2, ONLY when local entries exist ---
+        if (hasDownloadedEntries)
         {
-            this.DrawOnlinePackRow(canonicalName, info, onlineState, contentRightScreenX);
+            if (dimmed)
+            {
+                ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
+            }
+
+            // Tighten spacing between Row 2 and the thin progress bar
+            ImGui.SetCursorPosY(ImGui.GetCursorPosY() - (2f * scale));
+            UiTheme.DrawThinProgressBar(contentWidth, fraction, theme.Accent);
+
+            if (dimmed)
+            {
+                ImGui.PopStyleVar();
+            }
         }
 
-        // --- Online Update Notification Banner (when user override exists) ---
+        // --- Conditional Error Line & Online Update Notification Banner ---
+        if (!string.IsNullOrEmpty(onlineState.LastError))
+        {
+            ImGui.TextColored(UiTheme.DangerText, $"▲ {onlineState.LastError}");
+            SetItemTooltip($"{onlineState.LastError}\n本地已有词库未被修改或删除。");
+        }
+
         if (info?.HasBundledUpdate == true)
         {
-            this.DrawBundledUpdateBanner(canonicalName, contentRightScreenX);
+            this.DrawBundledUpdateBanner(canonicalName, contentRightScreenX, theme);
         }
 
-        // --- Row 4 (Author Mode Only): Static Scan + Record + Export + Import + More ---
+        // --- Row 3 (Author Mode Only): 1px Faint Divider + Flat Borderless Toolbar ---
         if (this.configuration.IsAuthorMode)
         {
+            UiTheme.DrawHorizontalDivider(contentOrigin.X, contentRightScreenX, UiTheme.DividerColor, verticalPad: 2f);
             this.DrawAuthorCardActions(canonicalName, effectiveVersion, isScanningThis, isRecordingThis, isImportBusy, contentRightScreenX);
         }
 
@@ -697,14 +782,17 @@ public sealed class MainWindow : Window, IDisposable
         drawList.AddRectFilled(
             cardMin,
             cardMax,
-            ImGui.ColorConvertFloat4ToU32(CardBgColor),
+            ImGui.ColorConvertFloat4ToU32(UiTheme.CardBg),
             rounding);
+
+        var stripTopY = MathF.Min(cardMin.Y + stripInsetY, cardMax.Y - (4f * scale));
+        var stripBottomY = MathF.Max(stripTopY + (6f * scale), cardMax.Y - stripInsetY);
         drawList.AddRectFilled(
-            cardMin,
-            new Vector2(cardMin.X + stripWidth, cardMax.Y),
+            new Vector2(cardMin.X + stripInsetX, stripTopY),
+            new Vector2(cardMin.X + stripInsetX + stripWidth, stripBottomY),
             ImGui.ColorConvertFloat4ToU32(stripColor),
-            rounding,
-            ImDrawFlags.RoundCornersLeft);
+            stripWidth * 0.5f);
+
         drawList.AddRect(
             cardMin,
             cardMax,
@@ -721,7 +809,7 @@ public sealed class MainWindow : Window, IDisposable
         ImGui.PopID();
     }
 
-    private void DrawVersionBadge(string jsonVersion, string loadedVersion)
+    private static (string Text, Vector4 Color, string Tooltip) GetVersionBadgeInfo(string jsonVersion, string loadedVersion)
     {
         var hasJsonVer = !string.IsNullOrWhiteSpace(jsonVersion);
         var hasLoadedVer = !string.IsNullOrWhiteSpace(loadedVersion);
@@ -730,35 +818,240 @@ public sealed class MainWindow : Window, IDisposable
         {
             if (AreVersionsEquivalent(jsonVersion, loadedVersion))
             {
-                ImGui.TextColored(EmeraldColor, FormatVersionDisplay(jsonVersion));
-                SetItemTooltip("译文版本与当前已加载插件版本一致");
-            }
-            else
-            {
-                ImGui.TextColored(
-                    AmberColor,
-                    $"译文 {FormatVersionDisplay(jsonVersion)} → 插件 {FormatVersionDisplay(loadedVersion)}");
-                SetItemTooltip(VersionMismatchTooltip);
+                return (
+                    FormatVersionDisplay(jsonVersion),
+                    UiTheme.TextSecondary,
+                    "译文版本与当前已加载插件版本一致");
             }
 
-            return;
+            return (
+                $"{FormatVersionDisplay(jsonVersion)} → {FormatVersionDisplay(loadedVersion)}",
+                UiTheme.AmberWarning,
+                VersionMismatchTooltip);
         }
 
         if (hasJsonVer)
         {
-            ImGui.TextColored(MutedTextColor, FormatVersionDisplay(jsonVersion));
-            SetItemTooltip("译文记录的目标插件版本（目标插件当前未加载）");
-            return;
+            return (
+                FormatVersionDisplay(jsonVersion),
+                UiTheme.TextSecondary,
+                "译文记录的目标插件版本（目标插件当前未加载）");
         }
 
         if (hasLoadedVer)
         {
-            ImGui.TextColored(MutedTextColor, FormatVersionDisplay(loadedVersion));
-            SetItemTooltip("当前已加载插件版本（尚未导出译文文件）");
-            return;
+            return (
+                FormatVersionDisplay(loadedVersion),
+                UiTheme.TextSecondary,
+                "当前已加载插件版本（尚未导出译文文件）");
         }
 
-        ImGui.TextColored(MutedTextColor, "未记录版本");
+        return (string.Empty, UiTheme.TextSecondary, string.Empty);
+    }
+
+    private void DrawCardSecondRow(
+        string canonicalName,
+        PluginTranslationInfo? localInfo,
+        OnlinePluginState onlineState,
+        string progressText,
+        bool dimmed,
+        float contentStartX,
+        float contentRightScreenX,
+        UiTheme theme)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var remotePack = onlineState.RemotePack;
+        var rowY = ImGui.GetCursorScreenPos().Y;
+        var textLineH = ImGui.GetTextLineHeight();
+        var compactPadY = 2f * scale;
+        var rowHeight = textLineH + (compactPadY * 2f);
+        var textOffsetY = compactPadY;
+
+        var showOnlineControls = !this.configuration.IsAuthorMode ||
+                                 onlineState.HasOnlinePack ||
+                                 onlineState.IsOfficialDownloaded ||
+                                 !string.IsNullOrEmpty(onlineState.LastError);
+
+        var leftEndX = contentStartX;
+
+        if (showOnlineControls)
+        {
+            if (onlineState.HasOnlinePack && !onlineState.IsOfficialDownloaded)
+            {
+                ImGui.BeginDisabled(onlineState.IsDownloading);
+                var btnLabel = onlineState.IsDownloading ? "下载中..." : "下载词库";
+                if (DrawCompactActionButton($"{btnLabel}###DownloadOnline_{canonicalName}", theme, accent: true))
+                {
+                    this.StartOnlineDownload(canonicalName, isUpdate: false);
+                }
+
+                ImGui.EndDisabled();
+                leftEndX = ImGui.GetItemRectMax().X;
+
+                if (remotePack != null)
+                {
+                    SetItemTooltip(
+                        $"下载在线词库到 OfficialTranslations 目录\n" +
+                        $"目标版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条  |  大小：{FormatByteSize(remotePack.SizeBytes)}\n" +
+                        $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
+                }
+            }
+            else if (onlineState.IsOfficialDownloaded && onlineState.HasRemoteUpdate)
+            {
+                ImGui.BeginDisabled(onlineState.IsDownloading);
+                var btnLabel = onlineState.IsDownloading ? "更新中..." : "有更新 · 点击更新";
+                if (DrawCompactActionButton($"{btnLabel}###UpdateOnline_{canonicalName}", theme, accent: true))
+                {
+                    this.StartOnlineDownload(canonicalName, isUpdate: true);
+                }
+
+                ImGui.EndDisabled();
+                leftEndX = ImGui.GetItemRectMax().X;
+
+                if (remotePack != null)
+                {
+                    var localVer = FormatRemoteVersion(localInfo?.BundledPluginVersion);
+                    var remoteVer = FormatRemoteVersion(remotePack.PluginVersion);
+                    SetItemTooltip(
+                        $"检测到在线词库有新版本，点击手动更新\n" +
+                        $"当前已下：{localVer} → 在线新版：{remoteVer}（已译 {remotePack.TranslatedCount} 条）\n" +
+                        $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}\n" +
+                        "若下载或校验失败，将自动保留本地旧词库。");
+                }
+            }
+            else if (onlineState.IsOfficialDownloaded && onlineState.HasOnlinePack)
+            {
+                ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + textOffsetY));
+                if (onlineState.IsDownloading)
+                {
+                    ImGui.TextColored(theme.Accent, "更新中...");
+                    leftEndX = ImGui.GetItemRectMax().X;
+                }
+                else
+                {
+                    var textFontSize = ImGui.GetFontSize();
+                    var (checkStr, checkSize, checkFontSize) = MeasureScaledIcon(FontAwesomeIcon.Check, textFontSize * 0.86f);
+                    var labelSize = ImGui.CalcTextSize("已最新");
+                    var iconGap = 4f * scale;
+                    var totalW = checkSize.X + iconGap + labelSize.X;
+                    var totalH = MathF.Max(checkSize.Y, labelSize.Y);
+                    var groupPos = new Vector2(contentStartX, rowY + textOffsetY);
+                    var drawList = ImGui.GetWindowDrawList();
+                    var greenU32 = ImGui.ColorConvertFloat4ToU32(UiTheme.MorandiGreen);
+
+                    drawList.AddText(
+                        UiBuilder.IconFont,
+                        checkFontSize,
+                        new Vector2(groupPos.X, groupPos.Y + ((totalH - checkSize.Y) * 0.5f)),
+                        greenU32,
+                        checkStr);
+                    drawList.AddText(
+                        ImGui.GetFont(),
+                        textFontSize,
+                        new Vector2(groupPos.X + checkSize.X + iconGap, groupPos.Y + ((totalH - labelSize.Y) * 0.5f)),
+                        greenU32,
+                        "已最新");
+
+                    ImGui.SetCursorScreenPos(groupPos);
+                    ImGui.Dummy(new Vector2(totalW, totalH));
+                    leftEndX = groupPos.X + totalW;
+
+                    if (remotePack != null)
+                    {
+                        SetItemTooltip(
+                            $"当前已下载词库与在线最新一致\n" +
+                            $"版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条\n" +
+                            $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
+                    }
+                }
+            }
+            else if (onlineState.IsOfficialDownloaded)
+            {
+                ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + textOffsetY));
+                ImGui.TextColored(UiTheme.TextSecondary, "已缓存词库");
+                leftEndX = ImGui.GetItemRectMax().X;
+                SetItemTooltip("已存在本地缓存的在线词库文件（当前在线索引中未包含该插件或尚未加载索引）");
+            }
+            else
+            {
+                ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + textOffsetY));
+                ImGui.TextColored(UiTheme.TextSecondary, "暂无在线词库");
+                leftEndX = ImGui.GetItemRectMax().X;
+            }
+
+            if (onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded)
+            {
+                ImGui.SameLine(0f, 10f * scale);
+                ImGui.SetCursorScreenPos(new Vector2(leftEndX + (10f * scale), rowY));
+                var autoUpdate = this.configuration.IsAutoUpdateEnabled(canonicalName);
+                if (UiTheme.DrawStyledCheckbox($"自动更新###AutoUpdate_{canonicalName}", ref autoUpdate, theme, slotHeight: rowHeight))
+                {
+                    this.configuration.SetAutoUpdateEnabled(canonicalName, autoUpdate);
+                    this.configuration.Save();
+                    this.statusNotice = autoUpdate
+                        ? $"已开启 {canonicalName} 的在线词库自动更新。"
+                        : $"已关闭 {canonicalName} 的在线词库自动更新。";
+                }
+
+                leftEndX = ImGui.GetItemRectMax().X;
+                SetItemTooltip("开启后，每次刷新在线索引发现新版时自动后台更新；失败时保留本地旧词库");
+            }
+
+            if (!this.configuration.IsAuthorMode &&
+                localInfo?.BundledPath != null &&
+                localInfo?.UserOverridePath != null &&
+                !localInfo.HasBundledUpdate)
+            {
+                ImGui.SameLine(0f, 8f * scale);
+                ImGui.SetCursorScreenPos(new Vector2(leftEndX + (8f * scale), rowY));
+                if (DrawCompactActionButton($"切回在线###SwitchToBundled_{canonicalName}", theme))
+                {
+                    var result = this.repository.AdoptBundledAndArchiveUserOverride(canonicalName);
+                    if (result.Success)
+                    {
+                        this.contextTracker.SyncPlugins();
+                    }
+
+                    this.statusNotice = result.Message;
+                }
+
+                leftEndX = ImGui.GetItemRectMax().X;
+                SetItemTooltip("切回在线词库（当前本地覆盖文件将自动备份至 Translations/_backup 目录）");
+            }
+        }
+
+        // Right-aligned progress / online count text on Row 2
+        var progressWidth = ImGui.CalcTextSize(progressText).X;
+        var minGap = 8f * scale;
+        var fitsSameLine = !showOnlineControls || (leftEndX + minGap + progressWidth <= contentRightScreenX);
+
+        if (dimmed)
+        {
+            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
+        }
+
+        if (fitsSameLine)
+        {
+            var targetX = MathF.Max(contentStartX, contentRightScreenX - progressWidth);
+            ImGui.SetCursorScreenPos(new Vector2(targetX, rowY + textOffsetY));
+            ImGui.TextColored(UiTheme.TextSecondary, progressText);
+            // Guarantee uniform row height even when left side was plain text
+            ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY));
+            ImGui.Dummy(new Vector2(contentRightScreenX - contentStartX, rowHeight));
+        }
+        else
+        {
+            // Narrow fallback: place right-aligned cleanly on the next line without overlap
+            var nextY = rowY + rowHeight + (2f * scale);
+            var targetX = MathF.Max(contentStartX, contentRightScreenX - progressWidth);
+            ImGui.SetCursorScreenPos(new Vector2(targetX, nextY));
+            ImGui.TextColored(UiTheme.TextSecondary, progressText);
+        }
+
+        if (dimmed)
+        {
+            ImGui.PopStyleVar();
+        }
     }
 
     private void DrawAuthorCardActions(
@@ -770,21 +1063,22 @@ public sealed class MainWindow : Window, IDisposable
         float contentRightScreenX)
     {
         var scale = ImGuiHelpers.GlobalScale;
+        var btnHeight = MathF.Max(22f * scale, ImGui.GetFrameHeight() - (2f * scale));
 
-        // 0. Primary Button 0: 一键静态扫描（主力入口，置于录制左侧）
+        // 0. Primary Button 0: 一键静态扫描
         ImGui.BeginDisabled(isScanningThis);
-        if (this.DrawThemedIconTextButton($"###ActionStaticScan_{canonicalName}", FontAwesomeIcon.Microscope, "扫描"))
+        if (this.DrawThemedIconTextButton($"###ActionStaticScan_{canonicalName}", FontAwesomeIcon.Microscope, "扫描", btnHeight))
         {
             this.StartStaticScanForPlugin(canonicalName, effectiveVersion);
         }
         ImGui.EndDisabled();
         SetItemTooltip("静态扫描插件 DLL，一键提取界面文本与动态模板（不修改原文件）");
 
-        // 1. Primary Button 1: 捕获 / 停止（运行时动态录制）
+        // 1. Primary Button 1: 捕获 / 停止（柔和自定义圆点）
         ImGui.SameLine(0f, 6f * scale);
         if (isRecordingThis)
         {
-            if (this.DrawThemedIconTextButton($"###ActionRecord_{canonicalName}", FontAwesomeIcon.Stop, "停止", isRecordingAlert: true))
+            if (this.DrawCaptureDotButton($"###ActionRecord_{canonicalName}", "停止", isRecording: true, btnHeight))
             {
                 this.configuration.RecordingEnabled = false;
                 this.configuration.RecordingTargetPlugin = null;
@@ -796,7 +1090,7 @@ public sealed class MainWindow : Window, IDisposable
         }
         else
         {
-            if (this.DrawThemedIconTextButton($"###ActionRecord_{canonicalName}", FontAwesomeIcon.Circle, "捕获"))
+            if (this.DrawCaptureDotButton($"###ActionRecord_{canonicalName}", "捕获", isRecording: false, btnHeight))
             {
                 this.configuration.RecordingEnabled = true;
                 this.configuration.RecordingTargetPlugin = canonicalName;
@@ -807,33 +1101,38 @@ public sealed class MainWindow : Window, IDisposable
             SetItemTooltip("运行时动态录制（用于补充静态扫描未覆盖的外置文本，需要手动打开对应插件界面）");
         }
 
-        // 2. Primary Button 2: 导出未翻译
+        // 2. Primary Button 2: 导出（简写，Tooltip 保留完整说明）
         ImGui.SameLine(0f, 6f * scale);
-        if (this.DrawThemedIconTextButton($"###ActionExportUntranslated_{canonicalName}", FontAwesomeIcon.ExternalLinkAlt, "导出未翻译"))
+        if (this.DrawThemedIconTextButton($"###ActionExportUntranslated_{canonicalName}", FontAwesomeIcon.ExternalLinkAlt, "导出", btnHeight))
         {
             this.ExportUntranslatedToDesktopAndSelect(canonicalName, effectiveVersion);
         }
 
         SetItemTooltip("导出所有未翻译词条（含最新捕获）到桌面并打开目录");
 
-        // 3. Primary Button 3: 导入合并
+        // 3. Primary Button 3: 导入（简写，Tooltip 保留完整说明）
         ImGui.SameLine(0f, 6f * scale);
         ImGui.BeginDisabled(isImportBusy);
-        if (this.DrawThemedIconTextButton($"###ActionImportMerge_{canonicalName}", FontAwesomeIcon.FolderOpen, "导入合并"))
+        if (this.DrawThemedIconTextButton($"###ActionImportMerge_{canonicalName}", FontAwesomeIcon.FolderOpen, "导入", btnHeight))
         {
             this.StartImportJsonForPlugin(canonicalName);
         }
         ImGui.EndDisabled();
         SetItemTooltip("从外部选择翻译好的 JSON 文件导入并合并到本地词典，完成后自动重载生效");
 
-        // 4. Right-aligned More Menu Button: [ ⋯ ]
-        var moreBtnWidth = 36f * scale;
+        // 4. Right-aligned Ghost More Menu Button: [ ⋯ ]
+        var moreBtnWidth = CardRightIconBtnBaseWidth * scale;
         ImGui.SameLine();
         var moreTargetScreenX = MathF.Max(ImGui.GetCursorScreenPos().X + (6f * scale), contentRightScreenX - moreBtnWidth);
         ImGui.SetCursorScreenPos(new Vector2(moreTargetScreenX, ImGui.GetCursorScreenPos().Y));
 
         var popupId = $"##plugin_more_{canonicalName}";
-        if (this.DrawThemedIconButton($"###ActionMore_{canonicalName}", FontAwesomeIcon.EllipsisH, fixedWidth: moreBtnWidth))
+        if (this.DrawThemedIconButton(
+            $"###ActionMore_{canonicalName}",
+            FontAwesomeIcon.EllipsisH,
+            fixedWidth: moreBtnWidth,
+            fixedHeight: btnHeight,
+            ghost: true))
         {
             ImGui.OpenPopup(popupId);
         }
@@ -882,132 +1181,6 @@ public sealed class MainWindow : Window, IDisposable
         }
     }
 
-    private void DrawOnlinePackRow(
-        string canonicalName,
-        PluginTranslationInfo? localInfo,
-        OnlinePluginState onlineState,
-        float contentRightScreenX)
-    {
-        var scale = ImGuiHelpers.GlobalScale;
-        var remotePack = onlineState.RemotePack;
-
-        if (onlineState.HasOnlinePack && !onlineState.IsOfficialDownloaded)
-        {
-            ImGui.BeginDisabled(onlineState.IsDownloading);
-            var btnLabel = onlineState.IsDownloading ? "下载中..." : "下载词库";
-            if (DrawCompactActionButton($"{btnLabel}###DownloadOnline_{canonicalName}", accent: true))
-            {
-                this.StartOnlineDownload(canonicalName, isUpdate: false);
-            }
-
-            ImGui.EndDisabled();
-
-            if (remotePack != null)
-            {
-                SetItemTooltip(
-                    $"下载在线词库到 OfficialTranslations 目录\n" +
-                    $"目标版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条  |  大小：{FormatByteSize(remotePack.SizeBytes)}\n" +
-                    $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
-            }
-        }
-        else if (onlineState.IsOfficialDownloaded && onlineState.HasRemoteUpdate)
-        {
-            ImGui.BeginDisabled(onlineState.IsDownloading);
-            var btnLabel = onlineState.IsDownloading ? "更新中..." : "有更新 · 点击更新";
-            if (DrawCompactActionButton($"{btnLabel}###UpdateOnline_{canonicalName}", accent: true))
-            {
-                this.StartOnlineDownload(canonicalName, isUpdate: true);
-            }
-
-            ImGui.EndDisabled();
-
-            if (remotePack != null)
-            {
-                var localVer = FormatRemoteVersion(localInfo?.BundledPluginVersion);
-                var remoteVer = FormatRemoteVersion(remotePack.PluginVersion);
-                SetItemTooltip(
-                    $"检测到在线词库有新版本，点击手动更新\n" +
-                    $"当前已下：{localVer} → 在线新版：{remoteVer}（已译 {remotePack.TranslatedCount} 条）\n" +
-                    $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}\n" +
-                    "若下载或校验失败，将自动保留本地旧词库。");
-            }
-        }
-        else if (onlineState.IsOfficialDownloaded && onlineState.HasOnlinePack)
-        {
-            ImGui.AlignTextToFramePadding();
-            if (onlineState.IsDownloading)
-            {
-                ImGui.TextColored(SourceBadgeColor, "更新中...");
-            }
-            else
-            {
-                ImGui.BeginGroup();
-                ImGui.PushFont(UiBuilder.IconFont);
-                ImGui.TextColored(EmeraldColor, FontAwesomeIcon.Check.ToIconString());
-                ImGui.PopFont();
-                ImGui.SameLine(0f, 4f * scale);
-                ImGui.TextColored(EmeraldColor, "已最新");
-                ImGui.EndGroup();
-                if (remotePack != null)
-                {
-                    SetItemTooltip(
-                        $"当前已下载词库与在线最新一致\n" +
-                        $"版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条\n" +
-                        $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
-                }
-            }
-        }
-        else if (onlineState.IsOfficialDownloaded)
-        {
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextColored(MutedTextColor, "已缓存词库");
-            SetItemTooltip("已存在本地缓存的在线词库文件（当前在线索引中未包含该插件或尚未加载索引）");
-        }
-        else
-        {
-            ImGui.AlignTextToFramePadding();
-            ImGui.TextColored(MutedTextColor, "暂无在线词库");
-        }
-
-        if (onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded)
-        {
-            ImGui.SameLine(0f, 8f * scale);
-            var autoUpdate = this.configuration.IsAutoUpdateEnabled(canonicalName);
-            ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(2f * scale, 1f * scale));
-            if (ImGui.Checkbox($"自动更新###AutoUpdate_{canonicalName}", ref autoUpdate))
-            {
-                this.configuration.SetAutoUpdateEnabled(canonicalName, autoUpdate);
-                this.configuration.Save();
-                this.statusNotice = autoUpdate
-                    ? $"已开启 {canonicalName} 的在线词库自动更新。"
-                    : $"已关闭 {canonicalName} 的在线词库自动更新。";
-            }
-
-            ImGui.PopStyleVar();
-            SetItemTooltip("开启后，每次刷新在线索引发现新版时自动后台更新；失败时保留本地旧词库");
-        }
-
-        if (!this.configuration.IsAuthorMode)
-        {
-            var removeBtnWidth = 24f * scale;
-            ImGui.SameLine();
-            var targetX = MathF.Max(ImGui.GetCursorScreenPos().X + (6f * scale), contentRightScreenX - removeBtnWidth);
-            ImGui.SetCursorScreenPos(new Vector2(targetX, ImGui.GetCursorScreenPos().Y));
-            if (this.DrawThemedIconButton($"###UserRemove_{canonicalName}", FontAwesomeIcon.TrashAlt, fixedWidth: removeBtnWidth))
-            {
-                this.OpenRemoveConfirmModal(canonicalName);
-            }
-
-            SetItemTooltip("从管理列表移除该插件（可选择是否同时删除已下载的在线词库）");
-        }
-
-        if (!string.IsNullOrEmpty(onlineState.LastError))
-        {
-            ImGui.TextColored(DangerTextColor, $"▲ {onlineState.LastError}");
-            SetItemTooltip($"{onlineState.LastError}\n本地已有词库未被修改或删除。");
-        }
-    }
-
     private void StartOnlineDownload(string canonicalName, bool isUpdate)
     {
         var started = this.onlineService.StartDownloadOrUpdate(
@@ -1039,14 +1212,16 @@ public sealed class MainWindow : Window, IDisposable
         }
     }
 
-    private void DrawBottomStatusBar(int loadedPluginCount, IReadOnlyList<PluginTranslationInfo> infos)
+    private void DrawBottomStatusBar(int loadedPluginCount, IReadOnlyList<PluginTranslationInfo> infos, UiTheme theme)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        ImGui.Separator();
+        var barStartX = ImGui.GetCursorScreenPos().X;
+        var barWidth = ImGui.GetContentRegionAvail().X;
+        UiTheme.DrawHorizontalDivider(barStartX, barStartX + barWidth, UiTheme.BarSeparatorColor, verticalPad: 2f);
 
         var isHealthy = this.contextTracker.IsHealthy && !this.hookManager.HasUnhealthyHooks;
-        var healthLabel = isHealthy ? "● 引擎正常" : "▲ Hook 异常";
-        var healthColor = isHealthy ? EmeraldColor : AmberColor;
+        var healthText = isHealthy ? "引擎正常" : "▲ Hook 异常";
+        var healthColor = isHealthy ? UiTheme.MorandiGreen : UiTheme.AmberWarning;
 
         var enabledCount = 0;
         if (this.configuration.GlobalEnabled)
@@ -1062,59 +1237,131 @@ public sealed class MainWindow : Window, IDisposable
 
         var totalHits = this.hookManager.TotalTranslationHitCount;
         var healthHeader = isHealthy
-            ? "所有核心 Hook 运行正常（点击打开诊断窗）"
-            : "检测到 Hook 或上下文追踪异常（点击查看诊断详情）";
+            ? "所有核心 Hook 运行正常"
+            : "检测到 Hook 或上下文追踪异常";
         var healthTooltip =
             $"{healthHeader}\n已发现插件：{loadedPluginCount}  |  启用汉化：{enabledCount}  |  译文命中：{totalHits:N0}";
 
         var indexSnap = this.onlineService.GetIndexSnapshot();
-        var (indexLabel, indexColor) = FormatOnlineIndexBadge(indexSnap);
+        var (indexLabel, indexColor) = FormatOnlineIndexBadge(indexSnap, theme);
         var indexTooltip = BuildOnlineIndexTooltip(indexSnap);
 
-        // Row 1: Compact status indicators (left) + Icon quick-actions (right), zero overlap
-        var rowStartScreenX = ImGui.GetCursorScreenPos().X;
-        var rowRightScreenX = rowStartScreenX + ImGui.GetContentRegionAvail().X;
-        var iconBtnWidth = 26f * scale;
-        var iconGap = 4f * scale;
+        // Single-line bottom bar: compact status/notice (left) + smaller borderless ghost icon buttons (right)
+        var rowStart = ImGui.GetCursorScreenPos();
+        var rowRightScreenX = rowStart.X + ImGui.GetContentRegionAvail().X;
+        var frameHeight = ImGui.GetFrameHeight();
+        var iconBtnHeight = MathF.Max(18f * scale, frameHeight * 0.82f);
+        var iconBtnWidth = iconBtnHeight + (2f * scale);
+        var iconBtnOffsetY = (frameHeight - iconBtnHeight) * 0.5f;
+        var iconGap = 3f * scale;
         var rightButtonsTotalWidth = (iconBtnWidth * 3f) + (iconGap * 2f);
+        var actionsStartX = rowRightScreenX - rightButtonsTotalWidth;
+        var availLeftWidth = MathF.Max(40f * scale, actionsStartX - rowStart.X - (8f * scale));
 
-        ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(healthColor, healthLabel);
-        if (ImGui.IsItemClicked())
+        var hasNotice = !string.IsNullOrWhiteSpace(this.statusNotice);
+        var barDotRadius = 3.5f * scale;
+        var barDotDiameter = barDotRadius * 2f;
+        var dotLabelGap = 5f * scale;
+        var healthWidth = isHealthy
+            ? barDotDiameter + dotLabelGap + ImGui.CalcTextSize(healthText).X
+            : ImGui.CalcTextSize(healthText).X;
+        var indexWidth = ImGui.CalcTextSize(indexLabel).X;
+        var pipeSepWidth = ImGui.CalcTextSize("|").X;
+        var inlineGap = 6f * scale;
+        var baseStatusWidth = healthWidth + (inlineGap * 2f) + barDotDiameter + indexWidth;
+
+        if (!hasNotice)
         {
-            this.diagnosticWindow.Toggle();
-        }
+            if (isHealthy)
+            {
+                DrawStatusDotWithLabel(healthText, barDotRadius, dotLabelGap, frameHeight, healthColor);
+            }
+            else
+            {
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(healthColor, healthText);
+            }
 
-        if (ImGui.IsItemHovered())
+            SetItemTooltip(healthTooltip);
+
+            if (baseStatusWidth <= availLeftWidth)
+            {
+                ImGui.SameLine(0f, inlineGap);
+                DrawInlineDot(barDotRadius, frameHeight, UiTheme.TextSecondary);
+
+                ImGui.SameLine(0f, inlineGap);
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(indexColor, indexLabel);
+                SetItemTooltip(indexTooltip);
+            }
+        }
+        else
         {
-            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+            var rawNotice = this.statusNotice;
+            var remainingAfterBase = availLeftWidth - baseStatusWidth - (inlineGap * 2f) - pipeSepWidth;
+            if (remainingAfterBase >= 96f * scale)
+            {
+                if (isHealthy)
+                {
+                    DrawStatusDotWithLabel(healthText, barDotRadius, dotLabelGap, frameHeight, healthColor);
+                }
+                else
+                {
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.TextColored(healthColor, healthText);
+                }
+
+                SetItemTooltip(healthTooltip);
+
+                ImGui.SameLine(0f, inlineGap);
+                DrawInlineDot(barDotRadius, frameHeight, UiTheme.TextSecondary);
+
+                ImGui.SameLine(0f, inlineGap);
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(indexColor, indexLabel);
+                SetItemTooltip(indexTooltip);
+
+                ImGui.SameLine(0f, inlineGap);
+                ImGui.AlignTextToFramePadding();
+                ImGui.TextColored(UiTheme.TextMuted, "|");
+
+                ImGui.SameLine(0f, inlineGap);
+                ImGui.AlignTextToFramePadding();
+                var displayNotice = TruncateTextWithEllipsis(rawNotice, remainingAfterBase);
+                ImGui.TextColored(UiTheme.TextSecondary, displayNotice);
+                SetItemTooltip(rawNotice);
+            }
+            else
+            {
+                float indicatorWidth;
+                if (isHealthy)
+                {
+                    DrawInlineDot(barDotRadius, frameHeight, healthColor);
+                    indicatorWidth = barDotDiameter;
+                }
+                else
+                {
+                    ImGui.AlignTextToFramePadding();
+                    ImGui.TextColored(healthColor, "▲");
+                    indicatorWidth = ImGui.CalcTextSize("▲").X;
+                }
+
+                SetItemTooltip($"{healthTooltip}\n{indexTooltip}");
+
+                var noticeBudget = MathF.Max(32f * scale, availLeftWidth - indicatorWidth - inlineGap);
+                ImGui.SameLine(0f, inlineGap);
+                ImGui.AlignTextToFramePadding();
+                var displayNotice = TruncateTextWithEllipsis(rawNotice, noticeBudget);
+                ImGui.TextColored(UiTheme.TextSecondary, displayNotice);
+                SetItemTooltip(rawNotice);
+            }
         }
-
-        SetItemTooltip(healthTooltip);
-
-        ImGui.SameLine(0f, 6f * scale);
-        ImGui.TextColored(MutedTextColor, "·");
-
-        ImGui.SameLine(0f, 6f * scale);
-        ImGui.TextColored(indexColor, indexLabel);
-        if (ImGui.IsItemClicked() && !indexSnap.IsRefreshing)
-        {
-            this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
-        }
-
-        if (ImGui.IsItemHovered() && !indexSnap.IsRefreshing)
-        {
-            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-        }
-
-        SetItemTooltip($"{indexTooltip}\n（点击立即刷新在线索引）");
 
         ImGui.SameLine();
-        var actionsStartX = MathF.Max(ImGui.GetCursorScreenPos().X + (8f * scale), rowRightScreenX - rightButtonsTotalWidth);
-        ImGui.SetCursorScreenPos(new Vector2(actionsStartX, ImGui.GetCursorScreenPos().Y));
+        ImGui.SetCursorScreenPos(new Vector2(MathF.Max(ImGui.GetCursorScreenPos().X + (6f * scale), actionsStartX), rowStart.Y + iconBtnOffsetY));
 
         ImGui.BeginDisabled(indexSnap.IsRefreshing);
-        if (this.DrawThemedIconButton("###RefreshOnlineIndex", FontAwesomeIcon.CloudDownloadAlt, fixedWidth: iconBtnWidth))
+        if (this.DrawThemedIconButton("###RefreshOnlineIndex", FontAwesomeIcon.CloudDownloadAlt, fixedWidth: iconBtnWidth, fixedHeight: iconBtnHeight, ghost: true, iconSizeScale: 0.78f))
         {
             this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
         }
@@ -1123,7 +1370,8 @@ public sealed class MainWindow : Window, IDisposable
         SetItemTooltip("手动刷新在线词库索引（并自动更新已开启自动更新的词库）");
 
         ImGui.SameLine(0f, iconGap);
-        if (this.DrawThemedIconButton("###ReloadAllTranslations", FontAwesomeIcon.Sync, fixedWidth: iconBtnWidth))
+        ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, rowStart.Y + iconBtnOffsetY));
+        if (this.DrawThemedIconButton("###ReloadAllTranslations", FontAwesomeIcon.Sync, fixedWidth: iconBtnWidth, fixedHeight: iconBtnHeight, ghost: true, iconSizeScale: 0.78f))
         {
             this.repository.ReloadAll();
             this.contextTracker.SyncPlugins();
@@ -1133,31 +1381,23 @@ public sealed class MainWindow : Window, IDisposable
         SetItemTooltip("重载全部翻译词典");
 
         ImGui.SameLine(0f, iconGap);
-        if (this.DrawThemedIconButton("###OpenDiagnosticWindow", FontAwesomeIcon.Stethoscope, fixedWidth: iconBtnWidth))
+        ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, rowStart.Y + iconBtnOffsetY));
+        if (this.DrawThemedIconButton("###OpenDiagnosticWindow", FontAwesomeIcon.Stethoscope, fixedWidth: iconBtnWidth, fixedHeight: iconBtnHeight, ghost: true, iconSizeScale: 0.78f))
         {
             this.diagnosticWindow.Toggle();
         }
 
         SetItemTooltip("打开 / 关闭 Hook 与诊断独立窗口 (/mogdub diag)");
-
-        // Row 2: Full-width clipped status notice strip (hover for full text)
-        var rawNotice = string.IsNullOrEmpty(this.statusNotice) ? "莫古同传已就绪" : this.statusNotice;
-        var availNoticeWidth = MathF.Max(60f * scale, ImGui.GetContentRegionAvail().X);
-        var displayNotice = TruncateTextWithEllipsis(rawNotice, availNoticeWidth);
-        ImGui.TextColored(MutedTextColor, displayNotice);
-        if (!string.Equals(displayNotice, rawNotice, StringComparison.Ordinal))
-        {
-            SetItemTooltip(rawNotice);
-        }
     }
 
-    private void DrawRemoveConfirmModal()
+    private void DrawRemoveConfirmModal(UiTheme theme)
     {
         if (string.IsNullOrWhiteSpace(this.pendingRemovePlugin))
         {
             return;
         }
 
+        var scale = ImGuiHelpers.GlobalScale;
         ImGui.OpenPopup("确认移除插件###ConfirmRemovePluginModal");
         var open = true;
         if (ImGui.BeginPopupModal("确认移除插件###ConfirmRemovePluginModal", ref open, ImGuiWindowFlags.AlwaysAutoResize))
@@ -1170,11 +1410,11 @@ public sealed class MainWindow : Window, IDisposable
             if (hasOfficialFile)
             {
                 ImGui.Spacing();
-                ImGui.Checkbox("同时删除已下载的在线词库文件###RemoveAlsoDeleteOfficial", ref this.removeAlsoDeleteOfficialFile);
+                UiTheme.DrawStyledCheckbox("同时删除已下载的在线词库文件###RemoveAlsoDeleteOfficial", ref this.removeAlsoDeleteOfficialFile, theme);
             }
 
             ImGui.TextColored(
-                MutedTextColor,
+                UiTheme.TextSecondary,
                 hasUserOverride
                     ? "用户覆盖层（Translations 目录）的 JSON 文件不会被删除；若仍存在本地覆盖文件，卡片将继续显示。"
                     : hasOfficialFile && !this.removeAlsoDeleteOfficialFile
@@ -1182,7 +1422,17 @@ public sealed class MainWindow : Window, IDisposable
                         : "用户覆盖层（Translations 目录）的 JSON 文件不会被删除。");
             ImGui.Spacing();
 
-            if (ImGui.Button("确认移除###ConfirmRemoveBtn", new Vector2(110f, 0f)))
+            ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+            ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+            ImGui.PushStyleColor(ImGuiCol.Button, UiTheme.DangerBtnBg);
+            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, UiTheme.DangerBtnHover);
+            ImGui.PushStyleColor(ImGuiCol.ButtonActive, UiTheme.DangerBtnActive);
+            ImGui.PushStyleColor(ImGuiCol.Text, UiTheme.TextPrimary);
+            var confirmClicked = ImGui.Button("确认移除###ConfirmRemoveBtn", new Vector2(110f * scale, 0f));
+            ImGui.PopStyleColor(4);
+            ImGui.PopStyleVar(2);
+
+            if (confirmClicked)
             {
                 this.configuration.ManagedPlugins.Remove(target);
                 this.configuration.SetAutoUpdateEnabled(target, false);
@@ -1220,7 +1470,16 @@ public sealed class MainWindow : Window, IDisposable
             }
 
             ImGui.SameLine();
-            if (ImGui.Button("取消###CancelRemoveBtn", new Vector2(90f, 0f)))
+            ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+            ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+            ImGui.PushStyleColor(ImGuiCol.Button, UiTheme.FlatBtnBg);
+            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, UiTheme.FlatBtnHover);
+            ImGui.PushStyleColor(ImGuiCol.ButtonActive, UiTheme.FlatBtnActive);
+            var cancelClicked = ImGui.Button("取消###CancelRemoveBtn", new Vector2(90f * scale, 0f));
+            ImGui.PopStyleColor(3);
+            ImGui.PopStyleVar(2);
+
+            if (cancelClicked)
             {
                 this.pendingRemovePlugin = null;
                 ImGui.CloseCurrentPopup();
@@ -1388,123 +1647,194 @@ public sealed class MainWindow : Window, IDisposable
         });
     }
 
-    private static bool DrawCapsuleToggle(string id, ref bool value)
+    private static (string IconStr, Vector2 IconSize, float IconFontSize) MeasureScaledIcon(
+        FontAwesomeIcon icon,
+        float targetFontSize)
+    {
+        var iconStr = icon.ToIconString();
+        ImGui.PushFont(UiBuilder.IconFont);
+        var nativeSize = ImGui.CalcTextSize(iconStr);
+        var nativeFontSize = ImGui.GetFontSize();
+        ImGui.PopFont();
+
+        var fontSize = nativeFontSize > 0f ? MathF.Min(nativeFontSize, targetFontSize) : targetFontSize;
+        var ratio = nativeFontSize > 0f ? fontSize / nativeFontSize : 1f;
+        return (iconStr, nativeSize * ratio, fontSize);
+    }
+
+    private static bool DrawGlobalPowerButton(string id, bool enabled, float height)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        var width = 36f * scale;
-        var height = 20f * scale;
-        var frameHeight = ImGui.GetFrameHeight();
-        var offsetY = MathF.Max(0f, (frameHeight - height) * 0.5f);
+        var label = enabled ? "全局启用" : "全局停用";
+        var textFont = ImGui.GetFont();
+        var textFontSize = ImGui.GetFontSize();
+        var textSize = ImGui.CalcTextSize(label);
+        var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(FontAwesomeIcon.PowerOff, textFontSize * 0.86f);
 
-        var startPos = ImGui.GetCursorScreenPos();
-        var topLeft = new Vector2(startPos.X, startPos.Y + offsetY);
-        var bottomRight = new Vector2(topLeft.X + width, topLeft.Y + height);
+        var padX = 10f * scale;
+        var iconGap = 6f * scale;
+        var buttonWidth = padX + iconSize.X + iconGap + textSize.X + padX;
 
-        ImGui.SetCursorScreenPos(topLeft);
-        var clicked = ImGui.InvisibleButton(id, new Vector2(width, height));
-        if (clicked)
-        {
-            value = !value;
-        }
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 6f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
+        ImGui.PushStyleColor(ImGuiCol.Button, enabled ? UiTheme.GlobalPowerOnBg : UiTheme.GlobalPowerOffBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, enabled ? UiTheme.GlobalPowerOnHover : UiTheme.GlobalPowerOffHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, enabled ? UiTheme.GlobalPowerOnActive : UiTheme.GlobalPowerOffActive);
+        ImGui.PushStyleColor(ImGuiCol.Border, enabled ? UiTheme.GlobalPowerOnBorder : UiTheme.GlobalPowerOffBorder);
 
-        var hovered = ImGui.IsItemHovered();
+        var clicked = ImGui.Button(id, new Vector2(buttonWidth, height));
+        var rectMin = ImGui.GetItemRectMin();
+        var rectMax = ImGui.GetItemRectMax();
+
+        ImGui.PopStyleColor(4);
+        ImGui.PopStyleVar(2);
+
         var drawList = ImGui.GetWindowDrawList();
-        var rounding = height * 0.5f;
+        var rectHeight = rectMax.Y - rectMin.Y;
+        var iconColor = enabled ? UiTheme.MorandiGreen : UiTheme.GlobalPowerOffText;
+        var textColor = enabled ? UiTheme.TextPrimary : UiTheme.GlobalPowerOffText;
 
-        var trackColor = value
-            ? (hovered ? CapsuleOnHoverColor : EmeraldColor)
-            : (hovered ? CapsuleOffHoverBgColor : CapsuleOffBgColor);
+        var iconPos = new Vector2(
+            rectMin.X + padX,
+            rectMin.Y + ((rectHeight - iconSize.Y) * 0.5f));
+        var textPos = new Vector2(
+            iconPos.X + iconSize.X + iconGap,
+            rectMin.Y + ((rectHeight - textSize.Y) * 0.5f));
 
-        drawList.AddRectFilled(
-            topLeft,
-            bottomRight,
-            ImGui.ColorConvertFloat4ToU32(trackColor),
-            rounding);
+        drawList.AddText(UiBuilder.IconFont, iconFontSize, iconPos, ImGui.ColorConvertFloat4ToU32(iconColor), iconStr);
+        drawList.AddText(textFont, textFontSize, textPos, ImGui.ColorConvertFloat4ToU32(textColor), label);
 
-        if (!value)
-        {
-            drawList.AddRect(
-                topLeft,
-                bottomRight,
-                ImGui.ColorConvertFloat4ToU32(CapsuleBorderColor),
-                rounding,
-                ImDrawFlags.None,
-                1.0f * scale);
-        }
-
-        var knobPadding = 2.5f * scale;
-        var knobRadius = (height * 0.5f) - knobPadding;
-        var knobX = value
-            ? bottomRight.X - knobPadding - knobRadius
-            : topLeft.X + knobPadding + knobRadius;
-        var knobY = topLeft.Y + (height * 0.5f);
-
-        drawList.AddCircleFilled(
-            new Vector2(knobX, knobY),
-            knobRadius,
-            ImGui.ColorConvertFloat4ToU32(CapsuleKnobColor));
-
-        ImGui.SetCursorScreenPos(startPos);
-        ImGui.Dummy(new Vector2(width, frameHeight));
         return clicked;
     }
 
-    private bool DrawThemedIconButton(string id, FontAwesomeIcon icon, bool isRecordingAlert = false, float fixedWidth = 0f)
+    private static bool DrawCardPowerButton(string id, bool enabled, float width, float height)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var textFontSize = ImGui.GetFontSize();
+        var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(FontAwesomeIcon.PowerOff, textFontSize * 0.86f);
+
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
+        ImGui.PushStyleColor(ImGuiCol.Button, enabled ? UiTheme.CardPowerOnBg : UiTheme.CardPowerOffBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, enabled ? UiTheme.CardPowerOnHover : UiTheme.CardPowerOffHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, enabled ? UiTheme.CardPowerOnActive : UiTheme.CardPowerOffActive);
+        ImGui.PushStyleColor(ImGuiCol.Border, enabled ? UiTheme.CardPowerOnBorder : UiTheme.CardPowerOffBorder);
+
+        var clicked = ImGui.Button(id, new Vector2(width, height));
+        var rectMin = ImGui.GetItemRectMin();
+        var rectMax = ImGui.GetItemRectMax();
+
+        ImGui.PopStyleColor(4);
+        ImGui.PopStyleVar(2);
+
+        var iconColor = enabled ? UiTheme.MorandiGreen : UiTheme.CardPowerOffIcon;
+        var iconPos = new Vector2(
+            rectMin.X + ((rectMax.X - rectMin.X) - iconSize.X) * 0.5f,
+            rectMin.Y + ((rectMax.Y - rectMin.Y) - iconSize.Y) * 0.5f);
+        ImGui.GetWindowDrawList().AddText(
+            UiBuilder.IconFont,
+            iconFontSize,
+            iconPos,
+            ImGui.ColorConvertFloat4ToU32(iconColor),
+            iconStr);
+
+        return clicked;
+    }
+
+    private static void DrawInlineDot(float radius, float slotHeight, Vector4 color)
+    {
+        var cursor = ImGui.GetCursorScreenPos();
+        var diameter = radius * 2f;
+        var center = new Vector2(cursor.X + radius, cursor.Y + (slotHeight * 0.5f));
+        ImGui.GetWindowDrawList().AddCircleFilled(
+            center,
+            radius,
+            ImGui.ColorConvertFloat4ToU32(color));
+        ImGui.Dummy(new Vector2(diameter, slotHeight));
+    }
+
+    private static void DrawStatusDotWithLabel(
+        string label,
+        float dotRadius,
+        float dotGap,
+        float slotHeight,
+        Vector4 color)
+    {
+        var cursor = ImGui.GetCursorScreenPos();
+        var textFont = ImGui.GetFont();
+        var textFontSize = ImGui.GetFontSize();
+        var textSize = ImGui.CalcTextSize(label);
+        var dotDiameter = dotRadius * 2f;
+        var totalWidth = dotDiameter + dotGap + textSize.X;
+        var colU32 = ImGui.ColorConvertFloat4ToU32(color);
+        var drawList = ImGui.GetWindowDrawList();
+
+        var dotCenter = new Vector2(cursor.X + dotRadius, cursor.Y + (slotHeight * 0.5f));
+        drawList.AddCircleFilled(dotCenter, dotRadius, colU32);
+
+        var textPos = new Vector2(
+            cursor.X + dotDiameter + dotGap,
+            cursor.Y + ((slotHeight - textSize.Y) * 0.5f));
+        drawList.AddText(textFont, textFontSize, textPos, colU32, label);
+
+        ImGui.Dummy(new Vector2(totalWidth, slotHeight));
+    }
+
+    private bool DrawThemedIconButton(
+        string id,
+        FontAwesomeIcon icon,
+        float fixedWidth = 0f,
+        float fixedHeight = 0f,
+        bool ghost = false,
+        bool dangerOnHover = false,
+        float iconSizeScale = 0.88f)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var itemId = ImGui.GetID(id);
         var wasHovered = this.hoveredIconIds.Contains(itemId);
+        var textFontSize = ImGui.GetFontSize();
 
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 5f * scale);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
-        ImGui.PushStyleColor(ImGuiCol.Border, IconBtnBorderColor);
-
-        if (isRecordingAlert)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Button, RecordButtonColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, RecordButtonHoverColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonActive, RecordButtonActiveColor);
-            ImGui.PushStyleColor(ImGuiCol.Text, IconGlyphHoverColor);
-        }
-        else
-        {
-            ImGui.PushStyleColor(ImGuiCol.Button, IconBtnBgColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, IconBtnHoverBgColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonActive, IconBtnActiveBgColor);
-            ImGui.PushStyleColor(ImGuiCol.Text, wasHovered ? IconGlyphHoverColor : IconGlyphDefaultColor);
-        }
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleColor(ImGuiCol.Button, ghost ? UiTheme.GhostBtnBg : UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, UiTheme.FlatBtnActive);
+        ImGui.PushStyleColor(
+            ImGuiCol.Text,
+            wasHovered
+                ? (dangerOnHover ? UiTheme.DangerText : UiTheme.IconHover)
+                : UiTheme.IconDefault);
 
         bool clicked;
         if (fixedWidth > 0f)
         {
-            var iconStr = icon.ToIconString();
-            var frameHeight = ImGui.GetFrameHeight();
-            clicked = ImGui.Button(id, new Vector2(fixedWidth, frameHeight));
+            var buttonHeight = fixedHeight > 0f ? fixedHeight : ImGui.GetFrameHeight();
+            clicked = ImGui.Button(id, new Vector2(fixedWidth, buttonHeight));
 
             var rectMin = ImGui.GetItemRectMin();
             var rectMax = ImGui.GetItemRectMax();
             var hoveredNow = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
-            var glyphColor = isRecordingAlert || hoveredNow ? IconGlyphHoverColor : IconGlyphDefaultColor;
+            var glyphColor = hoveredNow
+                ? (dangerOnHover ? UiTheme.DangerText : UiTheme.IconHover)
+                : UiTheme.IconDefault;
 
-            ImGui.PushFont(UiBuilder.IconFont);
-            var iconSize = ImGui.CalcTextSize(iconStr);
+            var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(icon, textFontSize * iconSizeScale);
             var iconPos = new Vector2(
                 rectMin.X + ((rectMax.X - rectMin.X) - iconSize.X) * 0.5f,
                 rectMin.Y + ((rectMax.Y - rectMin.Y) - iconSize.Y) * 0.5f);
             ImGui.GetWindowDrawList().AddText(
                 UiBuilder.IconFont,
-                ImGui.GetFontSize(),
+                iconFontSize,
                 iconPos,
                 ImGui.ColorConvertFloat4ToU32(glyphColor),
                 iconStr);
-            ImGui.PopFont();
         }
         else
         {
             clicked = ImGuiComponents.IconButton(id, icon);
         }
 
-        ImGui.PopStyleColor(5);
+        ImGui.PopStyleColor(4);
         ImGui.PopStyleVar(2);
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
@@ -1519,50 +1849,34 @@ public sealed class MainWindow : Window, IDisposable
         return clicked;
     }
 
-    private bool DrawThemedIconTextButton(string id, FontAwesomeIcon icon, string label, bool isRecordingAlert = false)
+    private bool DrawThemedIconTextButton(string id, FontAwesomeIcon icon, string label, float fixedHeight = 0f)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var itemId = ImGui.GetID(id);
         var wasHovered = this.hoveredIconIds.Contains(itemId);
 
-        var iconStr = icon.ToIconString();
-        ImGui.PushFont(UiBuilder.IconFont);
-        var iconSize = ImGui.CalcTextSize(iconStr);
-        var iconFontSize = ImGui.GetFontSize();
-        ImGui.PopFont();
-
         var textSize = ImGui.CalcTextSize(label);
         var textFont = ImGui.GetFont();
         var textFontSize = ImGui.GetFontSize();
+        var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(icon, textFontSize * 0.86f);
 
-        var padX = 6f * scale;
-        var iconGap = 4f * scale;
-        var frameHeight = ImGui.GetFrameHeight();
+        var padX = 7f * scale;
+        var iconGap = 5f * scale;
+        var buttonHeight = fixedHeight > 0f ? fixedHeight : ImGui.GetFrameHeight();
         var buttonWidth = padX + iconSize.X + iconGap + textSize.X + padX;
 
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 5f * scale);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
-        ImGui.PushStyleColor(ImGuiCol.Border, IconBtnBorderColor);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleColor(ImGuiCol.Button, UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, UiTheme.FlatBtnActive);
 
-        if (isRecordingAlert)
-        {
-            ImGui.PushStyleColor(ImGuiCol.Button, RecordButtonColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, RecordButtonHoverColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonActive, RecordButtonActiveColor);
-        }
-        else
-        {
-            ImGui.PushStyleColor(ImGuiCol.Button, IconBtnBgColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonHovered, IconBtnHoverBgColor);
-            ImGui.PushStyleColor(ImGuiCol.ButtonActive, IconBtnActiveBgColor);
-        }
-
-        var clicked = ImGui.Button(id, new Vector2(buttonWidth, frameHeight));
+        var clicked = ImGui.Button(id, new Vector2(buttonWidth, buttonHeight));
         var rectMin = ImGui.GetItemRectMin();
         var rectMax = ImGui.GetItemRectMax();
         var hoveredNow = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
 
-        ImGui.PopStyleColor(4);
+        ImGui.PopStyleColor(3);
         ImGui.PopStyleVar(2);
 
         if (hoveredNow)
@@ -1574,15 +1888,13 @@ public sealed class MainWindow : Window, IDisposable
             this.hoveredIconIds.Remove(itemId);
         }
 
-        var contentColor = (isRecordingAlert || wasHovered || hoveredNow)
-            ? IconGlyphHoverColor
-            : IconGlyphDefaultColor;
+        var contentColor = (wasHovered || hoveredNow) ? UiTheme.IconHover : UiTheme.IconDefault;
         var colU32 = ImGui.ColorConvertFloat4ToU32(contentColor);
         var drawList = ImGui.GetWindowDrawList();
         var rectHeight = rectMax.Y - rectMin.Y;
 
-        var iconPos = new Vector2(rectMin.X + padX, rectMin.Y + (rectHeight - iconSize.Y) * 0.5f);
-        var textPos = new Vector2(iconPos.X + iconSize.X + iconGap, rectMin.Y + (rectHeight - textSize.Y) * 0.5f);
+        var iconPos = new Vector2(rectMin.X + padX, rectMin.Y + ((rectHeight - iconSize.Y) * 0.5f));
+        var textPos = new Vector2(iconPos.X + iconSize.X + iconGap, rectMin.Y + ((rectHeight - textSize.Y) * 0.5f));
 
         drawList.AddText(UiBuilder.IconFont, iconFontSize, iconPos, colU32, iconStr);
         drawList.AddText(textFont, textFontSize, textPos, colU32, label);
@@ -1590,18 +1902,81 @@ public sealed class MainWindow : Window, IDisposable
         return clicked;
     }
 
-    private static bool DrawPopupIconMenuItem(string id, FontAwesomeIcon icon, string label, bool isDanger = false)
+    private bool DrawCaptureDotButton(string id, string label, bool isRecording, float fixedHeight = 0f)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        var iconStr = icon.ToIconString();
-        ImGui.PushFont(UiBuilder.IconFont);
-        var iconSize = ImGui.CalcTextSize(iconStr);
-        var iconFontSize = ImGui.GetFontSize();
-        ImGui.PopFont();
+        var itemId = ImGui.GetID(id);
+        var wasHovered = this.hoveredIconIds.Contains(itemId);
 
         var textSize = ImGui.CalcTextSize(label);
         var textFont = ImGui.GetFont();
         var textFontSize = ImGui.GetFontSize();
+        var dotRadius = MathF.Max(4.2f * scale, textFontSize * 0.28f);
+        var dotDiameter = dotRadius * 2f;
+
+        var padX = 8f * scale;
+        var gap = 5f * scale;
+        var buttonHeight = fixedHeight > 0f ? fixedHeight : ImGui.GetFrameHeight();
+        var buttonWidth = padX + dotDiameter + gap + textSize.X + padX;
+
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleColor(ImGuiCol.Button, isRecording ? UiTheme.RecordBtnBg : UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, isRecording ? UiTheme.RecordBtnHover : UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, isRecording ? UiTheme.RecordBtnActive : UiTheme.FlatBtnActive);
+
+        var clicked = ImGui.Button(id, new Vector2(buttonWidth, buttonHeight));
+        var rectMin = ImGui.GetItemRectMin();
+        var rectMax = ImGui.GetItemRectMax();
+        var hoveredNow = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
+
+        ImGui.PopStyleColor(3);
+        ImGui.PopStyleVar(2);
+
+        if (hoveredNow)
+        {
+            this.hoveredIconIds.Add(itemId);
+        }
+        else
+        {
+            this.hoveredIconIds.Remove(itemId);
+        }
+
+        var drawList = ImGui.GetWindowDrawList();
+        var rectHeight = rectMax.Y - rectMin.Y;
+        var dotCenter = new Vector2(rectMin.X + padX + dotRadius, rectMin.Y + (rectHeight * 0.5f));
+
+        Vector4 dotColor;
+        if (isRecording)
+        {
+            var pulse = 0.62f + (0.38f * 0.5f * (1f + MathF.Sin((float)(ImGui.GetTime() * 4.5))));
+            dotColor = UiTheme.RecordRed with { W = pulse };
+        }
+        else
+        {
+            dotColor = (wasHovered || hoveredNow) ? UiTheme.RecordDotIdleHover : UiTheme.RecordDotIdle;
+        }
+
+        drawList.AddCircleFilled(dotCenter, dotRadius, ImGui.ColorConvertFloat4ToU32(dotColor));
+
+        var textColor = isRecording
+            ? UiTheme.TextPrimary
+            : (wasHovered || hoveredNow)
+                ? UiTheme.IconHover
+                : UiTheme.IconDefault;
+        var textPos = new Vector2(rectMin.X + padX + dotDiameter + gap, rectMin.Y + ((rectHeight - textSize.Y) * 0.5f));
+        drawList.AddText(textFont, textFontSize, textPos, ImGui.ColorConvertFloat4ToU32(textColor), label);
+
+        return clicked;
+    }
+
+    private static bool DrawPopupIconMenuItem(string id, FontAwesomeIcon icon, string label, bool isDanger = false)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var textSize = ImGui.CalcTextSize(label);
+        var textFont = ImGui.GetFont();
+        var textFontSize = ImGui.GetFontSize();
+        var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(icon, textFontSize * 0.86f);
 
         var padX = 6f * scale;
         var iconSlotWidth = 18f * scale;
@@ -1615,10 +1990,10 @@ public sealed class MainWindow : Window, IDisposable
         var hovered = ImGui.IsItemHovered();
 
         var color = isDanger
-            ? DangerTextColor
+            ? UiTheme.DangerText
             : hovered
-                ? IconGlyphHoverColor
-                : IconGlyphDefaultColor;
+                ? UiTheme.IconHover
+                : UiTheme.IconDefault;
         var colU32 = ImGui.ColorConvertFloat4ToU32(color);
         var drawList = ImGui.GetWindowDrawList();
         var rectHeight = rectMax.Y - rectMin.Y;
@@ -1690,17 +2065,17 @@ public sealed class MainWindow : Window, IDisposable
         }
     }
 
-    private void DrawBundledUpdateBanner(string canonicalName, float contentRightScreenX)
+    private void DrawBundledUpdateBanner(string canonicalName, float contentRightScreenX, UiTheme theme)
     {
         var scale = ImGuiHelpers.GlobalScale;
         ImGui.AlignTextToFramePadding();
-        ImGui.TextColored(AmberColor, "▲ 在线词库已更新");
+        ImGui.TextColored(UiTheme.AmberWarning, "▲ 在线词库已更新");
 
         const string adoptLabel = "采用新版";
         const string cleanLabel = "清洗留差量";
         const string ignoreLabel = "忽略";
 
-        var padX = 12f * scale;
+        var padX = 16f * scale;
         var gap = 4f * scale;
         var buttonsTotalWidth =
             (ImGui.CalcTextSize(adoptLabel).X + padX) +
@@ -1713,7 +2088,7 @@ public sealed class MainWindow : Window, IDisposable
             ImGui.SameLine(0f, 8f * scale);
         }
 
-        if (DrawCompactActionButton($"{adoptLabel}###AdoptBundled_{canonicalName}", accent: true))
+        if (DrawCompactActionButton($"{adoptLabel}###AdoptBundled_{canonicalName}", theme, accent: true))
         {
             var result = this.repository.AdoptBundledAndArchiveUserOverride(canonicalName);
             if (result.Success)
@@ -1727,7 +2102,7 @@ public sealed class MainWindow : Window, IDisposable
         SetItemTooltip("采用新版在线词库，并将当前本地覆盖文件备份归档至 Translations/_backup 目录");
 
         ImGui.SameLine(0f, gap);
-        if (DrawCompactActionButton($"{cleanLabel}###CleanDelta_{canonicalName}"))
+        if (DrawCompactActionButton($"{cleanLabel}###CleanDelta_{canonicalName}", theme))
         {
             var result = this.repository.CleanUserOverrideAgainstBundled(canonicalName);
             if (result.Success)
@@ -1741,7 +2116,7 @@ public sealed class MainWindow : Window, IDisposable
         SetItemTooltip("先备份本地文件至 _backup，再剔除与新版在线词库重复/被规则覆盖的词条，仅保留个人差量修改");
 
         ImGui.SameLine(0f, gap);
-        if (DrawCompactActionButton($"{ignoreLabel}###AckBundled_{canonicalName}"))
+        if (DrawCompactActionButton($"{ignoreLabel}###AckBundled_{canonicalName}", theme))
         {
             var result = this.repository.AcknowledgeBundledUpdate(canonicalName);
             if (result.Success)
@@ -1755,55 +2130,51 @@ public sealed class MainWindow : Window, IDisposable
         SetItemTooltip("忽略本次在线词库更新提示（下次在线词库更新时仍会提醒）");
     }
 
-    private void DrawPriorityModeDropdown(
-        string canonicalName,
-        TranslationPriorityMode currentMode,
-        float contentRightScreenX)
+    private static float MeasurePriorityModeDropdownWidth(TranslationPriorityMode currentMode)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var modeLabel = FormatPriorityModeLabel(currentMode);
-        var buttonText = $"策略: {modeLabel}";
+        var (_, iconSize, _) = MeasureScaledIcon(FontAwesomeIcon.CaretDown, ImGui.GetFontSize() * 0.82f);
 
-        var iconStr = FontAwesomeIcon.CaretDown.ToIconString();
-        ImGui.PushFont(UiBuilder.IconFont);
-        var iconSize = ImGui.CalcTextSize(iconStr);
-        var iconFontSize = ImGui.GetFontSize();
-        ImGui.PopFont();
+        var textWidth = ImGui.CalcTextSize(modeLabel).X;
+        var padX = 7f * scale;
+        var iconGap = 5f * scale;
+        return padX + textWidth + iconGap + iconSize.X + padX;
+    }
 
-        var textSize = ImGui.CalcTextSize(buttonText);
+    private void DrawPriorityModeDropdown(
+        string canonicalName,
+        TranslationPriorityMode currentMode,
+        float btnWidth,
+        float btnHeight)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var modeLabel = FormatPriorityModeLabel(currentMode);
+
+        var textSize = ImGui.CalcTextSize(modeLabel);
         var textFont = ImGui.GetFont();
         var textFontSize = ImGui.GetFontSize();
+        var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(FontAwesomeIcon.CaretDown, textFontSize * 0.82f);
 
-        var padX = 8f * scale;
-        var padY = 2f * scale;
-        var iconGap = 6f * scale;
-        var btnWidth = padX + textSize.X + iconGap + iconSize.X + padX;
-        var btnHeight = MathF.Max(textSize.Y, iconSize.Y) + (padY * 2f);
-
-        var sameLineX = ImGui.GetItemRectMax().X + (8f * scale);
-        if (sameLineX + btnWidth <= contentRightScreenX)
-        {
-            ImGui.SameLine();
-            ImGui.SetCursorScreenPos(new Vector2(contentRightScreenX - btnWidth, ImGui.GetItemRectMin().Y - padY));
-        }
+        var padX = 7f * scale;
+        var iconGap = 5f * scale;
 
         var btnId = $"###PriorityDropdown_{canonicalName}";
         var itemId = ImGui.GetID(btnId);
         var wasHovered = this.hoveredIconIds.Contains(itemId);
 
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 5f * scale);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
-        ImGui.PushStyleColor(ImGuiCol.Border, IconBtnBorderColor);
-        ImGui.PushStyleColor(ImGuiCol.Button, IconBtnBgColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, IconBtnHoverBgColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, IconBtnActiveBgColor);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleColor(ImGuiCol.Button, UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, UiTheme.FlatBtnActive);
 
         var clicked = ImGui.Button(btnId, new Vector2(btnWidth, btnHeight));
         var rectMin = ImGui.GetItemRectMin();
         var rectMax = ImGui.GetItemRectMax();
         var hoveredNow = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
 
-        ImGui.PopStyleColor(4);
+        ImGui.PopStyleColor(3);
         ImGui.PopStyleVar(2);
 
         if (hoveredNow)
@@ -1815,15 +2186,15 @@ public sealed class MainWindow : Window, IDisposable
             this.hoveredIconIds.Remove(itemId);
         }
 
-        var contentColor = (wasHovered || hoveredNow) ? IconGlyphHoverColor : IconGlyphDefaultColor;
+        var contentColor = (wasHovered || hoveredNow) ? UiTheme.IconHover : UiTheme.IconDefault;
         var colU32 = ImGui.ColorConvertFloat4ToU32(contentColor);
         var drawList = ImGui.GetWindowDrawList();
         var rectHeight = rectMax.Y - rectMin.Y;
 
-        var textPos = new Vector2(rectMin.X + padX, rectMin.Y + (rectHeight - textSize.Y) * 0.5f);
-        var iconPos = new Vector2(textPos.X + textSize.X + iconGap, rectMin.Y + (rectHeight - iconSize.Y) * 0.5f);
+        var textPos = new Vector2(rectMin.X + padX, rectMin.Y + ((rectHeight - textSize.Y) * 0.5f));
+        var iconPos = new Vector2(textPos.X + textSize.X + iconGap, rectMin.Y + ((rectHeight - iconSize.Y) * 0.5f));
 
-        drawList.AddText(textFont, textFontSize, textPos, colU32, buttonText);
+        drawList.AddText(textFont, textFontSize, textPos, colU32, modeLabel);
         drawList.AddText(UiBuilder.IconFont, iconFontSize, iconPos, colU32, iconStr);
 
         var popupId = $"##priority_menu_{canonicalName}";
@@ -1894,16 +2265,16 @@ public sealed class MainWindow : Window, IDisposable
             _ => "在线优先",
         };
 
-    private static bool DrawCompactActionButton(string id, bool accent = false)
+    private static bool DrawCompactActionButton(string id, UiTheme theme, bool accent = false)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(6f * scale, 2f * scale));
+        ImGui.PushStyleVar(ImGuiStyleVar.FramePadding, new Vector2(8f * scale, 2f * scale));
         ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
-        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f * scale);
-        ImGui.PushStyleColor(ImGuiCol.Border, accent ? AmberColor : IconBtnBorderColor);
-        ImGui.PushStyleColor(ImGuiCol.Button, accent ? ModeActiveColor : IconBtnBgColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, accent ? ModeActiveHoverColor : IconBtnHoverBgColor);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, accent ? ModeActiveColor : IconBtnActiveBgColor);
+        ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 0f);
+        ImGui.PushStyleColor(ImGuiCol.Button, accent ? theme.AccentButton : UiTheme.FlatBtnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, accent ? theme.AccentHover : UiTheme.FlatBtnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, accent ? theme.AccentActive : UiTheme.FlatBtnActive);
+        ImGui.PushStyleColor(ImGuiCol.Text, UiTheme.TextPrimary);
 
         var clicked = ImGui.Button(id);
 
@@ -1917,23 +2288,23 @@ public sealed class MainWindow : Window, IDisposable
         {
             TranslationSource.Bundled => "在线",
             TranslationSource.UserOverride => "用户覆盖",
-            TranslationSource.Merged => "已合并",
+            TranslationSource.Merged => "合并",
             _ => "未加载",
         };
 
-    private static (string Label, Vector4 Color) FormatOnlineIndexBadge(OnlineIndexSnapshot snap)
+    private static (string Label, Vector4 Color) FormatOnlineIndexBadge(OnlineIndexSnapshot snap, UiTheme theme)
     {
         if (snap.IsRefreshing)
         {
-            return ("● 索引刷新中...", SourceBadgeColor);
+            return ("索引刷新中...", theme.Accent);
         }
 
         return snap.Status switch
         {
-            OnlineIndexStatus.Ready => ($"● 在线词库 ({snap.PackCount})", EmeraldColor),
-            OnlineIndexStatus.OfflineCache => ($"● 缓存 ({snap.PackCount})", AmberColor),
-            OnlineIndexStatus.Error => ("▲ 索引失败", DangerTextColor),
-            _ => ("● 未加载", MutedTextColor),
+            OnlineIndexStatus.Ready => ($"在线词库 ({snap.PackCount})", UiTheme.TextSecondary),
+            OnlineIndexStatus.OfflineCache => ($"缓存 ({snap.PackCount})", UiTheme.AmberWarning),
+            OnlineIndexStatus.Error => ("▲ 索引失败", UiTheme.DangerText),
+            _ => ("未加载", UiTheme.TextSecondary),
         };
     }
 
