@@ -3,7 +3,7 @@ name: Publish Official Translations
 on:
   push:
     branches:
-      - main
+      - translations
     paths:
       - 'MogDub/Translations/**'
   workflow_dispatch:

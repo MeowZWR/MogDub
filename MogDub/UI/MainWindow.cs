@@ -40,6 +40,7 @@ public sealed class MainWindow : Window, IDisposable
     private bool removeAlsoDeleteOfficialFile = true;
     private volatile string statusNotice = string.Empty;
     private int importDialogActive;
+    private int isPublishingTranslation;
 
     public MainWindow(
         Configuration configuration,
@@ -1169,6 +1170,25 @@ public sealed class MainWindow : Window, IDisposable
                 ImGui.CloseCurrentPopup();
             }
 
+            if (this.configuration.IsAuthorMode && MaintainerGitPublisher.IsConfigured)
+            {
+                var isPublishing = Volatile.Read(ref this.isPublishingTranslation) != 0;
+                ImGui.BeginDisabled(isPublishing);
+                if (DrawPopupIconMenuItem(
+                    $"###MenuPublishRepo_{canonicalName}",
+                    FontAwesomeIcon.CloudUploadAlt,
+                    isPublishing ? "发布词库到仓库（发布中）" : "发布词库到仓库"))
+                {
+                    this.StartPublishTranslationToRepo(canonicalName, effectiveVersion);
+                    ImGui.CloseCurrentPopup();
+                }
+
+                ImGui.EndDisabled();
+                SetItemTooltip(isPublishing
+                    ? "已有词库发布任务正在后台执行，请等待当前发布完成后再试"
+                    : "导出发版 JSON 并自动同步、提交并推送至本地词库仓库的 translations 分支（仅维护者配置环境变量后可见）");
+            }
+
             ImGui.Separator();
 
             if (DrawPopupIconMenuItem($"###MenuRemove_{canonicalName}", FontAwesomeIcon.TrashAlt, "从管理列表移除", isDanger: true))
@@ -1539,6 +1559,45 @@ public sealed class MainWindow : Window, IDisposable
             this.log.Warning($"[MogDub] 发版导出 {internalName} 失败: {ex.Message}");
             this.statusNotice = $"发版导出失败：{ex.Message}";
         }
+    }
+
+    private void StartPublishTranslationToRepo(string internalName, string pluginVersion)
+    {
+        if (Interlocked.CompareExchange(ref this.isPublishingTranslation, 1, 0) != 0)
+        {
+            return;
+        }
+
+        this.statusNotice = $"正在发布 {internalName} 词库到仓库 translations 分支...";
+
+        _ = Task.Run(async () =>
+        {
+            try
+            {
+                var result = await MaintainerGitPublisher
+                    .PublishPluginTranslationAsync(this.repository, internalName, pluginVersion)
+                    .ConfigureAwait(false);
+
+                this.statusNotice = result.Message;
+                if (result.Success)
+                {
+                    this.log.Information($"[MogDub] {result.Message}");
+                }
+                else
+                {
+                    this.log.Warning($"[MogDub] 发布词库 {internalName} 失败: {result.Message}");
+                }
+            }
+            catch (Exception ex)
+            {
+                this.log.Warning($"[MogDub] 发布词库 {internalName} 异常: {ex.Message}");
+                this.statusNotice = $"发布词库异常：{ex.Message}";
+            }
+            finally
+            {
+                Volatile.Write(ref this.isPublishingTranslation, 0);
+            }
+        });
     }
 
     private void StartStaticScanForPlugin(string internalName, string effectiveVersion)
