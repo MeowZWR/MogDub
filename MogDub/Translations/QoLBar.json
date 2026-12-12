@@ -1,0 +1,1109 @@
+{
+  "schemaVersion": 1,
+  "internalName": "QoLBar",
+  "pluginVersion": "2.3.3.10",
+  "entries": {
+    "\t\tDynamic Presets": {
+      "kind": "Text",
+      "translation": "\t\t动态预设"
+    },
+    "Achievements/Hunting Log": {
+      "kind": "Tooltip",
+      "translation": "成就/讨伐笔记"
+    },
+    "Actions": {
+      "kind": "TabItem",
+      "translation": "技能"
+    },
+    "Add a new shortcut.": {
+      "kind": "Tooltip",
+      "translation": "添加一个新的快捷方式。"
+    },
+    "Add a new shortcut.\nRight click this (or the bar background) for options.\nRight click other shortcuts to edit them.": {
+      "kind": "Tooltip",
+      "translation": "添加一个新的快捷方式。\n右键点击此处（或快捷栏背景）可打开选项。\n右键点击其他快捷方式可进行编辑。"
+    },
+    "Addon Config (HUD Layout #)": {
+      "kind": "Text",
+      "translation": "界面配置 (HUD 布局 #)"
+    },
+    "Adventurer Plates": {
+      "kind": "Tooltip",
+      "translation": "冒险者铭牌"
+    },
+    "Aesthetics": {
+      "kind": "TabItem",
+      "translation": "外观"
+    },
+    "Alignment": {
+      "kind": "Text",
+      "translation": "对齐方式"
+    },
+    "Allow exporting sensitive condition sets": {
+      "kind": "Checkbox",
+      "translation": "允许导出敏感条件集"
+    },
+    "Allow importing conditions": {
+      "kind": "Checkbox",
+      "translation": "允许导入条件"
+    },
+    "Allow importing hotkeys": {
+      "kind": "Checkbox",
+      "translation": "允许导入热键"
+    },
+    "Allows exporting condition sets that contain personal information, such as your character ID.": {
+      "kind": "Tooltip",
+      "translation": "允许导出包含个人信息的条件集（例如你的角色 ID）。"
+    },
+    "Alternate Angle": {
+      "kind": "Checkbox",
+      "translation": "交替角度"
+    },
+    "Always Display Bars": {
+      "kind": "Checkbox",
+      "translation": "始终显示快捷栏"
+    },
+    "Always Visible": {
+      "kind": "RadioButton",
+      "translation": "始终可见"
+    },
+    "Animals": {
+      "kind": "Tooltip",
+      "translation": "动物"
+    },
+    "Animation": {
+      "kind": "Text",
+      "translation": "动画"
+    },
+    "Appear in Center": {
+      "kind": "Checkbox",
+      "translation": "在屏幕中央显示"
+    },
+    "Applies a condition set to the bar that will control when it is shown.\nUseful for making groups of bars that all display at the same time.\nYou can make these on the \"Condition Sets\" tab at the top of this window.": {
+      "kind": "Tooltip",
+      "translation": "为该快捷栏应用一个条件集，以控制其显示时机。\n适用于制作需要同时显示的一组快捷栏。\n你可以在本窗口顶部的“条件集”标签页中创建条件集。"
+    },
+    "Assign Data": {
+      "kind": "Button",
+      "translation": "分配数据"
+    },
+    "BLU UI": {
+      "kind": "Tooltip",
+      "translation": "青魔法师界面"
+    },
+    "Backup Timer": {
+      "kind": "Text",
+      "translation": "自动备份间隔"
+    },
+    "Backups": {
+      "kind": "TabItem",
+      "translation": "备份"
+    },
+    "Bar Font Size": {
+      "kind": "Text",
+      "translation": "快捷栏字体大小"
+    },
+    "Bar Manager": {
+      "kind": "TabItem",
+      "translation": "快捷栏管理"
+    },
+    "Bars will remain visible even when logged out.": {
+      "kind": "Tooltip",
+      "translation": "即使退出登录，快捷栏也保持可见。"
+    },
+    "Belts": {
+      "kind": "Tooltip",
+      "translation": "腰带"
+    },
+    "Boss Titles": {
+      "kind": "Tooltip",
+      "translation": "首领标题"
+    },
+    "Bottom": {
+      "kind": "RadioButton",
+      "translation": "底部"
+    },
+    "Bozja UI": {
+      "kind": "Tooltip",
+      "translation": "博兹雅界面"
+    },
+    "Button Width": {
+      "kind": "Text",
+      "translation": "按钮宽度"
+    },
+    "Category": {
+      "kind": "RadioButton",
+      "translation": "分类"
+    },
+    "Center": {
+      "kind": "RadioButton",
+      "translation": "居中"
+    },
+    "Center Mouse on Open": {
+      "kind": "Checkbox",
+      "translation": "打开时鼠标居中"
+    },
+    "Changes the behavior when pressed.\nNote: Not intended to be used with categories containing subcategories.": {
+      "kind": "Tooltip",
+      "translation": "更改按下时的行为。\n注意：不适用于包含子分类的分类。"
+    },
+    "Charge Spinner": {
+      "kind": "Tooltip",
+      "translation": "充能转盘动画"
+    },
+    "Chocobo Racing": {
+      "kind": "Tooltip",
+      "translation": "陆行鸟竞赛"
+    },
+    "Classes/Jobs": {
+      "kind": "Tooltip",
+      "translation": "职业/特职"
+    },
+    "Classes/Jobs (GPose)": {
+      "kind": "Tooltip",
+      "translation": "职业/特职（集体动作）"
+    },
+    "Clear Data": {
+      "kind": "Button",
+      "translation": "清除数据"
+    },
+    "Click Through": {
+      "kind": "Checkbox",
+      "translation": "鼠标穿透"
+    },
+    "Close When Not Hovered": {
+      "kind": "Checkbox",
+      "translation": "鼠标移开时关闭"
+    },
+    "Color": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "Columns": {
+      "kind": "Text",
+      "translation": "列数"
+    },
+    "Command": {
+      "kind": "RadioButton",
+      "translation": "命令"
+    },
+    "Condition Flags Active": {
+      "kind": "Selectable",
+      "translation": "当前生效的条件标志"
+    },
+    "Condition Set": {
+      "kind": "Combo",
+      "translation": "条件集"
+    },
+    "Condition Sets": {
+      "kind": "TabItem",
+      "translation": "条件集"
+    },
+    "Contains:": {
+      "kind": "Tooltip",
+      "translation": "包含："
+    },
+    "Cooldown Action ID": {
+      "kind": "Combo",
+      "translation": "冷却技能 ID"
+    },
+    "Cooldown Style Flags": {
+      "kind": "Checkbox",
+      "translation": "冷却样式标志"
+    },
+    "Cosmic Exploration": {
+      "kind": "Tooltip",
+      "translation": "宇宙探索"
+    },
+    "Cosmic Exploration 2": {
+      "kind": "Tooltip",
+      "translation": "宇宙探索 2"
+    },
+    "Cosmic Exploration Zones": {
+      "kind": "Tooltip",
+      "translation": "宇宙探索区域"
+    },
+    "Create": {
+      "kind": "Button",
+      "translation": "创建"
+    },
+    "Create Backup": {
+      "kind": "Button",
+      "translation": "创建备份"
+    },
+    "Credits": {
+      "kind": "Tooltip",
+      "translation": "制作人员"
+    },
+    "Currencies": {
+      "kind": "Tooltip",
+      "translation": "货币"
+    },
+    "Custom": {
+      "kind": "TabItem",
+      "translation": "自定义"
+    },
+    "Cut": {
+      "kind": "Button",
+      "translation": "剪切"
+    },
+    "Darken (Forces the icon frame)": {
+      "kind": "Tooltip",
+      "translation": "变暗（强制显示图标边框）"
+    },
+    "Debug": {
+      "kind": "TabItem",
+      "translation": "调试"
+    },
+    "Default": {
+      "kind": "RadioButton",
+      "translation": "默认"
+    },
+    "Default Spinner (Forces the icon frame)": {
+      "kind": "Tooltip",
+      "translation": "默认转盘动画（强制显示图标边框）"
+    },
+    "Default behavior, categories must be set to this to edit their shortcuts!": {
+      "kind": "Tooltip",
+      "translation": "默认行为，分类必须设为此项才能编辑其中的快捷方式！"
+    },
+    "Delete": {
+      "kind": "Button",
+      "translation": "删除"
+    },
+    "Deserialized String": {
+      "kind": "Text",
+      "translation": "反序列化字符串"
+    },
+    "Disable Condition Caching": {
+      "kind": "Checkbox",
+      "translation": "禁用条件缓存"
+    },
+    "Disables the 100ms delay between checking conditions, increasing CPU load.": {
+      "kind": "Tooltip",
+      "translation": "禁用检查条件时的 100ms 延迟，会增加 CPU 占用。"
+    },
+    "Disables the hotkey from blocking the game input.": {
+      "kind": "Tooltip",
+      "translation": "使该热键不再拦截游戏输入。"
+    },
+    "DoH/DoL Logs": {
+      "kind": "Tooltip",
+      "translation": "能工巧匠/大地使者笔记"
+    },
+    "Double click on a set to edit its name.\n\nAdditionally, you can click this to open Dalamud's debug menu\nto see current Condition Flags.": {
+      "kind": "Tooltip",
+      "translation": "双击某个条件集可编辑其名称。\n\n此外，你可以点击此处打开 Dalamud 调试菜单\n以查看当前的条件标志。"
+    },
+    "Drag to move the shortcut.": {
+      "kind": "Tooltip",
+      "translation": "拖动以移动该快捷方式。"
+    },
+    "Duties/Trials": {
+      "kind": "Tooltip",
+      "translation": "副本/讨伐歼灭战"
+    },
+    "Duty Support": {
+      "kind": "Tooltip",
+      "translation": "剧情辅助器"
+    },
+    "Edit Mode": {
+      "kind": "Checkbox",
+      "translation": "编辑模式"
+    },
+    "Emotes": {
+      "kind": "Tooltip",
+      "translation": "情感动作"
+    },
+    "Equipment": {
+      "kind": "TabItem",
+      "translation": "装备"
+    },
+    "Eureka": {
+      "kind": "Tooltip",
+      "translation": "优雷卡"
+    },
+    "Event": {
+      "kind": "Tooltip",
+      "translation": "活动"
+    },
+    "Executes a random line/shortcut when pressed.": {
+      "kind": "Tooltip",
+      "translation": "按下时随机执行其中一行或一个快捷方式。"
+    },
+    "Executes each line/shortcut in order over multiple presses.": {
+      "kind": "Tooltip",
+      "translation": "多次按下时按顺序依次执行每一行或每一个快捷方式。"
+    },
+    "Export": {
+      "kind": "Button",
+      "translation": "导出"
+    },
+    "Export condition set to clipboard.": {
+      "kind": "Tooltip",
+      "translation": "将条件集导出到剪贴板。"
+    },
+    "Export on Delete": {
+      "kind": "Checkbox",
+      "translation": "删除时自动导出"
+    },
+    "Export to clipboard with minimal settings (May change with updates).\nRight click to export with every setting (Longer string, doesn't change).": {
+      "kind": "Tooltip",
+      "translation": "以精简设置导出到剪贴板（可能随更新变化）。\n右键点击可导出全部设置（字符串较长，但不会变化）。"
+    },
+    "Extra": {
+      "kind": "Tooltip",
+      "translation": "额外"
+    },
+    "FC": {
+      "kind": "Tooltip",
+      "translation": "部队"
+    },
+    "FC Crests/Symbols": {
+      "kind": "Tooltip",
+      "translation": "部队队徽/标志"
+    },
+    "FC Ranks": {
+      "kind": "Tooltip",
+      "translation": "部队阶级"
+    },
+    "Fashion": {
+      "kind": "Tooltip",
+      "translation": "时尚配饰"
+    },
+    "Fashion Log": {
+      "kind": "Tooltip",
+      "translation": "时尚配饰图鉴"
+    },
+    "Fishing": {
+      "kind": "Tooltip",
+      "translation": "捕鱼"
+    },
+    "Fishing Log": {
+      "kind": "Tooltip",
+      "translation": "钓鱼笔记"
+    },
+    "Flowers": {
+      "kind": "Tooltip",
+      "translation": "花卉"
+    },
+    "Focus Target": {
+      "kind": "Combo",
+      "translation": "焦点目标"
+    },
+    "Font Scale": {
+      "kind": "Text",
+      "translation": "字体缩放"
+    },
+    "GPose": {
+      "kind": "Tooltip",
+      "translation": "集体动作"
+    },
+    "GPose 2": {
+      "kind": "Tooltip",
+      "translation": "集体动作 2"
+    },
+    "Game Data Pointers": {
+      "kind": "Text",
+      "translation": "游戏数据指针"
+    },
+    "Game UI Toggled": {
+      "kind": "Checkbox",
+      "translation": "隐藏游戏界面时"
+    },
+    "Garbage": {
+      "kind": "TabItem",
+      "translation": "废弃图标"
+    },
+    "Gardening Log": {
+      "kind": "Tooltip",
+      "translation": "栽培笔记"
+    },
+    "Gearsets": {
+      "kind": "Tooltip",
+      "translation": "套装"
+    },
+    "General": {
+      "kind": "TabItem",
+      "translation": "常规"
+    },
+    "Glasses": {
+      "kind": "Tooltip",
+      "translation": "眼镜"
+    },
+    "HQ FC Banners": {
+      "kind": "Tooltip",
+      "translation": "高清部队旗帜"
+    },
+    "Hide": {
+      "kind": "Tooltip",
+      "translation": "隐藏"
+    },
+    "Hint": {
+      "kind": "Checkbox",
+      "translation": "提示"
+    },
+    "Hotkey": {
+      "kind": "Text",
+      "translation": "热键"
+    },
+    "Housing": {
+      "kind": "Tooltip",
+      "translation": "房屋"
+    },
+    "Hunts": {
+      "kind": "Tooltip",
+      "translation": "怪物狩猎"
+    },
+    "I UNDERSTAND": {
+      "kind": "Checkbox",
+      "translation": "我已了解"
+    },
+    "Icon": {
+      "kind": "TabItem",
+      "translation": "图标"
+    },
+    "Icon Browser": {
+      "kind": "WindowTitle",
+      "translation": "图标浏览器"
+    },
+    "If this condition has no data when imported,\nit will automatically be assigned.": {
+      "kind": "Tooltip",
+      "translation": "如果导入时此条件没有数据，\n将会自动为其分配。"
+    },
+    "Immediate": {
+      "kind": "RadioButton",
+      "translation": "立即"
+    },
+    "Import": {
+      "kind": "Button",
+      "translation": "导入"
+    },
+    "Import a bar from the clipboard, or import a single shortcut as a new bar.\nRight click will add a demo bar that showcases various features.": {
+      "kind": "Tooltip",
+      "translation": "从剪贴板导入快捷栏，或将单个快捷方式导入为新的快捷栏。\n右键点击可添加一个展示各项功能的示例快捷栏。"
+    },
+    "Import a shortcut from the clipboard,\nor import all of another bar's shortcuts.": {
+      "kind": "Tooltip",
+      "translation": "从剪贴板导入一个快捷方式，\n或导入另一个快捷栏中的所有快捷方式。"
+    },
+    "Import condition set from clipboard.": {
+      "kind": "Tooltip",
+      "translation": "从剪贴板导入条件集。"
+    },
+    "In /gpose": {
+      "kind": "Checkbox",
+      "translation": "处于集体动作 (/gpose) 中"
+    },
+    "In Cutscene": {
+      "kind": "Checkbox",
+      "translation": "处于过场动画中"
+    },
+    "Incremental": {
+      "kind": "RadioButton",
+      "translation": "顺序轮换"
+    },
+    "Item Context Menu Agent": {
+      "kind": "Text",
+      "translation": "道具右键菜单代理"
+    },
+    "Items": {
+      "kind": "TabItem",
+      "translation": "道具"
+    },
+    "Japanese Popup Texts": {
+      "kind": "Tooltip",
+      "translation": "日文弹窗文本"
+    },
+    "Keeps the category open when pressing shortcuts within it.\nMay not work if the shortcut interacts with other plugins.": {
+      "kind": "Tooltip",
+      "translation": "点击分类中的快捷方式后保持该分类展开。\n如果快捷方式与其他插件交互，此功能可能无效。"
+    },
+    "Large UI": {
+      "kind": "Tooltip",
+      "translation": "大型界面"
+    },
+    "Left": {
+      "kind": "RadioButton",
+      "translation": "左侧"
+    },
+    "Load": {
+      "kind": "Button",
+      "translation": "加载"
+    },
+    "Loads the high resolution icons instead. Be aware that the Icon Browser will use\nup to 5GB of memory until closed if you open the \"Spoilers\" tabs!": {
+      "kind": "Tooltip",
+      "translation": "改为加载高分辨率图标。请注意，如果你打开“剧透内容”标签页，\n图标浏览器在关闭前最多可能会占用 5GB 内存！"
+    },
+    "Lock Position": {
+      "kind": "Checkbox",
+      "translation": "锁定位置"
+    },
+    "Macros": {
+      "kind": "Tooltip",
+      "translation": "宏"
+    },
+    "Mahjong": {
+      "kind": "Tooltip",
+      "translation": "多玛方城战"
+    },
+    "Map Markers": {
+      "kind": "Tooltip",
+      "translation": "地图标记"
+    },
+    "Markers": {
+      "kind": "Tooltip",
+      "translation": "标记"
+    },
+    "Markers 2": {
+      "kind": "Tooltip",
+      "translation": "标记 2"
+    },
+    "Minion Items": {
+      "kind": "Tooltip",
+      "translation": "宠物道具"
+    },
+    "Minions": {
+      "kind": "Tooltip",
+      "translation": "宠物"
+    },
+    "Minions Log": {
+      "kind": "Tooltip",
+      "translation": "宠物图鉴"
+    },
+    "Misc": {
+      "kind": "TabItem",
+      "translation": "杂项"
+    },
+    "Misc 2": {
+      "kind": "TabItem",
+      "translation": "杂项 2"
+    },
+    "Misc UI": {
+      "kind": "Tooltip",
+      "translation": "杂项界面"
+    },
+    "Mode": {
+      "kind": "Text",
+      "translation": "模式"
+    },
+    "Mount": {
+      "kind": "Tooltip",
+      "translation": "坐骑"
+    },
+    "Mount/Minion Footprints": {
+      "kind": "Tooltip",
+      "translation": "坐骑/宠物足迹"
+    },
+    "Mounts": {
+      "kind": "Tooltip",
+      "translation": "坐骑"
+    },
+    "Mounts & Minions": {
+      "kind": "TabItem",
+      "translation": "坐骑与宠物"
+    },
+    "Mounts Log": {
+      "kind": "Tooltip",
+      "translation": "坐骑图鉴"
+    },
+    "Mounts... again?": {
+      "kind": "Tooltip",
+      "translation": "又是坐骑……？"
+    },
+    "NO, I AM FINE": {
+      "kind": "Button",
+      "translation": "不用，我没问题"
+    },
+    "NOT\nCondition: False": {
+      "kind": "Tooltip",
+      "translation": "取反\n条件：不满足"
+    },
+    "NOT\nCondition: True": {
+      "kind": "Tooltip",
+      "translation": "取反\n条件：满足"
+    },
+    "NPC": {
+      "kind": "Tooltip",
+      "translation": "NPC"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "New Game+": {
+      "kind": "Tooltip",
+      "translation": "昔日重现"
+    },
+    "New Set": {
+      "kind": "Selectable",
+      "translation": "新建条件集"
+    },
+    "No Background": {
+      "kind": "Checkbox",
+      "translation": "无背景"
+    },
+    "None": {
+      "kind": "Selectable",
+      "translation": "无"
+    },
+    "Notebooks": {
+      "kind": "Tooltip",
+      "translation": "笔记"
+    },
+    "Notebooks 2": {
+      "kind": "Tooltip",
+      "translation": "笔记 2"
+    },
+    "Number": {
+      "kind": "Tooltip",
+      "translation": "数字"
+    },
+    "Number of minutes since the last save to perform a backup. Set to 0 to disable.": {
+      "kind": "Tooltip",
+      "translation": "距离上次保存后执行备份的间隔分钟数。设为 0 则禁用。"
+    },
+    "Number of shortcuts in each row before starting another.\nSet to 0 to specify infinite.": {
+      "kind": "Tooltip",
+      "translation": "每行在换行前可容纳的快捷方式数量。\n设为 0 表示不限制。"
+    },
+    "Occult Crescent": {
+      "kind": "Tooltip",
+      "translation": "新月岛"
+    },
+    "Occult Crescent 2": {
+      "kind": "Tooltip",
+      "translation": "新月岛 2"
+    },
+    "Occult Crescent UI": {
+      "kind": "Tooltip",
+      "translation": "新月岛界面"
+    },
+    "Offset": {
+      "kind": "Text",
+      "translation": "偏移"
+    },
+    "Opacity": {
+      "kind": "Text",
+      "translation": "不透明度"
+    },
+    "Open Folder": {
+      "kind": "Button",
+      "translation": "打开文件夹"
+    },
+    "Open Icon Folder": {
+      "kind": "Button",
+      "translation": "打开图标文件夹"
+    },
+    "Open on Hover": {
+      "kind": "Checkbox",
+      "translation": "悬停时打开"
+    },
+    "Opens up a list of all icons you can use instead of text.\nWarning: The last 3 tabs contain very large images and will use several GB of memory.\nClicking on one will copy text to be pasted into the \"Name\" field of a shortcut.\nAdditionally, while the browser is open it will autofill the \"Name\" of shortcuts.": {
+      "kind": "Tooltip",
+      "translation": "打开可用图标列表，你可以用图标替代文字。\n警告：最后 3 个标签页包含超大尺寸图片，会占用数 GB 内存。\n点击图标会复制对应文本，可粘贴到快捷方式的“名称”栏中。\n此外，打开浏览器时会自动填充快捷方式的“名称”。"
+    },
+    "Opt out of Dalamud settings for hiding UI": {
+      "kind": "Text",
+      "translation": "忽略 Dalamud 的隐藏界面设置"
+    },
+    "Options": {
+      "kind": "Tooltip",
+      "translation": "选项"
+    },
+    "Orange GCD Spinner": {
+      "kind": "Tooltip",
+      "translation": "橙色 GCD 转盘动画"
+    },
+    "Out of Combat": {
+      "kind": "Selectable",
+      "translation": "非战斗状态"
+    },
+    "Out of the Way": {
+      "kind": "Selectable",
+      "translation": "自动避让"
+    },
+    "Pass Input to Game": {
+      "kind": "Checkbox",
+      "translation": "将输入传递给游戏"
+    },
+    "Pie Hotkey": {
+      "kind": "Text",
+      "translation": "轮盘热键"
+    },
+    "Pie Settings": {
+      "kind": "Text",
+      "translation": "轮盘设置"
+    },
+    "Place images inside \"%AppData%\\XIVLauncher\\pluginConfigs\\QoLBar\\icons\"\nto load them as usable icons, the file names must be in the format \"#.img\" (# > 0).\nI.e. \"1.jpg\" \"2.png\" \"3.png\" \"732487.jpg\" and so on.": {
+      "kind": "Tooltip",
+      "translation": "将图片放入“%AppData%\\XIVLauncher\\pluginConfigs\\QoLBar\\icons”目录中\n即可加载为可用图标，文件名必须为“#.img”格式（# > 0）。\n例如：“1.jpg”、“2.png”、“3.png”、“732487.jpg”等。"
+    },
+    "Please enable the \"Allow exporting sensitive condition sets\" setting to export this set.": {
+      "kind": "Tooltip",
+      "translation": "请先启用“允许导出敏感条件集”设置后再导出此条件集。"
+    },
+    "Popup Texts": {
+      "kind": "Tooltip",
+      "translation": "弹窗文本"
+    },
+    "Position": {
+      "kind": "Text",
+      "translation": "位置"
+    },
+    "Press escape to clear the hotkey.": {
+      "kind": "Tooltip",
+      "translation": "按 Esc 键清除热键。"
+    },
+    "PvP": {
+      "kind": "Tooltip",
+      "translation": "PvP"
+    },
+    "QoL Bar Config": {
+      "kind": "Button",
+      "translation": "QoLBar 配置"
+    },
+    "QoL Bar Configuration": {
+      "kind": "WindowTitle",
+      "translation": "QoLBar 配置"
+    },
+    "QoL Bar Updated!": {
+      "kind": "WindowTitle",
+      "translation": "QoLBar 已更新！"
+    },
+    "QoL Bar has a new feature where categories may now run commands like a normal shortcut, this may cause problems for people who were using the plugin BEFORE JANUARY 4TH, due to the command setting being used for tooltips. Please verify that you understand the risks and that YOU MAY ACCIDENTALLY SEND CHAT MESSAGES WHEN CLICKING CATEGORIES. Additionally, YOU MAY DELETE ALL COMMANDS FROM ALL CATEGORIES AFTERWARDS if you are worried. Selecting YES will remove EVERY command from EVERY category in your config, note that this has no real downside if you have not started to utilize this feature. Selecting NO will close this popup permanently, you may also change your mind after selecting YES if you restore the version backup from the config, please be aware that old configs will possibly contain commands again if you do reload one of them.": {
+      "kind": "Text",
+      "translation": "QoLBar 新增了一项功能：现在“分类”也可以像普通快捷方式一样执行命令。对于在 1 月 4 日之前就开始使用本插件的用户，这可能会引发问题（因为此前分类的命令栏曾被用来填写悬停提示）。请确认你已了解相关风险，点击分类时【可能会意外发送聊天消息】。此外，如果你对此感到担心，也可以在确认后【删除所有分类中的所有命令】。选择“是的，全部删除”将从你的配置中移除所有分类下的全部命令——如果你尚未使用过此新功能，这不会带来任何负面影响。选择“不用，我没问题”将永久关闭此弹窗；即使你选择了删除，后续仍可通过配置中的版本备份来反悔还原，但请注意，如果你重新加载了旧配置，其中可能仍会包含这些命令。"
+    },
+    "QoLBar": {
+      "kind": "WindowTitle",
+      "translation": "QoLBar"
+    },
+    "Quest Images": {
+      "kind": "Tooltip",
+      "translation": "任务图片"
+    },
+    "Quest Log": {
+      "kind": "Tooltip",
+      "translation": "任务日志"
+    },
+    "Quests": {
+      "kind": "Tooltip",
+      "translation": "任务"
+    },
+    "Random": {
+      "kind": "RadioButton",
+      "translation": "随机"
+    },
+    "Rapture Macro Module": {
+      "kind": "Text",
+      "translation": "Rapture 宏模块"
+    },
+    "Rapture Shell Module": {
+      "kind": "Text",
+      "translation": "Rapture 命令模块"
+    },
+    "Recorrect Old Mouse Position": {
+      "kind": "Checkbox",
+      "translation": "重新校准旧鼠标位置"
+    },
+    "Refresh Custom Icons": {
+      "kind": "Button",
+      "translation": "刷新自定义图标"
+    },
+    "Relic Log": {
+      "kind": "Tooltip",
+      "translation": "武器升级笔记"
+    },
+    "Return Mouse on Close": {
+      "kind": "Checkbox",
+      "translation": "关闭时还原鼠标位置"
+    },
+    "Reveal": {
+      "kind": "Tooltip",
+      "translation": "显示"
+    },
+    "Reveal Area Scale": {
+      "kind": "Text",
+      "translation": "触发区域缩放"
+    },
+    "Right": {
+      "kind": "RadioButton",
+      "translation": "右侧"
+    },
+    "Right click this button to delete the shortcut!": {
+      "kind": "Tooltip",
+      "translation": "右键点击此按钮以删除该快捷方式！"
+    },
+    "Right click this button to delete the shortcut!\nThe shortcut will be exported to clipboard first.": {
+      "kind": "Tooltip",
+      "translation": "右键点击此按钮以删除该快捷方式！\n删除前会先将该快捷方式导出到剪贴板。"
+    },
+    "Right click this button to delete this condition!": {
+      "kind": "Tooltip",
+      "translation": "右键点击此按钮以删除此条件！"
+    },
+    "Rotation": {
+      "kind": "Text",
+      "translation": "旋转"
+    },
+    "Scale": {
+      "kind": "Text",
+      "translation": "缩放"
+    },
+    "See \"/xldata ai\" to find the names of various windows.\nRight click to set this to the currently focused UI addon's name.": {
+      "kind": "Tooltip",
+      "translation": "使用“/xldata ai”可查看各个窗口的名称。\n右键点击可将其设为当前获得焦点的界面组件名称。"
+    },
+    "Serialized String": {
+      "kind": "Text",
+      "translation": "序列化字符串"
+    },
+    "Set to 0 to use text width.": {
+      "kind": "Tooltip",
+      "translation": "设为 0 以自适应文本宽度。"
+    },
+    "Settings": {
+      "kind": "TabItem",
+      "translation": "设置"
+    },
+    "Shortcut": {
+      "kind": "TabItem",
+      "translation": "快捷方式"
+    },
+    "Side": {
+      "kind": "Combo",
+      "translation": "侧边"
+    },
+    "Slide": {
+      "kind": "RadioButton",
+      "translation": "滑动"
+    },
+    "Soft Target": {
+      "kind": "Combo",
+      "translation": "软目标"
+    },
+    "Spacer": {
+      "kind": "RadioButton",
+      "translation": "分隔符"
+    },
+    "Spacing": {
+      "kind": "Text",
+      "translation": "间距"
+    },
+    "Special Equipment": {
+      "kind": "Tooltip",
+      "translation": "特殊装备"
+    },
+    "Splash Logos": {
+      "kind": "Tooltip",
+      "translation": "启动徽标"
+    },
+    "Spoilers": {
+      "kind": "TabItem",
+      "translation": "剧透内容"
+    },
+    "Spoilers 2": {
+      "kind": "TabItem",
+      "translation": "剧透内容 2"
+    },
+    "Stamps": {
+      "kind": "Tooltip",
+      "translation": "印章"
+    },
+    "Statuses": {
+      "kind": "TabItem",
+      "translation": "状态"
+    },
+    "Stay Open on Selection": {
+      "kind": "Checkbox",
+      "translation": "选中后保持打开"
+    },
+    "Strategy Board": {
+      "kind": "Tooltip",
+      "translation": "战术板"
+    },
+    "Style": {
+      "kind": "TabItem",
+      "translation": "样式"
+    },
+    "System": {
+      "kind": "Tooltip",
+      "translation": "系统"
+    },
+    "Tags": {
+      "kind": "Tooltip",
+      "translation": "标签"
+    },
+    "Target": {
+      "kind": "Combo",
+      "translation": "目标"
+    },
+    "Temporary settings, ENABLE AT OWN RISK": {
+      "kind": "Text",
+      "translation": "临时设置，启用风险自负"
+    },
+    "Timespan should be formatted as \"XX:XX-XX:XX\" (24h) and may contain \"X\" wildcards.\nI.e \"XX:30-XX:10\" will return true for times such as 01:30, 13:54, and 21:09.\nThe minimum time is inclusive, but the maximum is not.\n\n\nWarning: this will always be true!": {
+      "kind": "Tooltip",
+      "translation": "时间段格式应为“XX:XX-XX:XX”（24小时制），且可包含通配符“X”。\n例如“XX:30-XX:10”会在 01:30、13:54、21:09 等时间返回真。\n包含起始时间，但不包含结束时间。\n\n\n警告：此条件将始终为真！"
+    },
+    "Timespan should be formatted as \"XX:XX-XX:XX\" (24h) and may contain \"X\" wildcards.\nI.e \"XX:30-XX:10\" will return true for times such as 01:30, 13:54, and 21:09.\nThe minimum time is inclusive, but the maximum is not.\n\nFailed regex!": {
+      "kind": "Tooltip",
+      "translation": "时间段格式应为“XX:XX-XX:XX”（24小时制），且可包含通配符“X”。\n例如“XX:30-XX:10”会在 01:30、13:54、21:09 等时间返回真。\n包含起始时间，但不包含结束时间。\n\n正则匹配失败！"
+    },
+    "Top": {
+      "kind": "RadioButton",
+      "translation": "顶部"
+    },
+    "Traits": {
+      "kind": "Tooltip",
+      "translation": "特性"
+    },
+    "Triple Triad": {
+      "kind": "Tooltip",
+      "translation": "九宫幻卡"
+    },
+    "Tutorials": {
+      "kind": "Tooltip",
+      "translation": "新手指南"
+    },
+    "Type": {
+      "kind": "Text",
+      "translation": "类型"
+    },
+    "UI": {
+      "kind": "Tooltip",
+      "translation": "界面"
+    },
+    "UI 2": {
+      "kind": "Tooltip",
+      "translation": "界面 2"
+    },
+    "UI Module (Text Input Active)": {
+      "kind": "Text",
+      "translation": "UI 模块（文本输入激活）"
+    },
+    "UI Text": {
+      "kind": "Tooltip",
+      "translation": "界面文本"
+    },
+    "Unsorted Future Icons": {
+      "kind": "TabItem",
+      "translation": "未分类的新图标"
+    },
+    "Use HR Icons": {
+      "kind": "Checkbox",
+      "translation": "使用高清图标"
+    },
+    "Use Hotbar Frames on Icons": {
+      "kind": "Checkbox",
+      "translation": "在图标上使用热键栏边框"
+    },
+    "Use this to specify a held hotkey to bring the bar up as a pie menu.\nPress escape to clear the hotkey.": {
+      "kind": "Tooltip",
+      "translation": "用于指定一个按住即可将该快捷栏以轮盘菜单形式唤出的热键。\n按 Esc 键清除热键。"
+    },
+    "WARNING: This will prevent you from interacting with this bar.\nTo edit the settings again, you will need to use the \"O\" button\nnext to the bar's name inside the general config.": {
+      "kind": "Tooltip",
+      "translation": "警告：启用后你将无法与此快捷栏交互。\n如需再次编辑设置，请使用常规配置中\n该快捷栏名称旁的“O”按钮。"
+    },
+    "Will prevent the bar from sleeping, increasing CPU load.": {
+      "kind": "Tooltip",
+      "translation": "将阻止该快捷栏休眠，会增加 CPU 占用。"
+    },
+    "World Map": {
+      "kind": "Tooltip",
+      "translation": "世界地图"
+    },
+    "YES, DELETE THEM": {
+      "kind": "Button",
+      "translation": "是的，全部删除"
+    },
+    "You can use right click to add special game symbols, additionally,\nthere are custom commands that only work from shortcuts.\n\t' //m0 ' - Executes individual macro #0 (up to //m99).\n\t' //m100 ' - Executes shared macro #0 (up to //m199).\n\t' //m ' - Begins or ends a custom macro. The following lines\nwill execute as a macro instead of a shortcut (allowing for\n/wait, /macrolock, etc), until //m is used again, up to 30 lines.\n\t' //i <ID/Name> ' - Uses an item, cannot be used with //m.\n\t' // <Comment> ' - Adds a comment.": {
+      "kind": "Tooltip",
+      "translation": "你可以点击右键添加游戏特殊符号，此外，\n还有仅在快捷方式中生效的自定义命令：\n\t' //m0 ' - 执行个人宏 #0（最多支持到 //m99）。\n\t' //m100 ' - 执行通用宏 #0（最多支持到 //m199）。\n\t' //m ' - 开始或结束自定义宏。后续行将作为宏\n而非普通快捷方式执行（支持 /wait、/macrolock 等），\n直到再次出现 //m 为止，最多支持 30 行。\n\t' //i <ID/名称> ' - 使用道具，不可与 //m 同时使用。\n\t' // <注释> ' - 添加注释。"
+    },
+    "Zone Maps": {
+      "kind": "Tooltip",
+      "translation": "区域地图"
+    },
+    "Zoom": {
+      "kind": "Text",
+      "translation": "缩放倍率"
+    },
+    "[847] Item": {
+      "kind": "Selectable",
+      "translation": "[847] 道具"
+    },
+    "blocks game input.": {
+      "kind": "Tooltip",
+      "translation": "拦截游戏输入。"
+    },
+    "doesn't block game input.": {
+      "kind": "Tooltip",
+      "translation": "不拦截游戏输入。"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "Active Hotkeys - {0:num}",
+      "translation": "已激活热键 - {0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Default: {0:num}",
+      "translation": "默认：{0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Double click this button to overwrite and\nreload the current config with {0}",
+      "translation": "双击此按钮以使用 {0} 覆盖并\n重新加载当前配置"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Double right click this button to delete {0}",
+      "translation": "双击右键以删除 {0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Right click this button to delete bar #{0:num}!",
+      "translation": "右键点击此按钮以删除快捷栏 #{0:num}！"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Right click this button to delete bar #{0:num}!\nThe bar will be exported to clipboard first.",
+      "translation": "右键点击此按钮以删除快捷栏 #{0:num}！\n删除前会先将该快捷栏导出到剪贴板。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}\nSet (Up to this condition): False",
+      "translation": "{0}\n条件集（截至此条件）：不满足"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}\nSet (Up to this condition): True",
+      "translation": "{0}\n条件集（截至此条件）：满足"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Shift + Alt + {1}",
+      "translation": "{0}Shift + Alt + {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Shift + Ctrl + Alt + {1}",
+      "translation": "{0}Shift + Ctrl + Alt + {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Shift + Ctrl + {1}",
+      "translation": "{0}Shift + Ctrl + {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Shift + {1}",
+      "translation": "{0}Shift + {1}"
+    }
+  ]
+}
