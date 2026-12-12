@@ -1,0 +1,550 @@
+{
+  "schemaVersion": 1,
+  "internalName": "TPie",
+  "pluginVersion": "1.15.0.0",
+  "entries": {
+    "\t\t\tExport all": {
+      "kind": "Text",
+      "translation": "\t\t\t全部导出"
+    },
+    "\t\t\tImport": {
+      "kind": "Text",
+      "translation": "\t\t\t导入"
+    },
+    "(0,0) is the center of the screen": {
+      "kind": "Tooltip",
+      "translation": "(0,0) 为屏幕中心"
+    },
+    "Acquired": {
+      "kind": "Checkbox",
+      "translation": "已获取"
+    },
+    "Action": {
+      "kind": "Selectable",
+      "translation": "技能"
+    },
+    "Actions": {
+      "kind": "Text",
+      "translation": "操作"
+    },
+    "Activation Time ": {
+      "kind": "Text",
+      "translation": "触发时间 "
+    },
+    "Add": {
+      "kind": "Tooltip",
+      "translation": "添加"
+    },
+    "Adds a new empty Ring": {
+      "kind": "Tooltip",
+      "translation": "添加一个新的空轮盘"
+    },
+    "Adds new Rings by importing them from the clipboard": {
+      "kind": "Tooltip",
+      "translation": "从剪贴板导入新轮盘"
+    },
+    "All": {
+      "kind": "Checkbox",
+      "translation": "全部"
+    },
+    "Animation": {
+      "kind": "Text",
+      "translation": "动画"
+    },
+    "Apply to all existing elements": {
+      "kind": "Button",
+      "translation": "应用到所有现有元素"
+    },
+    "Apply?": {
+      "kind": "WindowTitle",
+      "translation": "确认应用？"
+    },
+    "Are you sure you want to apply these border": {
+      "kind": "Text",
+      "translation": "确定要将这些边框设置"
+    },
+    "Backspace to clear": {
+      "kind": "Tooltip",
+      "translation": "按退格键 (Backspace) 清除"
+    },
+    "Border Color ": {
+      "kind": "Text",
+      "translation": "边框颜色 "
+    },
+    "Border Radius ": {
+      "kind": "Text",
+      "translation": "边框圆角 "
+    },
+    "Border Thickness ": {
+      "kind": "Text",
+      "translation": "边框粗细 "
+    },
+    "Browse ": {
+      "kind": "TabItem",
+      "translation": "浏览 "
+    },
+    "Cancel": {
+      "kind": "Button",
+      "translation": "取消"
+    },
+    "Center Cursor": {
+      "kind": "Checkbox",
+      "translation": "光标居中"
+    },
+    "Center at Cursor": {
+      "kind": "RadioButton",
+      "translation": "以光标为中心"
+    },
+    "Click to Activate": {
+      "kind": "RadioButton",
+      "translation": "点击激活"
+    },
+    "Color": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "Color ": {
+      "kind": "Text",
+      "translation": "颜色 "
+    },
+    "Command": {
+      "kind": "Selectable",
+      "translation": "命令"
+    },
+    "Command ": {
+      "kind": "Text",
+      "translation": "命令 "
+    },
+    "Create New": {
+      "kind": "Text",
+      "translation": "新建"
+    },
+    "Delete": {
+      "kind": "Tooltip",
+      "translation": "删除"
+    },
+    "Delete?": {
+      "kind": "WindowTitle",
+      "translation": "确认删除？"
+    },
+    "Description": {
+      "kind": "Text",
+      "translation": "描述"
+    },
+    "Determines how many seconds the element needs to be hovered on to activate the nested ring.": {
+      "kind": "Tooltip",
+      "translation": "设置鼠标悬停在元素上多少秒后激活嵌套轮盘。"
+    },
+    "Draw Rings Background": {
+      "kind": "Checkbox",
+      "translation": "绘制轮盘背景"
+    },
+    "Draw Text": {
+      "kind": "Checkbox",
+      "translation": "显示文本"
+    },
+    "Duration": {
+      "kind": "Text",
+      "translation": "持续时间"
+    },
+    "Edit": {
+      "kind": "Tooltip",
+      "translation": "编辑"
+    },
+    "Edit Action": {
+      "kind": "WindowTitle",
+      "translation": "编辑技能"
+    },
+    "Edit Command": {
+      "kind": "WindowTitle",
+      "translation": "编辑命令"
+    },
+    "Edit Elements": {
+      "kind": "Tooltip",
+      "translation": "编辑元素"
+    },
+    "Edit Emote": {
+      "kind": "WindowTitle",
+      "translation": "编辑情感动作"
+    },
+    "Edit Game Macro": {
+      "kind": "WindowTitle",
+      "translation": "编辑游戏宏"
+    },
+    "Edit Gear Set": {
+      "kind": "WindowTitle",
+      "translation": "编辑套装"
+    },
+    "Edit Item": {
+      "kind": "WindowTitle",
+      "translation": "编辑道具"
+    },
+    "Edit Keybind": {
+      "kind": "WindowTitle",
+      "translation": "编辑快捷键"
+    },
+    "Edit Nested Ring": {
+      "kind": "WindowTitle",
+      "translation": "编辑嵌套轮盘"
+    },
+    "Emote": {
+      "kind": "Selectable",
+      "translation": "情感动作"
+    },
+    "Enable Escape key to close rings": {
+      "kind": "Checkbox",
+      "translation": "允许按 Esc 键关闭轮盘"
+    },
+    "Enable Quick Settings": {
+      "kind": "Checkbox",
+      "translation": "启用快捷设置"
+    },
+    "Enable to use the Expressway font that comes with TPie.\nDisable to use the system font.": {
+      "kind": "Tooltip",
+      "translation": "启用以使用 TPie 自带的 Expressway 字体。\n禁用以使用系统字体。"
+    },
+    "Export to clipboard": {
+      "kind": "Tooltip",
+      "translation": "导出到剪贴板"
+    },
+    "Exports all Rings to the clipboard": {
+      "kind": "Tooltip",
+      "translation": "将所有轮盘导出到剪贴板"
+    },
+    "Font": {
+      "kind": "Text",
+      "translation": "字体"
+    },
+    "Game Macro": {
+      "kind": "Selectable",
+      "translation": "游戏宏"
+    },
+    "Gear Set": {
+      "kind": "Selectable",
+      "translation": "套装"
+    },
+    "Gear Set Name ": {
+      "kind": "Text",
+      "translation": "套装名称 "
+    },
+    "Gear Set Number ": {
+      "kind": "Text",
+      "translation": "套装编号 "
+    },
+    "General ": {
+      "kind": "TabItem",
+      "translation": "常规 "
+    },
+    "Global Border Settings ": {
+      "kind": "TabItem",
+      "translation": "全局边框设置 "
+    },
+    "High Quality": {
+      "kind": "Checkbox",
+      "translation": "高品质 (HQ)"
+    },
+    "Hover to Activate": {
+      "kind": "RadioButton",
+      "translation": "悬停激活"
+    },
+    "ID": {
+      "kind": "Combo",
+      "translation": "ID"
+    },
+    "ID or Name ": {
+      "kind": "Text",
+      "translation": "ID 或名称 "
+    },
+    "Icon": {
+      "kind": "Text",
+      "translation": "图标"
+    },
+    "Icon ID ": {
+      "kind": "Text",
+      "translation": "图标 ID "
+    },
+    "Icon Picker": {
+      "kind": "WindowTitle",
+      "translation": "图标选择器"
+    },
+    "In Inventory": {
+      "kind": "Checkbox",
+      "translation": "在背包中"
+    },
+    "In seconds": {
+      "kind": "Tooltip",
+      "translation": "单位：秒"
+    },
+    "Item": {
+      "kind": "Selectable",
+      "translation": "道具"
+    },
+    "Items Size ": {
+      "kind": "Text",
+      "translation": "元素大小 "
+    },
+    "Job ": {
+      "kind": "Text",
+      "translation": "职业 "
+    },
+    "Keep Previous Ring Center": {
+      "kind": "Checkbox",
+      "translation": "保持上一级轮盘中心位置"
+    },
+    "Keybind": {
+      "kind": "Text",
+      "translation": "快捷键"
+    },
+    "Keybind Passthrough": {
+      "kind": "Checkbox",
+      "translation": "快捷键穿透"
+    },
+    "Keybinds": {
+      "kind": "Text",
+      "translation": "快捷键"
+    },
+    "Line": {
+      "kind": "Checkbox",
+      "translation": "指示线"
+    },
+    "Move": {
+      "kind": "Text",
+      "translation": "移动"
+    },
+    "Move down": {
+      "kind": "Tooltip",
+      "translation": "下移"
+    },
+    "Move up": {
+      "kind": "Tooltip",
+      "translation": "上移"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Name ": {
+      "kind": "Text",
+      "translation": "名称 "
+    },
+    "Nested Ring": {
+      "kind": "Selectable",
+      "translation": "嵌套轮盘"
+    },
+    "New Command": {
+      "kind": "Text",
+      "translation": "新建命令"
+    },
+    "New Macro": {
+      "kind": "Text",
+      "translation": "新建宏"
+    },
+    "OK": {
+      "kind": "Button",
+      "translation": "确定"
+    },
+    "Only When Selected": {
+      "kind": "Checkbox",
+      "translation": "仅在选中时"
+    },
+    "Only execute actions on click": {
+      "kind": "Checkbox",
+      "translation": "仅在点击时执行操作"
+    },
+    "Position": {
+      "kind": "Text",
+      "translation": "位置"
+    },
+    "Quick Action": {
+      "kind": "Text",
+      "translation": "快捷操作"
+    },
+    "Radius ": {
+      "kind": "Text",
+      "translation": "半径 "
+    },
+    "Reset to default": {
+      "kind": "Tooltip",
+      "translation": "重置为默认"
+    },
+    "Resize Icons When Hovered": {
+      "kind": "Checkbox",
+      "translation": "悬停时缩放图标"
+    },
+    "Ring Name": {
+      "kind": "Text",
+      "translation": "轮盘名称"
+    },
+    "Ring Name ": {
+      "kind": "Text",
+      "translation": "轮盘名称 "
+    },
+    "Ring Settings": {
+      "kind": "WindowTitle",
+      "translation": "轮盘设置"
+    },
+    "Rings ": {
+      "kind": "TabItem",
+      "translation": "轮盘 "
+    },
+    "Role": {
+      "kind": "Combo",
+      "translation": "职能"
+    },
+    "Rotation ": {
+      "kind": "Text",
+      "translation": "旋转角度 "
+    },
+    "Search": {
+      "kind": "Text",
+      "translation": "搜索"
+    },
+    "Search ": {
+      "kind": "Tooltip",
+      "translation": "搜索 "
+    },
+    "Selection Background": {
+      "kind": "Checkbox",
+      "translation": "选中项背景"
+    },
+    "Set Position": {
+      "kind": "RadioButton",
+      "translation": "固定位置"
+    },
+    "Shared": {
+      "kind": "Checkbox",
+      "translation": "共通"
+    },
+    "Show Cooldowns": {
+      "kind": "Checkbox",
+      "translation": "显示冷却时间"
+    },
+    "Show Remaining Item Count": {
+      "kind": "Checkbox",
+      "translation": "显示道具剩余数量"
+    },
+    "Size": {
+      "kind": "Combo",
+      "translation": "大小"
+    },
+    "Style": {
+      "kind": "Text",
+      "translation": "样式"
+    },
+    "Support on Ko-fi": {
+      "kind": "Button",
+      "translation": "在 Ko-fi 上支持作者"
+    },
+    "TPie Settings": {
+      "kind": "WindowTitle",
+      "translation": "TPie 设置"
+    },
+    "There is no way to undo this!": {
+      "kind": "Text",
+      "translation": "此操作无法撤销！"
+    },
+    "These are the default border settings that will be": {
+      "kind": "Text",
+      "translation": "以下是创建新轮盘元素时"
+    },
+    "This will show a tooltip with a description of an element when hovering on top of it.": {
+      "kind": "Tooltip",
+      "translation": "启用后，鼠标悬停在元素上时会显示包含其描述的提示框。"
+    },
+    "Toggleable": {
+      "kind": "Checkbox",
+      "translation": "切换模式"
+    },
+    "Tooltips": {
+      "kind": "Checkbox",
+      "translation": "悬浮提示"
+    },
+    "Type": {
+      "kind": "Combo",
+      "translation": "类型"
+    },
+    "Use Custom Font": {
+      "kind": "Checkbox",
+      "translation": "使用自定义字体"
+    },
+    "Use Set Name": {
+      "kind": "RadioButton",
+      "translation": "使用套装名称"
+    },
+    "Use Set Number": {
+      "kind": "RadioButton",
+      "translation": "使用套装编号"
+    },
+    "Use for all jobs": {
+      "kind": "Checkbox",
+      "translation": "适用于所有职业"
+    },
+    "Use for specific jobs:": {
+      "kind": "Text",
+      "translation": "仅适用于特定职业："
+    },
+    "When enabled, TPie wont prevent the game from receiving a key press asssigned for a ring.": {
+      "kind": "Tooltip",
+      "translation": "启用后，TPie 不会拦截分配给轮盘的按键输入，游戏仍会接收到该按键。"
+    },
+    "When enabled, double right-clicking when a ring is opened will open the settings for that ring.": {
+      "kind": "Tooltip",
+      "translation": "启用后，打开轮盘时双击鼠标右键即可打开该轮盘的设置。"
+    },
+    "When enabled, hovering on a item and closing the ring will not execute the hovered action.": {
+      "kind": "Tooltip",
+      "translation": "启用后，悬停在某个元素上并关闭轮盘时，不会执行该悬停元素的操作。"
+    },
+    "When enabled, pressing the Escape key while a ring with a toggable keybind is opened will immediately close it.": {
+      "kind": "Tooltip",
+      "translation": "启用后，在以切换模式打开轮盘时按 Esc 键将立即关闭轮盘。"
+    },
+    "When enabled, this keybind will behave as a toggle instead of \"press and hold\".\nOn this mode, once an item is selected, you can either press the keybind again or just click to activate it.": {
+      "kind": "Tooltip",
+      "translation": "启用后，此快捷键将作为切换开关而非“按住不放”。\n在此模式下，选中元素后，你可以再次按下快捷键或直接点击来激活它。"
+    },
+    "Your cursor will automatically move to the center of the ring when activated.": {
+      "kind": "Tooltip",
+      "translation": "激活轮盘时，光标将自动移动到轮盘中心。"
+    },
+    "Your gear set name should start with this (case sensitive)": {
+      "kind": "Tooltip",
+      "translation": "你的套装名称应以此开头（区分大小写）"
+    },
+    "settings to all existing elements?": {
+      "kind": "Text",
+      "translation": "应用到所有现有元素吗？"
+    },
+    "used when creating a new ring element.": {
+      "kind": "Text",
+      "translation": "将使用的默认边框设置。"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Selectable",
+      "template": "\t\t\t{0} (HQ) (ID: {1:num})",
+      "translation": "\t\t\t{0} (HQ) (ID: {1:num})"
+    },
+    {
+      "kind": "Selectable",
+      "template": "\t\t\t{0} (HQ) (ID: {1:num}) x{2:num}",
+      "translation": "\t\t\t{0} (HQ) (ID: {1:num}) x{2:num}"
+    },
+    {
+      "kind": "Selectable",
+      "template": "\t\t\t{0} (ID: {1:num}) x{2:num}",
+      "translation": "\t\t\t{0} (ID: {1:num}) x{2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Are you sure you want to delete \"{0}\"",
+      "translation": "确定要删除“{0}”吗？"
+    },
+    {
+      "kind": "Text",
+      "template": "Ring{0:num}",
+      "translation": "轮盘{0:num}"
+    }
+  ]
+}
