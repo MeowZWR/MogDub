@@ -1,0 +1,632 @@
+{
+  "schemaVersion": 1,
+  "internalName": "FlyTextFilter",
+  "pluginVersion": "4.5.0.0",
+  "entries": {
+    "   - the column P under You refers to the fly texts from you to party members.": {
+      "kind": "Text",
+      "translation": "   - “自己”下的 P 列指由你作用于小队成员的悬浮文字。"
+    },
+    "   - the column Y under Party refers to the fly texts from your party members to you.": {
+      "kind": "Text",
+      "translation": "   - “小队”下的 Y 列指由小队成员作用于你的悬浮文字。"
+    },
+    "   - the column Y under You refers to the fly texts from you to you.": {
+      "kind": "Text",
+      "translation": "   - “自己”下的 Y 列指由你作用于你自己的悬浮文字。"
+    },
+    "   All   ": {
+      "kind": "Text",
+      "translation": "   全部   "
+    },
+    " Edit type ": {
+      "kind": "Text",
+      "translation": " 编辑类型 "
+    },
+    " Filtered? ": {
+      "kind": "Text",
+      "translation": " 已过滤? "
+    },
+    " Show (?)": {
+      "kind": "Text",
+      "translation": " 显示 (?)"
+    },
+    " Source ": {
+      "kind": "Text",
+      "translation": " 来源 "
+    },
+    " Target ": {
+      "kind": "Text",
+      "translation": " 目标 "
+    },
+    " Type ": {
+      "kind": "Text",
+      "translation": " 类型 "
+    },
+    " Value (?) ": {
+      "kind": "Text",
+      "translation": " 数值 (?) "
+    },
+    "(From) Source": {
+      "kind": "Text",
+      "translation": "(来自) 来源"
+    },
+    "(O)thers - From or to everyone, excluding you and your party members.": {
+      "kind": "Text",
+      "translation": "(O) 他人 - 来自或作用于除你和小队成员之外的所有人。"
+    },
+    "(P)arty - Only from or to your party members, excluding you.": {
+      "kind": "Text",
+      "translation": "(P) 小队 - 仅来自你的小队成员或作用于小队成员（不包括你）。"
+    },
+    "(To) Target": {
+      "kind": "Text",
+      "translation": "(作用于) 目标"
+    },
+    "(Y)ou - Only from or to you.": {
+      "kind": "Text",
+      "translation": "(Y) 自己 - 仅来自你或作用于你。"
+    },
+    "Add To Blacklist": {
+      "kind": "Button",
+      "translation": "添加到黑名单"
+    },
+    "Adjustments": {
+      "kind": "TabItem",
+      "translation": "调整"
+    },
+    "Any entire match will filter the fly text (e.g. action name, status effect name, etc.).": {
+      "kind": "Text",
+      "translation": "任何完全匹配的文本都会过滤对应的悬浮文字（例如技能名称、状态效果名称等）。"
+    },
+    "Auto Attacks/DoTs  ": {
+      "kind": "Text",
+      "translation": "自动攻击/DoT  "
+    },
+    "Auto Attacks/DoTs - Crit  ": {
+      "kind": "Text",
+      "translation": "自动攻击/DoT - 暴击  "
+    },
+    "Auto Attacks/DoTs - Crit DH  ": {
+      "kind": "Text",
+      "translation": "自动攻击/DoT - 暴击直击  "
+    },
+    "Auto Attacks/DoTs - DH  ": {
+      "kind": "Text",
+      "translation": "自动攻击/DoT - 直击  "
+    },
+    "Auto attacks": {
+      "kind": "Checkbox",
+      "translation": "自动攻击"
+    },
+    "Buff - Fading  ": {
+      "kind": "Text",
+      "translation": "增益 - 消失  "
+    },
+    "By default, chocobo actions have Others as source, this setting\nforces your chocobo's actions to have You instead.": {
+      "kind": "Tooltip",
+      "translation": "默认情况下，陆行鸟技能的来源被视为“他人”，\n此设置会强制将你的陆行鸟技能的来源改为“自己”。"
+    },
+    "By default, pet actions have Others as source, this setting\nforces your pet's actions to have You instead.": {
+      "kind": "Tooltip",
+      "translation": "默认情况下，宠物技能的来源被视为“他人”，\n此设置会强制将你的宠物技能的来源改为“自己”。"
+    },
+    "Checked = filtered.": {
+      "kind": "Text",
+      "translation": "勾选 = 过滤。"
+    },
+    "Clear": {
+      "kind": "Button",
+      "translation": "清空"
+    },
+    "Copied to clipboard.": {
+      "kind": "Text",
+      "translation": "已复制到剪贴板。"
+    },
+    "Crafting Progress  ": {
+      "kind": "Text",
+      "translation": "制作进展  "
+    },
+    "Crafting Quality  ": {
+      "kind": "Text",
+      "translation": "制作品质  "
+    },
+    "Crafting Quality - Crit  ": {
+      "kind": "Text",
+      "translation": "制作品质 - 暴击  "
+    },
+    "Crafting Quality - Crit DH  ": {
+      "kind": "Text",
+      "translation": "制作品质 - 暴击直击  "
+    },
+    "Crafting Quality - DH  ": {
+      "kind": "Text",
+      "translation": "制作品质 - 直击  "
+    },
+    "Create a fly text of this type on you": {
+      "kind": "Tooltip",
+      "translation": "在自己身上生成此类型的悬浮文字"
+    },
+    "Create this fly text on you": {
+      "kind": "Tooltip",
+      "translation": "在自己身上生成此悬浮文字"
+    },
+    "Damage - Crit  ": {
+      "kind": "Text",
+      "translation": "伤害 - 暴击  "
+    },
+    "Damage - Crit DH  ": {
+      "kind": "Text",
+      "translation": "伤害 - 暴击直击  "
+    },
+    "Damage - DH  ": {
+      "kind": "Text",
+      "translation": "伤害 - 直击  "
+    },
+    "Debuff - Fading  ": {
+      "kind": "Text",
+      "translation": "减益 - 消失  "
+    },
+    "Debuff - Invulnerable  ": {
+      "kind": "Text",
+      "translation": "减益 - 无敌  "
+    },
+    "Debuff - No Effect  ": {
+      "kind": "Text",
+      "translation": "减益 - 无效  "
+    },
+    "Debuff - Resisted  ": {
+      "kind": "Text",
+      "translation": "减益 - 抵抗  "
+    },
+    "Delete all type settings": {
+      "kind": "Tooltip",
+      "translation": "删除所有类型设置"
+    },
+    "DoTs are stacked and their source is always the affected entity.\nIt is therefore impossible to discriminate your DoTs from other players'.\nThis setting forces all DoTs to have You as source, the goal is to\nbe able to filter Others, without removing your (potential) DoTs.": {
+      "kind": "Tooltip",
+      "translation": "持续伤害 (DoT) 会叠加显示，且其来源始终为受影响的目标，\n因此无法区分你的 DoT 与其他玩家的 DoT。\n此设置会强制将所有 DoT 的来源设为“自己”，\n以便在过滤“他人”的同时保留你（可能造成）的 DoT。"
+    },
+    "Edit": {
+      "kind": "Tooltip",
+      "translation": "编辑"
+    },
+    "Editing Auto Attacks/DoTs": {
+      "kind": "Text",
+      "translation": "正在编辑：自动攻击/DoT"
+    },
+    "Editing Auto Attacks/DoTs - Crit": {
+      "kind": "Text",
+      "translation": "正在编辑：自动攻击/DoT - 暴击"
+    },
+    "Editing Auto Attacks/DoTs - Crit DH": {
+      "kind": "Text",
+      "translation": "正在编辑：自动攻击/DoT - 暴击直击"
+    },
+    "Editing Auto Attacks/DoTs - DH": {
+      "kind": "Text",
+      "translation": "正在编辑：自动攻击/DoT - 直击"
+    },
+    "Editing Buff - Fading": {
+      "kind": "Text",
+      "translation": "正在编辑：增益 - 消失"
+    },
+    "Editing Crafting Progress": {
+      "kind": "Text",
+      "translation": "正在编辑：制作进展"
+    },
+    "Editing Crafting Quality": {
+      "kind": "Text",
+      "translation": "正在编辑：制作品质"
+    },
+    "Editing Crafting Quality - Crit": {
+      "kind": "Text",
+      "translation": "正在编辑：制作品质 - 暴击"
+    },
+    "Editing Crafting Quality - Crit DH": {
+      "kind": "Text",
+      "translation": "正在编辑：制作品质 - 暴击直击"
+    },
+    "Editing Crafting Quality - DH": {
+      "kind": "Text",
+      "translation": "正在编辑：制作品质 - 直击"
+    },
+    "Editing Damage - Crit": {
+      "kind": "Text",
+      "translation": "正在编辑：伤害 - 暴击"
+    },
+    "Editing Damage - Crit DH": {
+      "kind": "Text",
+      "translation": "正在编辑：伤害 - 暴击直击"
+    },
+    "Editing Damage - DH": {
+      "kind": "Text",
+      "translation": "正在编辑：伤害 - 直击"
+    },
+    "Editing Debuff - Fading": {
+      "kind": "Text",
+      "translation": "正在编辑：减益 - 消失"
+    },
+    "Editing Debuff - Invulnerable": {
+      "kind": "Text",
+      "translation": "正在编辑：减益 - 无敌"
+    },
+    "Editing Debuff - No Effect": {
+      "kind": "Text",
+      "translation": "正在编辑：减益 - 无效"
+    },
+    "Editing Debuff - Resisted": {
+      "kind": "Text",
+      "translation": "正在编辑：减益 - 抵抗"
+    },
+    "Editing Healing - Crit": {
+      "kind": "Text",
+      "translation": "正在编辑：治疗 - 暴击"
+    },
+    "Editing Looted Items": {
+      "kind": "Text",
+      "translation": "正在编辑：拾取物品"
+    },
+    "Editing Regeneration - CP": {
+      "kind": "Text",
+      "translation": "正在编辑：恢复 - CP"
+    },
+    "Editing Regeneration - EP": {
+      "kind": "Text",
+      "translation": "正在编辑：恢复 - EP"
+    },
+    "Editing Regeneration - GP": {
+      "kind": "Text",
+      "translation": "正在编辑：恢复 - GP"
+    },
+    "Editing Regeneration - MP": {
+      "kind": "Text",
+      "translation": "正在编辑：恢复 - MP"
+    },
+    "Editing Unused - Auto3": {
+      "kind": "Text",
+      "translation": "正在编辑：未使用 - Auto3"
+    },
+    "Export all types": {
+      "kind": "Tooltip",
+      "translation": "导出所有类型"
+    },
+    "Export single type": {
+      "kind": "Tooltip",
+      "translation": "导出单个类型"
+    },
+    "Failed to import setting from clipboard.": {
+      "kind": "Text",
+      "translation": "无法从剪贴板导入设置。"
+    },
+    "Failed to import settings from clipboard.": {
+      "kind": "Text",
+      "translation": "无法从剪贴板导入设置。"
+    },
+    "Filter all": {
+      "kind": "Checkbox",
+      "translation": "全部过滤"
+    },
+    "Fly text scaling": {
+      "kind": "Text",
+      "translation": "悬浮文字缩放"
+    },
+    "Fly texts are disabled in the game settings.": {
+      "kind": "Text",
+      "translation": "游戏设置中已禁用悬浮文字。"
+    },
+    "Fly texts are from or on you, pop-ups are from or on others.\nThere is more to it, but this is a good summary for most.\nThis value will overwrite the size setting in character configuration.": {
+      "kind": "Text",
+      "translation": "悬浮文字指来自你或作用于你的文字，弹出文字指来自他人或作用于他人的文字。\n实际规则更复杂一些，但对大多数情况而言这样概括已足够。\n此数值会覆盖“角色设置”中的文字大小设置。"
+    },
+    "Fly texts on the player are organized in two groups:\n- Healing = all healing received, including HoTs.\n- Status-Damage = all status effects received/lost and damage taken.\nThis grouping is done by Square and cannot be modified for now.": {
+      "kind": "Text",
+      "translation": "作用于玩家自身的悬浮文字分为两组：\n- 治疗 = 受到的所有治疗，包括持续治疗 (HoT)。\n- 状态与伤害 = 获得/失去的所有状态效果以及受到的伤害。\n该分组由 SE 设定，目前无法修改。"
+    },
+    "FlyTextFilter": {
+      "kind": "WindowTitle",
+      "translation": "FlyTextFilter - 悬浮文字过滤"
+    },
+    "For each source (You|Party|Others), 3 possible targets (Y|P|O).\nTo filter the fly text coming from source to target, check the corresponding checkbox.\n Example: If from You to P is checked, it will filter all fly texts coming from you to\n your party members.": {
+      "kind": "Tooltip",
+      "translation": "每个来源（自己|小队|他人）都有 3 个可能的目标（Y|P|O）。\n勾选对应的复选框即可过滤从该来源作用于该目标的悬浮文字。\n例如：如果勾选了“自己”下的 P，则会过滤所有由你作用于\n小队成员的悬浮文字。"
+    },
+    "For example:": {
+      "kind": "Text",
+      "translation": "例如："
+    },
+    "Force You as source for DoTs": {
+      "kind": "Checkbox",
+      "translation": "强制将 DoT 的来源视为“自己”"
+    },
+    "Force You as source for your chocobo's actions": {
+      "kind": "Checkbox",
+      "translation": "强制将陆行鸟技能的来源视为“自己”"
+    },
+    "Force You as source for your pet's actions": {
+      "kind": "Checkbox",
+      "translation": "强制将宠物技能的来源视为“自己”"
+    },
+    "Healing - Crit  ": {
+      "kind": "Text",
+      "translation": "治疗 - 暴击  "
+    },
+    "Healing horizontal": {
+      "kind": "Text",
+      "translation": "治疗水平位置"
+    },
+    "Healing vertical": {
+      "kind": "Text",
+      "translation": "治疗垂直位置"
+    },
+    "Help": {
+      "kind": "Tooltip",
+      "translation": "帮助"
+    },
+    "Help to find unknown types": {
+      "kind": "Checkbox",
+      "translation": "协助发现未知类型"
+    },
+    "Hide damage type icons (physical, magic, or unique) from:": {
+      "kind": "Text",
+      "translation": "隐藏以下项目的伤害类型图标（物理、魔法或特殊）："
+    },
+    "If you are still confused, use this button in the table: ": {
+      "kind": "Text",
+      "translation": "如果仍有疑问，请点击表格中的此按钮： "
+    },
+    "If you nevertheless want to edit your config:": {
+      "kind": "Text",
+      "translation": "如果你仍然想要编辑配置："
+    },
+    "If you use Damage Info, the created fly text\nmay not have the same color as it did.": {
+      "kind": "Tooltip",
+      "translation": "如果你使用了 Damage Info 插件，生成的悬浮文字\n颜色可能与之前不同。"
+    },
+    "Import OK.": {
+      "kind": "Text",
+      "translation": "导入成功。"
+    },
+    "Import all types": {
+      "kind": "Tooltip",
+      "translation": "导入所有类型"
+    },
+    "Import single type": {
+      "kind": "Tooltip",
+      "translation": "导入单个类型"
+    },
+    "Log": {
+      "kind": "TabItem",
+      "translation": "日志"
+    },
+    "Log all fly texts in the table below, including filtered ones.\nIf a fly text is not logged, please report it with steps to reproduce it.\nThis logging is turned off when restarting to avoid useless processing": {
+      "kind": "Tooltip",
+      "translation": "在下方表格中记录所有悬浮文字，包括已被过滤的文字。\n如果有悬浮文字未被记录，请附带复现步骤反馈此问题。\n为避免不必要的性能开销，重启游戏后此记录功能会自动关闭。"
+    },
+    "Log fly texts": {
+      "kind": "Checkbox",
+      "translation": "记录悬浮文字"
+    },
+    "Looted Items  ": {
+      "kind": "Text",
+      "translation": "拾取物品  "
+    },
+    "Max number of logs": {
+      "kind": "Text",
+      "translation": "最大日志条数"
+    },
+    "Misc": {
+      "kind": "TabItem",
+      "translation": "杂项"
+    },
+    "No": {
+      "kind": "Text",
+      "translation": "否"
+    },
+    "No support will be offered if your config gets corrupted.\nAre you sure you want to do this?": {
+      "kind": "Text",
+      "translation": "如果配置文件损坏，将无法获得技术支持。\n确定要继续吗？"
+    },
+    "Open the GitHub repo": {
+      "kind": "Button",
+      "translation": "打开 GitHub 仓库"
+    },
+    "Other damage": {
+      "kind": "Checkbox",
+      "translation": "其他伤害"
+    },
+    "Others": {
+      "kind": "Text",
+      "translation": "他人"
+    },
+    "Overwrite": {
+      "kind": "Button",
+      "translation": "覆盖"
+    },
+    "Party": {
+      "kind": "Text",
+      "translation": "小队"
+    },
+    "Please report this issue on GitHub:": {
+      "kind": "Text",
+      "translation": "请在 GitHub 上反馈此问题："
+    },
+    "Pop-up text scaling": {
+      "kind": "Text",
+      "translation": "弹出文字缩放"
+    },
+    "Pop-up texts are disabled in the game settings.": {
+      "kind": "Text",
+      "translation": "游戏设置中已禁用弹出文字。"
+    },
+    "Positions:": {
+      "kind": "Text",
+      "translation": "位置："
+    },
+    "Regeneration - CP  ": {
+      "kind": "Text",
+      "translation": "恢复 - CP  "
+    },
+    "Regeneration - EP  ": {
+      "kind": "Text",
+      "translation": "恢复 - EP  "
+    },
+    "Regeneration - GP  ": {
+      "kind": "Text",
+      "translation": "恢复 - GP  "
+    },
+    "Regeneration - MP  ": {
+      "kind": "Text",
+      "translation": "恢复 - MP  "
+    },
+    "Remove": {
+      "kind": "Button",
+      "translation": "移除"
+    },
+    "Reset OK.": {
+      "kind": "Text",
+      "translation": "重置成功。"
+    },
+    "Reset all positions": {
+      "kind": "Button",
+      "translation": "重置所有位置"
+    },
+    "Reset scaling": {
+      "kind": "Button",
+      "translation": "重置缩放"
+    },
+    "Scaling:": {
+      "kind": "Text",
+      "translation": "缩放："
+    },
+    "Some type sources are still unknown, if this setting is enabled\nit will print in chat when you encounter one of those unknown type.\nThis will only print it once per type per game session.": {
+      "kind": "Tooltip",
+      "translation": "部分类型的来源仍属未知。启用此设置后，\n当遇到未知类型时会在聊天框中输出提示。\n每次游戏会话中，每种未知类型仅会提示一次。"
+    },
+    "Status effects": {
+      "kind": "Checkbox",
+      "translation": "状态效果"
+    },
+    "Status-Damage horizontal": {
+      "kind": "Text",
+      "translation": "状态与伤害水平位置"
+    },
+    "Status-Damage vertical": {
+      "kind": "Text",
+      "translation": "状态与伤害垂直位置"
+    },
+    "Test": {
+      "kind": "Button",
+      "translation": "测试"
+    },
+    "Tests failed, this tab has been disabled to protect your config.\nSee the Types tab for more information.": {
+      "kind": "Text",
+      "translation": "自检失败，为保护你的配置文件，此选项卡已禁用。\n请查看“类型”选项卡以了解更多信息。"
+    },
+    "Tests failed, this tab has been disabled to protect your config.\nSome of your settings could not behave as expected, but manually editing the config\nwill break it again once the plugin is updated or simply corrupt it.": {
+      "kind": "Text",
+      "translation": "自检失败，为保护你的配置文件，此选项卡已禁用。\n部分设置可能无法按预期生效，但手动编辑配置可能会在插件更新后\n再次失效，或直接导致配置文件损坏。"
+    },
+    "Text Blacklist": {
+      "kind": "TabItem",
+      "translation": "文本黑名单"
+    },
+    "The filtering is based on source and target, spread in 3 different groups:": {
+      "kind": "Text",
+      "translation": "过滤规则基于来源与目标，分为以下 3 个分组："
+    },
+    "The main table can be a bit confusing at first. The top part (You - Party - Others) is the source,\nand every letter underneath refers to the target.": {
+      "kind": "Text",
+      "translation": "主表格乍看可能有些令人困惑。上方表头（自己 - 小队 - 他人）表示来源，\n其下方的每个字母表示目标。"
+    },
+    "The plugin could not load properly, this is expected if the game just had an update.\nFeel free to report this issue on GitHub:": {
+      "kind": "Text",
+      "translation": "插件无法正常加载，如果游戏刚刚更新，这属于正常现象。\n欢迎在 GitHub 上反馈此问题："
+    },
+    "This fly text original source has been adjusted, see Misc tab for more info.": {
+      "kind": "Tooltip",
+      "translation": "此悬浮文字的原始来源已被调整，详情请查看“杂项”选项卡。"
+    },
+    "This import contains multiple settings.": {
+      "kind": "Text",
+      "translation": "此导入内容包含多项设置。"
+    },
+    "This will reset all your type settings contained in the table below.\nAre you sure you want to do this?": {
+      "kind": "Text",
+      "translation": "这将重置下方表格中的所有类型设置。\n确定要继续吗？"
+    },
+    "Tip: ctrl + click to directly edit values, this works in all plugins.": {
+      "kind": "Text",
+      "translation": "提示：按住 Ctrl 并单击可直接编辑数值，此操作适用于所有插件。"
+    },
+    "To see the damage type without the icon, use the Damage Info plugin.": {
+      "kind": "Tooltip",
+      "translation": "若想在不显示图标的情况下查看伤害类型，请使用 Damage Info 插件。"
+    },
+    "Type": {
+      "kind": "Text",
+      "translation": "类型"
+    },
+    "Types": {
+      "kind": "TabItem",
+      "translation": "类型"
+    },
+    "Unused - Auto3  ": {
+      "kind": "Text",
+      "translation": "未使用 - Auto3  "
+    },
+    "Usually contains the displayed value if there is one.\nIf there is no value, this represents an id and can be ignored": {
+      "kind": "Tooltip",
+      "translation": "如果有显示数值，通常此处会包含该数值。\n如果没有数值，则此处仅代表一个 ID，可以忽略。"
+    },
+    "When possible, spawns two fly texts and two pop-up texts.\nThis will display all different styles for a type.\nSome types only support fly texts, therefore, only\ntwo will appear.": {
+      "kind": "Tooltip",
+      "translation": "在条件允许时，会生成两条悬浮文字和两条弹出文字，\n以展示该类型的所有不同样式。\n部分类型仅支持悬浮文字，因此只会显示两条。"
+    },
+    "Yes": {
+      "kind": "Text",
+      "translation": "是"
+    },
+    "You": {
+      "kind": "Text",
+      "translation": "自己"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Checkbox",
+      "template": "Others{0}",
+      "translation": "他人{0}"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "Party{0}",
+      "translation": "小队{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "This will replace all your type settings, the imported settings have {0:num} type(s) set.\nAre you sure you want to do this?",
+      "translation": "这将替换你所有的类型设置，导入的配置包含 {0:num} 项类型设置。\n确定要继续吗？"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "You{0}",
+      "translation": "自己{0}"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "{0}TargetOthers",
+      "translation": "{0}TargetOthers"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "{0}TargetParty",
+      "translation": "{0}TargetParty"
+    },
+    {
+      "kind": "Checkbox",
+      "template": "{0}TargetYou",
+      "translation": "{0}TargetYou"
+    }
+  ]
+}
