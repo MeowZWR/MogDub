@@ -1,0 +1,373 @@
+{
+  "schemaVersion": 1,
+  "internalName": "ReMakePlacePlugin",
+  "pluginVersion": "7.5.1.0",
+  "entries": {
+    "Apply": {
+      "kind": "Button",
+      "translation": "应用"
+    },
+    "Apply Dyes": {
+      "kind": "Button",
+      "translation": "应用染色"
+    },
+    "Attempt to apply dyes, Furnishing Color window needs to be open": {
+      "kind": "Tooltip",
+      "translation": "尝试应用染色，需要先打开家具染色窗口"
+    },
+    "Attempt to apply layout from current file location": {
+      "kind": "Tooltip",
+      "translation": "尝试从当前文件路径应用装修布局"
+    },
+    "Auto. Confirm Dye": {
+      "kind": "Checkbox",
+      "translation": "自动确认染色"
+    },
+    "Automatically selects the previously used dye when opening the furniture Dyeing menu\nStill requires you to confirm": {
+      "kind": "Tooltip",
+      "translation": "打开家具染色菜单时自动选中上次使用的染剂\n仍需要手动确认"
+    },
+    "Basement": {
+      "kind": "Text",
+      "translation": "地下室"
+    },
+    "Clear": {
+      "kind": "Button",
+      "translation": "清空"
+    },
+    "Current file location:": {
+      "kind": "Text",
+      "translation": "当前文件路径："
+    },
+    "Dark Minimalist": {
+      "kind": "Text",
+      "translation": "深色简装风格"
+    },
+    "Dirt": {
+      "kind": "Text",
+      "translation": "泥地"
+    },
+    "District": {
+      "kind": "Text",
+      "translation": "住宅区"
+    },
+    "Door": {
+      "kind": "Text",
+      "translation": "房门"
+    },
+    "Dye/Material": {
+      "kind": "Text",
+      "translation": "染剂/材质"
+    },
+    "Empyreum": {
+      "kind": "Text",
+      "translation": "穹顶皓天"
+    },
+    "Enabled Floors": {
+      "kind": "Text",
+      "translation": "启用的楼层"
+    },
+    "Exterior Wall": {
+      "kind": "Text",
+      "translation": "外墙"
+    },
+    "Exterior Wall Decor": {
+      "kind": "Text",
+      "translation": "外墙装饰"
+    },
+    "Facility": {
+      "kind": "Text",
+      "translation": "设施"
+    },
+    "Facility I": {
+      "kind": "Text",
+      "translation": "设施 I"
+    },
+    "Facility II": {
+      "kind": "Text",
+      "translation": "设施 II"
+    },
+    "Facility III": {
+      "kind": "Text",
+      "translation": "设施 III"
+    },
+    "Facility IV": {
+      "kind": "Text",
+      "translation": "设施 IV"
+    },
+    "Facility V": {
+      "kind": "Text",
+      "translation": "设施 V"
+    },
+    "Facility VI": {
+      "kind": "Text",
+      "translation": "设施 VI"
+    },
+    "Fence": {
+      "kind": "Text",
+      "translation": "院墙"
+    },
+    "Fixture": {
+      "kind": "Text",
+      "translation": "装潢"
+    },
+    "Floor": {
+      "kind": "Text",
+      "translation": "地板"
+    },
+    "Generates a list import link for TeamCraft": {
+      "kind": "Tooltip",
+      "translation": "生成用于 Teamcraft 的清单导入链接"
+    },
+    "Goblet": {
+      "kind": "Text",
+      "translation": "高脚孤丘"
+    },
+    "Ground Floor": {
+      "kind": "Text",
+      "translation": "1层"
+    },
+    "Grounds": {
+      "kind": "Text",
+      "translation": "地面"
+    },
+    "Hold CTRL to apply dyes": {
+      "kind": "Tooltip",
+      "translation": "按住 Ctrl 键以应用染色"
+    },
+    "Item": {
+      "kind": "Text",
+      "translation": "物品"
+    },
+    "Landmark": {
+      "kind": "Text",
+      "translation": "地标"
+    },
+    "Landmark I": {
+      "kind": "Text",
+      "translation": "地标 I"
+    },
+    "Landmark II": {
+      "kind": "Text",
+      "translation": "地标 II"
+    },
+    "Landmark III": {
+      "kind": "Text",
+      "translation": "地标 III"
+    },
+    "Landmark IV": {
+      "kind": "Text",
+      "translation": "地标 IV"
+    },
+    "Landmark V": {
+      "kind": "Text",
+      "translation": "地标 V"
+    },
+    "Landmark VI": {
+      "kind": "Text",
+      "translation": "地标 VI"
+    },
+    "Lavender Beds": {
+      "kind": "Text",
+      "translation": "薰衣草苗圃"
+    },
+    "Level": {
+      "kind": "Text",
+      "translation": "楼层"
+    },
+    "Light": {
+      "kind": "Text",
+      "translation": "屋顶照明"
+    },
+    "Main": {
+      "kind": "Text",
+      "translation": "主层"
+    },
+    "Minimalist": {
+      "kind": "Text",
+      "translation": "简装风格"
+    },
+    "Mist": {
+      "kind": "Text",
+      "translation": "海雾村"
+    },
+    "No File Selected": {
+      "kind": "Selectable",
+      "translation": "未选择文件"
+    },
+    "No active file to export": {
+      "kind": "Tooltip",
+      "translation": "没有可导出的当前文件"
+    },
+    "Note: Missing items, incorrect dyes, and items on unselected floors are grayed out": {
+      "kind": "Text",
+      "translation": "注意：缺失的物品、染色不符的物品以及未启用楼层的物品会显示为灰色"
+    },
+    "Open File": {
+      "kind": "Button",
+      "translation": "打开文件"
+    },
+    "Overgrown": {
+      "kind": "Text",
+      "translation": "荒地"
+    },
+    "Paths": {
+      "kind": "Text",
+      "translation": "道路"
+    },
+    "Placard": {
+      "kind": "Text",
+      "translation": "门牌"
+    },
+    "Placement Interval": {
+      "kind": "Text",
+      "translation": "布置间隔"
+    },
+    "Position (X,Y,Z)": {
+      "kind": "Text",
+      "translation": "坐标 (X,Y,Z)"
+    },
+    "Refresh": {
+      "kind": "Button",
+      "translation": "刷新"
+    },
+    "Roof": {
+      "kind": "Text",
+      "translation": "房顶"
+    },
+    "Roof Decor": {
+      "kind": "Text",
+      "translation": "房顶装饰"
+    },
+    "Rotation": {
+      "kind": "Text",
+      "translation": "旋转角度"
+    },
+    "Save": {
+      "kind": "Button",
+      "translation": "保存"
+    },
+    "Save As": {
+      "kind": "Button",
+      "translation": "另存为"
+    },
+    "Save layout to a new file location": {
+      "kind": "Tooltip",
+      "translation": "将装修布局保存到新的文件路径"
+    },
+    "Save layout to current file location": {
+      "kind": "Tooltip",
+      "translation": "将装修布局保存到当前文件路径"
+    },
+    "Select Previous Dye": {
+      "kind": "Checkbox",
+      "translation": "选中上次染剂"
+    },
+    "Select a file to open": {
+      "kind": "Tooltip",
+      "translation": "选择要打开的文件"
+    },
+    "Set": {
+      "kind": "Button",
+      "translation": "设置"
+    },
+    "Shirogane": {
+      "kind": "Text",
+      "translation": "白银乡"
+    },
+    "Show Tooltips": {
+      "kind": "Checkbox",
+      "translation": "显示提示"
+    },
+    "Show furniture names on the screen": {
+      "kind": "Tooltip",
+      "translation": "在屏幕上显示家具名称"
+    },
+    "Slopes": {
+      "kind": "Text",
+      "translation": "斜面"
+    },
+    "Sort": {
+      "kind": "Button",
+      "translation": "排序"
+    },
+    "Stone": {
+      "kind": "Text",
+      "translation": "石板地"
+    },
+    "Stop Dyeing": {
+      "kind": "Button",
+      "translation": "停止染色"
+    },
+    "Teamcraft Export": {
+      "kind": "Button",
+      "translation": "导出至 Teamcraft"
+    },
+    "Tiled Brick": {
+      "kind": "Text",
+      "translation": "鱼鳞地砖"
+    },
+    "Time interval between furniture placements when applying a layout. If this is too low (e.g. 200 ms), some placements may be skipped over.": {
+      "kind": "Tooltip",
+      "translation": "应用布局时每次布置家具之间的时间间隔。如果设置过低（例如 200 毫秒），部分家具可能会被跳过。"
+    },
+    "Unknown": {
+      "kind": "Text",
+      "translation": "未知"
+    },
+    "Upper Floor": {
+      "kind": "Text",
+      "translation": "2层"
+    },
+    "Use Rare Dyes": {
+      "kind": "Checkbox",
+      "translation": "使用稀有染剂"
+    },
+    "Wall": {
+      "kind": "Text",
+      "translation": "内墙"
+    },
+    "Will allow usage of rare dyes such as Pure White, Jet Black, etc.": {
+      "kind": "Tooltip",
+      "translation": "允许使用稀有染剂，例如无瑕白、煤玉黑等"
+    },
+    "Will automatically press 'Yes' when dyeing": {
+      "kind": "Tooltip",
+      "translation": "染色时自动点击“是”"
+    },
+    "Will stop applying Dyes to furnitures": {
+      "kind": "Tooltip",
+      "translation": "停止为家具应用染色"
+    },
+    "Window": {
+      "kind": "Text",
+      "translation": "窗户"
+    },
+    "ms": {
+      "kind": "Text",
+      "translation": "毫秒"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "WindowTitle",
+      "template": "HousingItem{0:num}",
+      "translation": "HousingItem{0:num}"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "ReMakePlace v{0}",
+      "translation": "ReMakePlace v{0}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "{0} Fixture",
+      "translation": "{0} 装潢"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "{0} Furniture",
+      "translation": "{0} 家具"
+    }
+  ]
+}
