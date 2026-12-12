@@ -233,7 +233,9 @@ jobs:
         run: |
           set -euo pipefail
 
+          release_existed=false
           if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
+            release_existed=true
             echo "Updating existing release ${RELEASE_TAG}..."
             gh release edit "${RELEASE_TAG}" \
               --title "MogDub Official Translations (Rolling)" \
@@ -246,27 +248,110 @@ jobs:
               --notes-file dist-translations/release-notes.md
           fi
 
-          shopt -s nullglob
-          pack_files=("${TRANSLATIONS_DIR}"/*.json)
-          if [ "${#pack_files[@]}" -gt 0 ]; then
-            echo "Uploading ${#pack_files[@]} translation pack(s)..."
-            gh release upload "${RELEASE_TAG}" "${pack_files[@]}" --clobber
+          : > dist-translations/existing-assets.txt
+          rm -f dist-translations/prev-manifest.json
+          if [ "${release_existed}" = true ]; then
+            gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name' > dist-translations/existing-assets.txt || true
+            gh release download "${RELEASE_TAG}" -p "manifest.json" -O dist-translations/prev-manifest.json --clobber >/dev/null 2>&1 || rm -f dist-translations/prev-manifest.json
           fi
 
-          echo "Uploading manifest.json..."
-          gh release upload "${RELEASE_TAG}" dist-translations/manifest.json --clobber
+          python3 - <<'PY'
+          import json
+          import os
+          from pathlib import Path
 
+          translations_dir = Path(os.environ["TRANSLATIONS_DIR"])
+          out_dir = Path("dist-translations")
+
+          new_manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
+          new_packs = new_manifest.get("packs", {})
+
+          existing_assets = {
+              line.strip()
+              for line in (out_dir / "existing-assets.txt").read_text(encoding="utf-8").splitlines()
+              if line.strip()
+          }
+
+          prev_packs = {}
+          prev_manifest_path = out_dir / "prev-manifest.json"
+          prev_manifest_valid = False
+          if prev_manifest_path.is_file():
+              try:
+                  prev_manifest = json.loads(prev_manifest_path.read_text(encoding="utf-8"))
+                  if isinstance(prev_manifest, dict) and isinstance(prev_manifest.get("packs"), dict):
+                      prev_packs = prev_manifest["packs"]
+                      prev_manifest_valid = True
+              except Exception:
+                  prev_packs = {}
+
+          to_upload = []
+          skipped = []
+          for name in sorted(new_packs.keys(), key=str.lower):
+              pack = new_packs[name]
+              file_name = pack["fileName"]
+              prev_pack = prev_packs.get(name)
+              unchanged = (
+                  prev_manifest_valid
+                  and file_name in existing_assets
+                  and isinstance(prev_pack, dict)
+                  and prev_pack.get("sha256") == pack.get("sha256")
+              )
+              if unchanged:
+                  skipped.append(file_name)
+              else:
+                  to_upload.append(str(translations_dir / file_name))
+
+          (out_dir / "upload-files.txt").write_text(
+              "\n".join(to_upload) + ("\n" if to_upload else ""),
+              encoding="utf-8",
+          )
+
+          manifest_changed = (
+              not prev_manifest_valid
+              or "manifest.json" not in existing_assets
+              or prev_packs != new_packs
+          )
+          (out_dir / "manifest-changed.txt").write_text(
+              "true\n" if manifest_changed else "false\n",
+              encoding="utf-8",
+          )
+
+          print(f"Incremental diff: {len(to_upload)} to upload, {len(skipped)} unchanged (skipped).")
+          if skipped:
+              print("Skipped unchanged packs: " + ", ".join(skipped))
+          PY
+
+          mapfile -t changed_files < dist-translations/upload-files.txt
+          if [ "${#changed_files[@]}" -gt 0 ]; then
+            echo "Uploading ${#changed_files[@]} changed/new translation pack(s)..."
+            gh release upload "${RELEASE_TAG}" "${changed_files[@]}" --clobber
+          else
+            echo "No changed translation pack(s) to upload."
+          fi
+
+          shopt -s nullglob
+          pack_files=("${TRANSLATIONS_DIR}"/*.json)
           declare -A valid_assets=()
           valid_assets["manifest.json"]=1
           for f in "${pack_files[@]}"; do
             valid_assets["$(basename "$f")"]=1
           done
 
+          deleted_any=false
           echo "Checking for orphaned .json release assets..."
           while IFS= read -r asset_name; do
             [ -z "${asset_name}" ] && continue
             if [[ "${asset_name}" == *.json ]] && [ -z "${valid_assets[${asset_name}]+x}" ]; then
               echo "Deleting orphaned asset: ${asset_name}"
               gh release delete-asset "${RELEASE_TAG}" "${asset_name}" --yes
+              deleted_any=true
             fi
           done < <(gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name')
+
+          manifest_changed="$(cat dist-translations/manifest-changed.txt)"
+          if [ "${#changed_files[@]}" -gt 0 ] || [ "${deleted_any}" = true ] || [ "${manifest_changed}" = "true" ]; then
+            echo "Uploading manifest.json..."
+            gh release upload "${RELEASE_TAG}" dist-translations/manifest.json --clobber
+          else
+            echo "manifest.json packs unchanged; skipping manifest upload."
+          fi
