@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1026",
+  "pluginVersion": "0.1.1035",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -2803,6 +2803,18 @@
       "kind": "Text",
       "translation": "离线"
     },
+    "Offset for anus": {
+      "kind": "Text",
+      "translation": "后庭偏移"
+    },
+    "Offset for oral": {
+      "kind": "Text",
+      "translation": "口交偏移"
+    },
+    "Offset for pussy": {
+      "kind": "Text",
+      "translation": "小穴偏移"
+    },
     "On": {
       "kind": "Checkbox",
       "translation": "开启"
@@ -4059,6 +4071,10 @@
       "kind": "Tooltip",
       "translation": "手柄在拳中沿自身轴线旋转。"
     },
+    "The hands: held up in front of you, your own hands stroking it - their speed and length\nin the Left hand / Right hand settings. Only on your screen.": {
+      "kind": "Tooltip",
+      "translation": "双手：举在身前，用你自己的双手撸动它——速度与幅度\n可在「左手 / 右手」设置中调整。仅在你的画面中可见。"
+    },
     "The leash bigger / smaller with the one on it (race and height - their neck's height standing),\nand their spots that much nearer / further too.": {
       "kind": "Tooltip",
       "translation": "根据被牵引者的体型（种族与身高——即站立时的颈部高度）等比例缩放牵引绳，\n他们的站位距离也会相应拉近 / 拉远。"
@@ -4639,6 +4655,10 @@
       "kind": "Combo",
       "translation": "部位"
     },
+    "Where it's held": {
+      "kind": "Text",
+      "translation": "握持位置"
+    },
     "Where on your head the eyes are (from the head bone) - what's aimed at the phone / camera.": {
       "kind": "Tooltip",
       "translation": "眼睛在头部的位置（相对头部骨骼）——即看向手机 / 镜头时的视线起点。"
@@ -4963,6 +4983,10 @@
       "kind": "Combo",
       "translation": "铜色"
     },
+    "danglenow": {
+      "kind": "Combo",
+      "translation": "立即悬吊"
+    },
     "deaths": {
       "kind": "Text",
       "translation": "阵亡"
@@ -4986,6 +5010,10 @@
     "end": {
       "kind": "DrawListText",
       "translation": "终点"
+    },
+    "fightnow": {
+      "kind": "Combo",
+      "translation": "立即打斗"
     },
     "forward / back": {
       "kind": "Text",
@@ -5015,6 +5043,10 @@
       "kind": "Button",
       "translation": "切换握持"
     },
+    "hugnow": {
+      "kind": "Combo",
+      "translation": "立即拥抱"
+    },
     "in your hand": {
       "kind": "Text",
       "translation": "拿在手中"
@@ -5035,9 +5067,17 @@
       "kind": "Checkbox",
       "translation": "亲吻"
     },
+    "kissnow": {
+      "kind": "Combo",
+      "translation": "立即亲吻"
+    },
     "leash": {
       "kind": "Checkbox",
       "translation": "牵引绳"
+    },
+    "leashcarry": {
+      "kind": "Combo",
+      "translation": "牵绳携带"
     },
     "left / right": {
       "kind": "Text",
@@ -5142,6 +5182,10 @@
     "pause": {
       "kind": "Button",
       "translation": "暂停"
+    },
+    "phonenow": {
+      "kind": "Combo",
+      "translation": "立即看手机"
     },
     "piggyback": {
       "kind": "Text",
@@ -5768,6 +5812,11 @@
     },
     {
       "kind": "Combo",
+      "template": "carry{0}",
+      "translation": "抱起{0}"
+    },
+    {
+      "kind": "Combo",
       "template": "chain/{0}",
       "translation": "锁链/{0}"
     },
@@ -5790,6 +5839,11 @@
       "kind": "Combo",
       "template": "cuffs/{0}",
       "translation": "手铐/{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "hand{0:num}",
+      "translation": "手部{0}"
     },
     {
       "kind": "Text",
