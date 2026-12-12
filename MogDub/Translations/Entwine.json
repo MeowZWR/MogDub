@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.1.1.0",
+  "pluginVersion": "1.2.1.0",
   "entries": {
     "+X": {
       "kind": "Combo",
@@ -295,6 +295,10 @@
       "kind": "Text",
       "translation": "配对对象的配置仅用于其角色本身，绝不会保存到本地。"
     },
+    "A plap each time it goes in, at the pace you go, and sounds at the climax. Pick your own sounds below. Switch off an animation mod's own sound, or you hear both.": {
+      "kind": "Text",
+      "translation": "每次进入时都会按你的节奏发出啪啪声，高潮时也会播放音效。可在下方自选音效。请关闭动画模组自带的音效，否则两边声音会同时播放。"
+    },
     "A plug": {
       "kind": "Text",
       "translation": "插入端"
@@ -426,6 +430,10 @@
     "Again": {
       "kind": "Text",
       "translation": "再来一次"
+    },
+    "All": {
+      "kind": "Text",
+      "translation": "全部"
     },
     "All bones, A to Z": {
       "kind": "Text",
@@ -827,6 +835,10 @@
       "kind": "Text",
       "translation": "高潮表情"
     },
+    "Climax sounds": {
+      "kind": "Text",
+      "translation": "高潮音效"
+    },
     "Cling on the way out": {
       "kind": "Text",
       "translation": "退出时贴合"
@@ -1163,6 +1175,14 @@
       "kind": "Text",
       "translation": "关闭所有部位。该角色将不会与任何对象形成连接。"
     },
+    "Every place, the ones for adults too.": {
+      "kind": "Text",
+      "translation": "所有部位，也包括成人部位。"
+    },
+    "Every place.": {
+      "kind": "Text",
+      "translation": "所有部位。"
+    },
     "Every ready-made part. Parts this body can't use stay idle.": {
       "kind": "Text",
       "translation": "启用全部预设部位。当前身体不支持的部位将保持闲置。"
@@ -1346,6 +1366,10 @@
     "Goes over to this one.\nOnly on your screen: they need Entwine 1.0.": {
       "kind": "Text",
       "translation": "切换到该角色。\n仅显示在你的屏幕上：对方需要 Entwine 1.0 及以上版本。"
+    },
+    "Going on.": {
+      "kind": "Text",
+      "translation": "进行中。"
     },
     "Got it": {
       "kind": "Text",
@@ -1555,6 +1579,10 @@
       "kind": "Text",
       "translation": "插入端完全进入时，接收端扩张的幅度。"
     },
+    "How much your body gives and jiggles under a hand or a bump. 0 %: firm. 100 %: normal. 150 %: extra soft.": {
+      "kind": "Text",
+      "translation": "身体在被手触碰或碰撞时的柔软度与晃动幅度。0%：紧实。100%：正常。150%：超柔软。"
+    },
     "How much your body gives under a hand. 0: not at all.": {
       "kind": "Text",
       "translation": "身体在手部按压下的柔软下陷程度。0 表示完全不下陷。"
@@ -1663,6 +1691,10 @@
       "kind": "Text",
       "translation": "亲密模式：界面外观以及搭档接收的内容。"
     },
+    "Intimate mode: its look, the climax, and what your partner gets.": {
+      "kind": "Text",
+      "translation": "亲密模式：外观表现、高潮效果以及同步给伴侣的内容。"
+    },
     "Into": {
       "kind": "Text",
       "translation": "进入方向"
@@ -1750,6 +1782,10 @@
     "Its look and what your partner gets: Settings, Intimate.": {
       "kind": "Text",
       "translation": "其外观以及伴侣端同步效果：设置 → 亲密。"
+    },
+    "Its look, the climax and what your partner gets: Settings, Intimate.": {
+      "kind": "Text",
+      "translation": "外观表现、高潮效果以及同步给伴侣的内容：设置 → 亲密。"
     },
     "Its player needs Entwine and must be paired with you. To set it up yourself: Settings, Tools, Set up other characters by hand.": {
       "kind": "Text",
@@ -1947,6 +1983,10 @@
       "kind": "Text",
       "translation": "口部表情"
     },
+    "Mouth sounds": {
+      "kind": "Text",
+      "translation": "口腔音效"
+    },
     "Move a place, if hands rest too high, too low or inside the body.": {
       "kind": "Text",
       "translation": "如果手部搭放得过高、过低或穿入身体内部，可在此微调该部位的位置。"
@@ -1994,6 +2034,10 @@
     "My designs": {
       "kind": "Text",
       "translation": "我的设计"
+    },
+    "My files": {
+      "kind": "Combo",
+      "translation": "我的文件"
     },
     "My pairs and party": {
       "kind": "Combo",
@@ -2283,6 +2327,10 @@
       "kind": "Text",
       "translation": "已固定在情感动作轮盘上。点击即可移除。"
     },
+    "On top of the game's own sound effect volume. Muted where the game is.": {
+      "kind": "Text",
+      "translation": "在游戏自带的音效音量基础上叠加调节。游戏静音时也会同步静音。"
+    },
     "On.": {
       "kind": "Text",
       "translation": "已开启。"
@@ -2402,6 +2450,10 @@
     "Others nearby with this on see you in their list, and you see them. Anyone who knows your name could look up that you use Entwine.": {
       "kind": "Text",
       "translation": "附近同样开启此项的玩家会在列表中看到你，你也能看到他们。任何知道你角色名的人都可能查到你正在使用 Entwine。"
+    },
+    "Others nearby with this on see you in their list, and you see them. Anyone who knows your name could look up, from anywhere, that you use Entwine and roughly when you're online.": {
+      "kind": "Text",
+      "translation": "附近同样开启此项的玩家会在列表中看到你，你也能看到他们。任何知道你角色名的人，无论身在何处，都可能查到你在使用 Entwine 以及你大致的在线时间。"
     },
     "Out of reach right now.": {
       "kind": "Text",
@@ -2587,6 +2639,10 @@
       "kind": "Text",
       "translation": "抚摸与按住已开启"
     },
+    "Pet and hold your own body with the mouse, like you do others. Only the places your hands can reach.": {
+      "kind": "Text",
+      "translation": "像触碰别人一样，用鼠标抚摸和握住自己的身体。仅限双手能够触及的部位。"
+    },
     "Pick a character and a bone on both sides to see the measurements.": {
       "kind": "Text",
       "translation": "请在两侧各选择一个角色和一根骨骼以查看测量结果。"
@@ -2654,6 +2710,10 @@
     "Placed hands are on": {
       "kind": "Text",
       "translation": "放置手部已开启"
+    },
+    "Plap sounds": {
+      "kind": "Text",
+      "translation": "啪啪声"
     },
     "Players near you can send you a pair request, with Accept and Decline. To notice them, Entwine asks the mailbox about players near you.": {
       "kind": "Text",
@@ -3051,6 +3111,10 @@
       "kind": "Text",
       "translation": "需要其他部位？在身体上点击添加"
     },
+    "Sounds": {
+      "kind": "Text",
+      "translation": "音效"
+    },
     "Source and help": {
       "kind": "Text",
       "translation": "源码与帮助"
@@ -3094,6 +3158,10 @@
     "Starts at": {
       "kind": "Text",
       "translation": "起始强度"
+    },
+    "Starts by itself once a penis goes in. A small menu then sets the pace and the climax, for both of you.": {
+      "kind": "Text",
+      "translation": "阴茎插入后会自动开始。随后会弹出一个小菜单，用于为双方调节节奏与控制高潮。"
     },
     "Starts by itself while you are joined. A small menu sets the pace and the climax, for both of you.": {
       "kind": "Text",
@@ -3407,6 +3475,10 @@
       "kind": "Text",
       "translation": "触碰"
     },
+    "Touch myself": {
+      "kind": "Text",
+      "translation": "触碰自己"
+    },
     "Touch off": {
       "kind": "Text",
       "translation": "触碰已关闭"
@@ -3499,9 +3571,17 @@
       "kind": "Combo",
       "translation": "阴道"
     },
+    "Volume": {
+      "kind": "Text",
+      "translation": "音量"
+    },
     "Waist": {
       "kind": "Combo",
       "translation": "腰部"
+    },
+    "Waiting: it starts by itself once a penis goes in.": {
+      "kind": "Text",
+      "translation": "等待中：阴茎插入后会自动开始。"
     },
     "Walk hand in hand, or make a ring of three or four. Companions join in.": {
       "kind": "Text",
@@ -3767,9 +3847,17 @@
       "kind": "Text",
       "translation": "你的配对对象看不到此效果：当前信箱服务器版本过旧。不过在你的屏幕上仍可正常运作。"
     },
+    "Your pairs don't see you pet and hold them: your mailbox is too old for it. It still works on your screen.": {
+      "kind": "Text",
+      "translation": "你的配对对象看不到你抚摸或握住他们：你的信箱版本过旧，不支持此功能。不过在你自己的画面上仍会正常生效。"
+    },
     "Your pairs nearby see your companions, without your mods. Off: they see none.": {
       "kind": "Text",
       "translation": "附近的配对对象可以看到你的同伴（不含你的模组）。关闭：对方不可见。"
+    },
+    "Your places are the ones under \"Where others may touch me\". Switched off there, they still work for you.": {
+      "kind": "Text",
+      "translation": "你的可互动部位即“允许他人触碰我的部位”中所列的项目。即使在那里关闭了，对你自己依然生效。"
     },
     "Your setup is on its way to 1 pair nearby.": {
       "kind": "Text",
@@ -3894,6 +3982,10 @@
     "click the first bone of the chain. Shift-click to end it early.": {
       "kind": "Text",
       "translation": "点击骨骼链的第一根骨骼。按住 Shift 点击可提前结束。"
+    },
+    "climax sounds": {
+      "kind": "Text",
+      "translation": "高潮音效"
     },
     "closes the emote wheel": {
       "kind": "Text",
@@ -4099,6 +4191,10 @@
       "kind": "Text",
       "translation": "1 分钟前"
     },
+    "mouth sounds": {
+      "kind": "Text",
+      "translation": "口腔音效"
+    },
     "moves": {
       "kind": "Combo",
       "translation": "移动"
@@ -4146,6 +4242,10 @@
     "no places": {
       "kind": "Text",
       "translation": "无开放部位"
+    },
+    "no places yet": {
+      "kind": "Text",
+      "translation": "暂无部位"
     },
     "no setup": {
       "kind": "Text",
@@ -4286,6 +4386,10 @@
     "placing": {
       "kind": "Text",
       "translation": "放置中"
+    },
+    "plaps": {
+      "kind": "Text",
+      "translation": "啪啪声"
     },
     "plug": {
       "kind": "Text",
@@ -4503,6 +4607,10 @@
       "kind": "Text",
       "translation": "随其玩家同步"
     },
+    "where your hands reach": {
+      "kind": "Text",
+      "translation": "双手可触及的部位"
+    },
     "yes": {
       "kind": "Text",
       "translation": "是"
@@ -4510,6 +4618,22 @@
     "you": {
       "kind": "Text",
       "translation": "你"
+    },
+    "your own Spot: click to pet": {
+      "kind": "Text",
+      "translation": "自己的部位：点击抚摸"
+    },
+    "your own Spot: click to pet, hold the button to hold": {
+      "kind": "Text",
+      "translation": "自己的部位：点击抚摸，长按握住"
+    },
+    "your own Spot: hold the button to hold": {
+      "kind": "Text",
+      "translation": "自己的部位：长按握住"
+    },
+    "your own Spot: too far": {
+      "kind": "Text",
+      "translation": "自己的部位：距离太远"
     },
     "your sync plugin": {
       "kind": "Text",
@@ -4749,6 +4873,21 @@
     },
     {
       "kind": "Text",
+      "template": "Default: a Penumbra mod's sound/entwine/cum.scd if one is on, else Entwine's stand-in. My files: WAV, Ogg, MP3 or .scd files you pick, one at random each time (up to {0:num}, {1:num} s each). Off: no {2}.",
+      "translation": "默认：若已启用提供 sound/entwine/cum.scd 的 Penumbra 模组则优先使用，否则使用 Entwine 自带的替代音效。我的文件：自选 WAV、Ogg、MP3 或 .scd 文件，每次随机播放一个（最多 {0} 个，每个 {1} 秒）。关闭：不播放{2}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Default: a Penumbra mod's sound/entwine/mouth.scd if one is on, else Entwine's stand-in. My files: WAV, Ogg, MP3 or .scd files you pick, one at random each time (up to {0:num}, {1:num} s each). Off: no {2}.",
+      "translation": "默认：若已启用提供 sound/entwine/mouth.scd 的 Penumbra 模组则优先使用，否则使用 Entwine 自带的替代音效。我的文件：自选 WAV、Ogg、MP3 或 .scd 文件，每次随机播放一个（最多 {0} 个，每个 {1} 秒）。关闭：不播放{2}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Default: a Penumbra mod's sound/entwine/plap.scd if one is on, else Entwine's stand-in. My files: WAV, Ogg, MP3 or .scd files you pick, one at random each time (up to {0:num}, {1:num} s each). Off: no {2}.",
+      "translation": "默认：若已启用提供 sound/entwine/plap.scd 的 Penumbra 模组则优先使用，否则使用 Entwine 自带的替代音效。我的文件：自选 WAV、Ogg、MP3 或 .scd 文件，每次随机播放一个（最多 {0} 个，每个 {1} 秒）。关闭：不播放{2}。"
+    },
+    {
+      "kind": "Text",
       "template": "Draws them on your spot, facing your way. Nobody really moves.\n{0}",
       "translation": "将其拉至你的位置并与你朝向一致（角色实际并未移动）。\n{0}"
     },
@@ -4781,6 +4920,11 @@
       "kind": "Text",
       "template": "Frames: {0:num}, without a read: {1:num}",
       "translation": "帧数：{0:num}，未读取帧数：{1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Going on with {0}.",
+      "translation": "正在与 {0} 进行中。"
     },
     {
       "kind": "Combo",
@@ -4831,6 +4975,11 @@
       "kind": "Text",
       "template": "Hold {0} and click someone to pet, where they allow it. Keep the mouse button down to hold, and drag to move your hand.\nLeft button: left hand. Right button: right hand. {1}: both hands. Keys: Settings, Keys.",
       "translation": "按住 {0} 并点击对方允许触碰的部位即可抚摸。按住鼠标不放可保持握持，拖动可移动手部。\n左键：左手。右键：右手。{1}：双手。按键设置：设置 → 按键。"
+    },
+    {
+      "kind": "Text",
+      "template": "How much {0}'s body gives and jiggles under a hand or a bump. 0 %: firm. 100 %: normal. 150 %: extra soft.",
+      "translation": "{0} 的身体在被手触碰或碰撞时的柔软度与晃动幅度。0%：紧实。100%：正常。150%：超柔软。"
     },
     {
       "kind": "Text",
@@ -5071,6 +5220,11 @@
       "kind": "Text",
       "template": "Pick it{0} Only Entwine knows; the game is not told.",
       "translation": "选中它{0} 仅 Entwine 可知，不会告知游戏客户端。"
+    },
+    {
+      "kind": "Text",
+      "template": "Pick your own {0}.\nNone picked yet.",
+      "translation": "自选你的{0}。\n尚未选择。"
     },
     {
       "kind": "Text",
@@ -5526,6 +5680,11 @@
       "kind": "Text",
       "template": "hold {0}, click someone",
       "translation": "按住 {0} 并点击某人"
+    },
+    {
+      "kind": "Text",
+      "template": "holding your own {0}",
+      "translation": "正在握住自己的{0}"
     },
     {
       "kind": "Text",
