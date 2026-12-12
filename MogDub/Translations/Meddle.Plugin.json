@@ -1,0 +1,2413 @@
+{
+  "schemaVersion": 1,
+  "internalName": "Meddle.Plugin",
+  "pluginVersion": "0.1.58.1",
+  "entries": {
+    " ! NOTE: Default export directory has been changed from Temp folder to your Documents folder": {
+      "kind": "Text",
+      "translation": " ! 注意：默认导出目录已从临时文件夹（Temp）更改为您的文档文件夹（Documents）"
+    },
+    " ! NOTE: MeddleTools is now distributed as a blender extension, please re-install following the instructions on the MeddleTools page.": {
+      "kind": "Text",
+      "translation": " ! 注意：MeddleTools 现已改为以 Blender 扩展形式分发，请按照 MeddleTools 页面的说明重新安装。"
+    },
+    " ! NOTE: Update the MeddleTools blender addon to support import of grass blades.": {
+      "kind": "Text",
+      "translation": " ! 注意：请更新 MeddleTools Blender 插件以支持导入草叶。"
+    },
+    " ! WARNING: Please update MeddleTools Blender Addon to the latest version to ensure compatibility with these changes.": {
+      "kind": "Text",
+      "translation": " ! 警告：请将 MeddleTools Blender 插件更新至最新版本，以确保与这些更改兼容。"
+    },
+    " + Add buttons to swap known key values for material util.": {
+      "kind": "Text",
+      "translation": " + 为材质工具新增用于切换已知键值的按钮。"
+    },
+    " + Added a warning message in options if the export directory is set to the temp directory.": {
+      "kind": "Text",
+      "translation": " + 在选项中新增提示：当导出目录设置为临时目录时显示警告信息。"
+    },
+    " + Added an option (enabled by default) to correct triangle winding for models exported from Meddle. This resolves a long-standing issue where blender would mess up face orientations on import for certain models.": {
+      "kind": "Text",
+      "translation": " + 新增自动修正 Meddle 导出模型三角面绕序的选项（默认启用），解决了部分模型导入 Blender 后法线朝向错乱的长期问题。"
+    },
+    " + Added fixes for demihuman exports including invalid values for customizations.": {
+      "kind": "Text",
+      "translation": " + 修复亚人模型导出问题，包括自定义参数存在无效值的情况。"
+    },
+    " + Added option for relative position export in the animation tab": {
+      "kind": "Text",
+      "translation": " + 在动画标签页中新增导出相对位置的选项"
+    },
+    " + Added option to disable automatic opening of folder after export.": {
+      "kind": "Text",
+      "translation": " + 新增导出完成后禁用自动打开文件夹的选项。"
+    },
+    " + Added option to include shared groups when only a subset of the group is within range in the layout tab": {
+      "kind": "Text",
+      "translation": " + 在场景布局标签页中新增选项：当共享组中仅部分子项在范围内时也包含整个共享组"
+    },
+    " + Added option to specify keyframe interval for animation recording": {
+      "kind": "Text",
+      "translation": " + 新增为动画录制指定关键帧间隔的选项"
+    },
+    " + Added proper decal resolution and support for FC crest decals to be exported.": {
+      "kind": "Text",
+      "translation": " + 新增正确的贴花解析及部队徽章贴花导出支持。"
+    },
+    " + Added proper instancing for bg meshes.": {
+      "kind": "Text",
+      "translation": " + 为场景网格新增正确的实例化支持。"
+    },
+    " + Added support for BGChange objects (housing wall and floor customization) exports": {
+      "kind": "Text",
+      "translation": " + 新增对 BGChange 对象（房屋墙壁与地板自定义）的导出支持"
+    },
+    " + Added support for dyed housing exteriors.": {
+      "kind": "Text",
+      "translation": " + 新增对已染色房屋外观的导出支持。"
+    },
+    " + Added support for exporting cameras from the layout tab.": {
+      "kind": "Text",
+      "translation": " + 新增从场景布局标签页导出相机的支持。"
+    },
+    " + Added support for exporting decal textures for characters": {
+      "kind": "Text",
+      "translation": " + 新增导出角色贴花纹理的支持"
+    },
+    " + Added support for exporting environment ambient, sun and moon lighting from layout tab": {
+      "kind": "Text",
+      "translation": " + 新增从场景布局标签页导出环境光、太阳光及月光照明的支持"
+    },
+    " + Added support for many missed texture types which are less frequently used but still supported by the game": {
+      "kind": "Text",
+      "translation": " + 新增对多种先前遗漏的、使用频率较低但游戏支持的纹理类型的支持"
+    },
+    " + Added support for multi-actor recording in the animation tab": {
+      "kind": "Text",
+      "translation": " + 在动画标签页中新增多角色录制支持"
+    },
+    " + Added support for parsing and exporting world decal info": {
+      "kind": "Text",
+      "translation": " + 新增解析和导出场景贴花信息的支持"
+    },
+    " + Added this update window (Can be disabled from Options).": {
+      "kind": "Text",
+      "translation": " + 新增此更新窗口（可在选项中禁用）。"
+    },
+    " + Clean up info in character selector to avoid clutter. (This can be re-enabled in options with the Debug Info option.)": {
+      "kind": "Text",
+      "translation": " + 精简角色选择器中的信息以避免杂乱。（可在选项中通过“显示调试信息”重新启用。）"
+    },
+    " + Cracked over a dozen more CRCs (these translate material and shader key names for exports from their hashed values).": {
+      "kind": "Text",
+      "translation": " + 破解了十余个新的 CRC（用于导出时将材质和着色器键名的哈希值还原为原始名称）。"
+    },
+    " + Exported housing objects should now be named after their in-game names instead of their paths": {
+      "kind": "Text",
+      "translation": " + 导出的房屋物品现将以游戏内名称命名，而非文件路径"
+    },
+    " + Fix attached ornaments being exported as duplicates from the layout view.": {
+      "kind": "Text",
+      "translation": " + 修复从场景布局视图导出时挂载的时尚配饰被重复导出的问题。"
+    },
+    " + Fix deformations being applied to demihumans.": {
+      "kind": "Text",
+      "translation": " + 修复亚人模型被错误应用体型变形的问题。"
+    },
+    " + Fix exports failing when characters were named with invalid path characters.": {
+      "kind": "Text",
+      "translation": " + 修复角色名称包含无效路径字符时导致导出失败的问题。"
+    },
+    " + Fix fps drops when using character tab. (Caused by resolving skin shader slot values.)": {
+      "kind": "Text",
+      "translation": " + 修复使用角色标签页时帧率下降的问题。（由解析皮肤着色器槽位值引起。）"
+    },
+    " + Fix material util not opening in come cases.": {
+      "kind": "Text",
+      "translation": " + 修复材质工具在某些情况下无法打开的问题。"
+    },
+    " + Fix name override being ignored in some cases.": {
+      "kind": "Text",
+      "translation": " + 修复名称覆盖在某些情况下被忽略的问题。"
+    },
+    " + Fix obj export failing in come circumstances.": {
+      "kind": "Text",
+      "translation": " + 修复 OBJ 导出在某些情况下失败的问题。"
+    },
+    " + Fix selecting moving characters from dropdowns not working sometimes.": {
+      "kind": "Text",
+      "translation": " + 修复有时无法从下拉列表中选中移动中角色的问题。"
+    },
+    " + Fixed issues with staining on certain housing items": {
+      "kind": "Text",
+      "translation": " + 修复部分房屋物品的染色问题"
+    },
+    " + Fixes decal parsing during zone changes.": {
+      "kind": "Text",
+      "translation": " + 修复切换地图时贴花解析出错的问题。"
+    },
+    " + Fixes for housing items not being dyed correctly.": {
+      "kind": "Text",
+      "translation": " + 修复房屋物品未能正确染色的问题。"
+    },
+    " + Fixes for offscreen characters not being recorded in the animation tab.": {
+      "kind": "Text",
+      "translation": " + 修复动画标签页中未能录制屏幕外角色的问题。"
+    },
+    " + Improve naming of Animation exports to include track names.": {
+      "kind": "Text",
+      "translation": " + 优化动画导出文件的命名，使其包含轨道名称。"
+    },
+    " + Improved animation export file names to include actor names": {
+      "kind": "Text",
+      "translation": " + 优化动画导出文件的命名，使其包含角色名称"
+    },
+    " + Improved progress drawing for layout exports.": {
+      "kind": "Text",
+      "translation": " + 优化场景布局导出时的进度显示。"
+    },
+    " + Improved responsiveness of cancel button during exports.": {
+      "kind": "Text",
+      "translation": " + 优化导出过程中取消按钮的响应速度。"
+    },
+    " + Removed validationg for when a partial skeletons ConnectedBoneIndex matched its own index, which caused issues exporting some skeletons": {
+      "kind": "Text",
+      "translation": " + 移除对局部骨架的 ConnectedBoneIndex 与自身索引相同时的校验，修复部分骨架无法导出的问题"
+    },
+    " + Support for patch 7.3 changes.": {
+      "kind": "Text",
+      "translation": " + 适配 7.3 版本更新变更。"
+    },
+    " + Updated to export all sides of cubemaps instead of just 1 side.": {
+      "kind": "Text",
+      "translation": " + 更新为导出立方体贴图的全部六个面，而非仅导出单面。"
+    },
+    " + Updated to support exporting grass blades as a point cloud": {
+      "kind": "Text",
+      "translation": " + 更新以支持将草叶导出为点云"
+    },
+    " + Updated to support exporting grass models (shrubs, bushes etc.)": {
+      "kind": "Text",
+      "translation": " + 更新以支持导出草地模型（灌木、草丛等）"
+    },
+    " + Updated to support parsing and exporting encrypted models (usually Ultimate bosses) once you have received the correct server-side data to load them.": {
+      "kind": "Text",
+      "translation": " + 更新以支持解析和导出加密模型（通常为绝境战 Boss），前提是您已接收到用于加载它们的正确服务端数据。"
+    },
+    " + Updated vertex handling for better support of multiple usage indexes.": {
+      "kind": "Text",
+      "translation": " + 更新顶点处理逻辑，以更好地支持多个用途索引（Usage Index）。"
+    },
+    " + Various improvements to improve stability when processing textures.": {
+      "kind": "Text",
+      "translation": " + 多项改进，提升处理纹理时的稳定性。"
+    },
+    "(L)Gloss": {
+      "kind": "Text",
+      "translation": "(旧)光泽度"
+    },
+    "(L)Spec Str": {
+      "kind": "Text",
+      "translation": "(旧)高光强度"
+    },
+    ".mdl": {
+      "kind": "Enum",
+      "translation": ".mdl"
+    },
+    ".mtrl": {
+      "kind": "Enum",
+      "translation": ".mtrl"
+    },
+    ".pbd": {
+      "kind": "Enum",
+      "translation": ".pbd"
+    },
+    ".shpk": {
+      "kind": "Enum",
+      "translation": ".shpk"
+    },
+    ".sklb": {
+      "kind": "Enum",
+      "translation": ".sklb"
+    },
+    ".tex": {
+      "kind": "Enum",
+      "translation": ".tex"
+    },
+    "About": {
+      "kind": "TabItem",
+      "translation": "关于"
+    },
+    "Action": {
+      "kind": "Text",
+      "translation": "操作"
+    },
+    "All": {
+      "kind": "CollapsingHeader",
+      "translation": "全部"
+    },
+    "Also export raw capture dump": {
+      "kind": "Checkbox",
+      "translation": "同时导出原始捕获转储文件"
+    },
+    "Animation": {
+      "kind": "TabItem",
+      "translation": "动画"
+    },
+    "Anisotropy": {
+      "kind": "Text",
+      "translation": "各向异性"
+    },
+    "Apply Visibility Flags": {
+      "kind": "Checkbox",
+      "translation": "应用可见性标记"
+    },
+    "Asriel": {
+      "kind": "Button",
+      "translation": "Asriel"
+    },
+    "Attach Meshes": {
+      "kind": "Text",
+      "translation": "挂载物网格"
+    },
+    "Attaches are weapons, mounts, companions, parasols, etc. If you wish to export them separately, use the export buttons in their respective sections.": {
+      "kind": "Text",
+      "translation": "挂载物包括武器、坐骑、宠物、时尚配饰（遮阳伞等）等。如需单独导出，请使用各自栏目中的导出按钮。"
+    },
+    "Attribute": {
+      "kind": "Text",
+      "translation": "属性"
+    },
+    "Automatically flips triangle winding order when face normals don't match vertex normals.\nEnable this if exported models have inverted or incorrect face normals.": {
+      "kind": "Text",
+      "translation": "当面法线与顶点法线不一致时，自动翻转三角面绕序。\n如果导出的模型出现面法线反转或朝向错误，请启用此项。"
+    },
+    "Automatically open this window when there are new release notes": {
+      "kind": "Checkbox",
+      "translation": "有新的更新说明时自动打开此窗口"
+    },
+    "Bad things happened, too deep": {
+      "kind": "Text",
+      "translation": "发生异常，递归层级过深"
+    },
+    "Base for the plugin, PBD file structure, meshbuilder, racedeformer, havok research": {
+      "kind": "Text",
+      "translation": "插件基础框架、PBD 文件结构、网格构建器、种族变形器、Havok 研究"
+    },
+    "BgPart": {
+      "kind": "Selectable",
+      "translation": "场景部件"
+    },
+    "Blender Addon": {
+      "kind": "Button",
+      "translation": "Blender 插件"
+    },
+    "Bone": {
+      "kind": "Text",
+      "translation": "骨骼"
+    },
+    "Bone Mode": {
+      "kind": "Text",
+      "translation": "骨骼模式"
+    },
+    "Bone Search": {
+      "kind": "Text",
+      "translation": "搜索骨骼"
+    },
+    "Bug Report": {
+      "kind": "MenuItem",
+      "translation": "反馈问题"
+    },
+    "Camera": {
+      "kind": "Selectable",
+      "translation": "相机"
+    },
+    "Cancel": {
+      "kind": "Button",
+      "translation": "取消"
+    },
+    "Carrd": {
+      "kind": "Button",
+      "translation": "Carrd"
+    },
+    "Character": {
+      "kind": "Text",
+      "translation": "角色"
+    },
+    "Character Data": {
+      "kind": "Text",
+      "translation": "角色数据"
+    },
+    "Character Debug": {
+      "kind": "TabItem",
+      "translation": "角色调试"
+    },
+    "Character Meshes": {
+      "kind": "Text",
+      "translation": "角色网格"
+    },
+    "Character is not visible": {
+      "kind": "Text",
+      "translation": "角色不可见"
+    },
+    "Character is null": {
+      "kind": "Text",
+      "translation": "角色为空"
+    },
+    "Clear": {
+      "kind": "Button",
+      "translation": "清除"
+    },
+    "Clear Cache": {
+      "kind": "Button",
+      "translation": "清除缓存"
+    },
+    "Clear Rsf": {
+      "kind": "Button",
+      "translation": "清除 RSF"
+    },
+    "Clear all": {
+      "kind": "Button",
+      "translation": "全部清除"
+    },
+    "Click to copy": {
+      "kind": "Tooltip",
+      "translation": "点击复制"
+    },
+    "Color Table": {
+      "kind": "CollapsingHeader",
+      "translation": "颜色表"
+    },
+    "ColorTable Tester": {
+      "kind": "TabItem",
+      "translation": "颜色表测试器"
+    },
+    "Companion": {
+      "kind": "Text",
+      "translation": "宠物"
+    },
+    "Config Json": {
+      "kind": "CollapsingHeader",
+      "translation": "配置 JSON"
+    },
+    "Constant Cache": {
+      "kind": "CollapsingHeader",
+      "translation": "常量缓存"
+    },
+    "Constants": {
+      "kind": "CollapsingHeader",
+      "translation": "常量"
+    },
+    "Contribution": {
+      "kind": "Text",
+      "translation": "贡献"
+    },
+    "Credits": {
+      "kind": "Text",
+      "translation": "致谢名单"
+    },
+    "Customize Options": {
+      "kind": "CollapsingHeader",
+      "translation": "外观自定义选项"
+    },
+    "Customize Parameters": {
+      "kind": "CollapsingHeader",
+      "translation": "外观自定义参数"
+    },
+    "Cutoff Distance": {
+      "kind": "Text",
+      "translation": "截断距离"
+    },
+    "Data": {
+      "kind": "Text",
+      "translation": "数据"
+    },
+    "Debug": {
+      "kind": "MenuItem",
+      "translation": "调试"
+    },
+    "Decal": {
+      "kind": "Selectable",
+      "translation": "贴花"
+    },
+    "DecalColor": {
+      "kind": "Text",
+      "translation": "贴花颜色"
+    },
+    "Default Export Directory": {
+      "kind": "Text",
+      "translation": "默认导出目录"
+    },
+    "DeformerId": {
+      "kind": "Text",
+      "translation": "变形器 ID"
+    },
+    "Developer": {
+      "kind": "Text",
+      "translation": "开发者"
+    },
+    "Diffuse": {
+      "kind": "Text",
+      "translation": "漫反射"
+    },
+    "Disable Automatic UI Hide": {
+      "kind": "Checkbox",
+      "translation": "禁用界面自动隐藏"
+    },
+    "Disable Cutscene UI Hide": {
+      "kind": "Checkbox",
+      "translation": "禁用过场动画界面隐藏"
+    },
+    "Disable Gpose UI Hide": {
+      "kind": "Checkbox",
+      "translation": "禁用集体动作界面隐藏"
+    },
+    "Disable User UI Hide": {
+      "kind": "Checkbox",
+      "translation": "禁用玩家手动隐藏界面"
+    },
+    "Discord": {
+      "kind": "MenuItem",
+      "translation": "Discord"
+    },
+    "Display Debug Info": {
+      "kind": "Checkbox",
+      "translation": "显示调试信息"
+    },
+    "Donate": {
+      "kind": "Button",
+      "translation": "赞助支持"
+    },
+    "Dot Color": {
+      "kind": "Text",
+      "translation": "点颜色"
+    },
+    "Draw Bones": {
+      "kind": "CollapsingHeader",
+      "translation": "绘制骨骼"
+    },
+    "Draw Children": {
+      "kind": "Checkbox",
+      "translation": "绘制子级"
+    },
+    "Draw Models": {
+      "kind": "CollapsingHeader",
+      "translation": "绘制模型"
+    },
+    "Draw Overlay": {
+      "kind": "Checkbox",
+      "translation": "绘制叠加层"
+    },
+    "Draw Types": {
+      "kind": "Combo",
+      "translation": "绘制类型"
+    },
+    "Draw object is not a character base": {
+      "kind": "Text",
+      "translation": "渲染对象不是 CharacterBase"
+    },
+    "Draw object is null": {
+      "kind": "Text",
+      "translation": "渲染对象为空"
+    },
+    "DrawObject is null": {
+      "kind": "Text",
+      "translation": "DrawObject 为空"
+    },
+    "Edit": {
+      "kind": "Text",
+      "translation": "编辑"
+    },
+    "Emissive": {
+      "kind": "Text",
+      "translation": "自发光"
+    },
+    "Enable Winding Order Flip": {
+      "kind": "Checkbox",
+      "translation": "启用绕序翻转"
+    },
+    "Enabled": {
+      "kind": "Text",
+      "translation": "已启用"
+    },
+    "EnvLighting": {
+      "kind": "Selectable",
+      "translation": "环境光照"
+    },
+    "Export": {
+      "kind": "Button",
+      "translation": "导出"
+    },
+    "Export All Models": {
+      "kind": "Button",
+      "translation": "导出全部模型"
+    },
+    "Export All Models With Attaches": {
+      "kind": "Button",
+      "translation": "导出全部模型及挂载物"
+    },
+    "Export Model": {
+      "kind": "Button",
+      "translation": "导出模型"
+    },
+    "Export Path": {
+      "kind": "Text",
+      "translation": "导出路径"
+    },
+    "Export Texture": {
+      "kind": "Button",
+      "translation": "导出纹理"
+    },
+    "Export as gLTF": {
+      "kind": "MenuItem",
+      "translation": "导出为 glTF"
+    },
+    "Export as mdl": {
+      "kind": "MenuItem",
+      "translation": "导出为 mdl"
+    },
+    "Export as mtrl": {
+      "kind": "MenuItem",
+      "translation": "导出为 mtrl"
+    },
+    "Export as png": {
+      "kind": "MenuItem",
+      "translation": "导出为 png"
+    },
+    "Export as tex": {
+      "kind": "MenuItem",
+      "translation": "导出为 tex"
+    },
+    "Export attaches as separate objects": {
+      "kind": "Checkbox",
+      "translation": "将挂载物导出为独立对象"
+    },
+    "Export failed": {
+      "kind": "Text",
+      "translation": "导出失败"
+    },
+    "Export in progress...": {
+      "kind": "Text",
+      "translation": "正在导出..."
+    },
+    "Export raw textures as pngs": {
+      "kind": "MenuItem",
+      "translation": "将原始纹理导出为 PNG"
+    },
+    "Export type": {
+      "kind": "Combo",
+      "translation": "导出格式"
+    },
+    "Exports a skeleton gltf plus absolute and local-position gltfs for each captured object.": {
+      "kind": "Text",
+      "translation": "为每个捕获的对象导出一个骨架 glTF，以及绝对位置和局部位置 glTF。"
+    },
+    "Extra Cache Files": {
+      "kind": "Combo",
+      "translation": "额外缓存文件"
+    },
+    "Face Paint UV Multiplier": {
+      "kind": "Text",
+      "translation": "脸部彩绘 UV 倍率"
+    },
+    "Face Paint UV Offset": {
+      "kind": "Text",
+      "translation": "脸部彩绘 UV 偏移"
+    },
+    "Failed Constants": {
+      "kind": "Text",
+      "translation": "解析失败的常量"
+    },
+    "Failed to draw Layout window": {
+      "kind": "Text",
+      "translation": "绘制场景布局窗口失败"
+    },
+    "File structures": {
+      "kind": "Text",
+      "translation": "文件结构"
+    },
+    "GPU/DX11 data handling, shape and attribute logic, attach work, skeleton traversal": {
+      "kind": "Text",
+      "translation": "GPU/DX11 数据处理、形态与属性逻辑、挂载物处理、骨架遍历"
+    },
+    "GitHub": {
+      "kind": "Button",
+      "translation": "GitHub"
+    },
+    "Github": {
+      "kind": "MenuItem",
+      "translation": "GitHub"
+    },
+    "Grass Cells": {
+      "kind": "Text",
+      "translation": "草地单元"
+    },
+    "Hex Key": {
+      "kind": "Text",
+      "translation": "十六进制键"
+    },
+    "Hide Offscreen Characters": {
+      "kind": "Checkbox",
+      "translation": "隐藏屏幕外角色"
+    },
+    "Housing": {
+      "kind": "Selectable",
+      "translation": "房屋"
+    },
+    "How does meddle read this data?": {
+      "kind": "CollapsingHeader",
+      "translation": "Meddle 是如何读取这些数据的？"
+    },
+    "Human": {
+      "kind": "Text",
+      "translation": "人形"
+    },
+    "ID": {
+      "kind": "Text",
+      "translation": "ID"
+    },
+    "If enabled, attaches (weapons, mounts, linked attaches, etc.) are exported as separate top-level objects positioned at their correct world transform, instead of being parented under the actor's skeleton.\nDisable this (default) to keep attaches skinned/parented to the actor as usual.": {
+      "kind": "Text",
+      "translation": "启用后，挂载物（武器、坐骑、关联挂载物等）将作为独立的顶层对象按正确的世界变换位置导出，而非绑定到角色骨架下。\n禁用此项（默认）则按常规方式将挂载物蒙皮/绑定至角色骨架。"
+    },
+    "If enabled, shared groups will be included in the layout if any of their sub items are visible.\nThis may mean that complex shared groups will be included in the layout, even if only a small subset of the items are within the cutoff distance.\nIf disabled, shared groups will only be included if the shared group origin is within the cutoff distance.": {
+      "kind": "Text",
+      "translation": "启用后，只要共享组中有任意子项可见，整个共享组都会被包含在布局中。\n这意味着即使只有一小部分子项位于截断距离内，复杂的共享组也会被完整包含。\n禁用时，仅当共享组原点位于截断距离内时才会包含该共享组。"
+    },
+    "If enabled, the export will apply visibility flags based on EQP manipulations and certain in-game toggles (such as additional character features)\nThis will make sure the export only includes the models/submeshes that are currently visible on the character.": {
+      "kind": "Text",
+      "translation": "启用后，导出时将根据 EQP 修改及部分游戏内开关（例如额外角色外观特征）应用可见性标记。\n这可确保导出结果仅包含角色当前可见的模型和子网格。"
+    },
+    "If enabled, the export will include grass blade instances as a point-cloud.\n(with rotation/scale/type/color as vertex attributes on each point).\nRespects the terrain range limit if set.": {
+      "kind": "Text",
+      "translation": "启用后，导出将包含以点云形式表示的草叶实例\n（每个点均附带旋转、缩放、类型和颜色作为顶点属性）。\n如已设置地形范围限制，则遵循该限制。"
+    },
+    "If enabled, the export will include the model props placed by the grass system\n(shrubs, ground plants, etc. from the zone's grass_zone_data.gzd).\nRespects the terrain range limit if set.": {
+      "kind": "Text",
+      "translation": "启用后，导出将包含由草地系统放置的模型道具\n（来自当前区域 grass_zone_data.gzd 中的灌木、地被植物等）。\n如已设置地形范围限制，则遵循该限制。"
+    },
+    "If enabled, the export will only include terrain within the specified distance from the player.\nThis is useful for reducing the size of the export, but may result in missing terrain in some areas.": {
+      "kind": "Text",
+      "translation": "启用后，导出将仅包含距离玩家指定范围内的地形。\n这有助于减小导出文件体积，但可能会导致部分区域缺少地形。"
+    },
+    "If enabled, the export will skip any models that are not visible in the game.\nExample: if an arena changes shape throughout an encounter, the export will only include the arena that is currently visible.": {
+      "kind": "Text",
+      "translation": "启用后，导出将跳过游戏中当前不可见的任何模型。\n例如：若副本场地在战斗中会切换形态，导出结果将仅包含当前可见的场地。"
+    },
+    "If enabled, the export will use the deformer to export the model.\nThis is recommended for most models, but will result in different deformations based on the race associated with the model.": {
+      "kind": "Text",
+      "translation": "启用后，导出模型时将应用体型变形器。\n建议对大多数模型开启此项，但不同关联种族会导致相应的体型变形差异。"
+    },
+    "Include Shared Groups Where Sub Items Are Visible": {
+      "kind": "Checkbox",
+      "translation": "包含含可见子项的共享组"
+    },
+    "Include grass blades (points)": {
+      "kind": "Checkbox",
+      "translation": "包含草叶（点云）"
+    },
+    "Include grass models": {
+      "kind": "Checkbox",
+      "translation": "包含草地模型"
+    },
+    "Input RSF": {
+      "kind": "Text",
+      "translation": "输入 RSF"
+    },
+    "Interval (ms)": {
+      "kind": "Text",
+      "translation": "间隔 (毫秒)"
+    },
+    "Invalid Character": {
+      "kind": "Text",
+      "translation": "无效角色"
+    },
+    "Invalid Object": {
+      "kind": "Text",
+      "translation": "无效对象"
+    },
+    "Invalid value format.": {
+      "kind": "Text",
+      "translation": "数值格式无效。"
+    },
+    "It is still in development and may not work as expected.": {
+      "kind": "Text",
+      "translation": "该工具仍处于开发阶段，可能无法按预期工作。"
+    },
+    "Key": {
+      "kind": "Text",
+      "translation": "键"
+    },
+    "KnownValues": {
+      "kind": "Text",
+      "translation": "已知值"
+    },
+    "Layers": {
+      "kind": "CollapsingHeader",
+      "translation": "图层"
+    },
+    "Layout": {
+      "kind": "TabItem",
+      "translation": "场景布局"
+    },
+    "LayoutWorld instance is null.": {
+      "kind": "Text",
+      "translation": "LayoutWorld 实例为空。"
+    },
+    "Left Color": {
+      "kind": "Text",
+      "translation": "左侧颜色"
+    },
+    "Light": {
+      "kind": "Selectable",
+      "translation": "光源"
+    },
+    "Limit terrain range": {
+      "kind": "Checkbox",
+      "translation": "限制地形范围"
+    },
+    "Lip Color": {
+      "kind": "Text",
+      "translation": "唇色"
+    },
+    "List Options": {
+      "kind": "CollapsingHeader",
+      "translation": "列表选项"
+    },
+    "Live RSF": {
+      "kind": "Text",
+      "translation": "实时 RSF"
+    },
+    "Live RSV": {
+      "kind": "Text",
+      "translation": "实时 RSV"
+    },
+    "Load Rsf": {
+      "kind": "Button",
+      "translation": "加载 RSF"
+    },
+    "Loaded Shader Packages": {
+      "kind": "CollapsingHeader",
+      "translation": "已加载的着色器包"
+    },
+    "Lumina": {
+      "kind": "Button",
+      "translation": "Lumina"
+    },
+    "Main": {
+      "kind": "Text",
+      "translation": "主界面"
+    },
+    "Main Color": {
+      "kind": "Text",
+      "translation": "主色"
+    },
+    "Manual Path": {
+      "kind": "Text",
+      "translation": "手动路径"
+    },
+    "Material Editor": {
+      "kind": "WindowTitle",
+      "translation": "材质编辑器"
+    },
+    "Material Keys": {
+      "kind": "CollapsingHeader",
+      "translation": "材质键"
+    },
+    "Material Parameters": {
+      "kind": "CollapsingHeader",
+      "translation": "材质参数"
+    },
+    "Material Textures": {
+      "kind": "CollapsingHeader",
+      "translation": "材质纹理"
+    },
+    "Material data is null.": {
+      "kind": "Text",
+      "translation": "材质数据为空。"
+    },
+    "Material is null": {
+      "kind": "Text",
+      "translation": "材质为空"
+    },
+    "Materials": {
+      "kind": "CollapsingHeader",
+      "translation": "材质"
+    },
+    "Max Item Count": {
+      "kind": "Text",
+      "translation": "最大项目数"
+    },
+    "Max depth reached": {
+      "kind": "Text",
+      "translation": "已达到最大深度"
+    },
+    "Meddle": {
+      "kind": "WindowTitle",
+      "translation": "Meddle"
+    },
+    "Meddle Debug": {
+      "kind": "WindowTitle",
+      "translation": "Meddle 调试"
+    },
+    "Meddle Updates": {
+      "kind": "WindowTitle",
+      "translation": "Meddle 更新日志"
+    },
+    "Meddle is a tool that allows you to export models and animations directly from the game.": {
+      "kind": "Text",
+      "translation": "Meddle 是一款可直接从游戏内导出模型与动画的工具。"
+    },
+    "Meddle uses a combination of the following:": {
+      "kind": "Text",
+      "translation": "Meddle 综合使用了以下方式："
+    },
+    "MeddleTools Blender Addon": {
+      "kind": "Button",
+      "translation": "MeddleTools Blender 插件"
+    },
+    "Mesh Color": {
+      "kind": "Text",
+      "translation": "网格颜色"
+    },
+    "Metalness": {
+      "kind": "Text",
+      "translation": "金属度"
+    },
+    "Minimum Notification Log Level": {
+      "kind": "Combo",
+      "translation": "最低通知日志级别"
+    },
+    "Model Type": {
+      "kind": "Text",
+      "translation": "模型类型"
+    },
+    "Model data is null.": {
+      "kind": "Text",
+      "translation": "模型数据为空。"
+    },
+    "Model is not human": {
+      "kind": "Text",
+      "translation": "模型非人形"
+    },
+    "Models": {
+      "kind": "Text",
+      "translation": "模型"
+    },
+    "Mount": {
+      "kind": "Text",
+      "translation": "坐骑"
+    },
+    "Mtrl CBuf": {
+      "kind": "Text",
+      "translation": "材质常量缓冲区 (CBuf)"
+    },
+    "Mtrl Defaults": {
+      "kind": "Text",
+      "translation": "材质默认值"
+    },
+    "Muscle Tone": {
+      "kind": "Text",
+      "translation": "肌肉线条"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "No": {
+      "kind": "Text",
+      "translation": "否"
+    },
+    "No CustomizeData": {
+      "kind": "Text",
+      "translation": "无 CustomizeData"
+    },
+    "No CustomizeParameter": {
+      "kind": "Text",
+      "translation": "无 CustomizeParameter"
+    },
+    "No Parent": {
+      "kind": "Tooltip",
+      "translation": "无父级"
+    },
+    "No Stain": {
+      "kind": "Text",
+      "translation": "无染色"
+    },
+    "No additional linked attaches found outside Weapon/Mount/Ornament.": {
+      "kind": "Text",
+      "translation": "除武器、坐骑和时尚配饰外，未找到其他关联挂载物。"
+    },
+    "No cached value found.": {
+      "kind": "Text",
+      "translation": "未找到缓存值。"
+    },
+    "No character selected": {
+      "kind": "Text",
+      "translation": "未选择角色"
+    },
+    "No characters found": {
+      "kind": "Text",
+      "translation": "未找到角色"
+    },
+    "No deformer info found": {
+      "kind": "Text",
+      "translation": "未找到变形器信息"
+    },
+    "No instances selected": {
+      "kind": "Text",
+      "translation": "未选择实例"
+    },
+    "No material selected.": {
+      "kind": "Text",
+      "translation": "未选择材质。"
+    },
+    "No plate data": {
+      "kind": "Text",
+      "translation": "无地形板块数据"
+    },
+    "No shader keys.": {
+      "kind": "Text",
+      "translation": "无着色器键。"
+    },
+    "No skeletons found on this character": {
+      "kind": "Text",
+      "translation": "未在该角色上找到骨架"
+    },
+    "No textures.": {
+      "kind": "Text",
+      "translation": "无纹理。"
+    },
+    "None": {
+      "kind": "Text",
+      "translation": "无"
+    },
+    "OBJ export is not recommended and may not work as expected.": {
+      "kind": "Text",
+      "translation": "不推荐使用 OBJ 导出，可能无法达到预期效果。"
+    },
+    "Offset": {
+      "kind": "Text",
+      "translation": "偏移"
+    },
+    "OnRenderMaterial Tester": {
+      "kind": "TabItem",
+      "translation": "OnRenderMaterial 测试器"
+    },
+    "Only Show Changed": {
+      "kind": "Checkbox",
+      "translation": "仅显示已修改项"
+    },
+    "Open Debug Window on Load": {
+      "kind": "Checkbox",
+      "translation": "加载时打开调试窗口"
+    },
+    "Open Folder": {
+      "kind": "Button",
+      "translation": "打开文件夹"
+    },
+    "Open Folder on export completion": {
+      "kind": "Checkbox",
+      "translation": "导出完成后打开文件夹"
+    },
+    "Open Main Window on load": {
+      "kind": "Checkbox",
+      "translation": "加载时打开主窗口"
+    },
+    "Open Material Window": {
+      "kind": "MenuItem",
+      "translation": "打开材质窗口"
+    },
+    "Open output folder": {
+      "kind": "Button",
+      "translation": "打开输出文件夹"
+    },
+    "Option Color": {
+      "kind": "Text",
+      "translation": "选项颜色"
+    },
+    "Options": {
+      "kind": "Text",
+      "translation": "选项"
+    },
+    "Order by Distance": {
+      "kind": "Checkbox",
+      "translation": "按距离排序"
+    },
+    "Origin": {
+      "kind": "Combo",
+      "translation": "原点"
+    },
+    "Ornament": {
+      "kind": "Text",
+      "translation": "时尚配饰"
+    },
+    "Overlay Options": {
+      "kind": "CollapsingHeader",
+      "translation": "叠加层选项"
+    },
+    "Pack RSF": {
+      "kind": "Text",
+      "translation": "打包 RSF"
+    },
+    "Params": {
+      "kind": "Text",
+      "translation": "参数"
+    },
+    "Parent": {
+      "kind": "Text",
+      "translation": "父级"
+    },
+    "Parse Options": {
+      "kind": "CollapsingHeader",
+      "translation": "解析选项"
+    },
+    "PassiveModding": {
+      "kind": "Button",
+      "translation": "PassiveModding"
+    },
+    "Path": {
+      "kind": "Text",
+      "translation": "路径"
+    },
+    "Pathfinder": {
+      "kind": "Button",
+      "translation": "Pathfinder"
+    },
+    "PbdPath": {
+      "kind": "Text",
+      "translation": "PBD 路径"
+    },
+    "Penumbra": {
+      "kind": "Button",
+      "translation": "Penumbra"
+    },
+    "Plates": {
+      "kind": "CollapsingHeader",
+      "translation": "地形板块"
+    },
+    "Player": {
+      "kind": "ComboPreview",
+      "translation": "玩家"
+    },
+    "Player Name Override": {
+      "kind": "Text",
+      "translation": "玩家名称覆盖"
+    },
+    "Please be sure to include any relevant logs from /xllog in your report.": {
+      "kind": "Tooltip",
+      "translation": "反馈问题时请务必附上 /xllog 中的相关日志。"
+    },
+    "Please report any issues on the GitHub repository.": {
+      "kind": "Text",
+      "translation": "如遇任何问题，请在 GitHub 仓库中提交反馈。"
+    },
+    "Pose": {
+      "kind": "Enum",
+      "translation": "姿势"
+    },
+    "Pose Mode": {
+      "kind": "Combo",
+      "translation": "姿势模式"
+    },
+    "Preview material": {
+      "kind": "Button",
+      "translation": "预览材质"
+    },
+    "Project": {
+      "kind": "Text",
+      "translation": "项目"
+    },
+    "RaceSexId": {
+      "kind": "Text",
+      "translation": "种族性别 ID"
+    },
+    "Reading data directly from the GPU to retrieve texture information.": {
+      "kind": "Text",
+      "translation": "直接从 GPU 读取数据以获取纹理信息。"
+    },
+    "Reading on-disk files from paths that are overwritten by plugins like Penumbra.": {
+      "kind": "Text",
+      "translation": "从被 Penumbra 等插件覆写的本地路径读取磁盘文件。"
+    },
+    "Reading the game's memory to retrieve paths and other information about the game-state.": {
+      "kind": "Text",
+      "translation": "读取游戏内存以获取文件路径及其他游戏状态信息。"
+    },
+    "Reading the sqpack files packaged with the game.": {
+      "kind": "Text",
+      "translation": "读取游戏自带的 sqpack 资源包文件。"
+    },
+    "Recursive progress detected, skipping": {
+      "kind": "Text",
+      "translation": "检测到递归进度，已跳过"
+    },
+    "Reference Pose": {
+      "kind": "Enum",
+      "translation": "参考姿势"
+    },
+    "Reference Pose (None): Export will not include a pose track.\nReference Pose with Scale (LocalScaleOnly): Export will include only scaling on the pose track.\n[default]Pose (Local): Export will include scaling, rotation and translation on the pose track.": {
+      "kind": "Text",
+      "translation": "参考姿势（无）：导出不包含姿势轨道。\n带缩放的参考姿势（仅局部缩放）：导出在姿势轨道上仅包含缩放数据。\n[默认]姿势（局部）：导出在姿势轨道上包含缩放、旋转和平移数据。"
+    },
+    "Reference Pose with Scale": {
+      "kind": "Enum",
+      "translation": "带缩放的参考姿势"
+    },
+    "Remove hidden background parts": {
+      "kind": "Checkbox",
+      "translation": "移除隐藏的场景部件"
+    },
+    "Report an Issue": {
+      "kind": "Button",
+      "translation": "反馈问题"
+    },
+    "Reset to default export directory": {
+      "kind": "Text",
+      "translation": "重置为默认导出目录"
+    },
+    "Resolve this instance": {
+      "kind": "Tooltip",
+      "translation": "解析此实例"
+    },
+    "Restore": {
+      "kind": "Button",
+      "translation": "还原"
+    },
+    "Restore all defaults": {
+      "kind": "Button",
+      "translation": "全部恢复默认"
+    },
+    "Right Color": {
+      "kind": "Text",
+      "translation": "右侧颜色"
+    },
+    "Root attach": {
+      "kind": "Text",
+      "translation": "根挂载物"
+    },
+    "Rotation": {
+      "kind": "Text",
+      "translation": "旋转"
+    },
+    "Roughness": {
+      "kind": "Text",
+      "translation": "粗糙度"
+    },
+    "Row": {
+      "kind": "Text",
+      "translation": "行"
+    },
+    "Sampler Tab": {
+      "kind": "Text",
+      "translation": "采样器标签页"
+    },
+    "Scale": {
+      "kind": "Text",
+      "translation": "缩放"
+    },
+    "Search": {
+      "kind": "Text",
+      "translation": "搜索"
+    },
+    "Secret Config": {
+      "kind": "Text",
+      "translation": "隐藏配置"
+    },
+    "Select Character": {
+      "kind": "Text",
+      "translation": "选择角色"
+    },
+    "Select Characters": {
+      "kind": "Text",
+      "translation": "选择多个角色"
+    },
+    "Select Target": {
+      "kind": "Checkbox",
+      "translation": "选择当前目标"
+    },
+    "Select the type of export to use, GLTF is recommended for most cases.\nGLB is a binary version of GLTF, and OBJ is a legacy format that is not recommended for most cases.": {
+      "kind": "Text",
+      "translation": "选择要使用的导出格式，大多数情况下推荐使用 GLTF。\nGLB 是 GLTF 的二进制版本，而 OBJ 是旧版格式，大多数情况下不建议使用。"
+    },
+    "Select which files to cache when exporting, this is not needed in most cases": {
+      "kind": "Text",
+      "translation": "选择导出时需要缓存的文件类型，大多数情况下无需启用"
+    },
+    "Selected": {
+      "kind": "CollapsingHeader",
+      "translation": "已选择"
+    },
+    "Set": {
+      "kind": "Button",
+      "translation": "设置"
+    },
+    "Shader Defaults": {
+      "kind": "Text",
+      "translation": "着色器默认值"
+    },
+    "Shader Idx": {
+      "kind": "Text",
+      "translation": "着色器索引"
+    },
+    "Shader logic, vertex info, spanbinaryreader impl.": {
+      "kind": "Text",
+      "translation": "着色器逻辑、顶点信息、SpanBinaryReader 实现。"
+    },
+    "Shape": {
+      "kind": "Text",
+      "translation": "形态"
+    },
+    "Shared Group": {
+      "kind": "Text",
+      "translation": "共享组"
+    },
+    "SharedGroup": {
+      "kind": "Selectable",
+      "translation": "共享组"
+    },
+    "SharedGroup, Housing, BgPart, Light, Character, Terrain": {
+      "kind": "ComboPreview",
+      "translation": "共享组, 房屋, 场景部件, 光源, 角色, 地形"
+    },
+    "Sheen Apt.": {
+      "kind": "Text",
+      "translation": "光泽孔径"
+    },
+    "Sheen Rate": {
+      "kind": "Text",
+      "translation": "光泽率"
+    },
+    "Sheen Tint": {
+      "kind": "Text",
+      "translation": "光泽色调"
+    },
+    "Show Update Window when a new version is loaded": {
+      "kind": "Checkbox",
+      "translation": "加载新版本时显示更新窗口"
+    },
+    "Size": {
+      "kind": "Text",
+      "translation": "大小"
+    },
+    "Skeleton": {
+      "kind": "Text",
+      "translation": "骨架"
+    },
+    "Skin Color": {
+      "kind": "Text",
+      "translation": "肤色"
+    },
+    "Sklb Debug": {
+      "kind": "TabItem",
+      "translation": "SKLB 调试"
+    },
+    "Slot": {
+      "kind": "Text",
+      "translation": "槽位"
+    },
+    "Special Thanks to the following projects and their respective developers:": {
+      "kind": "Text",
+      "translation": "特别感谢以下项目及其开发者："
+    },
+    "Specular": {
+      "kind": "Text",
+      "translation": "高光"
+    },
+    "Sphere Idx": {
+      "kind": "Text",
+      "translation": "球面贴图索引"
+    },
+    "Sphere Mask": {
+      "kind": "Text",
+      "translation": "球面遮罩"
+    },
+    "Stain": {
+      "kind": "Text",
+      "translation": "染色"
+    },
+    "Start Capture": {
+      "kind": "Button",
+      "translation": "开始捕获"
+    },
+    "Stop Capture": {
+      "kind": "Button",
+      "translation": "停止捕获"
+    },
+    "Target is not a valid character": {
+      "kind": "Text",
+      "translation": "当前目标不是有效角色"
+    },
+    "Terrain": {
+      "kind": "Selectable",
+      "translation": "地形"
+    },
+    "Terrain Plates": {
+      "kind": "Text",
+      "translation": "地形板块"
+    },
+    "The origin point for layout display (does not affect exports)\nPlayer: The player's position\nCamera: The camera's position\nOrigin: 0,0,0": {
+      "kind": "Text",
+      "translation": "场景布局显示的参考原点（不影响导出结果）\nPlayer：玩家位置\nCamera：相机位置\nOrigin：世界原点 (0,0,0)"
+    },
+    "This is a debug window. Expect crashes.": {
+      "kind": "Text",
+      "translation": "此为调试窗口，使用过程中可能发生崩溃。"
+    },
+    "Tile Alpha": {
+      "kind": "Text",
+      "translation": "平铺透明度"
+    },
+    "Tile Idx": {
+      "kind": "Text",
+      "translation": "平铺索引"
+    },
+    "Tile Matrix": {
+      "kind": "Text",
+      "translation": "平铺矩阵"
+    },
+    "Trace to Hovered": {
+      "kind": "Checkbox",
+      "translation": "连线至悬停项"
+    },
+    "Trace to Parent": {
+      "kind": "Checkbox",
+      "translation": "连线至父级"
+    },
+    "Translation": {
+      "kind": "Text",
+      "translation": "平移"
+    },
+    "Type": {
+      "kind": "Text",
+      "translation": "类型"
+    },
+    "Unk1": {
+      "kind": "Text",
+      "translation": "未知1"
+    },
+    "Unsupported": {
+      "kind": "Selectable",
+      "translation": "不支持"
+    },
+    "Unsupported ColorTableSet": {
+      "kind": "Text",
+      "translation": "不支持的 ColorTableSet"
+    },
+    "Updates": {
+      "kind": "MenuItem",
+      "translation": "更新日志"
+    },
+    "Usage": {
+      "kind": "Text",
+      "translation": "用途"
+    },
+    "Use Deformer": {
+      "kind": "Checkbox",
+      "translation": "使用变形器"
+    },
+    "Value": {
+      "kind": "Text",
+      "translation": "值"
+    },
+    "WARNING: Using Player or Origin as the origin point may cause issues with cutscenes": {
+      "kind": "Text",
+      "translation": "警告：使用玩家或世界原点作为参考原点可能会在过场动画中引发问题"
+    },
+    "Warning: Exporting to the temp directory may cause files to be deleted on reboot.": {
+      "kind": "Text",
+      "translation": "警告：导出到临时目录可能会导致文件在系统重启后被删除。"
+    },
+    "Warning: This tab is for advanced users only. Modifying material parameters may cause crashes or other issues.": {
+      "kind": "Text",
+      "translation": "警告：此标签页仅供高级用户使用。修改材质参数可能导致游戏崩溃或其他问题。"
+    },
+    "Weapon": {
+      "kind": "Text",
+      "translation": "武器"
+    },
+    "When in gpose, copies of targetable actors are created, if you're not expecting this, try selecting the character from the list again": {
+      "kind": "Text",
+      "translation": "处于集体动作中时会生成可选中角色的副本；如果这不是您期望的目标，请尝试从列表中重新选择角色"
+    },
+    "World overlay reference design.": {
+      "kind": "Text",
+      "translation": "世界叠加层参考设计。"
+    },
+    "Xande": {
+      "kind": "Button",
+      "translation": "Xande"
+    },
+    "Yes": {
+      "kind": "Text",
+      "translation": "是"
+    },
+    "[DrawDataContainer] Owner is null": {
+      "kind": "Text",
+      "translation": "[DrawDataContainer] 所有者为空"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "Actual Rotation: {0}",
+      "translation": "实际旋转：{0}"
+    },
+    {
+      "kind": "Button",
+      "template": "Add {0:num} instance(s) to selection",
+      "translation": "将 {0:num} 个实例添加到选区"
+    },
+    {
+      "kind": "Text",
+      "template": "Address: {0}",
+      "translation": "地址：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Array Count: {0:num}",
+      "translation": "数组数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Array Size: {0:num}",
+      "translation": "数组大小：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Aspect Ratio: {0:num}",
+      "translation": "宽高比：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Attachment Count: {0:num}",
+      "translation": "挂载物数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "BgChangeMaterialPath: {0}",
+      "translation": "BgChange 材质路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Bone Count: {0:num}",
+      "translation": "骨骼数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "BoneIdx: {0:num}",
+      "translation": "骨骼索引：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Character draw time: {0:num} ms",
+      "translation": "角色绘制耗时：{0:num} ms"
+    },
+    {
+      "kind": "Text",
+      "template": "Character is not a CharacterBase ({0})",
+      "translation": "角色不是 CharacterBase ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Character: {0}",
+      "translation": "角色：{0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Click to copy {0}",
+      "translation": "点击复制 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Clip Distance: {0:num}",
+      "translation": "裁剪距离：{0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Color Table Texture {0:num} - {1} - {2:num}x{3:num}",
+      "translation": "颜色表纹理 {0:num} - {1} - {2:num}x{3:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Composing {0}",
+      "translation": "正在合成 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Connected Bone Index: {0:num}",
+      "translation": "关联骨骼索引：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Current Origin: (X:{0:num}, Y:{1:num}, Z{2:num})",
+      "translation": "当前原点：(X:{0:num}, Y:{1:num}, Z:{2:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Default Stain {0:num}",
+      "translation": "默认染色 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Deformer Id: {0:num}",
+      "translation": "变形器 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Deformer Id: {0:num} ({1:num})",
+      "translation": "变形器 ID：{0:num} ({1:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Deformer Path: {0}",
+      "translation": "变形器路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Depth: {0:num}",
+      "translation": "深度：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Diffuse Path: {0}",
+      "translation": "漫反射路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Draw object is not a character base ({0})",
+      "translation": "渲染对象不是 CharacterBase ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Equipment Model Id: {0:num}",
+      "translation": "装备模型 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Equipment Model Variant: {0:num}",
+      "translation": "装备模型变体：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Error: {0}",
+      "translation": "错误：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "ExecuteType: {0:num}",
+      "translation": "执行类型：{0:num}"
+    },
+    {
+      "kind": "Button",
+      "template": "Export Selected Models ({0:num})",
+      "translation": "导出所选模型 ({0:num})"
+    },
+    {
+      "kind": "Button",
+      "template": "Export {0:num} instance(s)",
+      "translation": "导出 {0:num} 个实例"
+    },
+    {
+      "kind": "Text",
+      "template": "FaceId: {0:num}",
+      "translation": "脸型 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "FacePaintReversed: {0}",
+      "translation": "脸部彩绘翻转：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Failed to draw {0} tab",
+      "translation": "绘制 {0} 标签页失败"
+    },
+    {
+      "kind": "Text",
+      "template": "Failed to parse attach: {0}",
+      "translation": "解析挂载物失败：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Failed to resolve Attach vtable: {0}",
+      "translation": "解析挂载物虚表失败：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "File Name: {0}",
+      "translation": "文件名：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "File Size: {0:num}",
+      "translation": "文件大小：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "FoV: {0:num}",
+      "translation": "视野 (FoV)：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Format: {0}",
+      "translation": "格式：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Frames: {0:num}",
+      "translation": "帧数：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Full Path: {0}",
+      "translation": "完整路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "FurId: {0:num}",
+      "translation": "毛皮 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Game File Name: {0}",
+      "translation": "游戏文件名：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Game Path: {0}",
+      "translation": "游戏路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "GfxTerrain: {0}",
+      "translation": "GfxTerrain：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "HDR: <X: {0:num} Y: {1:num} Z: {2:num}>",
+      "translation": "HDR：<X: {0:num} Y: {1:num} Z: {2:num}>"
+    },
+    {
+      "kind": "Text",
+      "template": "HairId: {0:num}",
+      "translation": "发型 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Handle: 0x{0}",
+      "translation": "句柄：0x{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Height: {0:num}",
+      "translation": "高度：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Highlights: {0}",
+      "translation": "挑染：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Housing: {0}",
+      "translation": "房屋：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Instance Type: {0}",
+      "translation": "实例类型：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Instance: {0:num} - {1}",
+      "translation": "实例：{0:num} - {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Intensity: {0:num}",
+      "translation": "强度：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Key: {0} - Value data is null.",
+      "translation": "键：{0} - 值数据为空。"
+    },
+    {
+      "kind": "Text",
+      "template": "Key: {0} - Value is null.",
+      "translation": "键：{0} - 值为空。"
+    },
+    {
+      "kind": "Text",
+      "template": "Key: {0} - Value not found.",
+      "translation": "键：{0} - 未找到值。"
+    },
+    {
+      "kind": "Text",
+      "template": "Kind: {0}",
+      "translation": "种类：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Layer: {0:num} - {1}",
+      "translation": "图层：{0:num} - {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Light Type: {0}",
+      "translation": "光源类型：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Linked Attach #{0:num} (CharacterBase 0x{1})",
+      "translation": "关联挂载物 #{0:num} (CharacterBase 0x{1})"
+    },
+    {
+      "kind": "Text",
+      "template": "Lipstick: {0}",
+      "translation": "唇彩：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Manager Ptr: 0x{0}",
+      "translation": "管理器指针：0x{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material Count: {0:num}",
+      "translation": "材质数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material Index: {0:num}",
+      "translation": "材质索引：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material Path: {0}",
+      "translation": "材质路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material Ptr: {0}",
+      "translation": "材质指针：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material Resource: {0}",
+      "translation": "材质资源：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material SHPK: {0}",
+      "translation": "材质着色器包：{0}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Material {0:num} - {1}",
+      "translation": "材质 {0:num} - {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Material {0:num} is null",
+      "translation": "材质 {0:num} 为空"
+    },
+    {
+      "kind": "Text",
+      "template": "Material {0:num} resource handle is null",
+      "translation": "材质 {0:num} 资源句柄为空"
+    },
+    {
+      "kind": "Text",
+      "template": "Material {0:num}: {1}",
+      "translation": "材质 {0:num}：{1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Material: {0}",
+      "translation": "材质：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Meddle Version: {0}",
+      "translation": "Meddle 版本：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Mip Levels: {0:num}",
+      "translation": "Mip 层级：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Mipmap Count: {0:num}",
+      "translation": "Mipmap 数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Model Enabled: {0}",
+      "translation": "模型已启用：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Model Path: {0}",
+      "translation": "模型路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Model Resource Handle {0:num}: null",
+      "translation": "模型资源句柄 {0:num}：空"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Model Resource Handle {0:num}: {1} - {2}",
+      "translation": "模型资源句柄 {0:num}：{1} - {2}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Model {0:num} - {1}",
+      "translation": "模型 {0:num} - {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Model {0:num} is null",
+      "translation": "模型 {0:num} 为空"
+    },
+    {
+      "kind": "Text",
+      "template": "Model {0:num} resource handle is null",
+      "translation": "模型 {0:num} 资源句柄为空"
+    },
+    {
+      "kind": "Text",
+      "template": "Model: {0}",
+      "translation": "模型：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "ModelPath{0:num}: {1}",
+      "translation": "模型路径 {0:num}：{1}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "ModelResourceHandle_{0:num}_null",
+      "translation": "ModelResourceHandle_{0:num}_null"
+    },
+    {
+      "kind": "Text",
+      "template": "ModelType: {0}",
+      "translation": "模型类型：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Name: {0}",
+      "translation": "名称：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Normal Path: {0}",
+      "translation": "法线路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Object Name: {0}",
+      "translation": "对象名称：{0}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Owner Skeleton {0}",
+      "translation": "所有者骨架 {0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Parent: Bone ({0:num})",
+      "translation": "父级：骨骼 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Partial Skeleton Bone Count: {0:num}",
+      "translation": "局部骨架骨骼数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Partial Skeleton Count: {0:num}",
+      "translation": "局部骨架数量：{0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Partial Skeleton {0:num}: {1}",
+      "translation": "局部骨架 {0:num}：{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Partial Skeletons: {0:num}",
+      "translation": "局部骨架：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Path: {0}",
+      "translation": "路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Pbd Path: {0}",
+      "translation": "PBD 路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Plate Count: {0:num}",
+      "translation": "板块数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Plate Size: {0:num}",
+      "translation": "板块大小：{0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Plate {0:num}",
+      "translation": "板块 {0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Pose: {0:num}",
+      "translation": "姿势：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Position: {0}",
+      "translation": "位置：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "RGB: <X: {0:num} Y: {1:num} Z: {2:num}>",
+      "translation": "RGB：<X: {0:num} Y: {1:num} Z: {2:num}>"
+    },
+    {
+      "kind": "Text",
+      "template": "Race Sex Id: {0:num}",
+      "translation": "种族性别 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "RaceSex Id: {0:num} ({1:num})",
+      "translation": "种族性别 ID：{0:num} ({1:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "RaceSexId: {0:num}",
+      "translation": "种族性别 ID：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Range: {0:num}",
+      "translation": "范围：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Record {0:num}",
+      "translation": "记录 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ref Count: {0:num}",
+      "translation": "引用计数：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Render Manager: {0}",
+      "translation": "渲染管理器：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "RenderTargetManager Ptr: 0x{0}",
+      "translation": "渲染目标管理器指针：0x{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Rotation: {0}",
+      "translation": "旋转：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "SamplerFlags: {0:num}",
+      "translation": "采样器标记：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Scale: {0}",
+      "translation": "缩放：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Shader Flags: 0x{0}",
+      "translation": "着色器标记：0x{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Shader Package: {0}",
+      "translation": "着色器包：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Shader Path: {0}",
+      "translation": "着色器路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Size: {0:num}x{1:num}",
+      "translation": "尺寸：{0:num}x{1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Skeleton Ptr: {0}",
+      "translation": "骨架指针：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Skeleton Transform: {0}",
+      "translation": "骨架变换：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Skeleton: {0}",
+      "translation": "骨架：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "SkeletonIdx: {0:num}",
+      "translation": "骨架索引：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Slot Index: {0:num}",
+      "translation": "槽位索引：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Specular Path: {0}",
+      "translation": "高光路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Stain (Default:{0:num})",
+      "translation": "染色 (默认:{0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Stain ({0:num})",
+      "translation": "染色 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Stain 0: {0} ({1:num})",
+      "translation": "染色 0：{0} ({1:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Stain 1: {0} ({1:num})",
+      "translation": "染色 1：{0} ({1:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Stain: {0:num}, {1}",
+      "translation": "染色：{0:num}，{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "TailEarId: {0:num}",
+      "translation": "尾巴/耳朵 ID：{0:num}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Target Skeleton {0}",
+      "translation": "目标骨架 {0}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Terrain Resource Handle: {0} {1} {2}/grass/grass_zone_data.gzd",
+      "translation": "地形资源句柄：{0} {1} {2}/grass/grass_zone_data.gzd"
+    },
+    {
+      "kind": "Text",
+      "template": "Terrain: {0:num} - {1}",
+      "translation": "地形：{0:num} - {1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Texture Count: {0:num}",
+      "translation": "纹理数量：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Texture Path: {0}",
+      "translation": "纹理路径：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Texture Slot: {0}",
+      "translation": "纹理槽位：{0}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Texture {0:num} - {1}",
+      "translation": "纹理 {0:num} - {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "Texture: {0}",
+      "translation": "纹理：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "TextureSuffix{0:num}: {1}",
+      "translation": "纹理后缀 {0:num}：{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Total: {0:num}",
+      "translation": "总计：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Type: {0}",
+      "translation": "类型：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "UU: {0:num}, UV: {1:num}, VU: {2:num}, VV: {3:num}",
+      "translation": "UU: {0:num}, UV: {1:num}, VU: {2:num}, VV: {3:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Unknown constant ({0})",
+      "translation": "未知常量 ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Unnamed - {0:num}y (not visible)",
+      "translation": "未命名 - {0:num}米 (不可见)"
+    },
+    {
+      "kind": "Text",
+      "template": "Version: {0}",
+      "translation": "版本：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Visible: {0}",
+      "translation": "可见：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Weapon {0:num}",
+      "translation": "武器 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Width: {0:num}",
+      "translation": "宽度：{0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "World Transform: {0}",
+      "translation": "世界变换：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "X:{0:num} Y:{1:num} Z:{2:num} W:{3:num}",
+      "translation": "X:{0:num} Y:{1:num} Z:{2:num} W:{3:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "[Companion:{0:num}] Companion is not a CharacterBase ({1})",
+      "translation": "[宠物:{0:num}] 宠物不是 CharacterBase ({1})"
+    },
+    {
+      "kind": "Text",
+      "template": "[Companion:{0:num}] Owner is null",
+      "translation": "[宠物:{0:num}] 所有者为空"
+    },
+    {
+      "kind": "Text",
+      "template": "[Mount:{0:num}] DrawObject is null",
+      "translation": "[坐骑:{0:num}] DrawObject 为空"
+    },
+    {
+      "kind": "Text",
+      "template": "[Mount:{0:num}] Mount is not a CharacterBase ({1})",
+      "translation": "[坐骑:{0:num}] 坐骑不是 CharacterBase ({1})"
+    },
+    {
+      "kind": "Text",
+      "template": "[Mount:{0:num}] Owner is null",
+      "translation": "[坐骑:{0:num}] 所有者为空"
+    },
+    {
+      "kind": "Text",
+      "template": "[Ornament:{0:num}] Owner is null",
+      "translation": "[时尚配饰:{0:num}] 所有者为空"
+    },
+    {
+      "kind": "Text",
+      "template": "[Weapon:{0:num}] Weapon is not a CharacterBase ({1})",
+      "translation": "[武器:{0:num}] 武器不是 CharacterBase ({1})"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}] {1} (Hidden)",
+      "translation": "[{0:num}] {1} (已隐藏)"
+    },
+    {
+      "kind": "Text",
+      "template": "[{0:num}]Bone {1}",
+      "translation": "[{0:num}]骨骼 {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Owner Attach",
+      "translation": "[{0:num}]所有者挂载"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Owner Attach at {1}",
+      "translation": "[{0:num}]所有者挂载于 {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Partial tree: {1}",
+      "translation": "[{0:num}]局部树：{1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Partial: {1}",
+      "translation": "[{0:num}]局部：{1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Root",
+      "translation": "[{0:num}]根节点"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Root at {1}",
+      "translation": "[{0:num}]根节点位于 {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Skeleton Attach",
+      "translation": "[{0:num}]骨架挂载"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Skeleton Attach at {1}",
+      "translation": "[{0:num}]骨架挂载于 {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Unknown",
+      "translation": "[{0:num}]未知"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}]Unknown at {1}",
+      "translation": "[{0:num}]未知位置：{1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}][{1:num}] {2} (Hidden)",
+      "translation": "[{0:num}][{1:num}] {2} (已隐藏)"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Hidden",
+      "translation": "[{0:num}米] 隐藏"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Hidden ({1})",
+      "translation": "[{0:num}米] 隐藏 ({1})"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Hidden - {1}",
+      "translation": "[{0:num}米] 隐藏 - {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Hidden - {1} ({2})",
+      "translation": "[{0:num}米] 隐藏 - {1} ({2})"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Visible",
+      "translation": "[{0:num}米] 可见"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Visible ({1})",
+      "translation": "[{0:num}米] 可见 ({1})"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Visible - {1}",
+      "translation": "[{0:num}米] 可见 - {1}"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0:num}y] Visible - {1} ({2})",
+      "translation": "[{0:num}米] 可见 - {1} ({2})"
+    },
+    {
+      "kind": "CollapsingHeader",
+      "template": "[{0}]Material {1:num}: {2}",
+      "translation": "[{0}]材质 {1:num}：{2}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0:num} Selected",
+      "translation": "已选择 {0:num} 项"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} (stubName)",
+      "translation": "{0} (占位名)"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} CharacterBase is null",
+      "translation": "{0} CharacterBase 为空"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} DrawObject Address: {1}",
+      "translation": "{0} DrawObject 地址：{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Exporting {1:num} of {2:num}",
+      "translation": "{0} 正在导出 {1:num} / {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Object Type: {1}",
+      "translation": "{0} 对象类型：{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} Skeleton is null",
+      "translation": "{0} 骨架为空"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}/bgplate/{1:num}.mdl",
+      "translation": "{0}/bgplate/{1:num}.mdl"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}/grass/grass_zone_data.gzd",
+      "translation": "{0}/grass/grass_zone_data.gzd"
+    }
+  ]
+}
