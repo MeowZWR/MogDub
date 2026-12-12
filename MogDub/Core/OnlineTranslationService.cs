@@ -71,6 +71,31 @@ public sealed class OnlineTranslationPackInfo
     public string Commit { get; set; } = string.Empty;
 }
 
+public enum OnlineDownloadPhase
+{
+    Connecting = 0,
+    Downloading = 1,
+    Verifying = 2,
+    Applying = 3,
+}
+
+public sealed record OnlineDownloadProgress(
+    OnlineDownloadPhase Phase,
+    bool IsUpdate,
+    string SourceLabel,
+    int SourceIndex,
+    int SourceCount,
+    long BytesReceived,
+    long TotalBytes,
+    DateTime StartedUtc,
+    DateTime PhaseStartedUtc,
+    string? PreviousSourceError = null)
+{
+    public double? Fraction => this.TotalBytes > 0
+        ? Math.Clamp((double)this.BytesReceived / this.TotalBytes, 0d, 1d)
+        : null;
+}
+
 public sealed record OnlinePluginState(
     bool HasOnlinePack,
     OnlineTranslationPackInfo? RemotePack,
@@ -78,7 +103,8 @@ public sealed record OnlinePluginState(
     string? LocalOfficialSha256,
     bool HasRemoteUpdate,
     bool IsDownloading,
-    string? LastError);
+    string? LastError,
+    OnlineDownloadProgress? DownloadProgress = null);
 
 public sealed record OnlineIndexSnapshot(
     OnlineIndexStatus Status,
@@ -124,7 +150,7 @@ public sealed class OnlineTranslationService : IDisposable
     private readonly Action onTranslationUpdated;
     private readonly string manifestCachePath;
     private readonly CancellationTokenSource disposeCts = new();
-    private readonly ConcurrentDictionary<string, byte> activeDownloads = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, OnlineDownloadProgress> activeDownloads = new(StringComparer.OrdinalIgnoreCase);
     private readonly ConcurrentDictionary<string, string> pluginErrors = new(StringComparer.OrdinalIgnoreCase);
 
     private volatile IReadOnlyDictionary<string, OnlineTranslationPackInfo> packsByName =
@@ -204,7 +230,7 @@ public sealed class OnlineTranslationService : IDisposable
                               !string.IsNullOrWhiteSpace(remotePack.Sha256) &&
                               !string.Equals(localHash, remotePack.Sha256, StringComparison.OrdinalIgnoreCase);
 
-        var isDownloading = this.activeDownloads.ContainsKey(internalName);
+        var isDownloading = this.activeDownloads.TryGetValue(internalName, out var downloadProgress);
         this.pluginErrors.TryGetValue(internalName, out var lastError);
 
         return new OnlinePluginState(
@@ -214,7 +240,8 @@ public sealed class OnlineTranslationService : IDisposable
             localHash,
             hasRemoteUpdate,
             isDownloading,
-            lastError);
+            lastError,
+            downloadProgress);
     }
 
     public bool StartRefreshManifest(bool runAutoUpdates = true, bool userInitiated = false)
@@ -284,7 +311,20 @@ public sealed class OnlineTranslationService : IDisposable
         }
 
         var canonicalName = pack.InternalName;
-        if (!this.activeDownloads.TryAdd(canonicalName, 0))
+        var isUpdate = this.repository.GetOfficialFilePath(canonicalName) != null;
+        var nowUtc = DateTime.UtcNow;
+        var initialProgress = new OnlineDownloadProgress(
+            OnlineDownloadPhase.Connecting,
+            isUpdate,
+            SourceLabel: "准备中",
+            SourceIndex: 0,
+            SourceCount: 0,
+            BytesReceived: 0,
+            TotalBytes: pack.SizeBytes > 0 ? pack.SizeBytes : 0,
+            StartedUtc: nowUtc,
+            PhaseStartedUtc: nowUtc);
+
+        if (!this.activeDownloads.TryAdd(canonicalName, initialProgress))
         {
             return false;
         }
@@ -435,7 +475,19 @@ public sealed class OnlineTranslationService : IDisposable
                 continue;
             }
 
-            if (!this.activeDownloads.TryAdd(remotePack.InternalName, 0))
+            var autoNowUtc = DateTime.UtcNow;
+            var autoInitialProgress = new OnlineDownloadProgress(
+                OnlineDownloadPhase.Connecting,
+                IsUpdate: true,
+                SourceLabel: "准备中",
+                SourceIndex: 0,
+                SourceCount: 0,
+                BytesReceived: 0,
+                TotalBytes: remotePack.SizeBytes > 0 ? remotePack.SizeBytes : 0,
+                StartedUtc: autoNowUtc,
+                PhaseStartedUtc: autoNowUtc);
+
+            if (!this.activeDownloads.TryAdd(remotePack.InternalName, autoInitialProgress))
             {
                 continue;
             }
@@ -507,6 +559,11 @@ public sealed class OnlineTranslationService : IDisposable
 
         var sources = this.GetCandidateSources();
         var errors = new List<string>(sources.Count);
+        var downloadStartedUtc = this.activeDownloads.TryGetValue(pack.InternalName, out var existingProgress)
+            ? existingProgress.StartedUtc
+            : DateTime.UtcNow;
+        var expectedBytes = pack.SizeBytes > 0 ? pack.SizeBytes : 0;
+        string? previousSourceError = null;
 
         try
         {
@@ -514,13 +571,64 @@ public sealed class OnlineTranslationService : IDisposable
             {
                 cancellationToken.ThrowIfCancellationRequested();
                 var (sourceLabel, baseUrl) = sources[i];
+                var sourceIndex = i + 1;
                 var requestUrl = $"{baseUrl}{Uri.EscapeDataString(fileName)}";
+
+                this.UpdateDownloadProgress(
+                    pack.InternalName,
+                    new OnlineDownloadProgress(
+                        OnlineDownloadPhase.Connecting,
+                        isUpdate,
+                        sourceLabel,
+                        sourceIndex,
+                        sources.Count,
+                        BytesReceived: 0,
+                        TotalBytes: expectedBytes,
+                        StartedUtc: downloadStartedUtc,
+                        PhaseStartedUtc: DateTime.UtcNow,
+                        PreviousSourceError: previousSourceError));
 
                 TryDeleteFileQuietly(tmpPath);
 
                 try
                 {
-                    var bytes = await DownloadBytesAsync(requestUrl, cancellationToken).ConfigureAwait(false);
+                    DateTime? downloadingStartedUtc = null;
+                    var bytes = await DownloadBytesAsync(
+                        requestUrl,
+                        cancellationToken,
+                        (received, contentTotal) =>
+                        {
+                            var phaseStart = downloadingStartedUtc ??= DateTime.UtcNow;
+                            var effectiveTotal = contentTotal > 0 ? contentTotal : expectedBytes;
+                            this.UpdateDownloadProgress(
+                                pack.InternalName,
+                                new OnlineDownloadProgress(
+                                    OnlineDownloadPhase.Downloading,
+                                    isUpdate,
+                                    sourceLabel,
+                                    sourceIndex,
+                                    sources.Count,
+                                    BytesReceived: received,
+                                    TotalBytes: effectiveTotal,
+                                    StartedUtc: downloadStartedUtc,
+                                    PhaseStartedUtc: phaseStart,
+                                    PreviousSourceError: previousSourceError));
+                        }).ConfigureAwait(false);
+
+                    this.UpdateDownloadProgress(
+                        pack.InternalName,
+                        new OnlineDownloadProgress(
+                            OnlineDownloadPhase.Verifying,
+                            isUpdate,
+                            sourceLabel,
+                            sourceIndex,
+                            sources.Count,
+                            BytesReceived: bytes.Length,
+                            TotalBytes: bytes.Length,
+                            StartedUtc: downloadStartedUtc,
+                            PhaseStartedUtc: DateTime.UtcNow,
+                            PreviousSourceError: previousSourceError));
+
                     await File.WriteAllBytesAsync(tmpPath, bytes, cancellationToken).ConfigureAwait(false);
 
                     // 1. Strict SHA-256 verification against manifest
@@ -528,6 +636,7 @@ public sealed class OnlineTranslationService : IDisposable
                     if (!string.Equals(actualSha256, pack.Sha256, StringComparison.OrdinalIgnoreCase))
                     {
                         var reason = $"{sourceLabel} SHA-256 校验不一致";
+                        previousSourceError = reason;
                         errors.Add(reason);
                         this.log.Warning(
                             $"[MogDub] {pack.InternalName} 下载校验失败 ({requestUrl}): Expected={pack.Sha256}, Actual={actualSha256}");
@@ -543,6 +652,7 @@ public sealed class OnlineTranslationService : IDisposable
                             out var validationError))
                     {
                         var reason = $"{sourceLabel} JSON 校验失败（{validationError}）";
+                        previousSourceError = reason;
                         errors.Add(reason);
                         this.log.Warning($"[MogDub] {pack.InternalName} JSON 校验失败 ({requestUrl}): {validationError}");
                         TryDeleteFileQuietly(tmpPath);
@@ -554,6 +664,20 @@ public sealed class OnlineTranslationService : IDisposable
                         TryDeleteFileQuietly(tmpPath);
                         return new OnlineOperationResult(false, pack.InternalName, "插件已卸载，取消写入。", isUpdate);
                     }
+
+                    this.UpdateDownloadProgress(
+                        pack.InternalName,
+                        new OnlineDownloadProgress(
+                            OnlineDownloadPhase.Applying,
+                            isUpdate,
+                            sourceLabel,
+                            sourceIndex,
+                            sources.Count,
+                            BytesReceived: bytes.Length,
+                            TotalBytes: bytes.Length,
+                            StartedUtc: downloadStartedUtc,
+                            PhaseStartedUtc: DateTime.UtcNow,
+                            PreviousSourceError: previousSourceError));
 
                     // 3. Atomic replace only after all checks pass
                     File.Move(tmpPath, targetPath, overwrite: true);
@@ -579,6 +703,7 @@ public sealed class OnlineTranslationService : IDisposable
                 {
                     TryDeleteFileQuietly(tmpPath);
                     var reason = $"{sourceLabel} 失败（{FormatExceptionBrief(ex)}）";
+                    previousSourceError = reason;
                     errors.Add(reason);
                     this.log.Warning($"[MogDub] 下载 {pack.InternalName} 失败 ({requestUrl}): {ex.Message}");
                 }
@@ -706,7 +831,18 @@ public sealed class OnlineTranslationService : IDisposable
         }
     }
 
-    private static async Task<byte[]> DownloadBytesAsync(string url, CancellationToken cancellationToken)
+    private void UpdateDownloadProgress(string internalName, OnlineDownloadProgress progress)
+    {
+        if (this.activeDownloads.ContainsKey(internalName))
+        {
+            this.activeDownloads[internalName] = progress;
+        }
+    }
+
+    private static async Task<byte[]> DownloadBytesAsync(
+        string url,
+        CancellationToken cancellationToken,
+        Action<long, long>? onProgress = null)
     {
         using var request = new HttpRequestMessage(HttpMethod.Get, url);
         request.Headers.CacheControl = new CacheControlHeaderValue { NoCache = true };
@@ -717,15 +853,23 @@ public sealed class OnlineTranslationService : IDisposable
 
         response.EnsureSuccessStatusCode();
 
-        if (response.Content.Headers.ContentLength is > MaxDownloadBytes)
+        var contentLength = response.Content.Headers.ContentLength;
+        if (contentLength is > MaxDownloadBytes)
         {
-            throw new InvalidDataException($"响应体积超过限制（{response.Content.Headers.ContentLength} 字节）");
+            throw new InvalidDataException($"响应体积超过限制（{contentLength} 字节）");
         }
 
+        var expectedLength = contentLength.GetValueOrDefault(0);
+        onProgress?.Invoke(0, expectedLength);
+
         await using var stream = await response.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-        using var ms = new MemoryStream();
+        using var ms = expectedLength > 0 && expectedLength <= MaxDownloadBytes
+            ? new MemoryStream((int)expectedLength)
+            : new MemoryStream();
         var buffer = new byte[16 * 1024];
-        var totalRead = 0;
+        var totalRead = 0L;
+        var lastReportedBytes = 0L;
+        var lastReportTick = Environment.TickCount64;
 
         while (true)
         {
@@ -742,6 +886,22 @@ public sealed class OnlineTranslationService : IDisposable
             }
 
             ms.Write(buffer, 0, read);
+
+            if (onProgress is not null)
+            {
+                var nowTick = Environment.TickCount64;
+                if (totalRead - lastReportedBytes >= 16 * 1024 || nowTick - lastReportTick >= 80)
+                {
+                    onProgress(totalRead, expectedLength);
+                    lastReportedBytes = totalRead;
+                    lastReportTick = nowTick;
+                }
+            }
+        }
+
+        if (onProgress is not null && totalRead != lastReportedBytes)
+        {
+            onProgress(totalRead, expectedLength > 0 ? expectedLength : totalRead);
         }
 
         return ms.ToArray();

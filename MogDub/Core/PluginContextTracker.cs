@@ -241,6 +241,7 @@ public sealed class PluginContextTracker : IDisposable
     public IReadOnlyList<DiscoveredPluginInfo> GetDiscoveredPluginInfos()
     {
         var byInternalName = new Dictionary<string, DiscoveredPluginInfo>(StringComparer.OrdinalIgnoreCase);
+        var installedPluginsAvailable = false;
 
         try
         {
@@ -266,32 +267,37 @@ public sealed class PluginContextTracker : IDisposable
                     HasMainUi: plugin.HasMainUi,
                     HasConfigUi: plugin.HasConfigUi);
             }
+
+            installedPluginsAvailable = true;
         }
         catch
         {
             // Fall back to tracked builders below if InstalledPlugins is temporarily unavailable
         }
 
-        lock (this.syncLock)
+        if (!installedPluginsAvailable)
         {
-            for (var i = this.builderRefs.Count - 1; i >= 0; i--)
+            lock (this.syncLock)
             {
-                if (!this.builderRefs[i].TryGetTarget(out var builder))
+                for (var i = this.builderRefs.Count - 1; i >= 0; i--)
                 {
-                    this.builderRefs.RemoveAt(i);
-                    continue;
-                }
+                    if (!this.builderRefs[i].TryGetTarget(out var builder))
+                    {
+                        this.builderRefs.RemoveAt(i);
+                        continue;
+                    }
 
-                if (this.trackedBuilders.TryGetValue(builder, out var tracked) &&
-                    !tracked.IsBypassed &&
-                    !string.IsNullOrWhiteSpace(tracked.InternalName) &&
-                    !byInternalName.ContainsKey(tracked.InternalName))
-                {
-                    byInternalName[tracked.InternalName] = new DiscoveredPluginInfo(
-                        tracked.InternalName,
-                        tracked.InternalName,
-                        tracked.PluginVersion,
-                        IsLoaded: true);
+                    if (this.trackedBuilders.TryGetValue(builder, out var tracked) &&
+                        !tracked.IsBypassed &&
+                        !string.IsNullOrWhiteSpace(tracked.InternalName) &&
+                        !byInternalName.ContainsKey(tracked.InternalName))
+                    {
+                        byInternalName[tracked.InternalName] = new DiscoveredPluginInfo(
+                            tracked.InternalName,
+                            tracked.InternalName,
+                            tracked.PluginVersion,
+                            IsLoaded: true);
+                    }
                 }
             }
         }
@@ -305,6 +311,7 @@ public sealed class PluginContextTracker : IDisposable
     public int GetLoadedPluginCount()
     {
         var seenInternalNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        var installedPluginsAvailable = false;
 
         try
         {
@@ -322,27 +329,32 @@ public sealed class PluginContextTracker : IDisposable
 
                 seenInternalNames.Add(plugin.InternalName);
             }
+
+            installedPluginsAvailable = true;
         }
         catch
         {
             // Fall back to tracked builders below if InstalledPlugins is temporarily unavailable
         }
 
-        lock (this.syncLock)
+        if (!installedPluginsAvailable)
         {
-            for (var i = this.builderRefs.Count - 1; i >= 0; i--)
+            lock (this.syncLock)
             {
-                if (!this.builderRefs[i].TryGetTarget(out var builder))
+                for (var i = this.builderRefs.Count - 1; i >= 0; i--)
                 {
-                    this.builderRefs.RemoveAt(i);
-                    continue;
-                }
+                    if (!this.builderRefs[i].TryGetTarget(out var builder))
+                    {
+                        this.builderRefs.RemoveAt(i);
+                        continue;
+                    }
 
-                if (this.trackedBuilders.TryGetValue(builder, out var tracked) &&
-                    !tracked.IsBypassed &&
-                    !string.IsNullOrWhiteSpace(tracked.InternalName))
-                {
-                    seenInternalNames.Add(tracked.InternalName);
+                    if (this.trackedBuilders.TryGetValue(builder, out var tracked) &&
+                        !tracked.IsBypassed &&
+                        !string.IsNullOrWhiteSpace(tracked.InternalName))
+                    {
+                        seenInternalNames.Add(tracked.InternalName);
+                    }
                 }
             }
         }
@@ -703,6 +715,7 @@ public sealed class PluginContextTracker : IDisposable
             return;
         }
 
+        var activeBuilders = new HashSet<object>(ReferenceEqualityComparer.Instance);
         var invocationList = managerDraw.GetInvocationList();
         for (var i = 0; i < invocationList.Length; i++)
         {
@@ -716,7 +729,17 @@ public sealed class PluginContextTracker : IDisposable
                 this.uiBuilderDrawField.DeclaringType is not null &&
                 this.uiBuilderDrawField.DeclaringType.IsInstanceOfType(target))
             {
+                activeBuilders.Add(target);
                 this.EnsureTrackedBuilder(target);
+            }
+        }
+
+        // Prune tracked UiBuilders that were removed from InterfaceManager.Draw (plugin disabled/unloaded)
+        for (var i = this.builderRefs.Count - 1; i >= 0; i--)
+        {
+            if (!this.builderRefs[i].TryGetTarget(out var builder) || !activeBuilders.Contains(builder))
+            {
+                this.builderRefs.RemoveAt(i);
             }
         }
     }

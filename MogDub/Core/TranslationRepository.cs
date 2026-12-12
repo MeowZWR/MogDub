@@ -57,6 +57,11 @@ public sealed record UserOverrideActionResult(
     int RemovedCount = 0,
     int PreservedCount = 0);
 
+public readonly record struct ResidentMetrics(
+    int ActiveSnapshotCount,
+    int ResidentEntryCount,
+    long EstimatedMemoryBytes);
+
 public sealed class TranslationRepository : IDisposable
 {
     private const int DeferredDisposeFrames = 4;
@@ -64,6 +69,8 @@ public sealed class TranslationRepository : IDisposable
     private const int DebounceMilliseconds = 400;
     private const int FileReadMaxAttempts = 5;
     private const int FileReadRetryDelayMs = 80;
+    private const long PluginUnloadGracePeriodMs = 4_000L;
+    private const long GlobalDisableGracePeriodMs = 30_000L;
     private static readonly TimeSpan PatternValidationTimeout = TimeSpan.FromMilliseconds(5);
 
     private static readonly JsonSerializerOptions JsonOptions = new()
@@ -111,6 +118,14 @@ public sealed class TranslationRepository : IDisposable
     private readonly ConcurrentQueue<DeferredNativeFreeEntry> deferredNativeFreeQueue = new();
     private readonly ConcurrentDictionary<string, CancellationTokenSource> debounceTokens = new(StringComparer.OrdinalIgnoreCase);
     private readonly FileSystemWatcher watcher;
+    private readonly Lock lifecycleLock = new();
+    private HashSet<string> loadedPluginNames = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, long> pendingUnloadExpiryMs = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, long> pluginGenerations = new(StringComparer.OrdinalIgnoreCase);
+    private readonly Dictionary<string, long> inFlightBuildGenerations = new(StringComparer.OrdinalIgnoreCase);
+    private long globalDisableExpiryMs;
+    private bool lastGlobalEnabled;
+    private int hasPendingGraceExpirations;
     private int disposed;
 
     public string OfficialDirectory => this.bundledDir;
@@ -134,6 +149,7 @@ public sealed class TranslationRepository : IDisposable
         this.releaseExportDir = Path.Combine(configDir, "ReleaseExport");
         this.configuration = configuration;
         this.logWarning = logWarning;
+        this.lastGlobalEnabled = configuration?.GlobalEnabled ?? true;
 
         Directory.CreateDirectory(this.bundledDir);
         Directory.CreateDirectory(this.userOverrideDir);
@@ -194,6 +210,16 @@ public sealed class TranslationRepository : IDisposable
         }
 
         return this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
+    }
+
+    public string? GetUserOverrideFilePath(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName) || IsReservedMetadataFileName(internalName))
+        {
+            return null;
+        }
+
+        return this.FindJsonFileCaseInsensitive(this.userOverrideDir, internalName);
     }
 
     public string? GetOfficialFileSha256(string internalName)
@@ -295,6 +321,508 @@ public sealed class TranslationRepository : IDisposable
         }
     }
 
+    public ResidentMetrics GetResidentMetrics()
+    {
+        var activeCount = 0;
+        var residentEntries = 0;
+        long totalBytes = 0;
+
+        foreach (var snapshot in this.snapshots.Values)
+        {
+            activeCount++;
+            residentEntries += snapshot.EntryCount + snapshot.PatternCount;
+            totalBytes += snapshot.EstimatedMemoryBytes;
+        }
+
+        return new ResidentMetrics(activeCount, residentEntries, totalBytes);
+    }
+
+    public int GetUserOverrideBackupCount(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName) || !Directory.Exists(this.backupDir))
+        {
+            return 0;
+        }
+
+        try
+        {
+            var count = 0;
+            foreach (var file in Directory.EnumerateFiles(this.backupDir, "*.json", SearchOption.TopDirectoryOnly))
+            {
+                if (IsBackupFileForPlugin(Path.GetFileName(file), internalName))
+                {
+                    count++;
+                }
+            }
+
+            return count;
+        }
+        catch
+        {
+            return 0;
+        }
+    }
+
+    public UserOverrideActionResult ClearUserOverrideBackups(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return new UserOverrideActionResult(false, "清理备份失败：插件名不能为空。");
+        }
+
+        if (!Directory.Exists(this.backupDir))
+        {
+            return new UserOverrideActionResult(true, $"{internalName} 当前没有本地覆盖备份文件。", RemovedCount: 0);
+        }
+
+        var deletedCount = 0;
+        var failedCount = 0;
+        try
+        {
+            var matchedFiles = new List<string>();
+            foreach (var file in Directory.EnumerateFiles(this.backupDir, "*.json", SearchOption.TopDirectoryOnly))
+            {
+                if (IsBackupFileForPlugin(Path.GetFileName(file), internalName))
+                {
+                    matchedFiles.Add(file);
+                }
+            }
+
+            for (var i = 0; i < matchedFiles.Count; i++)
+            {
+                try
+                {
+                    File.Delete(matchedFiles[i]);
+                    deletedCount++;
+                }
+                catch
+                {
+                    failedCount++;
+                }
+            }
+        }
+        catch (Exception ex)
+        {
+            return new UserOverrideActionResult(false, $"清理 {internalName} 备份失败：{ex.Message}", RemovedCount: deletedCount);
+        }
+
+        if (deletedCount == 0 && failedCount == 0)
+        {
+            return new UserOverrideActionResult(true, $"{internalName} 当前没有可清理的本地覆盖备份。", RemovedCount: 0);
+        }
+
+        if (failedCount > 0)
+        {
+            return new UserOverrideActionResult(
+                false,
+                $"已清理 {internalName} 的 {deletedCount} 个本地覆盖备份，另有 {failedCount} 个文件删除失败。",
+                RemovedCount: deletedCount);
+        }
+
+        return new UserOverrideActionResult(
+            true,
+            $"已清理 {internalName} 的 {deletedCount} 个本地覆盖备份。",
+            RemovedCount: deletedCount);
+    }
+
+    private static bool IsBackupFileForPlugin(string? fileName, string internalName)
+    {
+        if (string.IsNullOrEmpty(fileName) || string.IsNullOrEmpty(internalName))
+        {
+            return false;
+        }
+
+        if (!fileName.EndsWith(".json", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        var prefixLen = internalName.Length;
+        if (fileName.Length <= prefixLen + 1 + 5) // "{internalName}_{digit...}.json"
+        {
+            return false;
+        }
+
+        if (!fileName.StartsWith(internalName, StringComparison.OrdinalIgnoreCase) ||
+            fileName[prefixLen] != '_')
+        {
+            return false;
+        }
+
+        return char.IsAsciiDigit(fileName[prefixLen + 1]);
+    }
+
+    public void SyncActivePlugins(IEnumerable<string> loadedPlugins)
+    {
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return;
+        }
+
+        var newLoaded = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (loadedPlugins is not null)
+        {
+            foreach (var name in loadedPlugins)
+            {
+                if (!string.IsNullOrWhiteSpace(name))
+                {
+                    newLoaded.Add(name);
+                }
+            }
+        }
+
+        var nowMs = Environment.TickCount64;
+        var globalEnabled = this.configuration?.GlobalEnabled ?? true;
+
+        lock (this.lifecycleLock)
+        {
+            if (Volatile.Read(ref this.disposed) != 0)
+            {
+                return;
+            }
+
+            if (this.lastGlobalEnabled && !globalEnabled)
+            {
+                if (!this.snapshots.IsEmpty)
+                {
+                    this.globalDisableExpiryMs = nowMs + GlobalDisableGracePeriodMs;
+                }
+            }
+            else if (!this.lastGlobalEnabled && globalEnabled)
+            {
+                this.globalDisableExpiryMs = 0;
+            }
+
+            this.lastGlobalEnabled = globalEnabled;
+
+            foreach (var prev in this.loadedPluginNames)
+            {
+                if (!newLoaded.Contains(prev))
+                {
+                    if (this.snapshots.ContainsKey(prev) || this.inFlightBuildGenerations.ContainsKey(prev))
+                    {
+                        this.pendingUnloadExpiryMs[prev] = nowMs + PluginUnloadGracePeriodMs;
+                    }
+                }
+            }
+
+            foreach (var curr in newLoaded)
+            {
+                this.pendingUnloadExpiryMs.Remove(curr);
+            }
+
+            this.loadedPluginNames = newLoaded;
+
+            // Immediately release manually disabled plugins (no grace period)
+            if (this.configuration is not null)
+            {
+                foreach (var snapshotKey in this.snapshots.Keys)
+                {
+                    if (this.configuration.DisabledPlugins.Contains(snapshotKey))
+                    {
+                        this.IncrementGenerationLocked(snapshotKey);
+                        this.pendingUnloadExpiryMs.Remove(snapshotKey);
+                        if (this.snapshots.TryRemove(snapshotKey, out var disabledSnapshot))
+                        {
+                            this.EnqueueDeferredDisposal(disabledSnapshot);
+                        }
+                    }
+                }
+
+                if (this.inFlightBuildGenerations.Count > 0)
+                {
+                    List<string>? disabledInFlight = null;
+                    foreach (var inFlightKey in this.inFlightBuildGenerations.Keys)
+                    {
+                        if (this.configuration.DisabledPlugins.Contains(inFlightKey))
+                        {
+                            disabledInFlight ??= new List<string>();
+                            disabledInFlight.Add(inFlightKey);
+                        }
+                    }
+
+                    if (disabledInFlight is not null)
+                    {
+                        for (var i = 0; i < disabledInFlight.Count; i++)
+                        {
+                            var key = disabledInFlight[i];
+                            this.IncrementGenerationLocked(key);
+                            this.pendingUnloadExpiryMs.Remove(key);
+                            this.inFlightBuildGenerations.Remove(key);
+                        }
+                    }
+                }
+            }
+
+            this.ProcessGracePeriodExpirationsLocked(nowMs, globalEnabled);
+
+            if (globalEnabled)
+            {
+                foreach (var loadedName in this.loadedPluginNames)
+                {
+                    if (this.configuration is not null && this.configuration.DisabledPlugins.Contains(loadedName))
+                    {
+                        continue;
+                    }
+
+                    if (!this.pluginInfos.TryGetValue(loadedName, out var info) || info.TranslatedEntries <= 0)
+                    {
+                        continue;
+                    }
+
+                    var canonicalName = info.InternalName;
+                    if (this.configuration is not null && this.configuration.DisabledPlugins.Contains(canonicalName))
+                    {
+                        continue;
+                    }
+
+                    if (this.snapshots.ContainsKey(canonicalName))
+                    {
+                        continue;
+                    }
+
+                    this.ScheduleAsyncSnapshotBuildLocked(canonicalName);
+                }
+            }
+
+            this.UpdatePendingGraceFlagLocked();
+        }
+    }
+
+    public void CheckGracePeriodExpirations()
+    {
+        if (Volatile.Read(ref this.hasPendingGraceExpirations) == 0 ||
+            Volatile.Read(ref this.disposed) != 0)
+        {
+            return;
+        }
+
+        var nowMs = Environment.TickCount64;
+        var globalEnabled = this.configuration?.GlobalEnabled ?? true;
+
+        lock (this.lifecycleLock)
+        {
+            if (Volatile.Read(ref this.disposed) != 0)
+            {
+                return;
+            }
+
+            this.ProcessGracePeriodExpirationsLocked(nowMs, globalEnabled);
+            this.UpdatePendingGraceFlagLocked();
+        }
+    }
+
+    private void ProcessGracePeriodExpirationsLocked(long nowMs, bool globalEnabled)
+    {
+        if (!globalEnabled && this.globalDisableExpiryMs > 0 && nowMs >= this.globalDisableExpiryMs)
+        {
+            this.globalDisableExpiryMs = 0;
+            this.pendingUnloadExpiryMs.Clear();
+
+            foreach (var key in this.snapshots.Keys)
+            {
+                this.IncrementGenerationLocked(key);
+                if (this.snapshots.TryRemove(key, out var snap))
+                {
+                    this.EnqueueDeferredDisposal(snap);
+                }
+            }
+
+            return;
+        }
+
+        if (this.pendingUnloadExpiryMs.Count == 0)
+        {
+            return;
+        }
+
+        List<string>? expiredKeys = null;
+        foreach (var (key, expiryMs) in this.pendingUnloadExpiryMs)
+        {
+            if (nowMs >= expiryMs)
+            {
+                expiredKeys ??= new List<string>();
+                expiredKeys.Add(key);
+            }
+        }
+
+        if (expiredKeys is null)
+        {
+            return;
+        }
+
+        for (var i = 0; i < expiredKeys.Count; i++)
+        {
+            var key = expiredKeys[i];
+            this.pendingUnloadExpiryMs.Remove(key);
+            if (!this.loadedPluginNames.Contains(key))
+            {
+                this.IncrementGenerationLocked(key);
+                if (this.snapshots.TryRemove(key, out var snap))
+                {
+                    this.EnqueueDeferredDisposal(snap);
+                }
+            }
+        }
+    }
+
+    private void UpdatePendingGraceFlagLocked()
+    {
+        var hasPending = this.globalDisableExpiryMs > 0 || this.pendingUnloadExpiryMs.Count > 0;
+        Volatile.Write(ref this.hasPendingGraceExpirations, hasPending ? 1 : 0);
+    }
+
+    private bool ShouldBuildSnapshotLocked(string canonicalName)
+    {
+        var globalEnabled = this.configuration?.GlobalEnabled ?? true;
+        if (!globalEnabled)
+        {
+            return false;
+        }
+
+        if (this.configuration is not null && this.configuration.DisabledPlugins.Contains(canonicalName))
+        {
+            return false;
+        }
+
+        if (!this.pluginInfos.TryGetValue(canonicalName, out var info) || info.TranslatedEntries <= 0)
+        {
+            return false;
+        }
+
+        return this.loadedPluginNames.Contains(canonicalName);
+    }
+
+    private long GetGenerationLocked(string canonicalName)
+    {
+        return this.pluginGenerations.TryGetValue(canonicalName, out var gen) ? gen : 0;
+    }
+
+    private long IncrementGenerationLocked(string canonicalName)
+    {
+        var next = this.GetGenerationLocked(canonicalName) + 1;
+        this.pluginGenerations[canonicalName] = next;
+        return next;
+    }
+
+    private void ScheduleAsyncSnapshotBuildLocked(string canonicalName)
+    {
+        var expectedGen = this.GetGenerationLocked(canonicalName);
+        if (this.inFlightBuildGenerations.TryGetValue(canonicalName, out var inFlightGen) && inFlightGen == expectedGen)
+        {
+            return;
+        }
+
+        this.inFlightBuildGenerations[canonicalName] = expectedGen;
+        _ = Task.Run(() => this.BuildAndCommitSnapshotAsync(canonicalName, expectedGen));
+    }
+
+    private void BuildAndCommitSnapshotAsync(string canonicalName, long expectedGen)
+    {
+        try
+        {
+            if (Volatile.Read(ref this.disposed) != 0)
+            {
+                return;
+            }
+
+            var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, canonicalName);
+            var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, canonicalName);
+            var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
+            var userFile = userPath != null ? TryLoadJsonWithRetry(userPath) : null;
+
+            if (bundledFile == null && userFile == null)
+            {
+                return;
+            }
+
+            var priorityMode = this.GetPriorityMode(canonicalName);
+            TranslationSource source;
+            Dictionary<string, TranslationEntry> mergedEntries;
+            List<PatternTranslationEntry> mergedPatterns;
+
+            if (priorityMode == TranslationPriorityMode.BundledOnly)
+            {
+                source = bundledFile != null ? TranslationSource.Bundled : TranslationSource.None;
+                mergedEntries = MergeEntries(bundledFile, null, TranslationPriorityMode.BundledOnly);
+                mergedPatterns = MergePatterns(bundledFile, null, TranslationPriorityMode.BundledOnly);
+            }
+            else
+            {
+                source = (bundledFile != null, userFile != null) switch
+                {
+                    (true, true) => TranslationSource.Merged,
+                    (true, false) => TranslationSource.Bundled,
+                    (false, true) => TranslationSource.UserOverride,
+                    _ => TranslationSource.None,
+                };
+                mergedEntries = MergeEntries(bundledFile, userFile, priorityMode);
+                mergedPatterns = MergePatterns(bundledFile, userFile, priorityMode);
+            }
+
+            lock (this.lifecycleLock)
+            {
+                if (Volatile.Read(ref this.disposed) != 0 ||
+                    this.GetGenerationLocked(canonicalName) != expectedGen ||
+                    !this.ShouldBuildSnapshotLocked(canonicalName) ||
+                    !this.pluginInfos.ContainsKey(canonicalName))
+                {
+                    return;
+                }
+            }
+
+            var newSnapshot = new TranslationSnapshot(
+                canonicalName,
+                source,
+                mergedEntries,
+                mergedPatterns,
+                this.EnqueueDeferredNativeFree,
+                this.logWarning);
+
+            var committed = false;
+            lock (this.lifecycleLock)
+            {
+                if (Volatile.Read(ref this.disposed) == 0 &&
+                    this.GetGenerationLocked(canonicalName) == expectedGen &&
+                    this.ShouldBuildSnapshotLocked(canonicalName) &&
+                    this.pluginInfos.ContainsKey(canonicalName))
+                {
+                    if (this.snapshots.TryGetValue(canonicalName, out var oldSnapshot))
+                    {
+                        this.snapshots[canonicalName] = newSnapshot;
+                        this.EnqueueDeferredDisposal(oldSnapshot);
+                    }
+                    else
+                    {
+                        this.snapshots[canonicalName] = newSnapshot;
+                    }
+
+                    committed = true;
+                }
+            }
+
+            if (!committed)
+            {
+                newSnapshot.Dispose();
+            }
+        }
+        catch (Exception ex)
+        {
+            this.logWarning?.Invoke($"[MogDub] 异步构建 {canonicalName} 翻译快照失败：{ex.Message}");
+        }
+        finally
+        {
+            lock (this.lifecycleLock)
+            {
+                if (this.inFlightBuildGenerations.TryGetValue(canonicalName, out var currentGen) &&
+                    currentGen == expectedGen)
+                {
+                    this.inFlightBuildGenerations.Remove(canonicalName);
+                }
+            }
+        }
+    }
+
     public int CountEnabledTranslationPlugins(HashSet<string> disabledPlugins)
     {
         var count = 0;
@@ -343,7 +871,13 @@ public sealed class TranslationRepository : IDisposable
             }
         }
 
-        foreach (var existing in this.snapshots.Keys)
+        var existingNames = new HashSet<string>(this.pluginInfos.Keys, StringComparer.OrdinalIgnoreCase);
+        foreach (var snapKey in this.snapshots.Keys)
+        {
+            existingNames.Add(snapKey);
+        }
+
+        foreach (var existing in existingNames)
         {
             if (!discoveredNames.Contains(existing))
             {
@@ -454,24 +988,6 @@ public sealed class TranslationRepository : IDisposable
             }
         }
 
-        var newSnapshot = new TranslationSnapshot(
-            canonicalName,
-            source,
-            mergedEntries,
-            mergedPatterns,
-            this.EnqueueDeferredNativeFree,
-            this.logWarning);
-
-        if (this.snapshots.TryGetValue(canonicalName, out var oldSnapshot))
-        {
-            this.snapshots[canonicalName] = newSnapshot;
-            this.EnqueueDeferredDisposal(oldSnapshot);
-        }
-        else
-        {
-            this.snapshots[canonicalName] = newSnapshot;
-        }
-
         this.pluginInfos[canonicalName] = new PluginTranslationInfo(
             InternalName: canonicalName,
             PluginVersion: pluginVersion,
@@ -488,6 +1004,65 @@ public sealed class TranslationRepository : IDisposable
             HasBundledUpdate: hasBundledUpdate,
             BundledPluginVersion: bundledFile?.PluginVersion,
             UserPluginVersion: userFile?.PluginVersion);
+
+        bool shouldBuild;
+        long expectedGen;
+        lock (this.lifecycleLock)
+        {
+            expectedGen = this.IncrementGenerationLocked(canonicalName);
+            if (!string.Equals(canonicalName, internalName, StringComparison.OrdinalIgnoreCase))
+            {
+                this.IncrementGenerationLocked(internalName);
+            }
+
+            shouldBuild = Volatile.Read(ref this.disposed) == 0 && this.ShouldBuildSnapshotLocked(canonicalName);
+            if (!shouldBuild)
+            {
+                if (this.snapshots.TryRemove(canonicalName, out var oldSnapshot))
+                {
+                    this.EnqueueDeferredDisposal(oldSnapshot);
+                }
+
+                this.pendingUnloadExpiryMs.Remove(canonicalName);
+                this.UpdatePendingGraceFlagLocked();
+                return;
+            }
+        }
+
+        var newSnapshot = new TranslationSnapshot(
+            canonicalName,
+            source,
+            mergedEntries,
+            mergedPatterns,
+            this.EnqueueDeferredNativeFree,
+            this.logWarning);
+
+        var committed = false;
+        lock (this.lifecycleLock)
+        {
+            if (Volatile.Read(ref this.disposed) == 0 &&
+                this.GetGenerationLocked(canonicalName) == expectedGen &&
+                this.ShouldBuildSnapshotLocked(canonicalName) &&
+                this.pluginInfos.ContainsKey(canonicalName))
+            {
+                if (this.snapshots.TryGetValue(canonicalName, out var oldSnapshot))
+                {
+                    this.snapshots[canonicalName] = newSnapshot;
+                    this.EnqueueDeferredDisposal(oldSnapshot);
+                }
+                else
+                {
+                    this.snapshots[canonicalName] = newSnapshot;
+                }
+
+                committed = true;
+            }
+        }
+
+        if (!committed)
+        {
+            newSnapshot.Dispose();
+        }
     }
 
     public void ProcessDeferredDisposals()
@@ -2140,6 +2715,47 @@ public sealed class TranslationRepository : IDisposable
         return new UserOverrideActionResult(true, msg, backupPath);
     }
 
+    public UserOverrideActionResult ArchiveUserOverride(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return new UserOverrideActionResult(false, "归档本地覆盖文件失败：插件名不能为空。");
+        }
+
+        var userPath = this.GetUserOverrideFilePath(internalName);
+        if (userPath is null || !File.Exists(userPath))
+        {
+            return new UserOverrideActionResult(false, $"{internalName} 当前没有本地覆盖文件。");
+        }
+
+        var userFile = TryLoadJsonWithRetry(userPath);
+        var canonicalName = !string.IsNullOrWhiteSpace(userFile?.InternalName)
+            ? userFile.InternalName
+            : internalName;
+
+        string? backupPath = null;
+        try
+        {
+            backupPath = this.BackupUserOverrideToArchive(canonicalName, userPath);
+            File.Delete(userPath);
+        }
+        catch (Exception ex)
+        {
+            return new UserOverrideActionResult(false, $"归档本地覆盖文件失败（{ex.Message}）。", backupPath);
+        }
+
+        this.ReloadPlugin(canonicalName);
+        if (!string.Equals(canonicalName, internalName, StringComparison.OrdinalIgnoreCase))
+        {
+            this.ReloadPlugin(internalName);
+        }
+
+        return new UserOverrideActionResult(
+            true,
+            $"已将 {canonicalName} 的本地覆盖文件归档至 _backup/{Path.GetFileName(backupPath)}。",
+            backupPath);
+    }
+
     public UserOverrideActionResult CleanUserOverrideAgainstBundled(string internalName)
     {
         if (string.IsNullOrWhiteSpace(internalName))
@@ -2979,9 +3595,17 @@ public sealed class TranslationRepository : IDisposable
     private void RemovePluginInternal(string internalName)
     {
         this.pluginInfos.TryRemove(internalName, out _);
-        if (this.snapshots.TryRemove(internalName, out var removed))
+        lock (this.lifecycleLock)
         {
-            this.EnqueueDeferredDisposal(removed);
+            this.IncrementGenerationLocked(internalName);
+            this.pendingUnloadExpiryMs.Remove(internalName);
+            this.inFlightBuildGenerations.Remove(internalName);
+            if (this.snapshots.TryRemove(internalName, out var removed))
+            {
+                this.EnqueueDeferredDisposal(removed);
+            }
+
+            this.UpdatePendingGraceFlagLocked();
         }
     }
 
@@ -3215,13 +3839,21 @@ public sealed class TranslationRepository : IDisposable
 
         this.debounceTokens.Clear();
 
-        foreach (var (_, snapshot) in this.snapshots)
+        lock (this.lifecycleLock)
         {
-            snapshot.Dispose();
-        }
+            this.globalDisableExpiryMs = 0;
+            this.pendingUnloadExpiryMs.Clear();
+            this.inFlightBuildGenerations.Clear();
+            this.UpdatePendingGraceFlagLocked();
 
-        this.snapshots.Clear();
-        this.pluginInfos.Clear();
+            foreach (var (_, snapshot) in this.snapshots)
+            {
+                snapshot.Dispose();
+            }
+
+            this.snapshots.Clear();
+            this.pluginInfos.Clear();
+        }
 
         while (this.deferredQueue.TryDequeue(out var entry))
         {

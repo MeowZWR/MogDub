@@ -55,8 +55,6 @@ public sealed class Plugin : IDalamudPlugin
         var configDir = this.pluginInterface.GetPluginConfigDirectory();
 
         this.repository = new TranslationRepository(configDir, this.configuration, msg => this.log.Warning(msg));
-        this.repository.ReloadAll();
-        this.repository.StartWatching();
 
         this.onlineService = new OnlineTranslationService(
             this.configuration,
@@ -66,6 +64,9 @@ public sealed class Plugin : IDalamudPlugin
 
         this.recorder = new TextRecorder(objectTable);
         this.contextTracker = new PluginContextTracker(this.pluginInterface, this.configuration, this.repository, this.log);
+        this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+        this.repository.ReloadAll();
+        this.repository.StartWatching();
         this.hookManager = new ImGuiHookManager(this.configuration, this.recorder, interopProvider, this.log);
 
         this.windowSystem = new WindowSystem("MogDub");
@@ -132,6 +133,7 @@ public sealed class Plugin : IDalamudPlugin
             this.configuration.GlobalEnabled = true;
             this.configuration.Save();
             this.contextTracker.SyncPlugins();
+            this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.chatGui.Print("[MogDub 莫古同传] 全局汉化已开启。");
             return;
         }
@@ -141,6 +143,7 @@ public sealed class Plugin : IDalamudPlugin
             this.configuration.GlobalEnabled = false;
             this.configuration.Save();
             this.contextTracker.SyncPlugins();
+            this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.chatGui.Print("[MogDub 莫古同传] 全局汉化已紧急关闭。");
             return;
         }
@@ -172,8 +175,9 @@ public sealed class Plugin : IDalamudPlugin
 
         if (string.Equals(subCommand, "reload", StringComparison.OrdinalIgnoreCase))
         {
-            this.repository.ReloadAll();
             this.contextTracker.SyncPlugins();
+            this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+            this.repository.ReloadAll();
             this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
             this.chatGui.Print("[MogDub 莫古同传] 已重载全部插件翻译词典，并触发后台刷新在线索引。");
             return;
@@ -208,12 +212,14 @@ public sealed class Plugin : IDalamudPlugin
         PluginContextTracker.ResetThreadContext();
         ImGuiHookManager.ResetThreadState();
         this.repository.ProcessDeferredDisposals();
+        this.repository.CheckGracePeriodExpirations();
         this.recorder.UpdatePlayerNameCache(this.configuration.RecordingEnabled);
 
         if (Interlocked.Exchange(ref this.pendingContextSync, 0) != 0)
         {
             this.frameCounter = 0;
             this.contextTracker.SyncPlugins();
+            this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             return;
         }
 
@@ -222,6 +228,7 @@ public sealed class Plugin : IDalamudPlugin
         {
             this.frameCounter = 0;
             this.contextTracker.SyncPlugins();
+            this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
         }
     }
 

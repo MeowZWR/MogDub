@@ -166,6 +166,49 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
         public int Count => this.rules.Length;
 
+        public long EstimateMemoryBytes()
+        {
+            if (this.rules.Length == 0)
+            {
+                return 0;
+            }
+
+            long bytes = 64L + ((long)this.rules.Length * 8L) + (128L * 8L) + ((long)this.numberStartBucket.Length * 4L) + ((long)this.wildcardBucket.Length * 4L);
+            for (var i = 0; i < this.asciiPrefixBuckets.Length; i++)
+            {
+                var bucket = this.asciiPrefixBuckets[i];
+                if (bucket.Length > 0)
+                {
+                    bytes += 24L + ((long)bucket.Length * 4L);
+                }
+            }
+
+            if (this.unicodePrefixBuckets is not null)
+            {
+                bytes += 64L + ((long)this.unicodePrefixBuckets.Count * 32L);
+                foreach (var bucket in this.unicodePrefixBuckets.Values)
+                {
+                    bytes += 24L + ((long)bucket.Length * 4L);
+                }
+            }
+
+            for (var i = 0; i < this.rules.Length; i++)
+            {
+                var rule = this.rules[i];
+                bytes += 256L
+                    + ((long)rule.PatternText.Length * 2L)
+                    + ((long)rule.Replace.Length * 2L)
+                    + ((long)rule.RequiredPrefix.Length * 2L)
+                    + ((long)rule.RequiredSuffix.Length * 2L);
+                for (var j = 0; j < rule.RequiredLiterals.Length; j++)
+                {
+                    bytes += 24L + ((long)rule.RequiredLiterals[j].Length * 2L);
+                }
+            }
+
+            return bytes;
+        }
+
         private PatternRuleIndex(
             CompiledPatternRule[] rules,
             int[][] asciiPrefixBuckets,
@@ -563,6 +606,8 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     private readonly LinkedList<DynamicNegativeCacheEntry> dynamicNegativeLru = new();
     private readonly Dictionary<ulong, List<LinkedListNode<DynamicNegativeCacheEntry>>> dynamicNegativeIndex = new();
     private int dynamicNegativeTotalBytes;
+    private readonly long staticMemoryBytes;
+    private long dynamicMemoryBytes;
 
     public string InternalName { get; }
 
@@ -571,6 +616,8 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     public int EntryCount { get; }
 
     public int PatternCount => this.translatedPatternIndex.Count;
+
+    public long EstimatedMemoryBytes => this.staticMemoryBytes + Volatile.Read(ref this.dynamicMemoryBytes);
 
     public TranslationSnapshot(
         string internalName,
@@ -666,6 +713,25 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         }
 
         (this.translatedPatternIndex, this.allValidPatternIndex) = CompilePatterns(internalName, patterns, logWarning);
+
+        long managedTranslationBytes = (long)this.translationValues.Count * 16L;
+        foreach (var s in this.translationValues)
+        {
+            managedTranslationBytes += 24L + ((long)s.Length * 2L);
+        }
+
+        var patternMemoryBytes = this.translatedPatternIndex.EstimateMemoryBytes();
+        if (!ReferenceEquals(this.allValidPatternIndex, this.translatedPatternIndex))
+        {
+            patternMemoryBytes += this.allValidPatternIndex.EstimateMemoryBytes();
+        }
+
+        this.staticMemoryBytes =
+            totalBytes +
+            24L + ((long)this.slots.Length * sizeof(Slot)) +
+            24L + ((long)this.comboBuckets.Length * 8L) +
+            managedTranslationBytes +
+            patternMemoryBytes;
     }
 
     private static readonly Regex TemplatePlaceholderRegex = new(
@@ -1837,6 +1903,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                 return;
             }
 
+            long deltaBytes = 0;
             while ((this.dynamicNegativeLru.Count >= DynamicNegativeCacheCapacity ||
                     this.dynamicNegativeTotalBytes + keyCopy.Length > DynamicNegativeCacheMaxTotalBytes) &&
                    this.dynamicNegativeLru.Last is { } tail)
@@ -1844,6 +1911,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                 this.dynamicNegativeLru.RemoveLast();
                 RemoveFromBucket(this.dynamicNegativeIndex, tail.Value.Hash, tail);
                 this.dynamicNegativeTotalBytes -= tail.Value.KeyBytes.Length;
+                deltaBytes -= tail.Value.KeyBytes.Length + 48L;
             }
 
             var newNode = new LinkedListNode<DynamicNegativeCacheEntry>(
@@ -1851,6 +1919,11 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             this.dynamicNegativeLru.AddFirst(newNode);
             AddToBucket(this.dynamicNegativeIndex, hash, newNode);
             this.dynamicNegativeTotalBytes += keyCopy.Length;
+            deltaBytes += keyCopy.Length + 48L;
+            if (deltaBytes != 0)
+            {
+                Interlocked.Add(ref this.dynamicMemoryBytes, deltaBytes);
+            }
         }
     }
 
@@ -1885,17 +1958,23 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             var rawPtr = (byte*)allocPtr;
             WriteNullTerminated(translatedUtf8, rawPtr);
 
+            long deltaBytes = (long)allocBytes + keyCopy.Length + 64L;
             if (lru.Count >= DynamicPositiveCacheCapacity && lru.Last is { } tail)
             {
                 lru.RemoveLast();
                 RemoveFromBucket(index, tail.Value.Hash, tail);
                 evictedPtr = tail.Value.AllocationPtr;
+                deltaBytes -= (long)(tail.Value.ValLen + 1) + tail.Value.KeyBytes.Length + 64L;
             }
 
             var entry = new DynamicPositiveCacheEntry(hash, keyCopy, allocPtr, rawPtr, translatedUtf8.Length);
             var node = new LinkedListNode<DynamicPositiveCacheEntry>(entry);
             lru.AddFirst(node);
             AddToBucket(index, hash, node);
+            if (deltaBytes != 0)
+            {
+                Interlocked.Add(ref this.dynamicMemoryBytes, deltaBytes);
+            }
 
             valPtr = rawPtr;
             valLen = translatedUtf8.Length;
@@ -2025,6 +2104,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
             var newNode = new ComboCacheNode(hash, keyPtr, keyLen, valPtr, valLen, buckets[bucketIdx]);
             Volatile.Write(ref buckets[bucketIdx], newNode);
+            Interlocked.Add(ref this.dynamicMemoryBytes, (long)allocBytes + 64L);
 
             translatedPtr = valPtr;
             translatedByteLen = valLen;
@@ -2153,5 +2233,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             this.dynamicNegativeIndex.Clear();
             this.dynamicNegativeTotalBytes = 0;
         }
+
+        Interlocked.Exchange(ref this.dynamicMemoryBytes, 0);
     }
 }

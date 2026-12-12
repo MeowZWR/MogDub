@@ -73,13 +73,56 @@ internal readonly struct UiTheme
     public static readonly Vector4 SegmentInactiveHover = new(1.0f, 1.0f, 1.0f, 0.08f);
     public static readonly Vector4 SegmentInactiveActive = new(1.0f, 1.0f, 1.0f, 0.14f);
 
-    private UiTheme(Vector4 accent)
+    private UiTheme(Vector4 accent, bool isLightTheme, Vector4 textDisabled)
     {
         this.Accent = accent;
         this.AccentButton = accent with { W = 0.85f };
         this.AccentHover = accent with { W = 1.0f };
         this.AccentActive = accent with { W = 0.72f };
         this.AccentBgSoft = accent with { W = 0.16f };
+        this.IsLightTheme = isLightTheme;
+        this.TextDisabled = textDisabled;
+
+        if (isLightTheme)
+        {
+            this.StandbyBadgeBg = new Vector4(0.16f, 0.48f, 0.32f, 0.16f);
+            this.StandbyBadgeText = new Vector4(0.14f, 0.44f, 0.28f, 0.92f);
+            this.StandbyPowerBg = new Vector4(0.16f, 0.46f, 0.30f, 0.10f);
+            this.StandbyPowerHover = new Vector4(0.16f, 0.46f, 0.30f, 0.18f);
+            this.StandbyPowerActive = new Vector4(0.16f, 0.46f, 0.30f, 0.24f);
+            this.StandbyPowerBorder = new Vector4(0.18f, 0.46f, 0.32f, 0.28f);
+            this.StandbyPowerIcon = new Vector4(0.18f, 0.48f, 0.32f, 0.78f);
+            this.StandbyStrip = new Vector4(0.18f, 0.48f, 0.32f, 0.45f);
+
+            this.DisabledPowerBg = new Vector4(0.0f, 0.0f, 0.0f, 0.05f);
+            this.DisabledPowerHover = new Vector4(0.0f, 0.0f, 0.0f, 0.10f);
+            this.DisabledPowerActive = new Vector4(0.0f, 0.0f, 0.0f, 0.15f);
+            this.DisabledPowerBorder = new Vector4(0.0f, 0.0f, 0.0f, 0.14f);
+            this.DisabledPowerIcon = textDisabled.W > 0.1f ? textDisabled : new Vector4(0.0f, 0.0f, 0.0f, 0.38f);
+
+            this.VersionMismatchText = new Vector4(0.72f, 0.44f, 0.04f, 0.95f);
+            this.VersionMismatchUnderline = new Vector4(0.72f, 0.44f, 0.04f, 0.52f);
+        }
+        else
+        {
+            this.StandbyBadgeBg = new Vector4(0.24f, 0.52f, 0.36f, 0.24f);
+            this.StandbyBadgeText = new Vector4(0.46f, 0.74f, 0.56f, 0.92f);
+            this.StandbyPowerBg = new Vector4(0.22f, 0.48f, 0.34f, 0.14f);
+            this.StandbyPowerHover = new Vector4(0.26f, 0.54f, 0.38f, 0.22f);
+            this.StandbyPowerActive = new Vector4(0.28f, 0.58f, 0.40f, 0.28f);
+            this.StandbyPowerBorder = new Vector4(0.30f, 0.56f, 0.42f, 0.28f);
+            this.StandbyPowerIcon = new Vector4(0.42f, 0.68f, 0.52f, 0.80f);
+            this.StandbyStrip = new Vector4(0.28f, 0.54f, 0.38f, 0.48f);
+
+            this.DisabledPowerBg = CardPowerOffBg;
+            this.DisabledPowerHover = CardPowerOffHover;
+            this.DisabledPowerActive = CardPowerOffActive;
+            this.DisabledPowerBorder = CardPowerOffBorder;
+            this.DisabledPowerIcon = textDisabled.W > 0.1f ? textDisabled : CardPowerOffIcon;
+
+            this.VersionMismatchText = new Vector4(0.94f, 0.72f, 0.34f, 0.95f);
+            this.VersionMismatchUnderline = new Vector4(0.94f, 0.72f, 0.34f, 0.48f);
+        }
     }
 
     public Vector4 Accent { get; }
@@ -91,6 +134,40 @@ internal readonly struct UiTheme
     public Vector4 AccentActive { get; }
 
     public Vector4 AccentBgSoft { get; }
+
+    public bool IsLightTheme { get; }
+
+    public Vector4 TextDisabled { get; }
+
+    public Vector4 StandbyBadgeBg { get; }
+
+    public Vector4 StandbyBadgeText { get; }
+
+    public Vector4 StandbyPowerBg { get; }
+
+    public Vector4 StandbyPowerHover { get; }
+
+    public Vector4 StandbyPowerActive { get; }
+
+    public Vector4 StandbyPowerBorder { get; }
+
+    public Vector4 StandbyPowerIcon { get; }
+
+    public Vector4 StandbyStrip { get; }
+
+    public Vector4 DisabledPowerBg { get; }
+
+    public Vector4 DisabledPowerHover { get; }
+
+    public Vector4 DisabledPowerActive { get; }
+
+    public Vector4 DisabledPowerBorder { get; }
+
+    public Vector4 DisabledPowerIcon { get; }
+
+    public Vector4 VersionMismatchText { get; }
+
+    public Vector4 VersionMismatchUnderline { get; }
 
     public static UiTheme Current()
     {
@@ -106,7 +183,16 @@ internal readonly struct UiTheme
             accent = new Vector4(0.35f, 0.58f, 0.86f, 1.0f);
         }
 
-        return new UiTheme(accent with { W = 1.0f });
+        var windowBg = colors[(int)ImGuiCol.WindowBg];
+        var luminance = (0.299f * windowBg.X) + (0.587f * windowBg.Y) + (0.114f * windowBg.Z);
+        var isLightTheme = luminance > 0.5f;
+        var textDisabled = colors[(int)ImGuiCol.TextDisabled];
+        if (textDisabled.W < 0.1f)
+        {
+            textDisabled = isLightTheme ? new Vector4(0.0f, 0.0f, 0.0f, 0.45f) : TextSecondary;
+        }
+
+        return new UiTheme(accent with { W = 1.0f }, isLightTheme, textDisabled);
     }
 
     public static Vector4 BrightenForBadge(Vector4 color)

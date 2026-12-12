@@ -534,6 +534,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             this.setWindowFocusStrStatus,
             this.DetourSetWindowFocusStr);
 
+        this.EnableInstalledHooks();
         this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
     }
 
@@ -690,11 +691,6 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             status.IsHealthy = true;
             status.ErrorMessage = string.Empty;
 
-            if (status.IsEnabled)
-            {
-                hook.Enable();
-            }
-
             this.entries.Add(new ManagedHookEntry(status, hook, hook.Enable, hook.Disable));
             return hook;
         }
@@ -704,6 +700,29 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             this.log.Warning($"[MogDub] {status.ExportName} {msg}");
             this.RegisterFailed(status, msg);
             return null;
+        }
+    }
+
+    private void EnableInstalledHooks()
+    {
+        for (var i = 0; i < this.entries.Count; i++)
+        {
+            var entry = this.entries[i];
+            if (!entry.Status.IsHealthy || !entry.Status.IsEnabled || entry.EnableAction is null)
+            {
+                continue;
+            }
+
+            try
+            {
+                entry.EnableAction();
+            }
+            catch (Exception ex)
+            {
+                entry.Status.IsHealthy = false;
+                entry.Status.ErrorMessage = $"Hook 启用失败: {ex.Message}";
+                this.log.Warning($"[MogDub] {entry.Status.ExportName} {entry.Status.ErrorMessage}");
+            }
         }
     }
 
@@ -1734,6 +1753,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         this.tableSetupColumnStatus.IncrementIntercept();
 
         if (label == null ||
+            label[0] == 0 ||
             !PluginContextTracker.TryGetCurrent(out var ctx) ||
             ctx.IsBypassed)
         {
@@ -1745,9 +1765,42 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         var callLabel = label;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "TableColumn", this.tableSetupColumnStatus, out var transPtr))
+            if (TryCreateSpanFromNullTerminated(label, out var utf8Span) && !utf8Span.IsEmpty)
             {
-                callLabel = transPtr;
+                var doubleHashIdx = ImGuiIdHelper.FindDoubleHashUtf8(utf8Span);
+                var visibleSpan = doubleHashIdx >= 0 ? utf8Span[..doubleHashIdx] : utf8Span;
+                var hasNoVisibleText = visibleSpan.IsEmpty ||
+                                       ((flags & ImGuiTableColumnFlags.NoHeaderLabel) != 0 && IsAsciiWhitespaceOnly(visibleSpan));
+
+                if (hasNoVisibleText)
+                {
+                    this.tableSetupColumnStatus.IncrementPassthrough();
+                }
+                else
+                {
+                    if (this.ShouldRecordForPlugin(ctx.InternalName))
+                    {
+                        this.recorder.RecordUtf8(ctx.InternalName, ctx.PluginVersion, utf8Span, "TableColumn", stripImGuiId: doubleHashIdx >= 0, ctx.Snapshot);
+                    }
+
+                    if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+                    {
+                        this.tableSetupColumnStatus.IncrementPassthrough();
+                    }
+                    else if (!GlyphGuard.ShouldSkipTranslation(utf8Span))
+                    {
+                        byte* transPtr;
+                        var matched = doubleHashIdx < 0
+                            ? ctx.Snapshot.TryGetRawTranslation(utf8Span, out transPtr, out _)
+                            : ctx.Snapshot.TryGetIdSafeTranslation(utf8Span, out transPtr, out _);
+
+                        if (matched && transPtr != null)
+                        {
+                            this.tableSetupColumnStatus.IncrementTranslationHit();
+                            callLabel = transPtr;
+                        }
+                    }
+                }
             }
         }
         catch
@@ -1778,6 +1831,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         this.tableHeaderStatus.IncrementIntercept();
 
         if (label == null ||
+            label[0] == 0 ||
             !PluginContextTracker.TryGetCurrent(out var ctx) ||
             ctx.IsBypassed)
         {
@@ -1789,9 +1843,31 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         var callLabel = label;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "TableHeader", this.tableHeaderStatus, out var transPtr))
+            if (TryCreateSpanFromNullTerminated(label, out var utf8Span) && !utf8Span.IsEmpty)
             {
-                callLabel = transPtr;
+                if (ImGuiIdHelper.ContainsCjkUtf8(utf8Span))
+                {
+                    this.tableHeaderStatus.IncrementPassthrough();
+                }
+                else
+                {
+                    if (this.ShouldRecordForPlugin(ctx.InternalName))
+                    {
+                        this.recorder.RecordUtf8(ctx.InternalName, ctx.PluginVersion, utf8Span, "TableHeader", stripImGuiId: true, ctx.Snapshot);
+                    }
+
+                    if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+                    {
+                        this.tableHeaderStatus.IncrementPassthrough();
+                    }
+                    else if (!GlyphGuard.ShouldSkipTranslation(utf8Span) &&
+                             ctx.Snapshot.TryGetIdSafeTranslation(utf8Span, out var transPtr, out _) &&
+                             transPtr != null)
+                    {
+                        this.tableHeaderStatus.IncrementTranslationHit();
+                        callLabel = transPtr;
+                    }
+                }
             }
         }
         catch
@@ -1808,6 +1884,21 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         {
             highLevelHookDepth--;
         }
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool IsAsciiWhitespaceOnly(ReadOnlySpan<byte> span)
+    {
+        for (var i = 0; i < span.Length; i++)
+        {
+            var b = span[i];
+            if (b != (byte)' ' && b != (byte)'\t' && b != (byte)'\r' && b != (byte)'\n')
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private byte DetourInputTextWithHint(
@@ -2008,7 +2099,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             len++;
         }
 
-        if (len == 0)
+        if (len == 0 || len >= MaxNullTerminatedProbeBytes)
         {
             span = default;
             return false;
