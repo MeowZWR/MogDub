@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.3.0.0",
+  "pluginVersion": "1.3.1.0",
   "entries": {
     "+X": {
       "kind": "Combo",
@@ -2030,6 +2030,10 @@
     "Measure between two bones": {
       "kind": "Text",
       "translation": "测量两根骨骼之间的距离与角度"
+    },
+    "Moans": {
+      "kind": "Text",
+      "translation": "呻吟声"
     },
     "Mods": {
       "kind": "Text",
@@ -4367,6 +4371,10 @@
       "kind": "Text",
       "translation": "1 分钟前"
     },
+    "moans": {
+      "kind": "Text",
+      "translation": "呻吟声"
+    },
     "mouth sounds": {
       "kind": "Text",
       "translation": "口腔音效"
@@ -4386,6 +4394,10 @@
     "nearest within 3 m": {
       "kind": "Text",
       "translation": "3 米内最近角色"
+    },
+    "never": {
+      "kind": "Text",
+      "translation": "从不"
     },
     "next": {
       "kind": "Text",
@@ -4930,6 +4942,11 @@
       "kind": "Text",
       "template": "A hand {0}'s player dragged onto someone. Off: not used.",
       "translation": "{0} 的玩家拖放到某人身上的手。关闭：暂不生效。"
+    },
+    {
+      "kind": "Text",
+      "template": "A moan now and then while it goes on, more often the harder it goes, and one with a climax. My files: WAV, Ogg, MP3 or .scd files you pick, one at random each time (up to {0:num}, {1:num} s each). Off: no {2}.",
+      "translation": "进行过程中会不时发出呻吟声，动作越激烈频率越高，高潮时也会发出一声。我的文件：自选 WAV、Ogg、MP3 或 .scd 文件，每次随机播放一个（最多 {0:num} 个，每个最长 {1:num} 秒）。关闭：无{2}。"
     },
     {
       "kind": "Text",
@@ -5560,6 +5577,11 @@
       "kind": "Text",
       "template": "Render hook: ffxiv_dx11.exe+{0}, called {1:num} times",
       "translation": "渲染钩子：ffxiv_dx11.exe+{0}，已调用 {1:num} 次"
+    },
+    {
+      "kind": "Text",
+      "template": "Right click: back to {0}, as it comes.",
+      "translation": "右键点击：恢复为默认（{0}）。"
     },
     {
       "kind": "Text",
