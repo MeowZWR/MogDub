@@ -188,6 +188,147 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void IgSetWindowFocusStrDelegate(byte* name);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgSliderScalarDelegate(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgSliderScalarNDelegate(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        int components,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgSliderAngleDelegate(
+        byte* label,
+        float* vRad,
+        float vDegreesMin,
+        float vDegreesMax,
+        byte* format,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgVSliderScalarDelegate(
+        byte* label,
+        Vector2 size,
+        ImGuiDataType dataType,
+        void* pData,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgDragScalarDelegate(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        float vSpeed,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgDragScalarNDelegate(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        int components,
+        float vSpeed,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgDragFloatRange2Delegate(
+        byte* label,
+        float* vCurrentMin,
+        float* vCurrentMax,
+        float vSpeed,
+        float vMin,
+        float vMax,
+        byte* format,
+        byte* formatMax,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgDragIntRange2Delegate(
+        byte* label,
+        int* vCurrentMin,
+        int* vCurrentMax,
+        float vSpeed,
+        int vMin,
+        int vMax,
+        byte* format,
+        byte* formatMax,
+        ImGuiSliderFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgInputTextExDelegate(
+        byte* label,
+        byte* hint,
+        byte* buf,
+        int bufSize,
+        Vector2 sizeArg,
+        ImGuiInputTextFlags flags,
+        nint callback,
+        void* userData);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgInputScalarDelegate(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        void* pStep,
+        void* pStepFast,
+        byte* format,
+        ImGuiInputTextFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgInputScalarNDelegate(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        int components,
+        void* pStep,
+        void* pStepFast,
+        byte* format,
+        ImGuiInputTextFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgColorEdit3Delegate(byte* label, float* col, ImGuiColorEditFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgColorEdit4Delegate(byte* label, float* col, ImGuiColorEditFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgColorPicker3Delegate(byte* label, float* col, ImGuiColorEditFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgColorPicker4Delegate(byte* label, float* col, ImGuiColorEditFlags flags, float* refCol);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgBeginMenuDelegate(byte* label, byte enabled);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgBeginPopupModalDelegate(byte* name, byte* pOpen, ImGuiWindowFlags flags);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate void IgProgressBarDelegate(float fraction, Vector2 sizeArg, byte* overlay);
+
     private sealed class ManagedHookEntry : IDisposable
     {
         public readonly HookEntryStatus Status;
@@ -282,6 +423,24 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private Hook<IgSetWindowSizeStrDelegate>? setWindowSizeStrHook;
     private Hook<IgSetWindowCollapsedStrDelegate>? setWindowCollapsedStrHook;
     private Hook<IgSetWindowFocusStrDelegate>? setWindowFocusStrHook;
+    private Hook<IgSliderScalarDelegate>? sliderScalarHook;
+    private Hook<IgSliderScalarNDelegate>? sliderScalarNHook;
+    private Hook<IgSliderAngleDelegate>? sliderAngleHook;
+    private Hook<IgVSliderScalarDelegate>? vSliderScalarHook;
+    private Hook<IgDragScalarDelegate>? dragScalarHook;
+    private Hook<IgDragScalarNDelegate>? dragScalarNHook;
+    private Hook<IgDragFloatRange2Delegate>? dragFloatRange2Hook;
+    private Hook<IgDragIntRange2Delegate>? dragIntRange2Hook;
+    private Hook<IgInputTextExDelegate>? inputTextExHook;
+    private Hook<IgInputScalarDelegate>? inputScalarHook;
+    private Hook<IgInputScalarNDelegate>? inputScalarNHook;
+    private Hook<IgColorEdit3Delegate>? colorEdit3Hook;
+    private Hook<IgColorEdit4Delegate>? colorEdit4Hook;
+    private Hook<IgColorPicker3Delegate>? colorPicker3Hook;
+    private Hook<IgColorPicker4Delegate>? colorPicker4Hook;
+    private Hook<IgBeginMenuDelegate>? beginMenuHook;
+    private Hook<IgBeginPopupModalDelegate>? beginPopupModalHook;
+    private Hook<IgProgressBarDelegate>? progressBarHook;
 
     private readonly HookEntryStatus textUnformattedStatus;
     private readonly HookEntryStatus buttonStatus;
@@ -312,6 +471,24 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private readonly HookEntryStatus setWindowSizeStrStatus;
     private readonly HookEntryStatus setWindowCollapsedStrStatus;
     private readonly HookEntryStatus setWindowFocusStrStatus;
+    private readonly HookEntryStatus sliderScalarStatus;
+    private readonly HookEntryStatus sliderScalarNStatus;
+    private readonly HookEntryStatus sliderAngleStatus;
+    private readonly HookEntryStatus vSliderScalarStatus;
+    private readonly HookEntryStatus dragScalarStatus;
+    private readonly HookEntryStatus dragScalarNStatus;
+    private readonly HookEntryStatus dragFloatRange2Status;
+    private readonly HookEntryStatus dragIntRange2Status;
+    private readonly HookEntryStatus inputTextExStatus;
+    private readonly HookEntryStatus inputScalarStatus;
+    private readonly HookEntryStatus inputScalarNStatus;
+    private readonly HookEntryStatus colorEdit3Status;
+    private readonly HookEntryStatus colorEdit4Status;
+    private readonly HookEntryStatus colorPicker3Status;
+    private readonly HookEntryStatus colorPicker4Status;
+    private readonly HookEntryStatus beginMenuStatus;
+    private readonly HookEntryStatus beginPopupModalStatus;
+    private readonly HookEntryStatus progressBarStatus;
 
     private int disposed;
 
@@ -355,6 +532,24 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         this.setWindowSizeStrStatus = this.CreateStatus("SetWindowSize", "igSetWindowSize_Str");
         this.setWindowCollapsedStrStatus = this.CreateStatus("SetWindowCollapsed", "igSetWindowCollapsed_Str");
         this.setWindowFocusStrStatus = this.CreateStatus("SetWindowFocus", "igSetWindowFocus_Str");
+        this.sliderScalarStatus = this.CreateStatus("Slider", "igSliderScalar");
+        this.sliderScalarNStatus = this.CreateStatus("Slider", "igSliderScalarN");
+        this.sliderAngleStatus = this.CreateStatus("Slider", "igSliderAngle");
+        this.vSliderScalarStatus = this.CreateStatus("Slider", "igVSliderScalar");
+        this.dragScalarStatus = this.CreateStatus("Drag", "igDragScalar");
+        this.dragScalarNStatus = this.CreateStatus("Drag", "igDragScalarN");
+        this.dragFloatRange2Status = this.CreateStatus("Drag", "igDragFloatRange2");
+        this.dragIntRange2Status = this.CreateStatus("Drag", "igDragIntRange2");
+        this.inputTextExStatus = this.CreateStatus("InputTextEx", "igInputTextEx");
+        this.inputScalarStatus = this.CreateStatus("InputScalar", "igInputScalar");
+        this.inputScalarNStatus = this.CreateStatus("InputScalar", "igInputScalarN");
+        this.colorEdit3Status = this.CreateStatus("ColorEdit", "igColorEdit3");
+        this.colorEdit4Status = this.CreateStatus("ColorEdit", "igColorEdit4");
+        this.colorPicker3Status = this.CreateStatus("ColorEdit", "igColorPicker3");
+        this.colorPicker4Status = this.CreateStatus("ColorEdit", "igColorPicker4");
+        this.beginMenuStatus = this.CreateStatus("MenuItem", "igBeginMenu");
+        this.beginPopupModalStatus = this.CreateStatus("Begin", "igBeginPopupModal");
+        this.progressBarStatus = this.CreateStatus("ProgressBar", "igProgressBar");
 
         var moduleHandle = GetModuleHandleW("cimgui.dll");
         if (moduleHandle == 0)
@@ -385,6 +580,29 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             this.RegisterFailed(this.tableSetupColumnStatus, missingModuleMsg);
             this.RegisterFailed(this.tableHeaderStatus, missingModuleMsg);
             this.RegisterFailed(this.inputTextWithHintStatus, missingModuleMsg);
+            this.RegisterFailed(this.findWindowByNameStatus, missingModuleMsg);
+            this.RegisterFailed(this.setWindowPosStrStatus, missingModuleMsg);
+            this.RegisterFailed(this.setWindowSizeStrStatus, missingModuleMsg);
+            this.RegisterFailed(this.setWindowCollapsedStrStatus, missingModuleMsg);
+            this.RegisterFailed(this.setWindowFocusStrStatus, missingModuleMsg);
+            this.RegisterFailed(this.sliderScalarStatus, missingModuleMsg);
+            this.RegisterFailed(this.sliderScalarNStatus, missingModuleMsg);
+            this.RegisterFailed(this.sliderAngleStatus, missingModuleMsg);
+            this.RegisterFailed(this.vSliderScalarStatus, missingModuleMsg);
+            this.RegisterFailed(this.dragScalarStatus, missingModuleMsg);
+            this.RegisterFailed(this.dragScalarNStatus, missingModuleMsg);
+            this.RegisterFailed(this.dragFloatRange2Status, missingModuleMsg);
+            this.RegisterFailed(this.dragIntRange2Status, missingModuleMsg);
+            this.RegisterFailed(this.inputTextExStatus, missingModuleMsg);
+            this.RegisterFailed(this.inputScalarStatus, missingModuleMsg);
+            this.RegisterFailed(this.inputScalarNStatus, missingModuleMsg);
+            this.RegisterFailed(this.colorEdit3Status, missingModuleMsg);
+            this.RegisterFailed(this.colorEdit4Status, missingModuleMsg);
+            this.RegisterFailed(this.colorPicker3Status, missingModuleMsg);
+            this.RegisterFailed(this.colorPicker4Status, missingModuleMsg);
+            this.RegisterFailed(this.beginMenuStatus, missingModuleMsg);
+            this.RegisterFailed(this.beginPopupModalStatus, missingModuleMsg);
+            this.RegisterFailed(this.progressBarStatus, missingModuleMsg);
             this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
             return;
         }
@@ -533,6 +751,96 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             moduleHandle,
             this.setWindowFocusStrStatus,
             this.DetourSetWindowFocusStr);
+
+        this.sliderScalarHook = this.InstallHook<IgSliderScalarDelegate>(
+            moduleHandle,
+            this.sliderScalarStatus,
+            this.DetourSliderScalar);
+
+        this.sliderScalarNHook = this.InstallHook<IgSliderScalarNDelegate>(
+            moduleHandle,
+            this.sliderScalarNStatus,
+            this.DetourSliderScalarN);
+
+        this.sliderAngleHook = this.InstallHook<IgSliderAngleDelegate>(
+            moduleHandle,
+            this.sliderAngleStatus,
+            this.DetourSliderAngle);
+
+        this.vSliderScalarHook = this.InstallHook<IgVSliderScalarDelegate>(
+            moduleHandle,
+            this.vSliderScalarStatus,
+            this.DetourVSliderScalar);
+
+        this.dragScalarHook = this.InstallHook<IgDragScalarDelegate>(
+            moduleHandle,
+            this.dragScalarStatus,
+            this.DetourDragScalar);
+
+        this.dragScalarNHook = this.InstallHook<IgDragScalarNDelegate>(
+            moduleHandle,
+            this.dragScalarNStatus,
+            this.DetourDragScalarN);
+
+        this.dragFloatRange2Hook = this.InstallHook<IgDragFloatRange2Delegate>(
+            moduleHandle,
+            this.dragFloatRange2Status,
+            this.DetourDragFloatRange2);
+
+        this.dragIntRange2Hook = this.InstallHook<IgDragIntRange2Delegate>(
+            moduleHandle,
+            this.dragIntRange2Status,
+            this.DetourDragIntRange2);
+
+        this.inputTextExHook = this.InstallHook<IgInputTextExDelegate>(
+            moduleHandle,
+            this.inputTextExStatus,
+            this.DetourInputTextEx);
+
+        this.inputScalarHook = this.InstallHook<IgInputScalarDelegate>(
+            moduleHandle,
+            this.inputScalarStatus,
+            this.DetourInputScalar);
+
+        this.inputScalarNHook = this.InstallHook<IgInputScalarNDelegate>(
+            moduleHandle,
+            this.inputScalarNStatus,
+            this.DetourInputScalarN);
+
+        this.colorEdit3Hook = this.InstallHook<IgColorEdit3Delegate>(
+            moduleHandle,
+            this.colorEdit3Status,
+            this.DetourColorEdit3);
+
+        this.colorEdit4Hook = this.InstallHook<IgColorEdit4Delegate>(
+            moduleHandle,
+            this.colorEdit4Status,
+            this.DetourColorEdit4);
+
+        this.colorPicker3Hook = this.InstallHook<IgColorPicker3Delegate>(
+            moduleHandle,
+            this.colorPicker3Status,
+            this.DetourColorPicker3);
+
+        this.colorPicker4Hook = this.InstallHook<IgColorPicker4Delegate>(
+            moduleHandle,
+            this.colorPicker4Status,
+            this.DetourColorPicker4);
+
+        this.beginMenuHook = this.InstallHook<IgBeginMenuDelegate>(
+            moduleHandle,
+            this.beginMenuStatus,
+            this.DetourBeginMenu);
+
+        this.beginPopupModalHook = this.InstallHook<IgBeginPopupModalDelegate>(
+            moduleHandle,
+            this.beginPopupModalStatus,
+            this.DetourBeginPopupModal);
+
+        this.progressBarHook = this.InstallHook<IgProgressBarDelegate>(
+            moduleHandle,
+            this.progressBarStatus,
+            this.DetourProgressBar);
 
         this.EnableInstalledHooks();
         this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
@@ -2028,6 +2336,935 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, callHint, buf, bufSize, flags, callback, userData);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourSliderScalar(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.sliderScalarHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, dataType, pData, pMin, pMax, format, flags);
+        }
+
+        this.sliderScalarStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.sliderScalarStatus.IncrementPassthrough();
+            return original(label, dataType, pData, pMin, pMax, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Slider", this.sliderScalarStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, dataType, pData, pMin, pMax, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourSliderScalarN(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        int components,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.sliderScalarNHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, dataType, pData, components, pMin, pMax, format, flags);
+        }
+
+        this.sliderScalarNStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.sliderScalarNStatus.IncrementPassthrough();
+            return original(label, dataType, pData, components, pMin, pMax, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Slider", this.sliderScalarNStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, dataType, pData, components, pMin, pMax, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourSliderAngle(
+        byte* label,
+        float* vRad,
+        float vDegreesMin,
+        float vDegreesMax,
+        byte* format,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.sliderAngleHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, vRad, vDegreesMin, vDegreesMax, format, flags);
+        }
+
+        this.sliderAngleStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.sliderAngleStatus.IncrementPassthrough();
+            return original(label, vRad, vDegreesMin, vDegreesMax, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Slider", this.sliderAngleStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, vRad, vDegreesMin, vDegreesMax, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourVSliderScalar(
+        byte* label,
+        Vector2 size,
+        ImGuiDataType dataType,
+        void* pData,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.vSliderScalarHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, size, dataType, pData, pMin, pMax, format, flags);
+        }
+
+        this.vSliderScalarStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.vSliderScalarStatus.IncrementPassthrough();
+            return original(label, size, dataType, pData, pMin, pMax, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Slider", this.vSliderScalarStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, size, dataType, pData, pMin, pMax, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourDragScalar(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        float vSpeed,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.dragScalarHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, dataType, pData, vSpeed, pMin, pMax, format, flags);
+        }
+
+        this.dragScalarStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.dragScalarStatus.IncrementPassthrough();
+            return original(label, dataType, pData, vSpeed, pMin, pMax, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Drag", this.dragScalarStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, dataType, pData, vSpeed, pMin, pMax, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourDragScalarN(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        int components,
+        float vSpeed,
+        void* pMin,
+        void* pMax,
+        byte* format,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.dragScalarNHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, dataType, pData, components, vSpeed, pMin, pMax, format, flags);
+        }
+
+        this.dragScalarNStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.dragScalarNStatus.IncrementPassthrough();
+            return original(label, dataType, pData, components, vSpeed, pMin, pMax, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Drag", this.dragScalarNStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, dataType, pData, components, vSpeed, pMin, pMax, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourDragFloatRange2(
+        byte* label,
+        float* vCurrentMin,
+        float* vCurrentMax,
+        float vSpeed,
+        float vMin,
+        float vMax,
+        byte* format,
+        byte* formatMax,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.dragFloatRange2Hook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+        }
+
+        this.dragFloatRange2Status.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.dragFloatRange2Status.IncrementPassthrough();
+            return original(label, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Drag", this.dragFloatRange2Status, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourDragIntRange2(
+        byte* label,
+        int* vCurrentMin,
+        int* vCurrentMax,
+        float vSpeed,
+        int vMin,
+        int vMax,
+        byte* format,
+        byte* formatMax,
+        ImGuiSliderFlags flags)
+    {
+        var original = this.dragIntRange2Hook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+        }
+
+        this.dragIntRange2Status.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.dragIntRange2Status.IncrementPassthrough();
+            return original(label, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "Drag", this.dragIntRange2Status, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourInputTextEx(
+        byte* label,
+        byte* hint,
+        byte* buf,
+        int bufSize,
+        Vector2 sizeArg,
+        ImGuiInputTextFlags flags,
+        nint callback,
+        void* userData)
+    {
+        var original = this.inputTextExHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, hint, buf, bufSize, sizeArg, flags, callback, userData);
+        }
+
+        this.inputTextExStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            (label == null && hint == null) ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.inputTextExStatus.IncrementPassthrough();
+            return original(label, hint, buf, bufSize, sizeArg, flags, callback, userData);
+        }
+
+        var callLabel = label;
+        var callHint = hint;
+        ImFont* fallbackFont = null;
+        try
+        {
+            var isPassthrough = !this.configuration.GlobalEnabled || ctx.Snapshot == null;
+            if (isPassthrough)
+            {
+                this.inputTextExStatus.IncrementPassthrough();
+            }
+
+            if (label != null && this.TryTranslateIdSafeControl(ctx, label, "InputLabel", this.inputTextExStatus, out var transLabel, out var labelFallback, countPassthrough: false))
+            {
+                callLabel = transLabel;
+                if (labelFallback != null)
+                {
+                    fallbackFont = labelFallback;
+                }
+            }
+
+            if (hint != null && this.TryTranslateRawControl(ctx, hint, "InputHint", this.inputTextExStatus, out var transHint, out var hintFallback, countPassthrough: false))
+            {
+                callHint = transHint;
+                if (hintFallback != null)
+                {
+                    fallbackFont = hintFallback;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, callHint, buf, bufSize, sizeArg, flags, callback, userData);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourInputScalar(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        void* pStep,
+        void* pStepFast,
+        byte* format,
+        ImGuiInputTextFlags flags)
+    {
+        var original = this.inputScalarHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, dataType, pData, pStep, pStepFast, format, flags);
+        }
+
+        this.inputScalarStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.inputScalarStatus.IncrementPassthrough();
+            return original(label, dataType, pData, pStep, pStepFast, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "InputScalar", this.inputScalarStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, dataType, pData, pStep, pStepFast, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourInputScalarN(
+        byte* label,
+        ImGuiDataType dataType,
+        void* pData,
+        int components,
+        void* pStep,
+        void* pStepFast,
+        byte* format,
+        ImGuiInputTextFlags flags)
+    {
+        var original = this.inputScalarNHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, dataType, pData, components, pStep, pStepFast, format, flags);
+        }
+
+        this.inputScalarNStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.inputScalarNStatus.IncrementPassthrough();
+            return original(label, dataType, pData, components, pStep, pStepFast, format, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "InputScalar", this.inputScalarNStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, dataType, pData, components, pStep, pStepFast, format, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourColorEdit3(byte* label, float* col, ImGuiColorEditFlags flags)
+    {
+        var original = this.colorEdit3Hook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, col, flags);
+        }
+
+        this.colorEdit3Status.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.colorEdit3Status.IncrementPassthrough();
+            return original(label, col, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "ColorEdit", this.colorEdit3Status, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, col, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourColorEdit4(byte* label, float* col, ImGuiColorEditFlags flags)
+    {
+        var original = this.colorEdit4Hook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, col, flags);
+        }
+
+        this.colorEdit4Status.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.colorEdit4Status.IncrementPassthrough();
+            return original(label, col, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "ColorEdit", this.colorEdit4Status, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, col, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourColorPicker3(byte* label, float* col, ImGuiColorEditFlags flags)
+    {
+        var original = this.colorPicker3Hook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, col, flags);
+        }
+
+        this.colorPicker3Status.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.colorPicker3Status.IncrementPassthrough();
+            return original(label, col, flags);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "ColorPicker", this.colorPicker3Status, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, col, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourColorPicker4(byte* label, float* col, ImGuiColorEditFlags flags, float* refCol)
+    {
+        var original = this.colorPicker4Hook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, col, flags, refCol);
+        }
+
+        this.colorPicker4Status.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.colorPicker4Status.IncrementPassthrough();
+            return original(label, col, flags, refCol);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "ColorPicker", this.colorPicker4Status, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, col, flags, refCol);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourBeginMenu(byte* label, byte enabled)
+    {
+        var original = this.beginMenuHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(label, enabled);
+        }
+
+        this.beginMenuStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            label == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.beginMenuStatus.IncrementPassthrough();
+            return original(label, enabled);
+        }
+
+        var callLabel = label;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, label, "MenuItem", this.beginMenuStatus, out var transPtr, out fallbackFont))
+            {
+                callLabel = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callLabel, enabled);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourBeginPopupModal(byte* name, byte* pOpen, ImGuiWindowFlags flags)
+    {
+        var original = this.beginPopupModalHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            return original(name, pOpen, flags);
+        }
+
+        this.beginPopupModalStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            name == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            if (name != null && !this.translatedWindowNames.IsEmpty)
+            {
+                this.RemoveTranslatedWindowName(name);
+            }
+
+            this.beginPopupModalStatus.IncrementPassthrough();
+            return original(name, pOpen, flags);
+        }
+
+        var callName = name;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateIdSafeControl(ctx, name, "WindowTitle", this.beginPopupModalStatus, out var transPtr, out fallbackFont))
+            {
+                callName = transPtr;
+                this.RecordTranslatedWindowName(name, transPtr);
+            }
+            else if (!this.translatedWindowNames.IsEmpty)
+            {
+                this.RemoveTranslatedWindowName(name);
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(callName, pOpen, flags);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private void DetourProgressBar(float fraction, Vector2 sizeArg, byte* overlay)
+    {
+        var original = this.progressBarHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0)
+        {
+            original(fraction, sizeArg, overlay);
+            return;
+        }
+
+        this.progressBarStatus.IncrementIntercept();
+
+        if (highLevelHookDepth > 0 ||
+            overlay == null ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            this.progressBarStatus.IncrementPassthrough();
+            original(fraction, sizeArg, overlay);
+            return;
+        }
+
+        var callOverlay = overlay;
+        ImFont* fallbackFont = null;
+        try
+        {
+            if (this.TryTranslateRawControl(ctx, overlay, "ProgressBar", this.progressBarStatus, out var transPtr, out fallbackFont))
+            {
+                callOverlay = transPtr;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            original(fraction, sizeArg, callOverlay);
         }
         finally
         {
