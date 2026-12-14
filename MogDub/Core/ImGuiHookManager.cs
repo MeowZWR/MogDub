@@ -748,6 +748,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         byte* callText = text;
         byte* callTextEnd = textEnd;
+        ImFont* fallbackFont = null;
 
         try
         {
@@ -762,13 +763,14 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 {
                     this.textUnformattedStatus.IncrementPassthrough();
                 }
-                else if (!GlyphGuard.ShouldSkipTranslation(utf8Span) &&
+                else if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
                          ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) &&
                          transPtr != null)
                 {
                     this.textUnformattedStatus.IncrementTranslationHit();
                     callText = transPtr;
                     callTextEnd = transPtr + transLen;
+                    fallbackFont = candidateFallback;
                 }
             }
         }
@@ -780,6 +782,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             original(callText, callTextEnd);
         }
         finally
@@ -807,9 +810,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "Button", this.buttonStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "Button", this.buttonStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -822,6 +826,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, size);
         }
         finally
@@ -855,9 +860,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callName = name;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, name, "WindowTitle", this.beginStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, name, "WindowTitle", this.beginStatus, out var transPtr, out fallbackFont))
             {
                 callName = transPtr;
                 this.RecordTranslatedWindowName(name, transPtr);
@@ -875,6 +881,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callName, pOpen, flags);
         }
         finally
@@ -916,7 +923,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             }
             else if (TryCreateSpanFromRange(text, textEnd, out var utf8Span) &&
                      !utf8Span.IsEmpty &&
-                     !GlyphGuard.ShouldSkipTranslation(utf8Span))
+                     GlyphGuard.CanTranslateWithFallback(utf8Span, out var fallbackFont))
             {
                 byte* transPtr;
                 int transLen;
@@ -927,6 +934,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 if (matched && transPtr != null)
                 {
                     this.calcTextSizeStatus.IncrementTranslationHit();
+                    using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
                     original(pOut, transPtr, transPtr + transLen, hideTextAfterDoubleHash, wrapWidth);
                     return;
                 }
@@ -959,9 +967,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "Checkbox", this.checkboxStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "Checkbox", this.checkboxStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -974,6 +983,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, v);
         }
         finally
@@ -1001,9 +1011,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "CollapsingHeader", this.collapsingHeaderFlagsStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "CollapsingHeader", this.collapsingHeaderFlagsStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1016,6 +1027,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, flags);
         }
         finally
@@ -1043,9 +1055,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "CollapsingHeader", this.collapsingHeaderBoolPtrStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "CollapsingHeader", this.collapsingHeaderBoolPtrStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1058,6 +1071,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, pVisible, flags);
         }
         finally
@@ -1085,9 +1099,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "Selectable", this.selectableBoolStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "Selectable", this.selectableBoolStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1100,6 +1115,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, selected, flags, size);
         }
         finally
@@ -1127,9 +1143,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "Selectable", this.selectableBoolPtrStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "Selectable", this.selectableBoolPtrStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1142,6 +1159,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, pSelected, flags, size);
         }
         finally
@@ -1169,9 +1187,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "TabItem", this.beginTabItemStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "TabItem", this.beginTabItemStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1184,6 +1203,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, pOpen, flags);
         }
         finally
@@ -1211,9 +1231,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "MenuItem", this.menuItemBoolStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "MenuItem", this.menuItemBoolStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1226,6 +1247,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, shortcut, selected, enabled);
         }
         finally
@@ -1253,9 +1275,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "MenuItem", this.menuItemBoolPtrStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "MenuItem", this.menuItemBoolPtrStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1268,6 +1291,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, shortcut, pSelected, enabled);
         }
         finally
@@ -1295,9 +1319,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "RadioButton", this.radioButtonBoolStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "RadioButton", this.radioButtonBoolStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1310,6 +1335,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, active);
         }
         finally
@@ -1337,9 +1363,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "RadioButton", this.radioButtonIntPtrStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "RadioButton", this.radioButtonIntPtrStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1352,6 +1379,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, v, vButton);
         }
         finally
@@ -1388,6 +1416,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         var callBegin = textBegin;
         var callEnd = textEnd;
+        ImFont* fallbackFont = null;
         try
         {
             if (TryCreateSpanFromRange(textBegin, textEnd, out var utf8Span) && !utf8Span.IsEmpty)
@@ -1401,13 +1430,14 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 {
                     this.drawListAddTextVec2Status.IncrementPassthrough();
                 }
-                else if (!GlyphGuard.ShouldSkipTranslation(utf8Span) &&
+                else if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
                          ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) &&
                          transPtr != null)
                 {
                     this.drawListAddTextVec2Status.IncrementTranslationHit();
                     callBegin = transPtr;
                     callEnd = transPtr + transLen;
+                    fallbackFont = candidateFallback;
                 }
             }
         }
@@ -1420,6 +1450,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             original(self, pos, col, callBegin, callEnd);
         }
         finally
@@ -1458,6 +1489,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             return;
         }
 
+        var callFont = font;
         var callBegin = textBegin;
         var callEnd = textEnd;
         try
@@ -1473,13 +1505,17 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 {
                     this.drawListAddTextFontPtrStatus.IncrementPassthrough();
                 }
-                else if (!GlyphGuard.ShouldSkipTranslation(utf8Span, font) &&
+                else if (GlyphGuard.CanTranslateWithFallback(utf8Span, font, out var fallbackFont) &&
                          ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) &&
                          transPtr != null)
                 {
                     this.drawListAddTextFontPtrStatus.IncrementTranslationHit();
                     callBegin = transPtr;
                     callEnd = transPtr + transLen;
+                    if (fallbackFont != null)
+                    {
+                        callFont = fallbackFont;
+                    }
                 }
             }
         }
@@ -1488,7 +1524,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             // Fallback to original
         }
 
-        original(self, font, fontSize, pos, col, callBegin, callEnd, wrapWidth, cpuFineClipRect);
+        original(self, callFont, fontSize, pos, col, callBegin, callEnd, wrapWidth, cpuFineClipRect);
     }
 
     private byte DetourSmallButton(byte* label)
@@ -1510,9 +1546,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "Button", this.smallButtonStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "Button", this.smallButtonStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1525,6 +1562,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel);
         }
         finally
@@ -1553,6 +1591,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         var callLabel = label;
         var callPreview = previewValue;
+        ImFont* fallbackFont = null;
         try
         {
             var isPassthrough = !this.configuration.GlobalEnabled || ctx.Snapshot == null;
@@ -1561,14 +1600,22 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 this.beginComboStatus.IncrementPassthrough();
             }
 
-            if (label != null && this.TryTranslateIdSafeControl(ctx, label, "ComboLabel", this.beginComboStatus, out var transLabel, countPassthrough: false))
+            if (label != null && this.TryTranslateIdSafeControl(ctx, label, "ComboLabel", this.beginComboStatus, out var transLabel, out var labelFallback, countPassthrough: false))
             {
                 callLabel = transLabel;
+                if (labelFallback != null)
+                {
+                    fallbackFont = labelFallback;
+                }
             }
 
-            if (previewValue != null && this.TryTranslateRawControl(ctx, previewValue, "ComboPreview", this.beginComboStatus, out var transPreview, countPassthrough: false))
+            if (previewValue != null && this.TryTranslateRawControl(ctx, previewValue, "ComboPreview", this.beginComboStatus, out var transPreview, out var previewFallback, countPassthrough: false))
             {
                 callPreview = transPreview;
+                if (previewFallback != null)
+                {
+                    fallbackFont = previewFallback;
+                }
             }
         }
         catch
@@ -1579,6 +1626,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, callPreview, flags);
         }
         finally
@@ -1606,9 +1654,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "TreeNode", this.treeNodeStrStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "TreeNode", this.treeNodeStrStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1621,6 +1670,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel);
         }
         finally
@@ -1648,9 +1698,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
-            if (this.TryTranslateIdSafeControl(ctx, label, "TreeNode", this.treeNodeExStrStatus, out var transPtr))
+            if (this.TryTranslateIdSafeControl(ctx, label, "TreeNode", this.treeNodeExStrStatus, out var transPtr, out fallbackFont))
             {
                 callLabel = transPtr;
             }
@@ -1663,6 +1714,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, flags);
         }
         finally
@@ -1692,6 +1744,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         var callLabel = label;
         var callLabelEnd = labelEnd;
+        ImFont* fallbackFont = null;
         try
         {
             if (TryCreateSpanFromRange(label, labelEnd, out var utf8Span) && !utf8Span.IsEmpty)
@@ -1705,7 +1758,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 {
                     this.treeNodeBehaviorStatus.IncrementPassthrough();
                 }
-                else if (!GlyphGuard.ShouldSkipTranslation(utf8Span))
+                else if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback))
                 {
                     if (labelEnd == null && ImGuiIdHelper.FindDoubleHashUtf8(utf8Span) >= 0)
                     {
@@ -1714,6 +1767,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                             this.treeNodeBehaviorStatus.IncrementTranslationHit();
                             callLabel = transPtr;
                             callLabelEnd = null;
+                            fallbackFont = candidateFallback;
                         }
                     }
                     else if (ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) && transPtr != null)
@@ -1721,6 +1775,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                         this.treeNodeBehaviorStatus.IncrementTranslationHit();
                         callLabel = transPtr;
                         callLabelEnd = transPtr + transLen;
+                        fallbackFont = candidateFallback;
                     }
                 }
             }
@@ -1733,6 +1788,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(id, flags, callLabel, callLabelEnd);
         }
         finally
@@ -1787,7 +1843,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                     {
                         this.tableSetupColumnStatus.IncrementPassthrough();
                     }
-                    else if (!GlyphGuard.ShouldSkipTranslation(utf8Span))
+                    else if (GlyphGuard.CanTranslateWithFallback(utf8Span, out _))
                     {
                         byte* transPtr;
                         var matched = doubleHashIdx < 0
@@ -1841,6 +1897,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         }
 
         var callLabel = label;
+        ImFont* fallbackFont = null;
         try
         {
             if (TryCreateSpanFromNullTerminated(label, out var utf8Span) && !utf8Span.IsEmpty)
@@ -1848,6 +1905,10 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 if (ImGuiIdHelper.ContainsCjkUtf8(utf8Span))
                 {
                     this.tableHeaderStatus.IncrementPassthrough();
+                    if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var existingCjkFallback))
+                    {
+                        fallbackFont = existingCjkFallback;
+                    }
                 }
                 else
                 {
@@ -1860,12 +1921,13 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                     {
                         this.tableHeaderStatus.IncrementPassthrough();
                     }
-                    else if (!GlyphGuard.ShouldSkipTranslation(utf8Span) &&
+                    else if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
                              ctx.Snapshot.TryGetIdSafeTranslation(utf8Span, out var transPtr, out _) &&
                              transPtr != null)
                     {
                         this.tableHeaderStatus.IncrementTranslationHit();
                         callLabel = transPtr;
+                        fallbackFont = candidateFallback;
                     }
                 }
             }
@@ -1878,6 +1940,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             original(callLabel);
         }
         finally
@@ -1928,6 +1991,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         var callLabel = label;
         var callHint = hint;
+        ImFont* fallbackFont = null;
         try
         {
             var isPassthrough = !this.configuration.GlobalEnabled || ctx.Snapshot == null;
@@ -1936,14 +2000,22 @@ public sealed unsafe class ImGuiHookManager : IDisposable
                 this.inputTextWithHintStatus.IncrementPassthrough();
             }
 
-            if (label != null && this.TryTranslateIdSafeControl(ctx, label, "InputLabel", this.inputTextWithHintStatus, out var transLabel, countPassthrough: false))
+            if (label != null && this.TryTranslateIdSafeControl(ctx, label, "InputLabel", this.inputTextWithHintStatus, out var transLabel, out var labelFallback, countPassthrough: false))
             {
                 callLabel = transLabel;
+                if (labelFallback != null)
+                {
+                    fallbackFont = labelFallback;
+                }
             }
 
-            if (hint != null && this.TryTranslateRawControl(ctx, hint, "InputHint", this.inputTextWithHintStatus, out var transHint, countPassthrough: false))
+            if (hint != null && this.TryTranslateRawControl(ctx, hint, "InputHint", this.inputTextWithHintStatus, out var transHint, out var hintFallback, countPassthrough: false))
             {
                 callHint = transHint;
+                if (hintFallback != null)
+                {
+                    fallbackFont = hintFallback;
+                }
             }
         }
         catch
@@ -1954,6 +2026,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         highLevelHookDepth++;
         try
         {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
             return original(callLabel, callHint, buf, bufSize, flags, callback, userData);
         }
         finally
@@ -1969,9 +2042,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         string controlKind,
         HookEntryStatus status,
         out byte* translatedPtr,
+        out ImFont* fallbackFont,
         bool countPassthrough = true)
     {
         translatedPtr = null;
+        fallbackFont = null;
         if (!TryCreateSpanFromNullTerminated(textPtr, out var utf8Span) || utf8Span.IsEmpty)
         {
             return false;
@@ -1992,12 +2067,13 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             return false;
         }
 
-        if (!GlyphGuard.ShouldSkipTranslation(utf8Span) &&
+        if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
             ctx.Snapshot.TryGetRawTranslation(utf8Span, out var ptr, out _) &&
             ptr != null)
         {
             status.IncrementTranslationHit();
             translatedPtr = ptr;
+            fallbackFont = candidateFallback;
             return true;
         }
 
@@ -2011,9 +2087,11 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         string controlKind,
         HookEntryStatus status,
         out byte* translatedPtr,
+        out ImFont* fallbackFont,
         bool countPassthrough = true)
     {
         translatedPtr = null;
+        fallbackFont = null;
         if (!TryCreateSpanFromNullTerminated(labelPtr, out var utf8Span) || utf8Span.IsEmpty)
         {
             return false;
@@ -2034,12 +2112,13 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             return false;
         }
 
-        if (!GlyphGuard.ShouldSkipTranslation(utf8Span) &&
+        if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
             ctx.Snapshot.TryGetIdSafeTranslation(utf8Span, out var ptr, out _) &&
             ptr != null)
         {
             status.IncrementTranslationHit();
             translatedPtr = ptr;
+            fallbackFont = candidateFallback;
             return true;
         }
 

@@ -2,6 +2,7 @@ using System;
 using System.Runtime.CompilerServices;
 using System.Threading;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
 
 namespace MogDub.Core;
 
@@ -12,11 +13,63 @@ public static unsafe class GlyphGuard
     private const ushort ProbeCharShe = 0x8BBE;   // '设'
     private const ushort ProbeCharZhi = 0x7F6E;   // '置'
 
+    private const ushort ProbeCharA = 0x0041;     // 'A'
+    private const ushort ProbeChara = 0x0061;     // 'a'
+    private const ushort ProbeChare = 0x0065;     // 'e'
+    private const ushort ProbeChar0 = 0x0030;     // '0'
+
     private struct FontCacheSlot
     {
         public nint FontPtr;
         public int GlyphCount;
         public byte SupportsCjk;
+        public byte SupportsAscii;
+    }
+
+    public unsafe ref struct ScopedFallbackFont
+    {
+        private ImFont* font;
+        private float savedScale;
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public ScopedFallbackFont(ImFont* fallbackFont)
+        {
+            this.font = null;
+            this.savedScale = 1f;
+            if (fallbackFont == null)
+            {
+                return;
+            }
+
+            var current = ImGuiNative.GetFont();
+            if (current == null || current == fallbackFont)
+            {
+                return;
+            }
+
+            this.font = fallbackFont;
+            this.savedScale = fallbackFont->Scale;
+
+            var origEffective = current->FontSize * current->Scale;
+            var fallbackBase = fallbackFont->FontSize;
+            if (origEffective > 0f && fallbackBase > 0f)
+            {
+                fallbackFont->Scale = origEffective / fallbackBase;
+            }
+
+            ImGuiNative.PushFont(fallbackFont);
+        }
+
+        [MethodImpl(MethodImplOptions.AggressiveInlining)]
+        public void Dispose()
+        {
+            if (this.font != null)
+            {
+                ImGuiNative.PopFont();
+                this.font->Scale = this.savedScale;
+                this.font = null;
+            }
+        }
     }
 
     private const int CacheSize = 8;
@@ -94,13 +147,15 @@ public static unsafe class GlyphGuard
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public static bool FontSupportsCjk(ImFont* font)
+    private static bool TryGetFontCapabilities(ImFont* font, out bool supportsCjk, out bool supportsAscii)
     {
         if (font == null)
         {
             font = ImGuiNative.GetFont();
             if (font == null)
             {
+                supportsCjk = false;
+                supportsAscii = false;
                 return false;
             }
         }
@@ -112,15 +167,23 @@ public static unsafe class GlyphGuard
         {
             if (FontCache[i].FontPtr == fontAddr && FontCache[i].GlyphCount == glyphCount)
             {
-                return FontCache[i].SupportsCjk != 0;
+                supportsCjk = FontCache[i].SupportsCjk != 0;
+                supportsAscii = FontCache[i].SupportsAscii != 0;
+                return true;
             }
         }
 
-        var supports =
+        supportsCjk =
             ImGuiNative.FindGlyphNoFallback(font, ProbeCharZhong) != null &&
             ImGuiNative.FindGlyphNoFallback(font, ProbeCharDe) != null &&
             ImGuiNative.FindGlyphNoFallback(font, ProbeCharShe) != null &&
             ImGuiNative.FindGlyphNoFallback(font, ProbeCharZhi) != null;
+
+        supportsAscii =
+            ImGuiNative.FindGlyphNoFallback(font, ProbeCharA) != null &&
+            ImGuiNative.FindGlyphNoFallback(font, ProbeChara) != null &&
+            ImGuiNative.FindGlyphNoFallback(font, ProbeChare) != null &&
+            ImGuiNative.FindGlyphNoFallback(font, ProbeChar0) != null;
 
         var slot = -1;
         for (var i = 0; i < CacheSize; i++)
@@ -142,10 +205,86 @@ public static unsafe class GlyphGuard
         {
             FontPtr = fontAddr,
             GlyphCount = glyphCount,
-            SupportsCjk = supports ? (byte)1 : (byte)0,
+            SupportsCjk = supportsCjk ? (byte)1 : (byte)0,
+            SupportsAscii = supportsAscii ? (byte)1 : (byte)0,
         };
 
-        return supports;
+        return true;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool FontSupportsCjk(ImFont* font)
+    {
+        return TryGetFontCapabilities(font, out var supportsCjk, out _) && supportsCjk;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static ImFont* TryGetFallbackCjkFont()
+    {
+        try
+        {
+            var defaultFontPtr = UiBuilder.DefaultFont;
+            var defaultFont = defaultFontPtr.Handle;
+            if (defaultFont != null && FontSupportsCjk(defaultFont))
+            {
+                return defaultFont;
+            }
+        }
+        catch
+        {
+            // Ignore if DefaultFont is temporarily unavailable during atlas rebuild
+        }
+
+        return null;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool CanTranslateWithFallback(ReadOnlySpan<byte> originalUtf8, out ImFont* fallbackFont)
+    {
+        return CanTranslateWithFallback(originalUtf8, ImGuiNative.GetFont(), out fallbackFont);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool CanTranslateWithFallback(ReadOnlySpan<byte> originalUtf8, ImFont* font, out ImFont* fallbackFont)
+    {
+        fallbackFont = null;
+        if (ContainsPrivateUseIconUtf8(originalUtf8))
+        {
+            return false;
+        }
+
+        if (font == null)
+        {
+            font = ImGuiNative.GetFont();
+            if (font == null)
+            {
+                return false;
+            }
+        }
+
+        if (!TryGetFontCapabilities(font, out var supportsCjk, out var supportsAscii))
+        {
+            return false;
+        }
+
+        if (supportsCjk)
+        {
+            return true;
+        }
+
+        if (!supportsAscii)
+        {
+            return false;
+        }
+
+        var cjkFallback = TryGetFallbackCjkFont();
+        if (cjkFallback == null || cjkFallback == font)
+        {
+            return false;
+        }
+
+        fallbackFont = cjkFallback;
+        return true;
     }
 
     public static void InvalidateCache()
