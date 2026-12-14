@@ -6,6 +6,8 @@ on:
       - translations
     paths:
       - 'MogDub/Translations/**'
+  schedule:
+    - cron: '0 0 * * *'
   workflow_dispatch:
 
 permissions:
@@ -18,6 +20,7 @@ concurrency:
 env:
   RELEASE_TAG: translations-latest
   TRANSLATIONS_DIR: MogDub/Translations
+  STATS_ASSET_NAME: _download-stats.json
 
 jobs:
   publish-translations:
@@ -26,6 +29,7 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'schedule' && 'translations' || '' }}
           fetch-depth: 0
 
       - name: Validate translation packs and generate manifest
@@ -77,13 +81,6 @@ jobs:
                   return dt.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
               except ValueError:
                   return fallback
-
-          def format_size(size_bytes: int) -> str:
-              if size_bytes < 1024:
-                  return f"{size_bytes} B"
-              if size_bytes < 1024 * 1024:
-                  return f"{size_bytes / 1024:.1f} KiB"
-              return f"{size_bytes / (1024 * 1024):.2f} MiB"
 
           for file_path in json_files:
               stem = file_path.stem
@@ -201,76 +198,76 @@ jobs:
               encoding="utf-8",
           )
 
-          notes_lines = [
-              "# MogDub Official Online Translations",
-              "",
-              f"- Release Tag: `{release_tag}`",
-              f"- Packs: **{len(packs)}**",
-              f"- Generated (UTC): `{generated_at_utc}`",
-              "",
-              "| Plugin | Version | Entries | Patterns | Translated | Size | Updated (UTC) | Commit | SHA-256 |",
-              "| --- | --- | ---: | ---: | ---: | ---: | --- | --- | --- |",
-          ]
-
-          for name in sorted(packs.keys(), key=str.lower):
-              p = packs[name]
-              ver = p["pluginVersion"] or "-"
-              notes_lines.append(
-                  f"| `{p['internalName']}` | `{ver}` | {p['entryCount']} | {p['patternCount']} | "
-                  f"{p['translatedCount']} | {format_size(p['sizeBytes'])} | "
-                  f"`{p['updatedAtUtc']}` | `{p['commit']}` | `{p['sha256'][:12]}` |"
-              )
-
-          notes_lines.append("")
-          (out_dir / "release-notes.md").write_text("\n".join(notes_lines), encoding="utf-8")
           print(f"Validated {len(packs)} translation pack(s) and generated {manifest_path}.")
           PY
 
-      - name: Create or update rolling release and upload assets
+      - name: Create or update rolling release, upload assets, and update download stats
         shell: bash
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          STATS_ONLY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
         run: |
           set -euo pipefail
 
           release_existed=false
-          if gh release view "${RELEASE_TAG}" >/dev/null 2>&1; then
-            release_existed=true
-            echo "Updating existing release ${RELEASE_TAG}..."
-            gh release edit "${RELEASE_TAG}" \
-              --title "MogDub Official Translations (Rolling)" \
-              --notes-file dist-translations/release-notes.md
-          else
-            echo "Creating rolling release ${RELEASE_TAG}..."
-            gh release create "${RELEASE_TAG}" \
-              --target "${GITHUB_SHA}" \
-              --title "MogDub Official Translations (Rolling)" \
-              --notes-file dist-translations/release-notes.md
-          fi
+          echo '{"assets":[]}' > dist-translations/existing-assets.json
+          rm -f dist-translations/prev-manifest.json dist-translations/prev-stats.json
 
-          : > dist-translations/existing-assets.txt
-          rm -f dist-translations/prev-manifest.json
-          if [ "${release_existed}" = true ]; then
-            gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name' > dist-translations/existing-assets.txt || true
-            gh release download "${RELEASE_TAG}" -p "manifest.json" -O dist-translations/prev-manifest.json --clobber >/dev/null 2>&1 || rm -f dist-translations/prev-manifest.json
+          if gh release view "${RELEASE_TAG}" --json assets > dist-translations/existing-assets.json 2>/dev/null; then
+            release_existed=true
+            if [ "${STATS_ONLY}" != "true" ]; then
+              gh release download "${RELEASE_TAG}" -p "manifest.json" -O dist-translations/prev-manifest.json --clobber >/dev/null 2>&1 || rm -f dist-translations/prev-manifest.json
+            fi
+            gh release download "${RELEASE_TAG}" -p "${STATS_ASSET_NAME}" -O dist-translations/prev-stats.json --clobber >/dev/null 2>&1 || rm -f dist-translations/prev-stats.json
+          else
+            if [ "${STATS_ONLY}" = "true" ]; then
+              echo "Release ${RELEASE_TAG} does not exist yet; skipping scheduled stats refresh."
+              exit 0
+            fi
           fi
 
           python3 - <<'PY'
           import json
           import os
+          from datetime import datetime, timezone
           from pathlib import Path
 
+          release_tag = os.environ["RELEASE_TAG"]
           translations_dir = Path(os.environ["TRANSLATIONS_DIR"])
+          stats_asset_name = os.environ["STATS_ASSET_NAME"]
+          stats_only = os.environ.get("STATS_ONLY", "false").lower() == "true"
           out_dir = Path("dist-translations")
+
+          now_utc = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+          def format_size(size_bytes: int) -> str:
+              if size_bytes < 1024:
+                  return f"{size_bytes} B"
+              if size_bytes < 1024 * 1024:
+                  return f"{size_bytes / 1024:.1f} KiB"
+              return f"{size_bytes / (1024 * 1024):.2f} MiB"
+
+          def format_downloads(archived: int, current: int, total: int) -> str:
+              if archived > 0:
+                  return f"{total} ({archived}+{current})"
+              return f"{total}"
+
+          def safe_int(val, default: int = 0) -> int:
+              try:
+                  return max(0, int(val))
+              except (TypeError, ValueError):
+                  return default
 
           new_manifest = json.loads((out_dir / "manifest.json").read_text(encoding="utf-8"))
           new_packs = new_manifest.get("packs", {})
+          generated_at_utc = new_manifest.get("generatedAtUtc", now_utc)
 
-          existing_assets = {
-              line.strip()
-              for line in (out_dir / "existing-assets.txt").read_text(encoding="utf-8").splitlines()
-              if line.strip()
-          }
+          existing_assets_raw = json.loads((out_dir / "existing-assets.json").read_text(encoding="utf-8"))
+          existing_asset_counts: dict[str, int] = {}
+          for asset in existing_assets_raw.get("assets", []):
+              if isinstance(asset, dict) and isinstance(asset.get("name"), str):
+                  existing_asset_counts[asset["name"]] = safe_int(asset.get("downloadCount", 0))
+          existing_assets = set(existing_asset_counts.keys())
 
           prev_packs = {}
           prev_manifest_path = out_dir / "prev-manifest.json"
@@ -284,74 +281,299 @@ jobs:
               except Exception:
                   prev_packs = {}
 
-          to_upload = []
-          skipped = []
+          prev_stats = {}
+          prev_stats_path = out_dir / "prev-stats.json"
+          if prev_stats_path.is_file():
+              try:
+                  parsed_stats = json.loads(prev_stats_path.read_text(encoding="utf-8"))
+                  if isinstance(parsed_stats, dict):
+                      prev_stats = parsed_stats
+              except Exception:
+                  prev_stats = {}
+
+          prev_stats_packs = prev_stats.get("packs") if isinstance(prev_stats.get("packs"), dict) else {}
+          prev_removed_packs = (
+              dict(prev_stats.get("removedPacks"))
+              if isinstance(prev_stats.get("removedPacks"), dict)
+              else {}
+          )
+          prev_manifest_stat = prev_stats.get("manifest") if isinstance(prev_stats.get("manifest"), dict) else {}
+
+          valid_asset_names = {"manifest.json", stats_asset_name}
+          for pack in new_packs.values():
+              valid_asset_names.add(pack["fileName"])
+
+          to_upload_files: list[str] = []
+          to_upload_names: set[str] = set()
+          skipped: list[str] = []
+          orphans: list[str] = []
+
+          if stats_only:
+              skipped = sorted(pack["fileName"] for pack in new_packs.values())
+              manifest_will_upload = False
+          else:
+              for name in sorted(new_packs.keys(), key=str.lower):
+                  pack = new_packs[name]
+                  file_name = pack["fileName"]
+                  prev_pack = prev_packs.get(name)
+                  unchanged = (
+                      prev_manifest_valid
+                      and file_name in existing_assets
+                      and isinstance(prev_pack, dict)
+                      and prev_pack.get("sha256") == pack.get("sha256")
+                  )
+                  if unchanged:
+                      skipped.append(file_name)
+                  else:
+                      to_upload_files.append(str(translations_dir / file_name))
+                      to_upload_names.add(file_name)
+
+              orphans = sorted(
+                  asset_name
+                  for asset_name in existing_assets
+                  if asset_name.endswith(".json") and asset_name not in valid_asset_names
+              )
+
+              manifest_changed = (
+                  not prev_manifest_valid
+                  or "manifest.json" not in existing_assets
+                  or prev_packs != new_packs
+              )
+              manifest_will_upload = bool(to_upload_files or orphans or manifest_changed)
+
+          # Compute updated download statistics (snapshot before --clobber / delete)
+          new_stats_packs: dict[str, dict] = {}
+          new_removed_packs: dict[str, dict] = {}
+
+          # Preserve previously removed packs that are not re-added in this run
+          for rem_name, rem_info in prev_removed_packs.items():
+              if rem_name not in new_packs and isinstance(rem_info, dict):
+                  rem_archived = safe_int(rem_info.get("archivedDownloads", rem_info.get("totalDownloads", 0)))
+                  new_removed_packs[rem_name] = {
+                      "fileName": rem_info.get("fileName", f"{rem_name}.json"),
+                      "archivedDownloads": rem_archived,
+                      "totalDownloads": rem_archived,
+                      "removedAtUtc": rem_info.get("removedAtUtc", now_utc),
+                  }
+
+          # Archive orphaned packs being deleted in this run
+          for orphan_file in orphans:
+              orphan_stem = Path(orphan_file).stem
+              prev_info = prev_stats_packs.get(orphan_stem)
+              if not isinstance(prev_info, dict):
+                  prev_info = new_removed_packs.get(orphan_stem, {})
+              prev_archived = safe_int(prev_info.get("archivedDownloads", 0))
+              live_count = existing_asset_counts.get(orphan_file, 0)
+              archived_total = prev_archived + live_count
+              new_removed_packs[orphan_stem] = {
+                  "fileName": orphan_file,
+                  "archivedDownloads": archived_total,
+                  "totalDownloads": archived_total,
+                  "removedAtUtc": now_utc,
+              }
+
+          # Compute per-pack stats
+          active_pack_archived = 0
+          active_pack_current = 0
           for name in sorted(new_packs.keys(), key=str.lower):
               pack = new_packs[name]
               file_name = pack["fileName"]
-              prev_pack = prev_packs.get(name)
-              unchanged = (
-                  prev_manifest_valid
-                  and file_name in existing_assets
-                  and isinstance(prev_pack, dict)
-                  and prev_pack.get("sha256") == pack.get("sha256")
-              )
-              if unchanged:
-                  skipped.append(file_name)
+              prev_info = prev_stats_packs.get(name)
+              if not isinstance(prev_info, dict):
+                  # Restore archived downloads if a previously removed pack is re-added
+                  prev_info = prev_removed_packs.get(name) if isinstance(prev_removed_packs.get(name), dict) else {}
+
+              prev_archived = safe_int(prev_info.get("archivedDownloads", 0))
+              prev_replacements = safe_int(prev_info.get("replacements", 0))
+              live_count = existing_asset_counts.get(file_name, 0)
+
+              if file_name in to_upload_names:
+                  if file_name in existing_assets:
+                      archived = prev_archived + live_count
+                      replacements = prev_replacements + 1
+                  else:
+                      archived = prev_archived
+                      replacements = prev_replacements
+                  current = 0
               else:
-                  to_upload.append(str(translations_dir / file_name))
+                  archived = prev_archived
+                  current = live_count
+                  replacements = prev_replacements
+
+              total = archived + current
+              active_pack_archived += archived
+              active_pack_current += current
+
+              new_stats_packs[name] = {
+                  "internalName": name,
+                  "fileName": file_name,
+                  "archivedDownloads": archived,
+                  "currentDownloads": current,
+                  "totalDownloads": total,
+                  "replacements": replacements,
+              }
+
+          removed_pack_archived = sum(
+              safe_int(info.get("archivedDownloads", 0)) for info in new_removed_packs.values()
+          )
+
+          # Compute manifest.json stats
+          prev_manifest_archived = safe_int(prev_manifest_stat.get("archivedDownloads", 0))
+          prev_manifest_replacements = safe_int(prev_manifest_stat.get("replacements", 0))
+          live_manifest_count = existing_asset_counts.get("manifest.json", 0)
+          if manifest_will_upload:
+              if "manifest.json" in existing_assets:
+                  manifest_archived = prev_manifest_archived + live_manifest_count
+                  manifest_replacements = prev_manifest_replacements + 1
+              else:
+                  manifest_archived = prev_manifest_archived
+                  manifest_replacements = prev_manifest_replacements
+              manifest_current = 0
+          else:
+              manifest_archived = prev_manifest_archived
+              manifest_current = live_manifest_count
+              manifest_replacements = prev_manifest_replacements
+          manifest_total = manifest_archived + manifest_current
+
+          pack_archived_total = active_pack_archived + removed_pack_archived
+          pack_total = pack_archived_total + active_pack_current
+
+          download_stats = {
+              "schemaVersion": 1,
+              "releaseTag": release_tag,
+              "updatedAtUtc": now_utc,
+              "totals": {
+                  "packDownloads": pack_total,
+                  "packArchivedDownloads": pack_archived_total,
+                  "packCurrentDownloads": active_pack_current,
+                  "removedPackDownloads": removed_pack_archived,
+                  "manifestDownloads": manifest_total,
+                  "manifestArchivedDownloads": manifest_archived,
+                  "manifestCurrentDownloads": manifest_current,
+                  "allDownloads": pack_total + manifest_total,
+              },
+              "manifest": {
+                  "fileName": "manifest.json",
+                  "archivedDownloads": manifest_archived,
+                  "currentDownloads": manifest_current,
+                  "totalDownloads": manifest_total,
+                  "replacements": manifest_replacements,
+              },
+              "packs": new_stats_packs,
+              "removedPacks": dict(sorted(new_removed_packs.items(), key=lambda kv: kv[0].lower())),
+          }
+
+          stats_path = out_dir / stats_asset_name
+          stats_path.write_text(
+              json.dumps(download_stats, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8",
+          )
+
+          notes_lines = [
+              "# MogDub Official Online Translations",
+              "",
+              f"- Release Tag: `{release_tag}`",
+              f"- Packs: **{len(new_packs)}**",
+              f"- Total Pack Downloads: **{pack_total}** (Archived: {pack_archived_total} + Current: {active_pack_current})",
+              f"- Manifest Downloads: **{manifest_total}** (Archived: {manifest_archived} + Current: {manifest_current})",
+              f"- Stats JSON: `{stats_asset_name}`",
+              f"- Generated (UTC): `{generated_at_utc}`",
+              f"- Stats Updated (UTC): `{now_utc}`",
+              "",
+              "| Plugin | Version | Entries | Patterns | Translated | Size | Downloads | Updated (UTC) | Commit | SHA-256 |",
+              "| --- | --- | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |",
+          ]
+
+          for name in sorted(new_packs.keys(), key=str.lower):
+              p = new_packs[name]
+              s = new_stats_packs[name]
+              ver = p["pluginVersion"] or "-"
+              dl_text = format_downloads(s["archivedDownloads"], s["currentDownloads"], s["totalDownloads"])
+              notes_lines.append(
+                  f"| `{p['internalName']}` | `{ver}` | {p['entryCount']} | {p['patternCount']} | "
+                  f"{p['translatedCount']} | {format_size(p['sizeBytes'])} | {dl_text} | "
+                  f"`{p['updatedAtUtc']}` | `{p['commit']}` | `{p['sha256'][:12]}` |"
+              )
+
+          if removed_pack_archived > 0:
+              notes_lines.append("")
+              notes_lines.append(
+                  f"> Note: Total pack downloads includes **{removed_pack_archived}** archived download(s) "
+                  f"from {len(new_removed_packs)} removed pack(s)."
+              )
+
+          notes_lines.append("")
+          (out_dir / "release-notes.md").write_text("\n".join(notes_lines), encoding="utf-8")
 
           (out_dir / "upload-files.txt").write_text(
-              "\n".join(to_upload) + ("\n" if to_upload else ""),
+              "\n".join(to_upload_files) + ("\n" if to_upload_files else ""),
+              encoding="utf-8",
+          )
+          (out_dir / "orphan-files.txt").write_text(
+              "\n".join(orphans) + ("\n" if orphans else ""),
+              encoding="utf-8",
+          )
+          (out_dir / "manifest-upload.txt").write_text(
+              "true\n" if manifest_will_upload else "false\n",
               encoding="utf-8",
           )
 
-          manifest_changed = (
-              not prev_manifest_valid
-              or "manifest.json" not in existing_assets
-              or prev_packs != new_packs
+          mode = "stats-only" if stats_only else "publish"
+          print(
+              f"Mode: {mode} | Incremental diff: {len(to_upload_files)} to upload, "
+              f"{len(skipped)} unchanged, {len(orphans)} orphan(s) to delete."
           )
-          (out_dir / "manifest-changed.txt").write_text(
-              "true\n" if manifest_changed else "false\n",
-              encoding="utf-8",
+          print(
+              f"Download totals: packs={pack_total} (archived={pack_archived_total}, current={active_pack_current}), "
+              f"manifest={manifest_total} (archived={manifest_archived}, current={manifest_current})."
           )
-
-          print(f"Incremental diff: {len(to_upload)} to upload, {len(skipped)} unchanged (skipped).")
-          if skipped:
+          if skipped and not stats_only:
               print("Skipped unchanged packs: " + ", ".join(skipped))
           PY
 
-          mapfile -t changed_files < dist-translations/upload-files.txt
-          if [ "${#changed_files[@]}" -gt 0 ]; then
-            echo "Uploading ${#changed_files[@]} changed/new translation pack(s)..."
-            gh release upload "${RELEASE_TAG}" "${changed_files[@]}" --clobber
-          else
-            echo "No changed translation pack(s) to upload."
+          if [ "${release_existed}" = false ]; then
+            echo "Creating rolling release ${RELEASE_TAG}..."
+            gh release create "${RELEASE_TAG}" \
+              --target "${GITHUB_SHA}" \
+              --title "MogDub Official Translations (Rolling)" \
+              --notes-file dist-translations/release-notes.md
           fi
 
-          shopt -s nullglob
-          pack_files=("${TRANSLATIONS_DIR}"/*.json)
-          declare -A valid_assets=()
-          valid_assets["manifest.json"]=1
-          for f in "${pack_files[@]}"; do
-            valid_assets["$(basename "$f")"]=1
-          done
-
-          deleted_any=false
-          echo "Checking for orphaned .json release assets..."
-          while IFS= read -r asset_name; do
-            [ -z "${asset_name}" ] && continue
-            if [[ "${asset_name}" == *.json ]] && [ -z "${valid_assets[${asset_name}]+x}" ]; then
-              echo "Deleting orphaned asset: ${asset_name}"
-              gh release delete-asset "${RELEASE_TAG}" "${asset_name}" --yes
-              deleted_any=true
+          if [ "${STATS_ONLY}" != "true" ]; then
+            mapfile -t changed_files < dist-translations/upload-files.txt
+            if [ "${#changed_files[@]}" -gt 0 ]; then
+              echo "Uploading ${#changed_files[@]} changed/new translation pack(s)..."
+              gh release upload "${RELEASE_TAG}" "${changed_files[@]}" --clobber
+            else
+              echo "No changed translation pack(s) to upload."
             fi
-          done < <(gh release view "${RELEASE_TAG}" --json assets --jq '.assets[].name')
 
-          manifest_changed="$(cat dist-translations/manifest-changed.txt)"
-          if [ "${#changed_files[@]}" -gt 0 ] || [ "${deleted_any}" = true ] || [ "${manifest_changed}" = "true" ]; then
-            echo "Uploading manifest.json..."
-            gh release upload "${RELEASE_TAG}" dist-translations/manifest.json --clobber
-          else
-            echo "manifest.json packs unchanged; skipping manifest upload."
+            mapfile -t orphan_files < dist-translations/orphan-files.txt
+            if [ "${#orphan_files[@]}" -gt 0 ]; then
+              for asset_name in "${orphan_files[@]}"; do
+                [ -z "${asset_name}" ] && continue
+                echo "Deleting orphaned asset: ${asset_name}"
+                gh release delete-asset "${RELEASE_TAG}" "${asset_name}" --yes
+              done
+            else
+              echo "No orphaned .json release assets to delete."
+            fi
+
+            manifest_upload="$(cat dist-translations/manifest-upload.txt)"
+            if [ "${manifest_upload}" = "true" ]; then
+              echo "Uploading manifest.json..."
+              gh release upload "${RELEASE_TAG}" dist-translations/manifest.json --clobber
+            else
+              echo "manifest.json unchanged; skipping manifest upload."
+            fi
+          fi
+
+          echo "Uploading ${STATS_ASSET_NAME}..."
+          gh release upload "${RELEASE_TAG}" "dist-translations/${STATS_ASSET_NAME}" --clobber
+
+          if [ "${release_existed}" = true ]; then
+            echo "Updating release notes for ${RELEASE_TAG}..."
+            gh release edit "${RELEASE_TAG}" \
+              --title "MogDub Official Translations (Rolling)" \
+              --notes-file dist-translations/release-notes.md
           fi
