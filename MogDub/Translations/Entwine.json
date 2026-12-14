@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.3.1.0",
+  "pluginVersion": "1.4.2.0",
   "entries": {
     "+X": {
       "kind": "Combo",
@@ -38,6 +38,10 @@
     "/entwine climax": {
       "kind": "Text",
       "translation": "/entwine climax"
+    },
+    "/entwine feet": {
+      "kind": "Text",
+      "translation": "/entwine feet"
     },
     "/entwine guide": {
       "kind": "Text",
@@ -143,6 +147,10 @@
       "kind": "Text",
       "translation": "1 个玩具"
     },
+    "100 % is just as wide as what is in the mouth. More opens lips and jaw wider.": {
+      "kind": "Text",
+      "translation": "100% 表示张开宽度恰好贴合口中之物。数值越高，嘴唇与下颌张开得越大。"
+    },
     "100 % is just as wide as what is in. Less is tighter, more is looser.": {
       "kind": "Text",
       "translation": "100% 即与进入物的粗细完全一致。数值越小越紧，越大越松。"
@@ -210,6 +218,10 @@
     "A hand between the legs, from the front.": {
       "kind": "Text",
       "translation": "一只手从前方放在双腿之间。"
+    },
+    "A hand between the legs, from the front. Held on a body that shows no penis, two fingers play there: they rub in front where the hand is held high up, and go in as it is held lower down.": {
+      "kind": "Text",
+      "translation": "一只手从前方探入双腿之间。停留在没有阴茎的身体上时，两根手指会在那里挑逗：手放高时在前方摩挲，放低时则会探入其中。"
     },
     "A hand does one thing at a time. The highest row that wants it gets it, and keeps it until done. Petting and holding take it at once.": {
       "kind": "Text",
@@ -543,6 +555,10 @@
       "kind": "Text",
       "translation": "上限"
     },
+    "Auto": {
+      "kind": "Text",
+      "translation": "自动"
+    },
     "Auto-pair": {
       "kind": "Text",
       "translation": "自动配对"
@@ -862,6 +878,30 @@
     "Click: start here instead. Shift-click: end the chain here.": {
       "kind": "Text",
       "translation": "点击：改从此处开始。按住 Shift 点击：在此处结束骨骼链。"
+    },
+    "Clicks use whatever reaches: a hand, or a foot where only a foot gets there.": {
+      "kind": "Text",
+      "translation": "点击时自动使用能够触及的部位：手能触及则用手，只有脚能触及则用脚。"
+    },
+    "Clicks use whatever reaches: a hand, or a foot where only a foot gets there. Pet and hold is off: switch it on in the Touch tab.": {
+      "kind": "Text",
+      "translation": "点击时自动使用能够触及的部位：手能触及则用手，只有脚能触及则用脚。“抚摸与按住”已关闭：请在“触碰”选项卡中开启。"
+    },
+    "Clicks use your feet now. Left button: left foot. Right button: right foot.": {
+      "kind": "Text",
+      "translation": "点击现在使用双脚。左键：左脚。右键：右脚。"
+    },
+    "Clicks use your feet now. Left button: left foot. Right button: right foot. Pet and hold is off: switch it on in the Touch tab.": {
+      "kind": "Text",
+      "translation": "点击现在使用双脚。左键：左脚。右键：右脚。“抚摸与按住”已关闭：请在“触碰”选项卡中开启。"
+    },
+    "Clicks use your hands again.": {
+      "kind": "Text",
+      "translation": "点击已切回使用双手。"
+    },
+    "Clicks use your hands again. Pet and hold is off: switch it on in the Touch tab.": {
+      "kind": "Text",
+      "translation": "点击已切回使用双手。“抚摸与按住”已关闭：请在“触碰”选项卡中开启。"
     },
     "Climax": {
       "kind": "Text",
@@ -1315,6 +1355,10 @@
       "kind": "Combo",
       "translation": "双脚"
     },
+    "Feet too": {
+      "kind": "Text",
+      "translation": "也可用脚"
+    },
     "File": {
       "kind": "Text",
       "translation": "文件"
@@ -1330,6 +1374,10 @@
     "Fingers close": {
       "kind": "Text",
       "translation": "手指合拢"
+    },
+    "Five seconds after the click, saves four seconds of the scene to a folder on this computer: where every bone of the bodies in it is, and which models they show. For looking into how something looks. Nothing is sent.": {
+      "kind": "Text",
+      "translation": "点击后 5 秒开始，将 4 秒的场景数据保存到本机文件夹中：包含场景内所有身体每一根骨骼的位置及所显示的模型。用于排查画面表现问题，不会上传任何数据。"
     },
     "Follows": {
       "kind": "Text",
@@ -1459,6 +1507,10 @@
       "kind": "Text",
       "translation": "已移开手部。"
     },
+    "Hands": {
+      "kind": "Text",
+      "translation": "双手"
+    },
     "Hands are switched on and off under My character, or with their key.": {
       "kind": "Text",
       "translation": "手部功能可在“我的角色”下开关，或使用对应的快捷键切换。"
@@ -1479,6 +1531,10 @@
       "kind": "Text",
       "translation": "靠近的手会自动牵起，分开时松开。关闭：不触发牵手。"
     },
+    "Hands, feet or Auto": {
+      "kind": "Text",
+      "translation": "双手、双脚或自动"
+    },
     "Has a depth: bones react more the deeper it goes. Passes through: they react fully while anything is in it.": {
       "kind": "Text",
       "translation": "按深度计算：进入越深，骨骼响应越强。贯穿即触发：只要有物体在其中，骨骼即完全响应。"
@@ -1486,6 +1542,10 @@
     "Head": {
       "kind": "Combo",
       "translation": "头部"
+    },
+    "Head leans in": {
+      "kind": "Text",
+      "translation": "头部前倾"
     },
     "Height": {
       "kind": "Text",
@@ -1567,6 +1627,10 @@
       "kind": "Text",
       "translation": "行走时牵着我的手"
     },
+    "How a round goes and how it ends. The buttons on the menu set the pace.": {
+      "kind": "Text",
+      "translation": "控制一轮互动的过程与结束方式。菜单上的按钮用于设定节奏。"
+    },
     "How close a socket must be before the plug reacts, in chain lengths from its base.": {
       "kind": "Text",
       "translation": "受入端距离插入端多近时开始产生反应（以根部起的骨骼链长度为单位）。"
@@ -1642,6 +1706,10 @@
     "How much your body gives under a hand. 0: not at all.": {
       "kind": "Text",
       "translation": "身体在手部按压下的柔软下陷程度。0 表示完全不下陷。"
+    },
+    "How much your body shows of the climax: a plug pumps, an entered body trembles and opens. 0 is off: it only keeps the pace.": {
+      "kind": "Text",
+      "translation": "身体展现高潮反应的幅度：塞子抽动，被进入的身体颤抖并张开。设为 0 则关闭：仅保持当前节奏。"
     },
     "How soft": {
       "kind": "Text",
@@ -2107,6 +2175,10 @@
       "kind": "Text",
       "translation": "我的角色"
     },
+    "My climax": {
+      "kind": "Text",
+      "translation": "我的高潮"
+    },
     "My collections": {
       "kind": "Text",
       "translation": "我的集合"
@@ -2427,6 +2499,10 @@
       "kind": "Text",
       "translation": "已开启。"
     },
+    "On: others may use their feet too, where their hands may.": {
+      "kind": "Text",
+      "translation": "开启：他人在可以用手的部位也可以使用双脚。"
+    },
     "One bone so far. Shift-click where the chain should end.": {
       "kind": "Text",
       "translation": "目前已选择 1 根骨骼。按住 Shift 并点击骨骼链应结束的位置。"
@@ -2507,6 +2583,10 @@
       "kind": "Text",
       "translation": "张开幅度"
     },
+    "Openings": {
+      "kind": "Text",
+      "translation": "张开程度"
+    },
     "Opens as a plug goes in. Needs IVCS bones.": {
       "kind": "Text",
       "translation": "当插入端进入时张开。需要 IVCS 骨骼。"
@@ -2566,6 +2646,10 @@
     "Pace": {
       "kind": "Text",
       "translation": "节奏"
+    },
+    "Pace and climax": {
+      "kind": "Text",
+      "translation": "节奏与高潮"
     },
     "Pair": {
       "kind": "Text",
@@ -2903,6 +2987,10 @@
       "kind": "Text",
       "translation": "伸手搭靠已开启"
     },
+    "Reactions": {
+      "kind": "Text",
+      "translation": "反应"
+    },
     "Reacts from": {
       "kind": "Text",
       "translation": "触发范围"
@@ -3043,6 +3131,14 @@
       "kind": "Selectable",
       "translation": "与我使用相同配置文件"
     },
+    "Save this scene": {
+      "kind": "Text",
+      "translation": "保存当前场景"
+    },
+    "Saving four seconds...": {
+      "kind": "Text",
+      "translation": "正在保存 4 秒数据..."
+    },
     "Scene": {
       "kind": "Text",
       "translation": "场景"
@@ -3138,6 +3234,10 @@
     "Shift-click": {
       "kind": "Text",
       "translation": "按住 Shift 点击"
+    },
+    "Shortcuts": {
+      "kind": "Text",
+      "translation": "快捷方式"
     },
     "Shoulders": {
       "kind": "Combo",
@@ -3491,6 +3591,10 @@
       "kind": "Text",
       "translation": "手部骨骼位于手腕处。"
     },
+    "The head turns to meet what comes into the mouth at a slant.": {
+      "kind": "Text",
+      "translation": "头部会转向，以迎合斜向进入口中之物。"
+    },
     "The list of changes couldn't be read. See github.com/Kyuwu/Entwine, under Releases.": {
       "kind": "Text",
       "translation": "无法读取更新日志。请前往 github.com/Kyuwu/Entwine 的 Releases 页面查看。"
@@ -3642,6 +3746,10 @@
     "Touch on": {
       "kind": "Text",
       "translation": "触碰已开启"
+    },
+    "Touch with": {
+      "kind": "Text",
+      "translation": "触碰方式"
     },
     "Touch without a key": {
       "kind": "Text",
@@ -4007,6 +4115,10 @@
       "kind": "Text",
       "translation": "你的同伴。附近的配对对象也能看到。"
     },
+    "Your face shows the climax.": {
+      "kind": "Text",
+      "translation": "面部会展现出高潮表情。"
+    },
     "Your hands are off: none of this happens.": {
       "kind": "Text",
       "translation": "你的手部功能已关闭：这些效果都不会触发。"
@@ -4119,6 +4231,10 @@
       "kind": "Text",
       "translation": "重新打开亲密模式菜单"
     },
+    "brings the menu back": {
+      "kind": "Text",
+      "translation": "重新显示菜单"
+    },
     "by hand": {
       "kind": "Text",
       "translation": "手动"
@@ -4162,6 +4278,10 @@
     "click the first bone of the chain. Shift-click to end it early.": {
       "kind": "Text",
       "translation": "点击骨骼链的第一根骨骼。按住 Shift 点击可提前结束。"
+    },
+    "clicks use your hands, your feet, or whatever reaches, in turn": {
+      "kind": "Text",
+      "translation": "依次切换点击使用双手、双脚或自动选择能够触及的部位"
     },
     "climax sounds": {
       "kind": "Text",
@@ -4410,6 +4530,10 @@
     "no answer": {
       "kind": "Text",
       "translation": "无响应"
+    },
+    "no body is in the scene": {
+      "kind": "Text",
+      "translation": "场景中没有身体"
     },
     "no bone chosen": {
       "kind": "Text",
@@ -4671,6 +4795,10 @@
       "kind": "Text",
       "translation": "显示或隐藏"
     },
+    "shows or hides the menu": {
+      "kind": "Text",
+      "translation": "显示或隐藏菜单"
+    },
     "shows what's new": {
       "kind": "Text",
       "translation": "查看更新日志"
@@ -4742,6 +4870,10 @@
     "the render hook signature could not be resolved. The game was probably patched; Entwine needs an update.": {
       "kind": "Text",
       "translation": "无法解析渲染钩子特征码。游戏可能已更新，Entwine 需要更新。"
+    },
+    "the scene went away": {
+      "kind": "Text",
+      "translation": "场景已消失"
     },
     "the three bones must hang below one another: upper arm, forearm, hand": {
       "kind": "Text",
@@ -4822,6 +4954,10 @@
     "your own Spot: too far": {
       "kind": "Text",
       "translation": "自己的部位：距离太远"
+    },
+    "your own Spot: too far for your foot, get closer": {
+      "kind": "Text",
+      "translation": "你自己的互动点：脚部够不到，请再靠近一些"
     },
     "your own Spot: too far, step closer": {
       "kind": "Text",
@@ -5165,6 +5301,106 @@
     },
     {
       "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Alt, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Alt 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Alt, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Alt or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Alt 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Alt 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Alt, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Ctrl or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Alt 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Ctrl 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Alt, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Shift or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Alt 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Shift 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Alt, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold no key or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Alt 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在不按键或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Alt or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Alt 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Ctrl or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Ctrl 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Shift or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Shift 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold no key or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在不按键或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Shift, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Shift 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Shift, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Alt or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Shift 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Alt 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Shift, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Ctrl or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Shift 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Ctrl 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Shift, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Shift or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Shift 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Shift 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Shift, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold no key or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Shift 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在不按键或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Alt or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Alt 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Ctrl or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Ctrl 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold Shift or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在按住 Shift 或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold no key or Keep on is on.",
+      "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在不按键或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
       "template": "Held besides, from pairs made in Entwine itself: {0:num}",
       "translation": "此外还保留来自 Entwine 内配对对象的配置：{0:num}"
     },
@@ -5335,6 +5571,16 @@
     },
     {
       "kind": "Text",
+      "template": "Not saved: {0}",
+      "translation": "未保存：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Not saved: {0}.",
+      "translation": "未保存：{0}。"
+    },
+    {
+      "kind": "Text",
       "template": "Not shown: {0}.",
       "translation": "未显示：{0}。"
     },
@@ -5342,6 +5588,16 @@
       "kind": "Text",
       "template": "Not there now: {0}. It goes back when it can.",
       "translation": "当前不在该位置：{0}。条件满足时会重新放回。"
+    },
+    {
+      "kind": "Text",
+      "template": "Off: only hands, no feet on {0}.",
+      "translation": "关闭：仅限双手，不可对 {0} 使用双脚。"
+    },
+    {
+      "kind": "Text",
+      "template": "On: feet may go where hands may on {0}.",
+      "translation": "开启：对 {0} 可用双手的部位也可使用双脚。"
     },
     {
       "kind": "Text",
@@ -5595,6 +5851,11 @@
     },
     {
       "kind": "Text",
+      "template": "Saved to {0}",
+      "translation": "已保存至 {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Send {0} a pair request.",
       "translation": "向 {0} 发送配对请求。"
     },
@@ -5632,6 +5893,11 @@
       "kind": "Combo",
       "template": "Stand pose {0:num}",
       "translation": "站立姿势 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Starts in {0:num} seconds...",
+      "translation": "将在 {0} 秒后开始..."
     },
     {
       "kind": "Text",
@@ -6607,6 +6873,11 @@
       "kind": "Text",
       "template": "{0}'s Spot: too far",
       "translation": "{0} 的点位：距离太远"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Spot: too far for your foot, get closer",
+      "translation": "{0} 的互动点：脚部够不到，请再靠近一些"
     },
     {
       "kind": "Text",
