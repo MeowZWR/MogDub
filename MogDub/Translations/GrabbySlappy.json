@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1214",
+  "pluginVersion": "0.1.1245",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -54,6 +54,10 @@
     "(the spot it's in now)": {
       "kind": "Text",
       "translation": "（当前所在部位）"
+    },
+    "+ Add Balloon": {
+      "kind": "Button",
+      "translation": "+ 添加气球"
     },
     "+ Add Leash": {
       "kind": "Button",
@@ -335,6 +339,10 @@
       "kind": "Tooltip",
       "translation": "每次拍打触发一次震动。"
     },
+    "A click on a balloon - or on their name here - yanks the string.": {
+      "kind": "Tooltip",
+      "translation": "点击气球——或点击此处对方的名字——即可轻拉牵绳。"
+    },
     "A click on someone on your leash - or on their name here - yanks it.\nOff: clicking them is a grab or slap as ever (right-click their name here: Yank).": {
       "kind": "Tooltip",
       "translation": "点击被你牵引的人——或点击此处他们的名字——即可猛拉牵引绳。\n关闭：点击他们仍和往常一样是抓取或拍打（右键点击此处名字可猛拉）。"
@@ -547,9 +555,17 @@
       "kind": "Text",
       "translation": "双臂保持下垂"
     },
+    "As loose limbs first were.": {
+      "kind": "Tooltip",
+      "translation": "与最初版本的松弛肢体效果一致。"
+    },
     "As my character": {
       "kind": "ComboPreview",
       "translation": "与我的角色一致"
+    },
+    "Auto Open in GPose": {
+      "kind": "Checkbox",
+      "translation": "在 GPose 中自动打开"
     },
     "Auto align": {
       "kind": "Checkbox",
@@ -634,6 +650,14 @@
     "Ball physics": {
       "kind": "Checkbox",
       "translation": "睾丸物理"
+    },
+    "Balloon": {
+      "kind": "DrawListText",
+      "translation": "气球"
+    },
+    "Balloons": {
+      "kind": "WindowTitle",
+      "translation": "气球"
     },
     "Balls": {
       "kind": "Checkbox",
@@ -939,6 +963,14 @@
       "kind": "Button",
       "translation": "点击定位"
     },
+    "Click: a yank. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: colours, let go.": {
+      "kind": "Text",
+      "translation": "左键点击：轻拉一下。拖到其他位置可移动对方（拖到他人身上可互换位置）。\n右键点击：调整颜色、放手。"
+    },
+    "Click: a yank. Mouse wheel: their leash shorter / longer. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: colours, let go.": {
+      "kind": "Tooltip",
+      "translation": "左键点击：轻拉一下。鼠标滚轮：缩短 / 拉长牵绳。拖到其他位置可移动对方（拖到他人身上可互换位置）。\n右键点击：调整颜色、放手。"
+    },
     "Click: a yank. Mouse wheel: their leash shorter / longer. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: unclip.": {
       "kind": "Tooltip",
       "translation": "左键点击：猛拉。鼠标滚轮：缩短 / 放长牵引绳。拖拽到其他位置可移动他们（拖到他人身上可互换位置）。\n右键点击：解开牵引绳。"
@@ -1146,6 +1178,10 @@
     "Crouch and kneel to reach": {
       "kind": "Checkbox",
       "translation": "下蹲或跪下以够到目标"
+    },
+    "Crouch to reach": {
+      "kind": "Checkbox",
+      "translation": "下蹲以够到"
     },
     "Ctrl": {
       "kind": "Button",
@@ -1603,6 +1639,10 @@
       "kind": "Checkbox",
       "translation": "翻转掌心"
     },
+    "Floaty": {
+      "kind": "Combo",
+      "translation": "漂浮"
+    },
     "Flood": {
       "kind": "Text",
       "translation": "涌出"
@@ -1987,6 +2027,10 @@
       "kind": "Text",
       "translation": "重拳 [3]\n18 点伤害——每 6 秒一次。\n20% 几率造成硬直：2 秒内无法移动或攻击。"
     },
+    "Heavy and floppy - swings wide and slumps hard.": {
+      "kind": "Tooltip",
+      "translation": "沉重而松垮——摆动幅度大且明显下垂。"
+    },
     "Height (m)": {
       "kind": "Text",
       "translation": "高度 (m)"
@@ -2238,6 +2282,10 @@
     "How far you can swing the phone (dragging the mouse) - the camera stays inside:": {
       "kind": "Text",
       "translation": "拖动鼠标摆动手机的最大范围——镜头会限制在此范围内："
+    },
+    "How fast every DPS posed here goes (right-click: 100%)": {
+      "kind": "Tooltip",
+      "translation": "此处所有处于 DPS 姿态的角色的动作速度（右键点击恢复 100%）"
     },
     "How fast it wobbles (before the Bounce speed setting).": {
       "kind": "Tooltip",
@@ -2528,6 +2576,10 @@
       "translation": "无法读取其动画帧。"
     },
     "Jello": {
+      "kind": "Combo",
+      "translation": "果冻"
+    },
+    "Jelly": {
       "kind": "Combo",
       "translation": "果冻"
     },
@@ -2831,6 +2883,10 @@
       "kind": "Tooltip",
       "translation": "松开——恢复你自己的面部表情。"
     },
+    "Let go of Someone - off they float": {
+      "kind": "Tooltip",
+      "translation": "放开他人——让对方飘走"
+    },
     "Let go of all": {
       "kind": "Text",
       "translation": "全部松开"
@@ -3094,6 +3150,10 @@
     "No \"signs\" in it.": {
       "kind": "Text",
       "translation": "其中不包含“signs”字段。"
+    },
+    "No balloons in GPose.": {
+      "kind": "Text",
+      "translation": "GPose 中不支持气球功能。"
     },
     "No dye": {
       "kind": "Selectable",
@@ -3711,6 +3771,10 @@
       "kind": "DrawListText",
       "translation": "当前状态"
     },
+    "Ragdoll": {
+      "kind": "Combo",
+      "translation": "布娃娃"
+    },
     "Reach": {
       "kind": "Text",
       "translation": "臂展范围"
@@ -3911,6 +3975,10 @@
       "kind": "Text",
       "translation": "房间大小"
     },
+    "Rope scale": {
+      "kind": "Text",
+      "translation": "绳索粗细"
+    },
     "Rope thickness": {
       "kind": "Text",
       "translation": "精液粗细"
@@ -3946,6 +4014,10 @@
     "SYNC": {
       "kind": "DrawListText",
       "translation": "同步"
+    },
+    "Sags fast and barely bounces.": {
+      "kind": "Tooltip",
+      "translation": "快速下垂且几乎不回弹。"
     },
     "Same as /slappy dress target: your target (a pair) is asked to put back on what they wore before it came off.\nIt's their game that does it - they're asked first, unless they've ticked Undress for you.": {
       "kind": "Text",
@@ -4123,6 +4195,10 @@
       "kind": "Selectable",
       "translation": "银色"
     },
+    "Six is all your hands can hold.": {
+      "kind": "Tooltip",
+      "translation": "双手最多只能同时牵六个。"
+    },
     "Six leashes is all your hands can hold.": {
       "kind": "Tooltip",
       "translation": "你的双手最多只能同时握住六条牵引绳。"
@@ -4215,9 +4291,17 @@
       "kind": "Text",
       "translation": "滑动占比"
     },
+    "Slow drifting, as if underwater.": {
+      "kind": "Tooltip",
+      "translation": "如在水下般缓慢漂浮。"
+    },
     "Slow-walk while holding hands": {
       "kind": "Checkbox",
       "translation": "牵手时自动慢走"
+    },
+    "Small, stiff movement - barely off the animation.": {
+      "kind": "Tooltip",
+      "translation": "幅度小且偏硬——几乎紧贴原动画。"
     },
     "Snap hands to the skin": {
       "kind": "Checkbox",
@@ -4286,6 +4370,10 @@
     "Spread (deg)": {
       "kind": "Text",
       "translation": "张开角度 (度)"
+    },
+    "Springy - keeps swinging after you stop.": {
+      "kind": "Tooltip",
+      "translation": "富有弹性——停下后仍会持续摆动。"
     },
     "Spun on the screen": {
       "kind": "Text",
@@ -4403,6 +4491,10 @@
       "kind": "Text",
       "translation": "样式"
     },
+    "Subtle": {
+      "kind": "Combo",
+      "translation": "轻微"
+    },
     "Suckles": {
       "kind": "RadioButton",
       "translation": "吮吸"
@@ -4514,6 +4606,10 @@
     "Target someone and pick something below.": {
       "kind": "Text",
       "translation": "请先选中一名目标，再从下方选择操作。"
+    },
+    "Target someone first.": {
+      "kind": "Tooltip",
+      "translation": "请先选中一名目标。"
     },
     "Target someone in GPose.": {
       "kind": "Text",
@@ -4858,6 +4954,10 @@
     "The soft bones inside the thighs (iv_daitai_phys) instead of the thigh bone.": {
       "kind": "Tooltip",
       "translation": "使用大腿内部的柔软物理骨骼 (iv_daitai_phys) 而非普通大腿骨。"
+    },
+    "The string thicker or thinner.": {
+      "kind": "Tooltip",
+      "translation": "调整牵绳的粗细。"
     },
     "The sync server - and how many are connected to it right now. Your code and your pairs: Sync, below.": {
       "kind": "Text",
@@ -5315,6 +5415,10 @@
       "kind": "Checkbox",
       "translation": "原版大腿"
     },
+    "Very wobbly, the short parts most of all.": {
+      "kind": "Tooltip",
+      "translation": "晃动非常明显，较短的部位尤为突出。"
+    },
     "Voice": {
       "kind": "ComboLabel",
       "translation": "声线"
@@ -5647,6 +5751,14 @@
       "kind": "Tooltip",
       "translation": "对 5 米内的目标牵起他们的手。对已牵手的对象再次使用则松手。\n若正拿着牵引绳，则改为给他们扣上牵引绳。"
     },
+    "Your target made a balloon.": {
+      "kind": "Tooltip",
+      "translation": "将当前目标变成气球。"
+    },
+    "Your target on a string, floating above your hand like a balloon - an NPC or a pair. Nobody targeted: the Balloons window.  (/slappy balloon)": {
+      "kind": "Text",
+      "translation": "将目标用绳系住，像气球一样漂浮在你手上方——支持 NPC 或配对对象。未选中目标时打开「气球」窗口。（/slappy balloon）"
+    },
     "Your target's animation instead of yours.": {
       "kind": "Tooltip",
       "translation": "使用目标的动画而非你自己的。"
@@ -5694,6 +5806,10 @@
     "arms round each other": {
       "kind": "Text",
       "translation": "互相拥抱"
+    },
+    "balloon)": {
+      "kind": "Button",
+      "translation": "气球)"
     },
     "black": {
       "kind": "Combo",
@@ -5854,6 +5970,10 @@
     "leash": {
       "kind": "Checkbox",
       "translation": "牵引绳"
+    },
+    "leash)": {
+      "kind": "Button",
+      "translation": "牵绳)"
     },
     "leashcarry": {
       "kind": "Combo",
@@ -6118,6 +6238,10 @@
     "wants to kiss you.": {
       "kind": "Text",
       "translation": "想亲吻你。"
+    },
+    "wants to make you their balloon - floating above their hand on a string, walked along after them (/slappy unleash slips it off).": {
+      "kind": "Text",
+      "translation": "想把你变成对方的气球——系在绳上飘在对方手上方并跟着走（输入 /slappy unleash 可挣脱）。"
     },
     "wants to pick you up and carry you - carried, they move your character (/slappy carry gets you down).": {
       "kind": "Text",
