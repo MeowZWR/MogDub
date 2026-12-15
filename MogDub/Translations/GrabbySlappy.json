@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1278",
+  "pluginVersion": "0.1.1287",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -458,6 +458,14 @@
     "Aim left / right": {
       "kind": "Text",
       "translation": "向左 / 向右瞄准"
+    },
+    "Align nudge": {
+      "kind": "Text",
+      "translation": "对齐微调"
+    },
+    "Align nudge: move or turn yourself a little in a DPS": {
+      "kind": "Tooltip",
+      "translation": "对齐微调：在 DPS 期间微调你的位置或朝向"
     },
     "All": {
       "kind": "ComboPreview",
@@ -1347,6 +1355,10 @@
       "kind": "Text",
       "translation": "拖拽滞后"
     },
+    "Drag left or right - Shift: faster, Alt: finer.\nCtrl + click to type a number.": {
+      "kind": "Tooltip",
+      "translation": "左右拖动调整——按住 Shift 加快，按住 Alt 微调。\nCtrl + 单击可直接输入数值。"
+    },
     "Drag to move the fight bar. Double-click: back to the bottom middle.": {
       "kind": "Tooltip",
       "translation": "拖动可移动格斗栏。双击恢复到底部居中位置。"
@@ -1674,6 +1686,10 @@
     "For testing without sync: you can grab, slap, lead and leash any player -\ntheir real character held and walked by us, like a pair. Only you see it - turn off before a release.": {
       "kind": "Tooltip",
       "translation": "用于无同步测试：你可以抓取、拍打、牵手和牵引任意玩家——\n由本地直接控制其真实角色行走，就像配对对象一样。仅你自己可见——发布前请关闭。"
+    },
+    "For while you're in a DPS.": {
+      "kind": "Tooltip",
+      "translation": "在处于 DPS 状态时使用。"
     },
     "Forearm twisted": {
       "kind": "Text",
@@ -3087,6 +3103,10 @@
       "kind": "Text",
       "translation": "向上偏移"
     },
+    "Moves and turns you a little - on top of where auto align put you, if it did.": {
+      "kind": "Tooltip",
+      "translation": "微调你的位置和朝向——会在自动对齐（如果已启用）的基础上进行偏移。"
+    },
     "Muffled far off": {
       "kind": "Text",
       "translation": "远距离声音发闷"
@@ -3290,6 +3310,10 @@
     "Off: no DPS at all - nobody's goes into you, yours goes into nobody's, and you don't see your pairs'.": {
       "kind": "Tooltip",
       "translation": "关闭：完全禁用 DPS——不会有他人进入你，你也不会进入他人，且不会看到配对好友的 DPS。"
+    },
+    "Off: no cum shown at all - yours or anyone's. Only on your screen.": {
+      "kind": "Tooltip",
+      "translation": "关闭：完全不显示任何射精效果——无论是你自己的还是他人的。仅在你的屏幕上生效。"
     },
     "Off: nothing is drawn, but you can still grab and slap the same spots.": {
       "kind": "Tooltip",
@@ -3587,6 +3611,10 @@
       "kind": "Checkbox",
       "translation": "性能耗时统计"
     },
+    "Perma soft": {
+      "kind": "Checkbox",
+      "translation": "永久疲软"
+    },
     "Phone": {
       "kind": "Text",
       "translation": "手机"
@@ -3746,6 +3774,10 @@
     "Put it here again": {
       "kind": "Button",
       "translation": "重新放到这里"
+    },
+    "Put the align nudge away": {
+      "kind": "Tooltip",
+      "translation": "收起对齐微调"
     },
     "Put the phone away": {
       "kind": "Button",
@@ -4399,6 +4431,10 @@
       "kind": "Text",
       "translation": "起点（入口处）"
     },
+    "Start everyone's DPS animations around you over together - on your screen": {
+      "kind": "Tooltip",
+      "translation": "让周围所有人的 DPS 动画一起从头重新播放——仅在你的屏幕上生效"
+    },
     "Starting": {
       "kind": "Text",
       "translation": "启动中"
@@ -4546,6 +4582,10 @@
     "Sync": {
       "kind": "TabItem",
       "translation": "同步"
+    },
+    "Sync Animations": {
+      "kind": "Text",
+      "translation": "同步动画"
     },
     "Sync us": {
       "kind": "Button",
@@ -5803,9 +5843,29 @@
       "kind": "Text",
       "translation": "将你的插入目标的对应部位——除非对方为你勾选了 DPS 权限，否则会先向对方请求同意。再次触发即可停止。"
     },
+    "Yours stays soft always - touched, used, whatever happens.": {
+      "kind": "Tooltip",
+      "translation": "无论被触碰、使用或发生什么，你的部位都会始终保持疲软状态。"
+    },
     "Yourself": {
       "kind": "Checkbox",
       "translation": "自己"
+    },
+    "alignturn": {
+      "kind": "Text",
+      "translation": "对齐转向"
+    },
+    "alignx": {
+      "kind": "Text",
+      "translation": "对齐 X"
+    },
+    "aligny": {
+      "kind": "Text",
+      "translation": "对齐 Y"
+    },
+    "alignz": {
+      "kind": "Text",
+      "translation": "对齐 Z"
     },
     "anus": {
       "kind": "Text",
