@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1273",
+  "pluginVersion": "0.1.1278",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -4071,6 +4071,10 @@
       "kind": "Text",
       "translation": "搜索配对好友（名称、备注或同步码）"
     },
+    "See-through": {
+      "kind": "Text",
+      "translation": "半透明显示"
+    },
     "Selfie": {
       "kind": "Button",
       "translation": "自拍"
@@ -5694,6 +5698,10 @@
     "Your arms round your target, from wherever you stand by them. Press again: let go.  (/slappy hug)": {
       "kind": "Tooltip",
       "translation": "无论站在目标身旁哪个方位，伸出双臂抱住目标。再按一次松开。 (/slappy hug)"
+    },
+    "Your character drawn see-through to place the spots - on your screen only, while this window's open": {
+      "kind": "Tooltip",
+      "translation": "将你的角色显示为半透明以便放置点位——仅在你的屏幕上生效，且仅在此窗口打开期间有效"
     },
     "Your face poses - click to start.": {
       "kind": "Tooltip",
