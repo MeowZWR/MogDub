@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1245",
+  "pluginVersion": "0.1.1273",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -5807,6 +5807,10 @@
       "kind": "Text",
       "translation": "互相拥抱"
     },
+    "arms round the neck, held close": {
+      "kind": "Text",
+      "translation": "搂着脖子、紧贴怀中"
+    },
     "balloon)": {
       "kind": "Button",
       "translation": "气球)"
@@ -5823,6 +5827,10 @@
       "kind": "Text",
       "translation": "公主抱\n点击即可切换下一种抱姿（与选中对方后输入 /slappy cpose 效果相同）。"
     },
+    "bridal carry\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "公主抱\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
+    },
     "butthole": {
       "kind": "ComboPreview",
       "translation": "肛门"
@@ -5838,6 +5846,10 @@
     "by the legs, down the back\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "倒提双腿挂在背上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "by the legs, down the back\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "抓着腿倒挂在背上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "carry": {
       "kind": "Checkbox",
@@ -5890,6 +5902,10 @@
     "dragged by the leg\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "抓着腿拖行\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "dragged by the leg\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "拽着腿拖行\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "each spot in turn": {
       "kind": "Combo",
@@ -5999,6 +6015,10 @@
       "kind": "Text",
       "translation": "夹在左臂下\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
     },
+    "left under arm\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "夹在左腋下\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
+    },
     "lifted in front, legs round the waist": {
       "kind": "Text",
       "translation": "正面抱起，双腿盘腰"
@@ -6006,6 +6026,10 @@
     "lifted in front, legs round the waist\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "正面抱起，双腿盘腰\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "lifted in front, legs round the waist\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "正面抱起、双腿盘腰\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "middle": {
       "kind": "DrawListText",
@@ -6059,6 +6083,22 @@
       "kind": "Text",
       "translation": "在某人身上"
     },
+    "on the left arm": {
+      "kind": "Selectable",
+      "translation": "托在左臂上"
+    },
+    "on the left arm\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "托在左臂上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
+    },
+    "on the right arm": {
+      "kind": "Selectable",
+      "translation": "托在右臂上"
+    },
+    "on the right arm\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "托在右臂上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
+    },
     "on the shoulders": {
       "kind": "Text",
       "translation": "骑在肩上"
@@ -6066,6 +6106,10 @@
     "on the shoulders\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "骑在肩上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "on the shoulders\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "骑在肩上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "oral": {
       "kind": "Text",
@@ -6078,6 +6122,10 @@
     "over the shoulder\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "扛在肩上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "over the shoulder\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "扛在肩上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "pause": {
       "kind": "Button",
@@ -6094,6 +6142,10 @@
     "piggyback\nA click: the next way of carrying them (the same as /slappy cpose with them targeted).": {
       "kind": "Text",
       "translation": "背在背上\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
+    },
+    "piggyback\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "背在背上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "plaps": {
       "kind": "Checkbox",
@@ -6139,6 +6191,10 @@
       "kind": "Text",
       "translation": "夹在右臂下\n点击：切换下一种抱起姿势（与选中对方后输入 /slappy cpose 相同）。"
     },
+    "right under arm\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "夹在右腋下\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
+    },
     "rosegold": {
       "kind": "Combo",
       "translation": "玫瑰金"
@@ -6166,6 +6222,14 @@
     "steel": {
       "kind": "Combo",
       "translation": "精钢"
+    },
+    "stood on the shoulders": {
+      "kind": "Selectable",
+      "translation": "站在肩上"
+    },
+    "stood on the shoulders\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
+      "kind": "Tooltip",
+      "translation": "站在肩上\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
     "taken": {
       "kind": "DrawListText",
