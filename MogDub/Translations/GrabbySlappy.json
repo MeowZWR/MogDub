@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1287",
+  "pluginVersion": "0.1.1297",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -539,9 +539,17 @@
       "kind": "Tooltip",
       "translation": "任意颜色"
     },
+    "Anywhere": {
+      "kind": "Text",
+      "translation": "任意位置"
+    },
     "Apply and reconnect": {
       "kind": "Button",
       "translation": "应用并重新连接"
+    },
+    "Are you really sure? This can't be undone.": {
+      "kind": "Text",
+      "translation": "你真的确定吗？此操作无法撤销。"
     },
     "Arm stretched": {
       "kind": "Text",
@@ -943,6 +951,10 @@
       "kind": "Text",
       "translation": "点击 - 的左手（Esc：取消）"
     },
+    "Click the middle of your lips (Esc: cancel)": {
+      "kind": "Text",
+      "translation": "请点击你嘴唇的正中间（按 Esc 取消）"
+    },
     "Click the mouth on - (Esc: cancel)": {
       "kind": "Text",
       "translation": "点击 - 的嘴部（Esc：取消）"
@@ -970,6 +982,10 @@
     "Click where it is": {
       "kind": "Button",
       "translation": "点击定位"
+    },
+    "Click your lips...": {
+      "kind": "Button",
+      "translation": "请点击你的嘴唇..."
     },
     "Click: a yank. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: colours, let go.": {
       "kind": "Text",
@@ -2091,6 +2107,10 @@
       "kind": "Text",
       "translation": "按住此键并点击身体：轻点为拍打，长按为抓取并拉扯。\n长按期间：按住鼠标中键可滑动手部，滚轮可转动手肘。"
     },
+    "Hold it and hold the left mouse button on someone's skin: your lips go there (on their mouth: a kiss on the lips).\nThe middle button slides them; the hand lock keeps them there.\nToggle: the kiss stays after you let go of the mouse - press the key again to end it.": {
+      "kind": "Tooltip",
+      "translation": "按住此键并在他人皮肤上按住鼠标左键：你的嘴唇会贴上去（点在嘴上即为亲吻嘴唇）。\n按住鼠标中键可滑动位置；手部锁定可将其固定在原位。\n切换模式：松开鼠标后亲吻仍会保持——再次按下该键即可结束。"
+    },
     "Hold it and hold the left mouse button on someone's skin: your lips go there (on their mouth: a kiss on the lips).\nThe middle button slides them; the hand lock keeps them there. Kissing mode on or not.": {
       "kind": "Text",
       "translation": "按住此键并在他人皮肤上按住鼠标左键：你的嘴唇会贴过去（点在嘴上则会亲吻嘴唇）。\n鼠标中键可滑动位置；手部锁定可将其固定在原处。无论是否开启亲吻模式均生效。"
@@ -2290,6 +2310,10 @@
     "How far to the end": {
       "kind": "Text",
       "translation": "距末端距离"
+    },
+    "How far to your left or right it may go, off where it'd point hard.": {
+      "kind": "Tooltip",
+      "translation": "相对于硬挺时的朝向，向左右两侧偏转的最大幅度。"
     },
     "How far toward your upper body it may go, off where it'd point hard - standing or lying.": {
       "kind": "Tooltip",
@@ -2495,6 +2519,10 @@
       "kind": "Text",
       "translation": "拥抱"
     },
+    "If kisses miss your lips: click the middle of your lips on your character.": {
+      "kind": "Tooltip",
+      "translation": "如果亲吻位置偏离了你的嘴唇：请点击你角色嘴唇的正中间进行校准。"
+    },
     "If the back of the hand faces the part instead of the palm.": {
       "kind": "Tooltip",
       "translation": "如果手背而非掌心朝向该部位，请勾选此项。"
@@ -2686,6 +2714,10 @@
     "Kiss mode - your hand kisses wherever it grabs": {
       "kind": "Text",
       "translation": "亲吻模式——你的手抓到哪里就会亲吻哪里"
+    },
+    "Kiss sound:": {
+      "kind": "Text",
+      "translation": "亲吻音效："
     },
     "Kiss sounds": {
       "kind": "Checkbox",
@@ -3315,6 +3347,10 @@
       "kind": "Tooltip",
       "translation": "关闭：完全不显示任何射精效果——无论是你自己的还是他人的。仅在你的屏幕上生效。"
     },
+    "Off: nothing is counted.": {
+      "kind": "Tooltip",
+      "translation": "关闭：不统计任何数据。"
+    },
     "Off: nothing is drawn, but you can still grab and slap the same spots.": {
       "kind": "Tooltip",
       "translation": "关闭：不绘制圆圈，但你仍可抓取和拍打相同部位。"
@@ -3334,6 +3370,14 @@
     "Offset for pussy": {
       "kind": "Text",
       "translation": "小穴偏移"
+    },
+    "Offset out / in": {
+      "kind": "Text",
+      "translation": "内外偏移"
+    },
+    "Offset up / down": {
+      "kind": "Text",
+      "translation": "上下偏移"
     },
     "On": {
       "kind": "Checkbox",
@@ -3610,6 +3654,10 @@
     "Perf timings": {
       "kind": "Checkbox",
       "translation": "性能耗时统计"
+    },
+    "Perma Dangle": {
+      "kind": "Checkbox",
+      "translation": "永久垂挂"
     },
     "Perma soft": {
       "kind": "Checkbox",
@@ -4123,6 +4171,10 @@
       "kind": "Text",
       "translation": "服务器"
     },
+    "Set my lips": {
+      "kind": "Button",
+      "translation": "设置嘴唇位置"
+    },
     "Set up as they come - open one to change it. Your pairs get them.": {
       "kind": "Text",
       "translation": "已预设默认值——展开任一项即可调整，修改将同步给你的配对玩家。"
@@ -4198,6 +4250,10 @@
     "Show skin points (test)": {
       "kind": "Checkbox",
       "translation": "显示皮肤点位（测试）"
+    },
+    "Show stats": {
+      "kind": "Button",
+      "translation": "显示统计"
     },
     "Show the prop": {
       "kind": "Checkbox",
@@ -4351,6 +4407,14 @@
       "kind": "Text",
       "translation": "疲软："
     },
+    "Soft: moves it out from your body (+) or in (-). Ctrl+click to type.": {
+      "kind": "Tooltip",
+      "translation": "疲软状态：使其远离身体（+）或靠近身体（-）。Ctrl + 单击可直接输入数值。"
+    },
+    "Soft: moves it up (+) or down (-). Ctrl+click to type.": {
+      "kind": "Tooltip",
+      "translation": "疲软状态：使其向上（+）或向下（-）移动。Ctrl + 单击可直接输入数值。"
+    },
     "Someone": {
       "kind": "Text",
       "translation": "某人"
@@ -4438,6 +4502,10 @@
     "Starting": {
       "kind": "Text",
       "translation": "启动中"
+    },
+    "Stats": {
+      "kind": "TabItem",
+      "translation": "统计"
     },
     "Status": {
       "kind": "Text",
@@ -5311,6 +5379,10 @@
       "kind": "TabItem",
       "translation": "玩具"
     },
+    "Track stats (Tracked locally, never sent anywhere)": {
+      "kind": "Checkbox",
+      "translation": "记录统计数据（仅在本地记录，绝不会上传至任何地方）"
+    },
     "Trail behind": {
       "kind": "Text",
       "translation": "身后尾随距离"
@@ -5695,6 +5767,10 @@
       "kind": "Checkbox",
       "translation": "猛拉"
     },
+    "Yes, reset": {
+      "kind": "Button",
+      "translation": "确定重置"
+    },
     "You": {
       "kind": "Combo",
       "translation": "你"
@@ -5766,6 +5842,10 @@
     "Your impact sounds (as the one being entered) with a space around them - a little echo, and duller further off.\nEveryone hears them so.": {
       "kind": "Text",
       "translation": "你的撞击声（作为被进入的一方）带有空间感——略带回声，距离越远越沉闷。\n所有人听到的效果都相同。"
+    },
+    "Your loose limbs stay on: STOP ALL and /slappy stop leave them be.": {
+      "kind": "Tooltip",
+      "translation": "保持松弛部件处于启用状态：执行 STOP ALL（全部停止）和 /slappy stop 时不会将其关闭。"
     },
     "Your own character: what each slot becomes as underwear (through Glamourer).": {
       "kind": "Text",
@@ -6263,6 +6343,10 @@
       "kind": "Tooltip",
       "translation": "夹在右腋下\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
     },
+    "roll": {
+      "kind": "Text",
+      "translation": "翻滚"
+    },
     "rosegold": {
       "kind": "Combo",
       "translation": "玫瑰金"
@@ -6323,9 +6407,17 @@
       "kind": "DrawListText",
       "translation": "次被牵"
     },
+    "tip fwd / back": {
+      "kind": "Text",
+      "translation": "前后倾"
+    },
     "to": {
       "kind": "Text",
       "translation": "至"
+    },
+    "turn": {
+      "kind": "Text",
+      "translation": "转向"
     },
     "undress": {
       "kind": "Checkbox",
