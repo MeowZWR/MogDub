@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1297",
+  "pluginVersion": "0.1.1356",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -66,6 +66,10 @@
     "-'s own settings (GPose only)": {
       "kind": "Text",
       "translation": "- 的专属设置（仅限 GPose）"
+    },
+    "...  ->  ...'s breasts": {
+      "kind": "Text",
+      "translation": "...  ->  ...的胸部"
     },
     "...  ->  ...'s butthole": {
       "kind": "Text",
@@ -146,6 +150,14 @@
     "/slappy bot rhand": {
       "kind": "Text",
       "translation": "/slappy bot rhand"
+    },
+    "/slappy bot tits": {
+      "kind": "Text",
+      "translation": "/slappy bot tits"
+    },
+    "/slappy bot: your target's into your breasts": {
+      "kind": "Tooltip",
+      "translation": "/slappy bot：让目标的部位夹入你的胸部"
     },
     "/slappy bot: your target's into your butthole": {
       "kind": "Tooltip",
@@ -270,6 +282,14 @@
     "/slappy top rhand": {
       "kind": "Text",
       "translation": "/slappy top rhand"
+    },
+    "/slappy top tits": {
+      "kind": "Text",
+      "translation": "/slappy top tits"
+    },
+    "/slappy top: yours into your target's breasts": {
+      "kind": "Tooltip",
+      "translation": "/slappy top：将你的部位夹入目标的胸部"
     },
     "/slappy top: yours into your target's butthole": {
       "kind": "Tooltip",
@@ -458,6 +478,10 @@
     "Aim left / right": {
       "kind": "Text",
       "translation": "向左 / 向右瞄准"
+    },
+    "Aimed cum": {
+      "kind": "Text",
+      "translation": "定向射精"
     },
     "Align nudge": {
       "kind": "Text",
@@ -751,6 +775,10 @@
       "kind": "Text",
       "translation": "身体"
     },
+    "Body bob": {
+      "kind": "Text",
+      "translation": "身体起伏"
+    },
     "Bot": {
       "kind": "Text",
       "translation": "受方"
@@ -782,6 +810,10 @@
     "Breast grip": {
       "kind": "CollapsingHeader",
       "translation": "胸部抓握"
+    },
+    "Breast movement": {
+      "kind": "Text",
+      "translation": "胸部运动"
     },
     "Breasts": {
       "kind": "Checkbox",
@@ -919,6 +951,10 @@
       "kind": "ComboPreview",
       "translation": "经典"
     },
+    "Clean all": {
+      "kind": "Text",
+      "translation": "全部清理"
+    },
     "Clean up": {
       "kind": "Text",
       "translation": "清理"
@@ -931,6 +967,10 @@
       "kind": "Button",
       "translation": "全部清除"
     },
+    "Clear group": {
+      "kind": "Button",
+      "translation": "清空编组"
+    },
     "Click again to drop it.": {
       "kind": "Tooltip",
       "translation": "再次点击以放下。"
@@ -942,6 +982,10 @@
     "Click someone on your leash: a yank - their body jerked toward your hand\n(and, while you're walking, a step toward you).": {
       "kind": "Tooltip",
       "translation": "点击被你牵引的人可猛拉牵引绳——他们的身体会被扯向你的手\n（在你行走时，还会向你迈出一步）。"
+    },
+    "Click the breasts on - (Esc: cancel)": {
+      "kind": "Text",
+      "translation": "请点击胸部位置 -（按 Esc 取消）"
     },
     "Click the butthole on - (Esc: cancel)": {
       "kind": "Text",
@@ -982,6 +1026,10 @@
     "Click where it is": {
       "kind": "Button",
       "translation": "点击定位"
+    },
+    "Click where to aim (Esc: cancel)": {
+      "kind": "Text",
+      "translation": "请点击瞄准位置（按 Esc 取消）"
     },
     "Click your lips...": {
       "kind": "Button",
@@ -1659,6 +1707,10 @@
       "kind": "Text",
       "translation": "拳头抬高"
     },
+    "Fits what's in it": {
+      "kind": "Checkbox",
+      "translation": "贴合尺寸"
+    },
     "Flex": {
       "kind": "Button",
       "translation": "秀肌肉"
@@ -1746,6 +1798,10 @@
     "Free. A click: your target is picked up into this place (stand right by them).": {
       "kind": "Text",
       "translation": "空位。点击即可将目标抱起至此位置（需紧贴对方站立）。"
+    },
+    "Freeze its animation": {
+      "kind": "Checkbox",
+      "translation": "冻结其动画"
     },
     "Freeze target (test)": {
       "kind": "Button",
@@ -1914,6 +1970,10 @@
     "Group grabs move one side up and the other down.": {
       "kind": "Text",
       "translation": "成组抓取时，一侧上移，另一侧下移。"
+    },
+    "Group with target": {
+      "kind": "Button",
+      "translation": "与目标编组"
     },
     "Hair": {
       "kind": "Checkbox",
@@ -2195,6 +2255,10 @@
       "kind": "Tooltip",
       "translation": "两个被牵引者之间（或他们与你之间）可站立的最小间距——即圆环的大小。"
     },
+    "How deep between them it sits: more, closer to your chest (right-click: 0)": {
+      "kind": "Tooltip",
+      "translation": "夹在双乳之间的深度：数值越大越靠近胸口（右键点击：重置为 0）"
+    },
     "How far": {
       "kind": "Text",
       "translation": "幅度"
@@ -2322,6 +2386,10 @@
     "How far you can swing the phone (dragging the mouse) - the camera stays inside:": {
       "kind": "Text",
       "translation": "拖动鼠标摆动手机的最大范围——镜头会限制在此范围内："
+    },
+    "How far your breasts go up and down it (right-click: 50%)": {
+      "kind": "Tooltip",
+      "translation": "胸部沿其上下移动的幅度（右键点击：重置为 50%）"
     },
     "How fast every DPS posed here goes (right-click: 100%)": {
       "kind": "Tooltip",
@@ -2471,6 +2539,10 @@
       "kind": "Tooltip",
       "translation": "手指抓握提带时比普通握持更紧的程度。"
     },
+    "How much your body bobs with them (right-click: 25%)": {
+      "kind": "Tooltip",
+      "translation": "身体随胸部动作起伏的幅度（右键点击：重置为 25%）"
+    },
     "How often": {
       "kind": "Text",
       "translation": "频率"
@@ -2606,6 +2678,10 @@
     "Invalid sync server. Use a wss:// address without credentials, query or fragment.": {
       "kind": "Text",
       "translation": "同步服务器无效。请使用不含认证信息、查询参数或锚点的 wss:// 地址。"
+    },
+    "It does what you're doing now, and stays in it": {
+      "kind": "Tooltip",
+      "translation": "同步你当前的动作，并保持在该状态"
     },
     "It hits back": {
       "kind": "Checkbox",
@@ -2951,6 +3027,10 @@
       "kind": "Button",
       "translation": "松开：左手"
     },
+    "Let it go": {
+      "kind": "Button",
+      "translation": "解除锁定"
+    },
     "Let's go through some settings. Whatever you tick here, your pairs can do to you without asking first.": {
       "kind": "Text",
       "translation": "让我们先过一遍基础设置。你在此处勾选的权限，配对对象无需提前征求同意即可对你使用。"
@@ -2982,6 +3062,10 @@
     "Load": {
       "kind": "Button",
       "translation": "加载"
+    },
+    "Lock into my animation": {
+      "kind": "Button",
+      "translation": "锁定同步我的动画"
     },
     "Logging": {
       "kind": "Checkbox",
@@ -3079,6 +3163,10 @@
       "kind": "Button",
       "translation": "鼠标中键"
     },
+    "Mirror tits": {
+      "kind": "Checkbox",
+      "translation": "双乳交替"
+    },
     "Mixed": {
       "kind": "Combo",
       "translation": "混合"
@@ -3114,6 +3202,10 @@
     "Mouth opens": {
       "kind": "Checkbox",
       "translation": "张嘴"
+    },
+    "Move": {
+      "kind": "Text",
+      "translation": "移动"
     },
     "Move iv breast bones": {
       "kind": "Checkbox",
@@ -3202,6 +3294,10 @@
     "No \"signs\" in it.": {
       "kind": "Text",
       "translation": "其中不包含“signs”字段。"
+    },
+    "No DPS: you can come on each other - /slappy group": {
+      "kind": "Tooltip",
+      "translation": "无需进入 DPS 状态：你们可以直接射在彼此身上 - /slappy group"
     },
     "No balloons in GPose.": {
       "kind": "Text",
@@ -3419,6 +3515,10 @@
       "kind": "Tooltip",
       "translation": "开启：当手部伸向没有现成参考姿势的角度时（如胯部、大腿、从侧面碰肩膀等），\n由算法推算的手肘参考会提供支持。关闭：仅使用原有参考姿势（便于对比）。"
     },
+    "One goes up as the other goes down.": {
+      "kind": "Tooltip",
+      "translation": "一侧向上移动时，另一侧向下移动。"
+    },
     "Online": {
       "kind": "Text",
       "translation": "在线"
@@ -3462,6 +3562,10 @@
     "Opens": {
       "kind": "Checkbox",
       "translation": "张开"
+    },
+    "Opens as wide as it's thick.": {
+      "kind": "Tooltip",
+      "translation": "根据夹入物的粗细自动撑开相应宽度。"
     },
     "Opens the settings": {
       "kind": "Text",
@@ -4067,6 +4171,10 @@
       "kind": "Selectable",
       "translation": "玫瑰金"
     },
+    "Rotate": {
+      "kind": "Text",
+      "translation": "旋转"
+    },
     "Rue belly": {
       "kind": "Checkbox",
       "translation": "Rue 腹部"
@@ -4194,6 +4302,10 @@
     "Settings for:": {
       "kind": "Text",
       "translation": "当前设置对象："
+    },
+    "Shape": {
+      "kind": "Combo",
+      "translation": "形状"
     },
     "Shapes from Blender (the Hand Signs add-on's JSON) - only on your screen till they're built in:": {
       "kind": "Text",
@@ -5131,6 +5243,10 @@
       "kind": "Tooltip",
       "translation": "对方颈部比牵引者高出此数值时达到最大弯腰幅度（差值越小幅度越小）。"
     },
+    "Then click the breasts on the actor: its start is put there.": {
+      "kind": "Tooltip",
+      "translation": "然后点击角色身上的胸部：射精起点将设在该位置。"
+    },
     "Then click the butthole on the actor: its start is put there.": {
       "kind": "Tooltip",
       "translation": "然后点击演员的后穴：起点将设在那里。"
@@ -5286,6 +5402,14 @@
     "Tips the fingers toward (+) or away from (-) the part.": {
       "kind": "Tooltip",
       "translation": "使手指朝向（+）或远离（-）该部位倾斜。"
+    },
+    "Titjob": {
+      "kind": "CollapsingHeader",
+      "translation": "乳交"
+    },
+    "Tits": {
+      "kind": "Text",
+      "translation": "胸部"
     },
     "To the clipboard - paste them to me to make them the defaults.": {
       "kind": "Tooltip",
@@ -5947,6 +6071,10 @@
       "kind": "Text",
       "translation": "对齐 Z"
     },
+    "animation let go": {
+      "kind": "Text",
+      "translation": "已解除动画锁定"
+    },
     "anus": {
       "kind": "Text",
       "translation": "后庭"
@@ -5966,6 +6094,10 @@
     "black": {
       "kind": "Combo",
       "translation": "黑色"
+    },
+    "breasts": {
+      "kind": "Combo",
+      "translation": "胸部"
     },
     "bridal carry": {
       "kind": "Text",
@@ -6203,6 +6335,10 @@
       "kind": "Text",
       "translation": "名称 / 备注"
     },
+    "no animation of yours to copy": {
+      "kind": "Text",
+      "translation": "没有可复制的自身动画"
+    },
     "no character": {
       "kind": "Text",
       "translation": "无角色"
@@ -6431,6 +6567,10 @@
       "kind": "Text",
       "translation": "想和你打一架——拳打脚踢的搞笑小游戏（期间使用按键 1-5 和 F）。"
     },
+    "wants to finger you with their breasts (DPS).": {
+      "kind": "Text",
+      "translation": "想要用胸部爱抚你（DPS）。"
+    },
     "wants to finger you with their butthole (DPS).": {
       "kind": "Text",
       "translation": "想用后穴对你指交（DPS）。"
@@ -6506,6 +6646,10 @@
     "wants to take off PART OF your top (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分上衣（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
+    },
+    "wants you to finger them with your breasts (DPS).": {
+      "kind": "Text",
+      "translation": "想要你用胸部爱抚对方（DPS）。"
     },
     "wants you to finger them with your butthole (DPS).": {
       "kind": "Text",
@@ -6620,6 +6764,11 @@
       "kind": "Tooltip",
       "template": "Block [{0}] - hold it\nHits do much less and can't stagger you. No attacking while you block.",
       "translation": "格挡 [{0}] - 按住\n大幅减少受到的伤害且不会陷入踉跄。格挡期间无法攻击。"
+    },
+    {
+      "kind": "Text",
+      "template": "Click the breasts on Actor {0:num} (Esc: cancel)",
+      "translation": "请点击角色 {0:num} 的胸部（按 Esc 取消）"
     },
     {
       "kind": "Text",
@@ -7192,6 +7341,11 @@
       "translation": "皮革/{0}"
     },
     {
+      "kind": "Text",
+      "template": "locked into your animation ({0:num})",
+      "translation": "已锁定同步你的动画 ({0:num})"
+    },
+    {
       "kind": "Combo",
       "template": "nipple/{0}",
       "translation": "乳夹/{0}"
@@ -7270,6 +7424,11 @@
       "kind": "Text",
       "template": "{0:num}  Staggered",
       "translation": "{0:num}  硬直中"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} added",
+      "translation": "已添加 {0:num}"
     },
     {
       "kind": "Text",
