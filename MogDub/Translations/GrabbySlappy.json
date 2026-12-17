@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1434",
+  "pluginVersion": "0.1.1438",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -523,6 +523,10 @@
       "kind": "Text",
       "translation": "双臂保持下垂"
     },
+    "As it comes": {
+      "kind": "Tooltip",
+      "translation": "已为默认"
+    },
     "As it starts you go down so your chest is at the shaft.\nHold the crouch key and scroll to adjust.": {
       "kind": "Tooltip",
       "translation": "开始时你会下蹲，使胸部对准肉棒高度。\n按住下蹲键并滚动鼠标滚轮可微调高度。"
@@ -606,6 +610,10 @@
     "Back from the hip joints": {
       "kind": "Text",
       "translation": "相对髋关节向后偏移"
+    },
+    "Back to as it comes": {
+      "kind": "Tooltip",
+      "translation": "恢复默认"
     },
     "Back to defaults": {
       "kind": "Button",
@@ -1626,6 +1634,14 @@
     "Everyone is welcome": {
       "kind": "Text",
       "translation": "欢迎大家加入"
+    },
+    "Everything in here back to as it comes": {
+      "kind": "Tooltip",
+      "translation": "将此处全部恢复默认"
+    },
+    "Everything in here is as it comes": {
+      "kind": "Tooltip",
+      "translation": "此处已全部为默认"
     },
     "Everything lets go: your hands, your leashes (back in your hands), walking with anyone -\nand you slip off a pair's leash. Also: /slappy stop": {
       "kind": "Text",
@@ -4703,6 +4719,22 @@
       "kind": "WindowTitle",
       "translation": "Slappy & Grabby 参数微调"
     },
+    "Slappy & Grabby: not connected (Connecting...)": {
+      "kind": "DtrTooltip",
+      "translation": "Slappy & Grabby：未连接（正在连接...）"
+    },
+    "Slappy & Grabby: not connected (waiting)": {
+      "kind": "DtrTooltip",
+      "translation": "Slappy & Grabby：未连接（等待中）"
+    },
+    "Slappy & Grabby: sync is off": {
+      "kind": "DtrTooltip",
+      "translation": "Slappy & Grabby：同步已关闭"
+    },
+    "Slappy & Grabby: turned off": {
+      "kind": "DtrTooltip",
+      "translation": "Slappy & Grabby：已关闭"
+    },
     "Slappy also has lots of commands:": {
       "kind": "Text",
       "translation": "Slappy 还提供了许多聊天命令："
@@ -7612,6 +7644,11 @@
       "kind": "WindowTitle",
       "template": "Slappy & Grabby {0}",
       "translation": "Slappy & Grabby {0}"
+    },
+    {
+      "kind": "DtrTooltip",
+      "template": "Slappy & Grabby: {0:num} paired near you",
+      "translation": "Slappy & Grabby：附近有 {0:num} 人已配对"
     },
     {
       "kind": "Text",
