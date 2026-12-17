@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1356",
+  "pluginVersion": "0.1.1434",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -111,49 +111,17 @@
       "kind": "Text",
       "translation": "……当低于你手部此距离时"
     },
-    "/slappy": {
-      "kind": "Text",
-      "translation": "/slappy"
-    },
-    "/slappy animsync": {
-      "kind": "Text",
-      "translation": "/slappy animsync"
-    },
-    "/slappy bot butthole": {
-      "kind": "Text",
-      "translation": "/slappy bot butthole"
-    },
     "/slappy bot butthole: your target's into your butthole.": {
       "kind": "Text",
       "translation": "/slappy bot butthole：目标插入你的后穴。"
-    },
-    "/slappy bot lhand": {
-      "kind": "Text",
-      "translation": "/slappy bot lhand"
-    },
-    "/slappy bot mouth": {
-      "kind": "Text",
-      "translation": "/slappy bot mouth"
     },
     "/slappy bot mouth: your target's into your mouth.": {
       "kind": "Text",
       "translation": "/slappy bot mouth：目标插入你的口腔。"
     },
-    "/slappy bot pussy": {
-      "kind": "Text",
-      "translation": "/slappy bot pussy"
-    },
     "/slappy bot pussy: your target's into your pussy.": {
       "kind": "Text",
       "translation": "/slappy bot pussy：目标插入你的前穴。"
-    },
-    "/slappy bot rhand": {
-      "kind": "Text",
-      "translation": "/slappy bot rhand"
-    },
-    "/slappy bot tits": {
-      "kind": "Text",
-      "translation": "/slappy bot tits"
     },
     "/slappy bot: your target's into your breasts": {
       "kind": "Tooltip",
@@ -179,29 +147,9 @@
       "kind": "Tooltip",
       "translation": "/slappy bot：让目标进入你的右手"
     },
-    "/slappy carry": {
-      "kind": "Text",
-      "translation": "/slappy carry"
-    },
-    "/slappy cpose": {
-      "kind": "Text",
-      "translation": "/slappy cpose"
-    },
     "/slappy cpose switches between these. Each mode has its own spots - the ones below are the mode picked here.": {
       "kind": "Tooltip",
       "translation": "/slappy cpose 可在这些模式之间切换。每种模式都有各自的站位——下方显示的是当前选中模式的站位。"
-    },
-    "/slappy dangle": {
-      "kind": "Text",
-      "translation": "/slappy dangle"
-    },
-    "/slappy dps": {
-      "kind": "Text",
-      "translation": "/slappy dps"
-    },
-    "/slappy fight": {
-      "kind": "Text",
-      "translation": "/slappy fight"
     },
     "/slappy floor: logs what changes under you (road / water) - on / off.": {
       "kind": "Tooltip",
@@ -211,81 +159,17 @@
       "kind": "Tooltip",
       "translation": "/slappy freeze：在你的画面中阻止游戏移动你的目标（其他玩家）——聊天栏会提示是否生效。"
     },
-    "/slappy gpose": {
-      "kind": "Text",
-      "translation": "/slappy gpose"
-    },
-    "/slappy handhold": {
-      "kind": "Text",
-      "translation": "/slappy handhold"
-    },
-    "/slappy hold": {
-      "kind": "Text",
-      "translation": "/slappy hold"
-    },
-    "/slappy hug": {
-      "kind": "Text",
-      "translation": "/slappy hug"
-    },
-    "/slappy kiss": {
-      "kind": "Text",
-      "translation": "/slappy kiss"
-    },
-    "/slappy kiss target": {
-      "kind": "Text",
-      "translation": "/slappy kiss target"
-    },
-    "/slappy leash": {
-      "kind": "Text",
-      "translation": "/slappy leash"
-    },
-    "/slappy phone": {
-      "kind": "Text",
-      "translation": "/slappy phone"
-    },
-    "/slappy settings": {
-      "kind": "Text",
-      "translation": "/slappy settings"
-    },
-    "/slappy stop": {
-      "kind": "Text",
-      "translation": "/slappy stop"
-    },
-    "/slappy top butthole": {
-      "kind": "Text",
-      "translation": "/slappy top butthole"
-    },
     "/slappy top butthole: yours into your target's butthole.": {
       "kind": "Text",
       "translation": "/slappy top butthole：你插入目标的后穴。"
-    },
-    "/slappy top lhand": {
-      "kind": "Text",
-      "translation": "/slappy top lhand"
-    },
-    "/slappy top mouth": {
-      "kind": "Text",
-      "translation": "/slappy top mouth"
     },
     "/slappy top mouth: yours into your target's mouth.": {
       "kind": "Text",
       "translation": "/slappy top mouth：你插入目标的口腔。"
     },
-    "/slappy top pussy": {
-      "kind": "Text",
-      "translation": "/slappy top pussy"
-    },
     "/slappy top pussy: yours into your target's pussy.": {
       "kind": "Text",
       "translation": "/slappy top pussy：你插入目标的前穴。"
-    },
-    "/slappy top rhand": {
-      "kind": "Text",
-      "translation": "/slappy top rhand"
-    },
-    "/slappy top tits": {
-      "kind": "Text",
-      "translation": "/slappy top tits"
     },
     "/slappy top: yours into your target's breasts": {
       "kind": "Tooltip",
@@ -371,6 +255,14 @@
       "kind": "Tooltip",
       "translation": "点击时间短于此值为拍打；按住超过此值为抓取。"
     },
+    "A clone of you": {
+      "kind": "Selectable",
+      "translation": "你的克隆体"
+    },
+    "A clone of you - it follows your look (Penumbra didn't say what you're drawn with).": {
+      "kind": "Text",
+      "translation": "你的克隆体——会跟随你的外观（未能从 Penumbra 获取当前渲染模组）。"
+    },
     "A copy of you, facing you, doing what you're doing. Only on your screen.": {
       "kind": "Tooltip",
       "translation": "一个面向你、同步做着你动作的镜像副本。仅在你自己的屏幕上可见。"
@@ -386,6 +278,10 @@
     "A grab too low or too far for the arms: the body steps in, crouches\nor goes down on its knees to get there.": {
       "kind": "Text",
       "translation": "当抓取位置过低或超出双臂范围时：角色会自动迈步上前、下蹲\n或跪下来够到该位置。"
+    },
+    "A hand stroking a shaft - each stroke, both ways.": {
+      "kind": "Tooltip",
+      "translation": "用手撸动肉棒时的音效——每次来回抽动都会触发。"
     },
     "A leash from the leasher's hand to the leashed one. Between the same two again: that one changed to this.": {
       "kind": "Tooltip",
@@ -415,9 +311,21 @@
       "kind": "Tooltip",
       "translation": "仅在你本地屏幕显示的粉色专属玩具，会自动抽插——你的角色会像面对配对好友一样做出反应"
     },
+    "A pussy or a butthole added: the giver is moved and turned onto it (it can't be - it's you, out of GPose: the receiver).\nThe align nudge moves it from there, in GPose.": {
+      "kind": "Tooltip",
+      "translation": "添加了小穴或后穴目标时：主动方会移动并转向对准该部位（若承受方是你且未在 GPose 中，则无法移动）。\n在 GPose 中，对齐微调会在此基础上进一步偏移。"
+    },
+    "A pussy or a butthole added: the giver is moved and turned onto it.\nThe align nudge moves it from there.": {
+      "kind": "Tooltip",
+      "translation": "添加了小穴或后穴目标时：主动方会移动并转向对准该部位。\n对齐微调会在此基础上进一步偏移。"
+    },
     "A ring on the ground round you, this far out (0: none).": {
       "kind": "Text",
       "translation": "在你周围地面上按此半径显示一圈范围环（0：关闭）。"
+    },
+    "A shaft between breasts - each stroke, both ways.": {
+      "kind": "Tooltip",
+      "translation": "乳交时肉棒在胸部间抽动的音效——每次来回都会触发。"
     },
     "A shaft of its own in front of you, on your screen only - moved with the sliders, bent into the spot picked.": {
       "kind": "Text",
@@ -430,6 +338,10 @@
     "A spot's three points drawn on you - start, middle, end - while its settings are open below.": {
       "kind": "Text",
       "translation": "下方展开某部位的设置时，会在你身上绘制该部位的三个点——起点、中点、终点。"
+    },
+    "ACTOR": {
+      "kind": "Text",
+      "translation": "演员"
     },
     "About how far behind them you move - it varies a little around this by itself.\nCtrl + click to type a number.": {
       "kind": "Text",
@@ -447,9 +359,25 @@
       "kind": "Text",
       "translation": "横向（朝向拇指）"
     },
+    "Action": {
+      "kind": "Combo",
+      "translation": "动作"
+    },
     "Actor": {
       "kind": "Combo",
       "translation": "角色"
+    },
+    "Actor Controls": {
+      "kind": "Checkbox",
+      "translation": "演员控制"
+    },
+    "Actors": {
+      "kind": "Text",
+      "translation": "演员"
+    },
+    "Actors: clones of you, or looks from MCDF files, beside you": {
+      "kind": "Tooltip",
+      "translation": "演员：在你身旁生成你的克隆体，或从 MCDF 文件加载外观的角色"
     },
     "Add": {
       "kind": "Button",
@@ -595,6 +523,10 @@
       "kind": "Text",
       "translation": "双臂保持下垂"
     },
+    "As it starts you go down so your chest is at the shaft.\nHold the crouch key and scroll to adjust.": {
+      "kind": "Tooltip",
+      "translation": "开始时你会下蹲，使胸部对准肉棒高度。\n按住下蹲键并滚动鼠标滚轮可微调高度。"
+    },
     "As loose limbs first were.": {
       "kind": "Tooltip",
       "translation": "与最初版本的松弛肢体效果一致。"
@@ -602,6 +534,18 @@
     "As my character": {
       "kind": "ComboPreview",
       "translation": "与我的角色一致"
+    },
+    "As the climax heart: in a DPS, the climax for everyone in it with you - otherwise you come.  (/slappy dps climax)": {
+      "kind": "Tooltip",
+      "translation": "同高潮爱心：在 DPS 互动中令所有与你互动的参与者一同高潮；否则仅你高潮。（/slappy dps climax）"
+    },
+    "As the heart's Aimed cum: then click where it goes.  (/slappy cum aim)": {
+      "kind": "Tooltip",
+      "translation": "同高潮爱心的“定点射精”：触发后点击选择落点。（/slappy cum aim）"
+    },
+    "As the heart's Cum: just you come.  (/slappy cum)": {
+      "kind": "Tooltip",
+      "translation": "同高潮爱心的“射精”：仅你自己高潮/射精。（/slappy cum）"
     },
     "Auto Open in GPose": {
       "kind": "Checkbox",
@@ -670,6 +614,10 @@
     "Back to how it comes.": {
       "kind": "Text",
       "translation": "恢复默认设置。"
+    },
+    "Back to its own animation.": {
+      "kind": "Tooltip",
+      "translation": "恢复其原本的动作动画。"
     },
     "Back to normal after 3 minutes.": {
       "kind": "Tooltip",
@@ -767,6 +715,10 @@
       "kind": "CollapsingHeader",
       "translation": "口交"
     },
+    "Blowjob sucks and gags": {
+      "kind": "CollapsingHeader",
+      "translation": "口交吮吸与干呕音效"
+    },
     "Blue": {
       "kind": "Tooltip",
       "translation": "蓝色"
@@ -827,6 +779,10 @@
       "kind": "Text",
       "translation": "亮度"
     },
+    "Bring up the climax heart": {
+      "kind": "Tooltip",
+      "translation": "调出高潮爱心"
+    },
     "Brings it closer (arm bent) or further out (arm straight) - keeps the angle.": {
       "kind": "Tooltip",
       "translation": "拉近（手臂弯曲）或推远（手臂伸直）——保持角度不变。"
@@ -863,6 +819,14 @@
       "kind": "Button",
       "translation": "后穴"
     },
+    "CONTROL": {
+      "kind": "Text",
+      "translation": "控制"
+    },
+    "CONTROLLING ACTOR!": {
+      "kind": "Text",
+      "translation": "正在控制演员！"
+    },
     "Camera off the phone: right in the shot": {
       "kind": "Text",
       "translation": "镜头相对手机偏移：画面右侧"
@@ -886,6 +850,10 @@
     "Cancel": {
       "kind": "Button",
       "translation": "取消"
+    },
+    "Carried one: moved": {
+      "kind": "Text",
+      "translation": "被抱起者：位移"
     },
     "Carry": {
       "kind": "Checkbox",
@@ -927,6 +895,14 @@
       "kind": "Text",
       "translation": "链条缩放"
     },
+    "Chain length": {
+      "kind": "Text",
+      "translation": "链条长度"
+    },
+    "Chain scale": {
+      "kind": "Text",
+      "translation": "链条缩放"
+    },
     "Chain thickness": {
       "kind": "Text",
       "translation": "链条粗细"
@@ -934,6 +910,10 @@
     "Changes apply from the next grab or slap. They are not saved: use Copy values and send them over.": {
       "kind": "Text",
       "translation": "修改将在下次抓取或拍打时生效。这些设置不会被保存：请点击“复制数值”并发送给开发者。"
+    },
+    "Characters beside you, on your screen only.\nGrab one, hold its hand, leash or carry it - it walks along with you.": {
+      "kind": "Tooltip",
+      "translation": "仅在你自己屏幕上可见的身旁角色。\n可以抓握、牵手、用牵引绳牵着或抱起它——它会跟着你一起移动。"
     },
     "Chest's share": {
       "kind": "Text",
@@ -975,6 +955,10 @@
       "kind": "Tooltip",
       "translation": "再次点击以放下。"
     },
+    "Click an actor above first.": {
+      "kind": "Tooltip",
+      "translation": "请先点击上方列表中的一名演员。"
+    },
     "Click it on you... (Esc)": {
       "kind": "Button",
       "translation": "在自己身上点击定位... (Esc)"
@@ -1011,13 +995,25 @@
       "kind": "Text",
       "translation": "点击 - 的右手（Esc：取消）"
     },
+    "Click the tip on the actor...": {
+      "kind": "Button",
+      "translation": "点击演员身上的顶端位置..."
+    },
     "Click the tip on your character...": {
       "kind": "Button",
       "translation": "在角色身上点击前端位置..."
     },
+    "Click the very end of the actor's penis: its drips come out there (blue dot).": {
+      "kind": "Tooltip",
+      "translation": "点击演员阴茎的最顶端：液滴会从该处流出（蓝点位置）。"
+    },
     "Click the very end of your penis on your character: drips come out there (blue dot).": {
       "kind": "Tooltip",
       "translation": "在角色身上点击阴茎最前端：液体将从此处滴落（蓝点）。"
+    },
+    "Click the very tip of the actor's penis (Esc: cancel)": {
+      "kind": "Text",
+      "translation": "请点击演员阴茎的最顶端（按 Esc 取消）"
     },
     "Click the very tip of your penis (Esc: cancel)": {
       "kind": "Text",
@@ -1046,6 +1042,18 @@
     "Click: a yank. Mouse wheel: their leash shorter / longer. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: unclip.": {
       "kind": "Tooltip",
       "translation": "左键点击：猛拉。鼠标滚轮：缩短 / 放长牵引绳。拖拽到其他位置可移动他们（拖到他人身上可互换位置）。\n右键点击：解开牵引绳。"
+    },
+    "Click: let go of.": {
+      "kind": "Tooltip",
+      "translation": "点击：松开。"
+    },
+    "Click: picked (and targeted) - its settings show below.": {
+      "kind": "Tooltip",
+      "translation": "点击：选中（并设为目标）——下方将显示其设置。"
+    },
+    "Click: pose as this one.": {
+      "kind": "Tooltip",
+      "translation": "点击：切换为此演员进行操控。"
     },
     "Climax": {
       "kind": "CollapsingHeader",
@@ -1219,6 +1227,10 @@
       "kind": "Text",
       "translation": "无法读取对方骨骼。"
     },
+    "Couldn't set it up for a look of its own - shown as you.": {
+      "kind": "Text",
+      "translation": "无法为其配置独立外观——已按你的外观显示。"
+    },
     "Couldn't start reading the skin.": {
       "kind": "Text",
       "translation": "无法开始读取皮肤数据。"
@@ -1255,9 +1267,17 @@
       "kind": "Checkbox",
       "translation": "下蹲以够到"
     },
+    "Crouch to the shaft": {
+      "kind": "Checkbox",
+      "translation": "下蹲对准肉棒"
+    },
     "Ctrl": {
       "kind": "Button",
       "translation": "Ctrl"
+    },
+    "Ctrl + click / drag on the leashed one: where it's clipped on.": {
+      "kind": "Text",
+      "translation": "按住 Ctrl 并点击/拖动被牵引者：设置挂钩扣住的位置。"
     },
     "Ctrl + click / drag on the leashed one: where it's clipped on.\nCtrl + the mouse wheel: the clip out of their skin / in closer.": {
       "kind": "Text",
@@ -1295,9 +1315,21 @@
       "kind": "Text",
       "translation": "DPS 设置——物理抖动、顶起效果、口腔动作、音效、喘息声，以及你的点位"
     },
+    "DPS settings, each actor's own - and, in its pink panel, who gives and receives here.": {
+      "kind": "Tooltip",
+      "translation": "各演员独立的 DPS 设置——并在粉色面板中指定此处的攻受（主动/承受）关系。"
+    },
+    "DPS window": {
+      "kind": "Button",
+      "translation": "DPS 窗口"
+    },
     "DPS.\nTicked: they can start DPS with you without asking.\nUnticked: you get asked each time.": {
       "kind": "Text",
       "translation": "DPS。\n勾选：对方无需询问即可与你开始 DPS。\n未勾选：每次都会询问你。"
+    },
+    "DPS: the giver's goes into the receiver's spot - a hand: the giver's hand on the receiver.\nOther: the giver carries the receiver, holds their hand, has them on a leash or as a balloon.\nEach one going is in the rows at the top - ended there, and for a carry or a hand held, which way.": {
+      "kind": "Tooltip",
+      "translation": "DPS：主动方的部位进入承受方的对应部位；若为手部，则是主动方的手放在承受方身上。\n其他：主动方抱起承受方、牵起对方的手、用牵引绳牵着，或像气球一样牵着对方。\n每个进行中的互动都会显示在顶部的列表中——可在那里结束，抱起或牵手时也可切换方向。"
     },
     "DYNAMIC PENETRATION SYSTEM (18+)": {
       "kind": "DrawListText",
@@ -1378,6 +1410,14 @@
     "Distance and placement": {
       "kind": "Text",
       "translation": "距离与位置"
+    },
+    "Distance, anus": {
+      "kind": "Text",
+      "translation": "距离（肛门）"
+    },
+    "Distance, pussy": {
+      "kind": "Text",
+      "translation": "距离（小穴）"
     },
     "Don't show this again": {
       "kind": "Checkbox",
@@ -1479,6 +1519,10 @@
       "kind": "Tooltip",
       "translation": "每股精液的粗细都会随机落在此范围内。"
     },
+    "Each throb while coming - in a hole, between breasts, in a hand, a mouth, or on its own.": {
+      "kind": "Tooltip",
+      "translation": "高潮射精时的每次搏动音效——无论在穴内、乳间、手中、口中还是单独射精。"
+    },
     "Each turns only its own part - the wrist ones and the forearm twist turn the hand (fingers and phone with it), the upper arm twist only that bone; the rest of the arm doesn't move:": {
       "kind": "Text",
       "translation": "每项仅旋转对应部位——手腕与前臂扭转会带动手部（连同手指与手机），上臂扭转仅旋转该骨骼；手臂其余部分不动："
@@ -1486,6 +1530,10 @@
     "Ears": {
       "kind": "Button",
       "translation": "耳部"
+    },
+    "Editing Actor:": {
+      "kind": "Text",
+      "translation": "正在编辑演员："
     },
     "Editing:": {
       "kind": "Text",
@@ -1546,6 +1594,10 @@
     "End this one": {
       "kind": "Tooltip",
       "translation": "结束此项"
+    },
+    "Ends every one going on here.": {
+      "kind": "Tooltip",
+      "translation": "结束此处正在进行的所有互动。"
     },
     "Ends every one going on with you - yours, and anyone's": {
       "kind": "Tooltip",
@@ -1691,6 +1743,10 @@
       "kind": "Text",
       "translation": "手指握紧度"
     },
+    "Fingers pushing into her - each push.": {
+      "kind": "Tooltip",
+      "translation": "手指推入体内时的音效——每次推进都会触发。"
+    },
     "Firm": {
       "kind": "Combo",
       "translation": "紧实"
@@ -1791,6 +1847,10 @@
       "kind": "Text",
       "translation": "前 / 后"
     },
+    "Free Anim": {
+      "kind": "Button",
+      "translation": "释放动作"
+    },
     "Free Mode": {
       "kind": "RadioButton",
       "translation": "自由模式"
@@ -1806,6 +1866,10 @@
     "Freeze target (test)": {
       "kind": "Button",
       "translation": "冻结目标（测试）"
+    },
+    "From an MCDF file...": {
+      "kind": "Selectable",
+      "translation": "从 MCDF 文件加载..."
     },
     "From the base": {
       "kind": "Text",
@@ -1830,6 +1894,10 @@
     "GPose only: yours and each actor's DPS settings - changes here are put back when GPose ends.\nSave them with the preset bar while they're picked.": {
       "kind": "Tooltip",
       "translation": "仅限 GPose：你与每位演员的 DPS 设置——退出 GPose 时此处的更改会自动还原。\n选中对应角色时可通过预设栏保存。"
+    },
+    "GPose settings: hand lock, crouch to reach, letting go, exporting a pose": {
+      "kind": "Tooltip",
+      "translation": "GPose 设置：手部锁定、下蹲够及、松手与导出姿势"
     },
     "Gags": {
       "kind": "Checkbox",
@@ -1954,6 +2022,10 @@
     "Grabs and slaps work on NSFW parts too. And the 18+ DPS system makes existing NSFW animations better: things go into the right holes, with jiggle, sounds, expressions and bulges.": {
       "kind": "Text",
       "translation": "抓取和拍打同样适用于 NSFW 部位。18+ 的 DPS 系统还能让现有的 NSFW 动作更逼真：精准对准对应部位，并附带物理抖动、音效、表情与腹部凸起。"
+    },
+    "Grabs, slaps and kisses with the mouse are this actor's, not yours, while it's picked - and the\nclimax heart is its own: Cum, Aimed cum, Clean up, Push out.\nYour own hands stay as they are. On your screen only - your pairs never see it.": {
+      "kind": "Tooltip",
+      "translation": "选中此演员期间，你用鼠标进行的抓握、拍打和亲吻均由此演员执行而非你自己，\n高潮爱心也对应此演员：射精、定点射精、清理、挤出。\n你自己的双手保持原状。仅在你本地屏幕生效——你的同步好友不会看到。"
     },
     "Grid": {
       "kind": "Checkbox",
@@ -2103,9 +2175,21 @@
       "kind": "Button",
       "translation": "试听"
     },
+    "Heard within": {
+      "kind": "Text",
+      "translation": "可听范围"
+    },
+    "Heard within (and licks)": {
+      "kind": "Text",
+      "translation": "可听范围（含舔舐）"
+    },
     "Heart": {
       "kind": "Button",
       "translation": "爱心"
+    },
+    "Heartbeat": {
+      "kind": "Text",
+      "translation": "心跳声"
     },
     "Heavy": {
       "kind": "DrawListText",
@@ -2135,6 +2219,10 @@
       "kind": "Text",
       "translation": "按住时：搭在身体上的手（或你的嘴）会随鼠标在皮肤表面移动。"
     },
+    "Hidden along with the game's own UI. Off: it stays up.": {
+      "kind": "Tooltip",
+      "translation": "随游戏自身 UI 一同隐藏。关闭后将始终保持显示。"
+    },
     "Hide UI": {
       "kind": "Checkbox",
       "translation": "隐藏界面"
@@ -2142,6 +2230,10 @@
     "Hide the phone hand in Selfie / Back (your screen only)": {
       "kind": "Checkbox",
       "translation": "在自拍 / 后置模式下隐藏拿手机的手（仅本地画面）"
+    },
+    "Hide with UI": {
+      "kind": "Checkbox",
+      "translation": "随 UI 隐藏"
     },
     "Higher: moans come more often - lower: less.": {
       "kind": "Text",
@@ -2403,6 +2495,14 @@
       "kind": "Tooltip",
       "translation": "你与伴侣的动作速度（右键点击恢复 100%）"
     },
+    "How fast, while it goes - you and the one it's with can both set it.": {
+      "kind": "Tooltip",
+      "translation": "进行时的速度——你和互动对象双方都可以调整。"
+    },
+    "How fast, while it goes - you and the one it's with can both set it.\nStarts as in the settings (right-click: back to that).": {
+      "kind": "Tooltip",
+      "translation": "进行时的速度——你和互动对象双方都可以调整。\n初始值遵循设置（右键点击恢复默认）。"
+    },
     "How hard a slap pushes it.": {
       "kind": "Tooltip",
       "translation": "拍打时的推动力度。"
@@ -2635,6 +2735,10 @@
       "kind": "Text",
       "translation": "在自拍模式下，眼睛直视镜头（其他模式下看向手机）。"
     },
+    "In a DPS: the climax for everyone in it with you - otherwise you come.": {
+      "kind": "Tooltip",
+      "translation": "在 DPS 互动中：所有与你互动的参与者一同高潮；否则仅你高潮。"
+    },
     "In front / behind (m)": {
       "kind": "Text",
       "translation": "前方 / 后方 (m)"
@@ -2683,9 +2787,25 @@
       "kind": "Tooltip",
       "translation": "同步你当前的动作，并保持在该状态"
     },
+    "It has a flaccid penis on.": {
+      "kind": "Text",
+      "translation": "当前装有疲软状态的阴茎。"
+    },
+    "It has an erect penis on.": {
+      "kind": "Text",
+      "translation": "当前装有勃起状态的阴茎。"
+    },
     "It hits back": {
       "kind": "Checkbox",
       "translation": "允许替身反击"
+    },
+    "It stops looking at you.": {
+      "kind": "Tooltip",
+      "translation": "停止注视你。"
+    },
+    "It targets you: its head and eyes follow you.": {
+      "kind": "Tooltip",
+      "translation": "以你为目标：它的头部和视线会跟随你。"
     },
     "Its animation: find an emote...": {
       "kind": "Text",
@@ -2722,6 +2842,10 @@
     "Join the Discord for feedback, bug reports and suggestions!": {
       "kind": "Text",
       "translation": "欢迎加入 Discord 反馈问题、提交 Bug 和提出建议！"
+    },
+    "Just you come.": {
+      "kind": "Tooltip",
+      "translation": "仅你自己高潮/射精。"
     },
     "Keep NPCs with you out of range": {
       "kind": "Checkbox",
@@ -2839,9 +2963,21 @@
       "kind": "DrawListText",
       "translation": "Ko-Fi"
     },
+    "L Finger Anus": {
+      "kind": "Combo",
+      "translation": "左手抠后穴"
+    },
+    "L Finger Pussy": {
+      "kind": "Combo",
+      "translation": "左手抠小穴"
+    },
     "L Hand": {
       "kind": "Text",
       "translation": "左手"
+    },
+    "L Stroke": {
+      "kind": "Combo",
+      "translation": "左手撸动"
     },
     "L/R": {
       "kind": "Text",
@@ -2983,6 +3119,10 @@
       "kind": "Text",
       "translation": "左手"
     },
+    "Left hand on": {
+      "kind": "Text",
+      "translation": "左手位置"
+    },
     "Left onto right": {
       "kind": "Button",
       "translation": "左手复制到右手"
@@ -3042,6 +3182,10 @@
     "Lick sounds": {
       "kind": "Text",
       "translation": "舔舐音效"
+    },
+    "Licking (pussy, rimjob)": {
+      "kind": "CollapsingHeader",
+      "translation": "舔舐音效（舔阴、舔肛）"
     },
     "Licks": {
       "kind": "Checkbox",
@@ -3175,6 +3319,10 @@
       "kind": "CollapsingHeader",
       "translation": "喘息声（语音音量）"
     },
+    "Moans (voice volume)": {
+      "kind": "CollapsingHeader",
+      "translation": "喘息（语音音量）"
+    },
     "Moans, impacts, sucks and gags.": {
       "kind": "Tooltip",
       "translation": "呻吟、撞击、吮吸和哽咽声。"
@@ -3198,6 +3346,10 @@
     "Mouth": {
       "kind": "Button",
       "translation": "口腔"
+    },
+    "Mouth on": {
+      "kind": "Text",
+      "translation": "嘴部位置"
     },
     "Mouth opens": {
       "kind": "Checkbox",
@@ -3226,6 +3378,14 @@
     "Moved up": {
       "kind": "Text",
       "translation": "向上偏移"
+    },
+    "Moves and crouches the one picked where it stands.\nHeld by the hand, leashed or carried, it goes back to none.": {
+      "kind": "Tooltip",
+      "translation": "在原地移动并调整所选演员的下蹲高度。\n处于牵手、牵引或抱起状态时，会重置为无。"
+    },
+    "Moves and turns the actor whose settings are shown (none picked: you) - on top of where auto align put it, if it did.": {
+      "kind": "Tooltip",
+      "translation": "移动并旋转当前显示设置的演员（未选中时为你自己）——若已自动对齐，则在此基础上继续微调。"
     },
     "Moves and turns you a little - on top of where auto align put you, if it did.": {
       "kind": "Tooltip",
@@ -3299,13 +3459,25 @@
       "kind": "Tooltip",
       "translation": "无需进入 DPS 状态：你们可以直接射在彼此身上 - /slappy group"
     },
+    "No animation of yours to copy.": {
+      "kind": "Text",
+      "translation": "没有可复制的自身动作动画。"
+    },
     "No balloons in GPose.": {
       "kind": "Text",
       "translation": "GPose 中不支持气球功能。"
     },
+    "No character.": {
+      "kind": "Text",
+      "translation": "未找到角色。"
+    },
     "No dye": {
       "kind": "Selectable",
       "translation": "无染色"
+    },
+    "No free slot for an actor.": {
+      "kind": "Text",
+      "translation": "没有可用的演员栏位。"
     },
     "No keybind for this one.": {
       "kind": "Text",
@@ -3330,6 +3502,10 @@
     "No penis on - taking it, you won't shoot.": {
       "kind": "Text",
       "translation": "未检测到阴茎——作为承受方时不会射精。"
+    },
+    "No penis on it - taking it, it won't shoot.": {
+      "kind": "Text",
+      "translation": "未装有阴茎——使用时不会射精。"
     },
     "No sound": {
       "kind": "RadioButton",
@@ -3583,6 +3759,10 @@
       "kind": "CollapsingHeader",
       "translation": "口交"
     },
+    "Other": {
+      "kind": "Text",
+      "translation": "其他"
+    },
     "Other characters": {
       "kind": "Checkbox",
       "translation": "其他角色"
@@ -3731,6 +3911,14 @@
       "kind": "Text",
       "translation": "阴茎粗细 (cm)"
     },
+    "Penumbra didn't say what you're drawn with - left as it is.": {
+      "kind": "Text",
+      "translation": "未能从 Penumbra 获取当前渲染模组——已保持原样。"
+    },
+    "Penumbra isn't there - shown without the file's mods.": {
+      "kind": "Text",
+      "translation": "未检测到 Penumbra——已跳过该文件中的模组进行显示。"
+    },
     "People around you that Lightless, Snowcloak or PlayerSync syncs you with (a pair or a syncshell)\nare paired here too, while you're near each other - if they have this on as well.\nNot added to your pairs list. Hand holding and leashes still ask first.": {
       "kind": "Text",
       "translation": "附近通过 Lightless、Snowcloak 或 PlayerSync 与你同步的玩家（个人配对或同步贝），\n只要对方也开启了此选项，在彼此靠近时就会在此自动配对。\n不会添加到你的配对列表中。牵手和牵引绳仍会先询问同意。"
@@ -3822,6 +4010,10 @@
     "Plap Impact Sounds": {
       "kind": "CollapsingHeader",
       "translation": "拍击音效"
+    },
+    "Plap impact sounds": {
+      "kind": "CollapsingHeader",
+      "translation": "啪啪撞击声"
     },
     "Play": {
       "kind": "Button",
@@ -3927,9 +4119,21 @@
       "kind": "Button",
       "translation": "重新放到这里"
     },
+    "Put the GPose settings away": {
+      "kind": "Tooltip",
+      "translation": "收起 GPose 设置"
+    },
+    "Put the actors' panel away": {
+      "kind": "Tooltip",
+      "translation": "收起演员面板"
+    },
     "Put the align nudge away": {
       "kind": "Tooltip",
       "translation": "收起对齐微调"
+    },
+    "Put the climax heart away": {
+      "kind": "Tooltip",
+      "translation": "收起高潮爱心"
     },
     "Put the phone away": {
       "kind": "Button",
@@ -3947,9 +4151,25 @@
       "kind": "Tooltip",
       "translation": "将手放在你自己角色的该部位上，直到松开。"
     },
+    "Puts it in the animation you're in now - it stays in it.": {
+      "kind": "Tooltip",
+      "translation": "将其设为与你当前相同的动作动画，并持续保持。"
+    },
+    "R Finger Anus": {
+      "kind": "Combo",
+      "translation": "右手抠后穴"
+    },
+    "R Finger Pussy": {
+      "kind": "Combo",
+      "translation": "右手抠小穴"
+    },
     "R Hand": {
       "kind": "Text",
       "translation": "右手"
+    },
+    "R Stroke": {
+      "kind": "Combo",
+      "translation": "右手撸动"
     },
     "RIGHT NOW": {
       "kind": "DrawListText",
@@ -3970,6 +4190,10 @@
     "Read again": {
       "kind": "Button",
       "translation": "重新读取"
+    },
+    "Reading the file...": {
+      "kind": "Text",
+      "translation": "正在读取文件..."
     },
     "Reading the models...": {
       "kind": "Text",
@@ -4111,6 +4335,10 @@
       "kind": "Text",
       "translation": "右手"
     },
+    "Right hand on": {
+      "kind": "Text",
+      "translation": "右手位置"
+    },
     "Right now": {
       "kind": "Text",
       "translation": "当前状态"
@@ -4122,6 +4350,14 @@
     "Right thigh": {
       "kind": "Combo",
       "translation": "右大腿"
+    },
+    "Right-click: standing.": {
+      "kind": "Tooltip",
+      "translation": "右键点击：恢复站立。"
+    },
+    "Rimjob": {
+      "kind": "Combo",
+      "translation": "舔肛"
     },
     "Ring size": {
       "kind": "Text",
@@ -4279,6 +4515,10 @@
       "kind": "Text",
       "translation": "服务器"
     },
+    "Set Anim": {
+      "kind": "Button",
+      "translation": "复制动作"
+    },
     "Set my lips": {
       "kind": "Button",
       "translation": "设置嘴唇位置"
@@ -4294,6 +4534,10 @@
     "Settings - consent, undress, sound, kissing, hand holding...": {
       "kind": "Text",
       "translation": "设置——同意权限、脱衣、音效、亲吻、牵手等..."
+    },
+    "Settings for this one": {
+      "kind": "Tooltip",
+      "translation": "此演员的设置"
     },
     "Settings for this pair": {
       "kind": "Text",
@@ -4563,6 +4807,10 @@
       "kind": "Checkbox",
       "translation": "音效"
     },
+    "Spawn actor": {
+      "kind": "Button",
+      "translation": "生成演员"
+    },
     "Spawn in front of me": {
       "kind": "Button",
       "translation": "在我面前生成"
@@ -4598,6 +4846,10 @@
     "Squeeze while held": {
       "kind": "Text",
       "translation": "握持时收紧"
+    },
+    "Squelches pulling back in a hole - more and louder the wetter it gets.": {
+      "kind": "Tooltip",
+      "translation": "从穴内抽离时的湿滑水声——越湿润声音越频繁、越响亮。"
     },
     "Stagger animation": {
       "kind": "Checkbox",
@@ -4638,6 +4890,10 @@
     "Stays open after": {
       "kind": "Checkbox",
       "translation": "结束后保持张开"
+    },
+    "Stays soft always - touched, used, whatever happens.": {
+      "kind": "Tooltip",
+      "translation": "始终保持疲软状态——无论如何触碰或使用都不会勃起。"
     },
     "Steady elbows": {
       "kind": "Checkbox",
@@ -4686,6 +4942,14 @@
     "Strength": {
       "kind": "Text",
       "translation": "力度"
+    },
+    "String length": {
+      "kind": "Text",
+      "translation": "绳长"
+    },
+    "String scale": {
+      "kind": "Text",
+      "translation": "绳缩放"
     },
     "Stringy drip": {
       "kind": "Text",
@@ -4847,6 +5111,10 @@
       "kind": "Tooltip",
       "translation": "请在 GPose 中选中他们。"
     },
+    "Target you": {
+      "kind": "Button",
+      "translation": "注视你"
+    },
     "Target's": {
       "kind": "Checkbox",
       "translation": "目标的"
@@ -4874,6 +5142,14 @@
     "Test: players who aren't synced count as pairs (your screen only)": {
       "kind": "Checkbox",
       "translation": "测试：将未同步的玩家也视作配对对象（仅本地可见）"
+    },
+    "That file couldn't be read: it couldn't be read": {
+      "kind": "Text",
+      "translation": "无法读取该文件：文件读取失败"
+    },
+    "That file isn't there.": {
+      "kind": "Text",
+      "translation": "该文件不存在。"
     },
     "That isn't a sync code (10 letters / digits).": {
       "kind": "Text",
@@ -4995,6 +5271,18 @@
       "kind": "Tooltip",
       "translation": "相对正常自然垂落位置的最大偏移范围。"
     },
+    "The game has no room for one right now.": {
+      "kind": "Text",
+      "translation": "游戏当前没有足够的对象空位来生成角色。"
+    },
+    "The game made no character.": {
+      "kind": "Text",
+      "translation": "游戏未能创建角色。"
+    },
+    "The giver's goes into the receiver's spot.\nA hand: the receiver's hand on the giver's.": {
+      "kind": "Tooltip",
+      "translation": "主动方的部位进入承受方的对应部位。\n若为手部：承受方的手放在主动方身上。"
+    },
     "The giver's goes into the receiver's spot. A receiver can take several givers, and a giver can be\nsomeone else's receiver too - a giver's own goes to one place at a time (adding again moves it).": {
       "kind": "Tooltip",
       "translation": "主动方的部位会进入被动方的部位。一个被动方可以同时接受多个主动方，主动方也可以\n同时作为他人的被动方——但每个主动方同一时间只能进入一处（再次添加会转移位置）。"
@@ -5010,6 +5298,10 @@
     "The hand holding the phone is shrunk away on your own screen in Selfie / Back - it's right at the camera. Pairs still see it.": {
       "kind": "Tooltip",
       "translation": "在自拍 / 后置模式下，你本地画面中握手机的手会被缩小隐藏，以免挡住镜头。配对对象仍能看到。"
+    },
+    "The hand it's in - click for the other": {
+      "kind": "Tooltip",
+      "translation": "当前使用的手——点击切换另一只手"
     },
     "The hand it's in - click for the other.": {
       "kind": "Tooltip",
@@ -5070,6 +5362,10 @@
     "The next face.": {
       "kind": "Tooltip",
       "translation": "下一个表情。"
+    },
+    "The one you pose as: its grabs and kisses, its settings, the heart.\nClick: yourself again.": {
+      "kind": "Tooltip",
+      "translation": "当前操控的演员：使用它的抓握、亲吻、设置与高潮爱心。\n点击：切回你自己。"
     },
     "The palm lands on the real skin (read from your models) and lies flat on it;\nthe fingers curl until they touch it. The wheel then moves the palm closer / further.": {
       "kind": "Tooltip",
@@ -5267,6 +5563,10 @@
       "kind": "Tooltip",
       "translation": "然后点击演员的右手：起点将设在那里。"
     },
+    "Then click where it goes.": {
+      "kind": "Tooltip",
+      "translation": "随后点击目标落点。"
+    },
     "Then click your butthole on your own character: its start is put there.": {
       "kind": "Text",
       "translation": "然后点击你自己角色的肛门位置：起点将设在那里。"
@@ -5378,6 +5678,10 @@
     "Timeline": {
       "kind": "WindowTitle",
       "translation": "时间轴"
+    },
+    "Tip fwd / back": {
+      "kind": "Text",
+      "translation": "顶端前/后微调"
     },
     "Tip opening (erect)": {
       "kind": "CollapsingHeader",
@@ -5535,6 +5839,10 @@
       "kind": "Checkbox",
       "translation": "面向你抓取的目标"
     },
+    "Turned": {
+      "kind": "Text",
+      "translation": "朝向"
+    },
     "Turned on its long way": {
       "kind": "Text",
       "translation": "沿长轴旋转"
@@ -5591,6 +5899,10 @@
       "kind": "Button",
       "translation": "解冻目标"
     },
+    "Untarget you": {
+      "kind": "Button",
+      "translation": "取消注视"
+    },
     "Up": {
       "kind": "Text",
       "translation": "向上"
@@ -5626,6 +5938,10 @@
     "Up the fingers": {
       "kind": "Text",
       "translation": "沿手指上移"
+    },
+    "Update Look": {
+      "kind": "Button",
+      "translation": "更新外观"
     },
     "Upper arm out": {
       "kind": "Text",
@@ -5706,6 +6022,10 @@
     "Wet": {
       "kind": "RadioButton",
       "translation": "湿润"
+    },
+    "Wet holes": {
+      "kind": "Text",
+      "translation": "穴内水声"
     },
     "What is Slappy & Grabby?": {
       "kind": "Text",
@@ -5818,6 +6138,14 @@
     "Who": {
       "kind": "Text",
       "translation": "对象"
+    },
+    "Who gives, who receives, and where - between you and your actors.": {
+      "kind": "Tooltip",
+      "translation": "设置你与演员之间的主动方、承受方及互动部位。"
+    },
+    "Whose DPS settings these are: yours, or an actor's own.\nAn actor's aren't kept - save them with the preset bar while it's picked.": {
+      "kind": "Tooltip",
+      "translation": "当前显示谁的 DPS 设置：你自己的，或某个演员独立的。\n演员设置不会自动保留——选中该演员时请通过预设栏保存。"
     },
     "Width": {
       "kind": "Text",
@@ -5963,13 +6291,29 @@
       "kind": "Tooltip",
       "translation": "面对小穴（未显示阴茎）时，你的头部会自动上下舔舐。"
     },
+    "Your heartbeat through a climax you start - only you hear it.": {
+      "kind": "Tooltip",
+      "translation": "由你触发高潮时播放的心跳声——仅你自己能听到。"
+    },
     "Your impact sounds (as the one being entered) with a space around them - a little echo, and duller further off.\nEveryone hears them so.": {
       "kind": "Text",
       "translation": "你的撞击声（作为被进入的一方）带有空间感——略带回声，距离越远越沉闷。\n所有人听到的效果都相同。"
     },
+    "Your look as it is now put on this clone.\nOtherwise it stays as you were when it was made.": {
+      "kind": "Tooltip",
+      "translation": "将你当前的外观同步到此克隆体。\n否则它将保持生成时的外观。"
+    },
     "Your loose limbs stay on: STOP ALL and /slappy stop leave them be.": {
       "kind": "Tooltip",
       "translation": "保持松弛部件处于启用状态：执行 STOP ALL（全部停止）和 /slappy stop 时不会将其关闭。"
+    },
+    "Your mouth further off her pussy, or (below 0) pressed in closer. Right-click: back to 0.": {
+      "kind": "Tooltip",
+      "translation": "让你的嘴离小穴更远，或设为负值（低于 0）贴得更近。右键点击归零。"
+    },
+    "Your mouth further off their anus in a rimjob, or (below 0) pressed in closer. Right-click: back to 0.": {
+      "kind": "Tooltip",
+      "translation": "舔肛时让你的嘴离肛门更远，或设为负值（低于 0）贴得更近。右键点击归零。"
     },
     "Your own character: what each slot becomes as underwear (through Glamourer).": {
       "kind": "Text",
@@ -6279,6 +6623,10 @@
       "kind": "Text",
       "translation": "左 / 右"
     },
+    "left as it is": {
+      "kind": "Tooltip",
+      "translation": "保持原样"
+    },
     "left hand": {
       "kind": "Combo",
       "translation": "左手"
@@ -6310,6 +6658,10 @@
     "lifted in front, legs round the waist\nA click: the next way of carrying them (the same as /slappy cpose with them targeted). Right-click: pick one.": {
       "kind": "Tooltip",
       "translation": "正面抱起、双腿盘腰\n左键点击：切换下一种携带方式（等同于选中目标后输入 /slappy cpose）。右键点击：选择一种。"
+    },
+    "loose": {
+      "kind": "Tooltip",
+      "translation": "松弛"
     },
     "middle": {
       "kind": "DrawListText",
@@ -6563,6 +6915,10 @@
       "kind": "Text",
       "translation": "上 / 下"
     },
+    "wants their mouth on your anus (DPS).": {
+      "kind": "Text",
+      "translation": "想用嘴舔你的肛门（DPS）。"
+    },
     "wants to fight you - punches and kicks, a silly minigame (keys 1-5 and F while it lasts).": {
       "kind": "Text",
       "translation": "想和你打一架——拳打脚踢的搞笑小游戏（期间使用按键 1-5 和 F）。"
@@ -6590,6 +6946,30 @@
     "wants to finger you with their right hand (DPS).": {
       "kind": "Text",
       "translation": "想用右手对你指交（DPS）。"
+    },
+    "wants to finger your anus with their breasts (DPS).": {
+      "kind": "Text",
+      "translation": "想用胸部抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their butthole (DPS).": {
+      "kind": "Text",
+      "translation": "想用后穴抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their left hand (DPS).": {
+      "kind": "Text",
+      "translation": "想用左手抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their mouth (DPS).": {
+      "kind": "Text",
+      "translation": "想用嘴抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their pussy (DPS).": {
+      "kind": "Text",
+      "translation": "想用小穴抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their right hand (DPS).": {
+      "kind": "Text",
+      "translation": "想用右手抠弄你的肛门（DPS）。"
     },
     "wants to go down on you (DPS).": {
       "kind": "Text",
@@ -6647,6 +7027,30 @@
       "kind": "Text",
       "translation": "想脱掉你的部分上衣（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
     },
+    "wants you to finger their anus with your breasts (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用胸部抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your butthole (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用后穴抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your left hand (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用左手抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your mouth (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用嘴抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your pussy (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用小穴抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your right hand (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用右手抠弄对方的肛门（DPS）。"
+    },
     "wants you to finger them with your breasts (DPS).": {
       "kind": "Text",
       "translation": "想要你用胸部爱抚对方（DPS）。"
@@ -6670,6 +7074,10 @@
     "wants you to finger them with your right hand (DPS).": {
       "kind": "Text",
       "translation": "想让你用右手对其指交（DPS）。"
+    },
+    "wants your mouth on their anus (DPS).": {
+      "kind": "Text",
+      "translation": "想让你用嘴舔对方的肛门（DPS）。"
     },
     "wants your mouth on their pussy (DPS).": {
       "kind": "Text",
@@ -6801,6 +7209,11 @@
       "translation": "在自己角色身上点击你的{0}位置（Esc：取消）"
     },
     {
+      "kind": "Tooltip",
+      "template": "Click: picked - its settings show below.\nThe game won't target it ({0}).",
+      "translation": "点击：选中——下方将显示其设置。\n游戏无法将其设为目标（{0}）。"
+    },
+    {
       "kind": "CollapsingHeader",
       "template": "Configured Auto-Pairs ({0:num}/{1:num})",
       "translation": "已配置的自动配对 ({0:num}/{1:num})"
@@ -6914,6 +7327,11 @@
       "kind": "Tooltip",
       "template": "Heal [{0}]\n+{1:num} health - every {2:num} s.",
       "translation": "治疗 [{0}]\n+{1:num} 生命值 - 每 {2:num} 秒冷却。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heard within this far of the camera - just for you. Full loudness right up close, dropping off quickly with distance, gone at it.\nRight-click: {0:num} m.",
+      "translation": "在此镜头距离范围内可听到——仅你自己有效。贴近时满音量，随距离迅速衰减，超出范围后消失。\n右键点击：{0} 米。"
     },
     {
       "kind": "Tooltip",
@@ -7042,6 +7460,11 @@
     },
     {
       "kind": "Text",
+      "template": "Max: {0:num} cm",
+      "translation": "最大：{0} cm"
+    },
+    {
+      "kind": "Text",
       "template": "Measured from the model: {0:num} cm thick ({1:num} points).",
       "translation": "从模型测得：粗细 {0:num} 厘米（{1:num} 个采样点）。"
     },
@@ -7049,6 +7472,11 @@
       "kind": "Text",
       "template": "Measured {0:num} cm thick, which can't be right - using the thickness setting.",
       "translation": "测得粗细为 {0:num} 厘米，数值异常——将使用粗细设置值。"
+    },
+    {
+      "kind": "Text",
+      "template": "Min: {0:num} cm",
+      "translation": "最小：{0} cm"
     },
     {
       "kind": "Text",
@@ -7074,6 +7502,11 @@
       "kind": "Combo",
       "template": "Off with {0}",
       "translation": "脱掉{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Penumbra didn't take its mods ({0:num}/{1:num}).",
+      "translation": "Penumbra 未能应用其模组（{0}/{1}）。"
     },
     {
       "kind": "Button",
@@ -7387,6 +7820,11 @@
     },
     {
       "kind": "Combo",
+      "template": "retract/{0}/steel",
+      "translation": "伸缩/{0}/钢制"
+    },
+    {
+      "kind": "Combo",
       "template": "thin/{0}",
       "translation": "细款/{0}"
     },
@@ -7427,6 +7865,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num} actors at most.",
+      "translation": "最多支持 {0} 名演员。"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} added",
       "translation": "已添加 {0:num}"
     },
@@ -7464,6 +7907,101 @@
       "kind": "Text",
       "template": "{0}  {1:num}%  (asking)",
       "translation": "{0}  {1:num}%  (请求中)"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0} (reading...)",
+      "translation": "{0}（正在读取...）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > -: breasts",
+      "translation": "{0} > -：胸部"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > -: butthole",
+      "translation": "{0} > -：后穴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > -: left hand",
+      "translation": "{0} > -：左手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > -: mouth",
+      "translation": "{0} > -：嘴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > -: pussy",
+      "translation": "{0} > -：小穴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > -: right hand",
+      "translation": "{0} > -：右手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > ...: breasts",
+      "translation": "{0} > ...：胸部"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > ...: butthole",
+      "translation": "{0} > ...：后穴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > ...: left hand",
+      "translation": "{0} > ...：左手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > ...: mouth",
+      "translation": "{0} > ...：嘴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > ...: pussy",
+      "translation": "{0} > ...：小穴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > ...: right hand",
+      "translation": "{0} > ...：右手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > Actor {1:num}: breasts",
+      "translation": "{0} > 演员 {1}：胸部"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > Actor {1:num}: butthole",
+      "translation": "{0} > 演员 {1}：后穴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > Actor {1:num}: left hand",
+      "translation": "{0} > 演员 {1}：左手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > Actor {1:num}: mouth",
+      "translation": "{0} > 演员 {1}：嘴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > Actor {1:num}: pussy",
+      "translation": "{0} > 演员 {1}：小穴"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} > Actor {1:num}: right hand",
+      "translation": "{0} > 演员 {1}：右手"
     },
     {
       "kind": "Tooltip",
@@ -7507,6 +8045,11 @@
     },
     {
       "kind": "Combo",
+      "template": "{0}/chain/classic",
+      "translation": "{0}/链条/经典"
+    },
+    {
+      "kind": "Combo",
       "template": "{0}/chain/{1}",
       "translation": "{0}/锁链/{1}"
     },
@@ -7514,6 +8057,16 @@
       "kind": "Combo",
       "template": "{0}/classic",
       "translation": "{0}/经典款"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/classic/classic",
+      "translation": "{0}/经典/经典"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/cockring/classic",
+      "translation": "{0}/阴茎环/经典"
     },
     {
       "kind": "Combo",
@@ -7527,6 +8080,11 @@
     },
     {
       "kind": "Combo",
+      "template": "{0}/cuffs/classic",
+      "translation": "{0}/手铐/经典"
+    },
+    {
+      "kind": "Combo",
       "template": "{0}/cuffs/{1}",
       "translation": "{0}/手铐/{1}"
     },
@@ -7537,8 +8095,18 @@
     },
     {
       "kind": "Combo",
+      "template": "{0}/leather/classic",
+      "translation": "{0}/皮革/经典"
+    },
+    {
+      "kind": "Combo",
       "template": "{0}/leather/{1}",
       "translation": "{0}/皮革/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/nipple/classic",
+      "translation": "{0}/乳夹/经典"
     },
     {
       "kind": "Combo",
@@ -7547,8 +8115,18 @@
     },
     {
       "kind": "Combo",
+      "template": "{0}/plug/classic",
+      "translation": "{0}/肛塞/经典"
+    },
+    {
+      "kind": "Combo",
       "template": "{0}/plug/{1}",
       "translation": "{0}/肛塞/{1}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/retract/classic",
+      "translation": "{0}/伸缩/经典"
     },
     {
       "kind": "Combo",
@@ -7569,6 +8147,11 @@
       "kind": "Combo",
       "template": "{0}/steel",
       "translation": "{0}/精钢"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}/thin/classic",
+      "translation": "{0}/细绳/经典"
     },
     {
       "kind": "Combo",
