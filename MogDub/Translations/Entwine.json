@@ -35,93 +35,13 @@
       "kind": "Combo",
       "translation": "-Z"
     },
-    "/entwine": {
-      "kind": "Text",
-      "translation": "/entwine"
-    },
-    "/entwine changelog": {
-      "kind": "Text",
-      "translation": "/entwine changelog"
-    },
-    "/entwine climax": {
-      "kind": "Text",
-      "translation": "/entwine climax"
-    },
     "/entwine companion Name": {
       "kind": "Text",
       "translation": "/entwine companion 名称"
     },
-    "/entwine face smile 80": {
-      "kind": "Text",
-      "translation": "/entwine face smile 80"
-    },
-    "/entwine feet": {
-      "kind": "Text",
-      "translation": "/entwine feet"
-    },
-    "/entwine guide": {
-      "kind": "Text",
-      "translation": "/entwine guide"
-    },
-    "/entwine hide": {
-      "kind": "Text",
-      "translation": "/entwine hide"
-    },
-    "/entwine intimate": {
-      "kind": "Text",
-      "translation": "/entwine intimate"
-    },
-    "/entwine intimate off": {
-      "kind": "Text",
-      "translation": "/entwine intimate off"
-    },
-    "/entwine lineup": {
-      "kind": "Text",
-      "translation": "/entwine lineup"
-    },
-    "/entwine lineup reset": {
-      "kind": "Text",
-      "translation": "/entwine lineup reset"
-    },
-    "/entwine off": {
-      "kind": "Text",
-      "translation": "/entwine off"
-    },
-    "/entwine on": {
-      "kind": "Text",
-      "translation": "/entwine on"
-    },
-    "/entwine part penis": {
-      "kind": "Text",
-      "translation": "/entwine part penis"
-    },
-    "/entwine settings": {
-      "kind": "Text",
-      "translation": "/entwine settings"
-    },
-    "/entwine speed 70": {
-      "kind": "Text",
-      "translation": "/entwine speed 70"
-    },
     "/entwine summon Name": {
       "kind": "Text",
       "translation": "/entwine summon 名称"
-    },
-    "/entwine sync": {
-      "kind": "Text",
-      "translation": "/entwine sync"
-    },
-    "/entwine toggle": {
-      "kind": "Text",
-      "translation": "/entwine toggle"
-    },
-    "/entwine touch": {
-      "kind": "Text",
-      "translation": "/entwine touch"
-    },
-    "/entwine wheel": {
-      "kind": "Text",
-      "translation": "/entwine wheel"
     },
     "0 cm": {
       "kind": "Text",
@@ -1363,9 +1283,17 @@
       "kind": "Text",
       "translation": "Entwine 已关闭。"
     },
+    "Entwine is off: it changes nothing.\nClick: switch it on. Right-click: the main window.\nShift-click: touch without a key on.": {
+      "kind": "DtrTooltip",
+      "translation": "Entwine 已关闭：不会改变任何内容。\n点击：开启。右键：打开主窗口。\nShift+点击：开启无需按键触碰。"
+    },
     "Entwine is on": {
       "kind": "Text",
       "translation": "Entwine 已开启"
+    },
+    "Entwine is on.\nClick: switch it off. Right-click: the main window.\nShift-click: touch without a key on.": {
+      "kind": "DtrTooltip",
+      "translation": "Entwine 已开启。\n点击：关闭。右键：打开主窗口。\nShift+点击：开启无需按键触碰。"
     },
     "Entwine is switched off": {
       "kind": "Text",
@@ -1454,6 +1382,10 @@
     "Everything": {
       "kind": "Text",
       "translation": "全部"
+    },
+    "Everything of Entwine is hidden on screen.\nClick: show it again.": {
+      "kind": "DtrTooltip",
+      "translation": "Entwine 的所有内容均已在屏幕上隐藏。\n点击：重新显示。"
     },
     "Eyes almost shut, the face slack.": {
       "kind": "Text",
@@ -5203,6 +5135,10 @@
       "kind": "Text",
       "translation": "关"
     },
+    "off.": {
+      "kind": "DtrTooltip",
+      "translation": "关闭。"
+    },
     "ok": {
       "kind": "Text",
       "translation": "正常"
@@ -5218,6 +5154,10 @@
     "on your spot, facing your way": {
       "kind": "Text",
       "translation": "位于你的位置，与你朝向一致"
+    },
+    "on.": {
+      "kind": "DtrTooltip",
+      "translation": "开启。"
     },
     "opens or closes the main window": {
       "kind": "Text",
@@ -7202,6 +7142,26 @@
       "kind": "Text",
       "template": "{0} ({1}) isn't below {2} ({3}), so they can't form a chain.",
       "translation": "{0}（{1}）不在 {2}（{3}）之下，因此无法组成骨骼链。"
+    },
+    {
+      "kind": "DtrText",
+      "template": "{0} Entwine",
+      "translation": "{0} Entwine"
+    },
+    {
+      "kind": "DtrText",
+      "template": "{0} Entwine hidden",
+      "translation": "{0} Entwine 已隐藏"
+    },
+    {
+      "kind": "DtrText",
+      "template": "{0} Entwine touch",
+      "translation": "{0} Entwine 触碰"
+    },
+    {
+      "kind": "DtrText",
+      "template": "{0} Entwine touch hidden",
+      "translation": "{0} Entwine 触碰 已隐藏"
     },
     {
       "kind": "Text",
