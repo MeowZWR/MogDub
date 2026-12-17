@@ -1638,6 +1638,12 @@ public sealed class TranslationRepository : IDisposable
                     continue;
                 }
 
+                if (string.Equals(translation.Trim(), key.Trim(), StringComparison.Ordinal))
+                {
+                    removedCount++;
+                    continue;
+                }
+
                 preservedTranslatedCount++;
             }
 
@@ -1786,7 +1792,8 @@ public sealed class TranslationRepository : IDisposable
 
             if (!TextRecorder.IsValidEntryKey(key, kind))
             {
-                if (!hasTranslation)
+                if (!hasTranslation ||
+                    string.Equals(translation.Trim(), key.Trim(), StringComparison.Ordinal))
                 {
                     filteredInvalid++;
                     continue;

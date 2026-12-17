@@ -20,6 +20,9 @@ public static partial class ImGuiIdHelper
     [GeneratedRegex(@"^v?\d+(\.\d+)+([+-][0-9A-Za-z.-]+)?$", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
     private static partial Regex VersionPattern();
 
+    [GeneratedRegex(@"^/[A-Za-z][A-Za-z0-9_-]*(?:\s+[a-z0-9][a-z0-9_-]*){0,5}$", RegexOptions.CultureInvariant)]
+    private static partial Regex SlashCommandPattern();
+
     public static bool SplitVisibleAndId(string raw, out string visible, out string idSuffix)
     {
         if (string.IsNullOrEmpty(raw) || raw.StartsWith("##", StringComparison.Ordinal))
@@ -155,6 +158,11 @@ public static partial class ImGuiIdHelper
         if (trimmed.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
             trimmed.StartsWith("https://", StringComparison.OrdinalIgnoreCase) ||
             trimmed.Contains(":\\", StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        if (trimmed[0] == '/' && SlashCommandPattern().IsMatch(trimmed))
         {
             return true;
         }

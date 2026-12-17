@@ -3392,7 +3392,48 @@ public static partial class StaticIlScanner
                 for (var i = 0; i < tv.Parts.Count; i++)
                 {
                     var part = tv.Parts[i];
-                    if (part.IsSlot && part.ArgParamIndex >= 0 && part.ArgParamIndex < currentMethod.Parameters.Count)
+                    if (!part.IsSlot)
+                    {
+                        if (string.IsNullOrEmpty(part.Literal))
+                        {
+                            continue;
+                        }
+
+                        if (part.Literal.Contains("##", StringComparison.Ordinal))
+                        {
+                            break;
+                        }
+
+                        if (part.Literal[0] == '#')
+                        {
+                            var prevEndedWithHash = false;
+                            for (var prevIdx = i - 1; prevIdx >= 0; prevIdx--)
+                            {
+                                var prevPart = tv.Parts[prevIdx];
+                                if (prevPart.IsSlot)
+                                {
+                                    break;
+                                }
+
+                                if (string.IsNullOrEmpty(prevPart.Literal))
+                                {
+                                    continue;
+                                }
+
+                                prevEndedWithHash = prevPart.Literal[^1] == '#';
+                                break;
+                            }
+
+                            if (prevEndedWithHash)
+                            {
+                                break;
+                            }
+                        }
+
+                        continue;
+                    }
+
+                    if (part.ArgParamIndex >= 0 && part.ArgParamIndex < currentMethod.Parameters.Count)
                     {
                         var pType = currentMethod.Parameters[part.ArgParamIndex].ParameterType;
                         if (part.IsFromStringCollection)
