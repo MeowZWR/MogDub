@@ -1,0 +1,197 @@
+{
+  "schemaVersion": 1,
+  "internalName": "ChillFrames",
+  "pluginVersion": "3.2.4.6",
+  "entries": {
+    "Activation Delay (sec)": {
+      "kind": "Text",
+      "translation": "激活延迟 (秒)"
+    },
+    "Active": {
+      "kind": "Text",
+      "translation": "已激活"
+    },
+    "Bard Performance": {
+      "kind": "Text",
+      "translation": "诗人演奏"
+    },
+    "Base Limit": {
+      "kind": "Text",
+      "translation": "基础上限"
+    },
+    "ChillFrames Settings": {
+      "kind": "WindowTitle",
+      "translation": "ChillFrames 设置"
+    },
+    "Color Options": {
+      "kind": "Text",
+      "translation": "颜色选项"
+    },
+    "Combat": {
+      "kind": "Text",
+      "translation": "战斗"
+    },
+    "Condition": {
+      "kind": "Text",
+      "translation": "条件"
+    },
+    "Crafting": {
+      "kind": "Text",
+      "translation": "制作"
+    },
+    "Current Framerate": {
+      "kind": "Text",
+      "translation": "当前帧率"
+    },
+    "Cutscenes": {
+      "kind": "Text",
+      "translation": "过场动画"
+    },
+    "DTR Entry": {
+      "kind": "TabItem",
+      "translation": "服务器信息栏"
+    },
+    "Delay in seconds before the idle limiter activates.": {
+      "kind": "Text",
+      "translation": "空闲限制器激活前的延迟时间（秒）。"
+    },
+    "Disabled Color": {
+      "kind": "Text",
+      "translation": "禁用颜色"
+    },
+    "Duties - Any": {
+      "kind": "Text",
+      "translation": "副本 - 任意"
+    },
+    "Duties - High End": {
+      "kind": "Text",
+      "translation": "副本 - 高难"
+    },
+    "Duty Recorder Playback": {
+      "kind": "Text",
+      "translation": "任务记录回放"
+    },
+    "Enable DTR Bar Integration": {
+      "kind": "Checkbox",
+      "translation": "启用服务器信息栏 (DTR) 集成"
+    },
+    "Enabled Color": {
+      "kind": "Text",
+      "translation": "启用颜色"
+    },
+    "Feature Toggles": {
+      "kind": "Text",
+      "translation": "功能开关"
+    },
+    "GPose": {
+      "kind": "Text",
+      "translation": "集体动作"
+    },
+    "Idle FPS Settings": {
+      "kind": "Text",
+      "translation": "空闲帧率设置"
+    },
+    "Idle FPS Target": {
+      "kind": "Text",
+      "translation": "空闲目标帧率"
+    },
+    "Idle Framerate": {
+      "kind": "TabItem",
+      "translation": "空闲帧率"
+    },
+    "Inactive": {
+      "kind": "Text",
+      "translation": "未激活"
+    },
+    "Inputs": {
+      "kind": "Text",
+      "translation": "输入"
+    },
+    "Inside Estate": {
+      "kind": "Text",
+      "translation": "房屋内"
+    },
+    "Island Sanctuary": {
+      "kind": "Text",
+      "translation": "无人岛"
+    },
+    "Labels": {
+      "kind": "Text",
+      "translation": "标签"
+    },
+    "Limiter Conditions": {
+      "kind": "Text",
+      "translation": "限制器条件"
+    },
+    "Limiter Inactive": {
+      "kind": "Text",
+      "translation": "限制器未激活"
+    },
+    "Limiter Settings": {
+      "kind": "TabItem",
+      "translation": "限制器设置"
+    },
+    "Lower Limit": {
+      "kind": "Text",
+      "translation": "较低上限"
+    },
+    "Quest Event": {
+      "kind": "Text",
+      "translation": "任务剧情"
+    },
+    "Requires the 'Inactive' or 'AFK' framerate limits enabled in System Config.": {
+      "kind": "Text",
+      "translation": "需要在系统设置中启用“窗口非激活”或“离开 (AFK)”时的帧率限制。"
+    },
+    "Sets the target FPS for the game's native idle limiters.": {
+      "kind": "Text",
+      "translation": "设置游戏原生空闲限制器的目标帧率。"
+    },
+    "Show Color in DTR Bar": {
+      "kind": "Checkbox",
+      "translation": "在服务器信息栏中显示颜色"
+    },
+    "Smooths out quick alt-tabs.": {
+      "kind": "Text",
+      "translation": "平滑处理快速切换窗口 (Alt+Tab) 的情况。"
+    },
+    "Status": {
+      "kind": "Text",
+      "translation": "状态"
+    },
+    "Target Framerate": {
+      "kind": "Text",
+      "translation": "目标帧率"
+    },
+    "Target When Active": {
+      "kind": "Text",
+      "translation": "激活时目标"
+    },
+    "Upper Limit": {
+      "kind": "Text",
+      "translation": "较高上限"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Combo",
+      "template": "Use Base Limit ({0:num} fps)",
+      "translation": "使用基础上限 ({0:num} fps)"
+    },
+    {
+      "kind": "Combo",
+      "template": "Use Lower Limit ({0:num} fps)",
+      "translation": "使用较低上限 ({0:num} fps)"
+    },
+    {
+      "kind": "Combo",
+      "template": "Use Upper Limit ({0:num} fps)",
+      "translation": "使用较高上限 ({0:num} fps)"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} fps",
+      "translation": "{0:num} fps"
+    }
+  ]
+}
