@@ -26,6 +26,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly TextRecorder recorder;
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
+    private readonly DtrBarTranslator dtrBarTranslator;
     private readonly WindowSystem windowSystem;
     private readonly DiagnosticWindow diagnosticWindow;
     private readonly MainWindow mainWindow;
@@ -41,7 +42,8 @@ public sealed class Plugin : IDalamudPlugin
         ICommandManager commandManager,
         IFramework framework,
         IChatGui chatGui,
-        IObjectTable objectTable)
+        IObjectTable objectTable,
+        IDtrBar dtrBar)
     {
         this.pluginInterface = pluginInterface;
         this.log = log;
@@ -68,6 +70,12 @@ public sealed class Plugin : IDalamudPlugin
         this.repository.ReloadAll();
         this.repository.StartWatching();
         this.hookManager = new ImGuiHookManager(this.configuration, this.recorder, interopProvider, this.log);
+        this.dtrBarTranslator = new DtrBarTranslator(
+            dtrBar,
+            this.configuration,
+            this.repository,
+            this.recorder,
+            this.log);
 
         this.windowSystem = new WindowSystem("MogDub");
         this.diagnosticWindow = new DiagnosticWindow(
@@ -75,7 +83,8 @@ public sealed class Plugin : IDalamudPlugin
             this.repository,
             this.onlineService,
             this.contextTracker,
-            this.hookManager);
+            this.hookManager,
+            this.dtrBarTranslator);
         this.mainWindow = new MainWindow(
             this.configuration,
             this.repository,
@@ -83,6 +92,7 @@ public sealed class Plugin : IDalamudPlugin
             this.recorder,
             this.contextTracker,
             this.hookManager,
+            this.dtrBarTranslator,
             this.diagnosticWindow,
             this.log);
         this.windowSystem.AddWindow(this.mainWindow);
@@ -114,6 +124,7 @@ public sealed class Plugin : IDalamudPlugin
 
         this.log.Information(
             $"[MogDub] 初始化完成: ContextTracker={(this.contextTracker.IsHealthy ? "Healthy" : this.contextTracker.StatusMessage)}, " +
+            $"Dtr={(this.dtrBarTranslator.IsHealthy ? "Healthy" : this.dtrBarTranslator.StatusMessage)}, " +
             $"DiscoveredPlugins={this.contextTracker.GetDiscoveredPlugins().Count}, " +
             $"Hooks={healthyHooks}/{hookStatuses.Count}, " +
             $"Translations={this.repository.GetAllPluginInfos().Count}");
@@ -214,6 +225,7 @@ public sealed class Plugin : IDalamudPlugin
         this.repository.ProcessDeferredDisposals();
         this.repository.CheckGracePeriodExpirations();
         this.recorder.UpdatePlayerNameCache(this.configuration.RecordingEnabled);
+        this.dtrBarTranslator.Update();
 
         if (Interlocked.Exchange(ref this.pendingContextSync, 0) != 0)
         {
@@ -250,6 +262,7 @@ public sealed class Plugin : IDalamudPlugin
 
         // Strictly ordered teardown: onlineService -> hooks -> contextTracker -> repository -> UI
         this.onlineService.Dispose();
+        this.dtrBarTranslator.Dispose();
         this.hookManager.Dispose();
         this.contextTracker.Dispose();
         this.repository.Dispose();

@@ -380,6 +380,49 @@ public sealed class TextRecorder
         }
 
         var visibleText = Encoding.UTF8.GetString(visibleUtf8);
+        this.RecordVisibleText(internalName, pluginVersion, visibleText, kind, snapshot);
+    }
+
+    public void RecordPlainText(string pluginName, string text, string kind)
+    {
+        this.RecordPlainText(pluginName, text, kind, snapshot: null);
+    }
+
+    internal void RecordPlainText(string pluginName, string text, string kind, TranslationSnapshot? snapshot)
+    {
+        if (string.IsNullOrWhiteSpace(pluginName) || string.IsNullOrWhiteSpace(text))
+        {
+            return;
+        }
+
+        if (ContainsPrivateUseIcon(text))
+        {
+            return;
+        }
+
+        this.RecordVisibleText(pluginName, string.Empty, text, kind, snapshot);
+    }
+
+    private static bool ContainsPrivateUseIcon(string text)
+    {
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (text[i] is >= '\uE000' and <= '\uF8FF')
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private void RecordVisibleText(
+        string internalName,
+        string pluginVersion,
+        string visibleText,
+        string kind,
+        TranslationSnapshot? snapshot)
+    {
         if (string.IsNullOrWhiteSpace(visibleText) || visibleText.Contains("##", StringComparison.Ordinal))
         {
             return;

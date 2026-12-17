@@ -34,6 +34,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
     private readonly OnlineTranslationService onlineService;
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
+    private readonly DtrBarTranslator dtrBarTranslator;
 
     private long lastPluginSummaryRefreshTickMs;
     private int cachedLoadedPluginCount = -1;
@@ -71,7 +72,8 @@ public sealed class DiagnosticWindow : Window, IDisposable
         TranslationRepository repository,
         OnlineTranslationService onlineService,
         PluginContextTracker contextTracker,
-        ImGuiHookManager hookManager)
+        ImGuiHookManager hookManager,
+        DtrBarTranslator dtrBarTranslator)
         : base("MogDub 莫古同传 - Hook 与诊断###MogDubDiagnosticWindow")
     {
         this.configuration = configuration;
@@ -79,6 +81,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
         this.onlineService = onlineService;
         this.contextTracker = contextTracker;
         this.hookManager = hookManager;
+        this.dtrBarTranslator = dtrBarTranslator;
 
         this.SizeConstraints = new WindowSizeConstraints
         {
@@ -134,6 +137,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
         if (ImGui.Button("清零计数###ResetHookCounters", new Vector2(resetBtnWidth, 0f)))
         {
             this.hookManager.ResetCounters();
+            this.dtrBarTranslator.ResetCounters();
             this.ResetRateSampling(nowMs);
             this.RefreshMetricsIfNeeded(nowMs, statuses, force: true);
         }
@@ -150,6 +154,39 @@ public sealed class DiagnosticWindow : Window, IDisposable
 
         var rateColor = this.hitsPerSecond > 0.01 ? HealthyColor : MutedColor;
         ImGui.TextColored(rateColor, this.cachedRateText);
+
+        // DTR native bar translation status & fine-grained global toggles
+        ImGui.Separator();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted("DTR 原生信息栏汉化：");
+        ImGui.SameLine(0f, 4f);
+        if (this.dtrBarTranslator.IsHealthy)
+        {
+            ImGui.TextColored(HealthyColor, "正常");
+        }
+        else
+        {
+            ImGui.TextColored(ErrorColor, $"熔断降级 ({this.dtrBarTranslator.StatusMessage})");
+        }
+
+        ImGui.SameLine(0f, 12f);
+        ImGui.TextUnformatted(
+            $"已检测条目：{this.dtrBarTranslator.DetectedEntryCount}  |  已汉化条目：{this.dtrBarTranslator.ActiveTranslatedEntryCount}  |  Tooltip 命中：{this.dtrBarTranslator.TooltipTranslationHitCount}  |  Text 命中：{this.dtrBarTranslator.TextTranslationHitCount}");
+
+        var enableDtrTooltip = this.configuration.EnableDtrTooltipTranslation;
+        if (ImGui.Checkbox("启用 DTR 悬浮提示汉化 (Tooltip)###EnableDtrTooltipTranslation", ref enableDtrTooltip))
+        {
+            this.configuration.EnableDtrTooltipTranslation = enableDtrTooltip;
+            this.configuration.Save();
+        }
+
+        ImGui.SameLine(0f, 16f);
+        var enableDtrText = this.configuration.EnableDtrTextTranslation;
+        if (ImGui.Checkbox("启用 DTR 状态文本汉化 (Text)###EnableDtrTextTranslation", ref enableDtrText))
+        {
+            this.configuration.EnableDtrTextTranslation = enableDtrText;
+            this.configuration.Save();
+        }
 
         // Line 4: Official online translations directory + user override directory + online index status
         ImGui.Separator();

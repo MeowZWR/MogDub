@@ -36,6 +36,7 @@ public sealed class MainWindow : Window, IDisposable
     private readonly TextRecorder recorder;
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
+    private readonly DtrBarTranslator dtrBarTranslator;
     private readonly DiagnosticWindow diagnosticWindow;
     private readonly IPluginLog log;
     private readonly HashSet<uint> hoveredIconIds = new();
@@ -60,6 +61,7 @@ public sealed class MainWindow : Window, IDisposable
         TextRecorder recorder,
         PluginContextTracker contextTracker,
         ImGuiHookManager hookManager,
+        DtrBarTranslator dtrBarTranslator,
         DiagnosticWindow diagnosticWindow,
         IPluginLog log)
         : base("MogDub - 莫古同传###MogDubMainWindow")
@@ -70,6 +72,7 @@ public sealed class MainWindow : Window, IDisposable
         this.recorder = recorder;
         this.contextTracker = contextTracker;
         this.hookManager = hookManager;
+        this.dtrBarTranslator = dtrBarTranslator;
         this.diagnosticWindow = diagnosticWindow;
         this.log = log;
 
@@ -1103,6 +1106,40 @@ public sealed class MainWindow : Window, IDisposable
 
                 leftEndX = ImGui.GetItemRectMax().X;
                 SetItemTooltip("开启后，每次刷新在线索引发现新版时自动后台更新；失败时保留本地旧词库");
+            }
+
+            if (this.dtrBarTranslator.HasDtrEntry(canonicalName))
+            {
+                var sepHalfGap = 6.5f * scale;
+                var sepX = leftEndX + sepHalfGap;
+                var sepHeight = ImGui.GetFontSize() * 0.85f;
+                var sepTopY = rowY + ((rowHeight - sepHeight) * 0.5f);
+                var sepColor = ImGui.ColorConvertFloat4ToU32(new Vector4(
+                    UiTheme.TextSecondary.X,
+                    UiTheme.TextSecondary.Y,
+                    UiTheme.TextSecondary.Z,
+                    0.35f));
+                ImGui.GetWindowDrawList().AddLine(
+                    new Vector2(sepX, sepTopY),
+                    new Vector2(sepX, sepTopY + sepHeight),
+                    sepColor,
+                    MathF.Max(1f, 1f * scale));
+
+                var dtrStartX = leftEndX + (sepHalfGap * 2f);
+                ImGui.SameLine(0f, sepHalfGap * 2f);
+                ImGui.SetCursorScreenPos(new Vector2(dtrStartX, rowY));
+                var dtrEnabled = this.configuration.IsDtrTranslationEnabled(canonicalName);
+                if (UiTheme.DrawStyledCheckbox($"DTR###DtrEnable_{canonicalName}", ref dtrEnabled, theme, slotHeight: rowHeight))
+                {
+                    this.configuration.SetDtrTranslationEnabled(canonicalName, dtrEnabled);
+                    this.configuration.Save();
+                    this.statusNotice = dtrEnabled
+                        ? $"已开启 {canonicalName} 的 DTR 信息栏汉化。"
+                        : $"已关闭 {canonicalName} 的 DTR 信息栏汉化。";
+                }
+
+                leftEndX = ImGui.GetItemRectMax().X;
+                SetItemTooltip("控制是否汉化该插件注入到游戏原生服务器信息栏 DTR 的文本与悬浮提示；若此插件 DTR 出现异常可单独关闭");
             }
 
             if (!this.configuration.IsAuthorMode &&

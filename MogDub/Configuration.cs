@@ -19,6 +19,12 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool RecordingEnabled { get; set; } = false;
 
+    public bool EnableDtrTooltipTranslation { get; set; } = true;
+
+    public bool EnableDtrTextTranslation { get; set; } = true;
+
+    public HashSet<string> DisabledDtrPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
     public HashSet<string> DisabledPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public HashSet<string> DisabledHooks { get; set; } = new(StringComparer.OrdinalIgnoreCase);
@@ -71,6 +77,20 @@ public sealed class Configuration : IPluginConfiguration
             }
 
             this.AutoUpdatePlugins = normalizedAutoUpdate;
+
+            var normalizedDisabledDtr = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (this.DisabledDtrPlugins is not null)
+            {
+                foreach (var name in this.DisabledDtrPlugins)
+                {
+                    if (!string.IsNullOrWhiteSpace(name))
+                    {
+                        normalizedDisabledDtr.Add(name.Trim());
+                    }
+                }
+            }
+
+            this.DisabledDtrPlugins = normalizedDisabledDtr;
 
             var normalizedModes = new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
             if (this.PluginPriorityModes is not null)
@@ -147,6 +167,42 @@ public sealed class Configuration : IPluginConfiguration
             }
 
             return this.AutoUpdatePlugins.ToList();
+        }
+    }
+
+    public bool IsDtrTranslationEnabled(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return false;
+        }
+
+        var normalized = internalName.Trim();
+        lock (this.stateLock)
+        {
+            return this.DisabledDtrPlugins is null || !this.DisabledDtrPlugins.Contains(normalized);
+        }
+    }
+
+    public void SetDtrTranslationEnabled(string internalName, bool enabled)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return;
+        }
+
+        var normalized = internalName.Trim();
+        lock (this.stateLock)
+        {
+            this.DisabledDtrPlugins ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+            if (enabled)
+            {
+                this.DisabledDtrPlugins.Remove(normalized);
+            }
+            else
+            {
+                this.DisabledDtrPlugins.Add(normalized);
+            }
         }
     }
 

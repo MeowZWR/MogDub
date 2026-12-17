@@ -40,6 +40,19 @@ public static partial class StaticIlScanner
     private const int MaxEvalDepth = 8;
 
     private const string ImU8StringFullName = "Dalamud.Bindings.ImGui.ImU8String";
+    private const string SeStringFullName = "Dalamud.Game.Text.SeStringHandling.SeString";
+    private const string ReadOnlySeStringFullName = "Lumina.Text.ReadOnly.ReadOnlySeString";
+    private const string ReadOnlySeStringSpanFullName = "Lumina.Text.ReadOnly.ReadOnlySeStringSpan";
+    private const string TextPayloadFullName = "Dalamud.Game.Text.SeStringHandling.Payloads.TextPayload";
+    private const string PayloadFullName = "Dalamud.Game.Text.SeStringHandling.Payload";
+    private const string DalamudSeStringBuilderFullName = "Dalamud.Game.Text.SeStringHandling.SeStringBuilder";
+    private const string LuminaSeStringBuilderFullName = "Lumina.Text.SeStringBuilder";
+    private const string LuminaSeStringInterpolatedStringHandlerFullName = "Lumina.Text.SeStringBuilder/SeStringInterpolatedStringHandler";
+    private const string SeStringExtensionsFullName = "Dalamud.Utility.SeStringExtensions";
+    private const string IDtrBarEntryFullName = "Dalamud.Game.Gui.Dtr.IDtrBarEntry";
+    private const string DtrBarEntryFullName = "Dalamud.Game.Gui.Dtr.DtrBarEntry";
+    private const string IDtrBarFullName = "Dalamud.Plugin.Services.IDtrBar";
+    private const string DtrBarFullName = "Dalamud.Game.Gui.Dtr.DtrBar";
 
     private static readonly HashSet<string> StringTransformMethodNames = new(StringComparer.Ordinal)
     {
@@ -259,6 +272,11 @@ public static partial class StaticIlScanner
     }
 
     private sealed class HandlerValue(List<TemplatePart> parts) : EvalValue
+    {
+        public List<TemplatePart> Parts { get; } = parts;
+    }
+
+    private sealed class SeStringBuilderValue(List<TemplatePart> parts) : EvalValue
     {
         public List<TemplatePart> Parts { get; } = parts;
     }
@@ -903,6 +921,7 @@ public static partial class StaticIlScanner
         var stack = new List<EvalValue>(16);
         var locals = new EvalValue[Math.Max(body.Variables.Count, 1)];
         var handlerParts = new Dictionary<int, List<TemplatePart>>();
+        Dictionary<string, SeStringBuilderValue>? fieldBuilders = null;
         var targetStates = new Dictionary<Instruction, BranchState>();
         var methodReturns = mode == Mode.DiscoverStringPassThrough ? new List<EvalValue>() : null;
         var flowBroken = false;
@@ -921,7 +940,10 @@ public static partial class StaticIlScanner
                 if (flowBroken)
                 {
                     stack.Clear();
-                    stack.AddRange(savedState.Stack);
+                    for (var s = 0; s < savedState.Stack.Length; s++)
+                    {
+                        stack.Add(CloneForBranchState(savedState.Stack[s]));
+                    }
                     RestoreLocals(locals, savedState.Locals, handlerParts);
                     flowBroken = false;
                 }
@@ -1290,6 +1312,12 @@ public static partial class StaticIlScanner
                         break;
                     }
 
+                    if (field is not null && IsSeStringBuilderType(field.FieldType))
+                    {
+                        stack.Add(GetOrCreateFieldBuilder(field.FullName, ref fieldBuilders));
+                        break;
+                    }
+
                     PushFieldValue(field, context, stack, mode);
                     break;
                 }
@@ -1298,6 +1326,12 @@ public static partial class StaticIlScanner
                 case Code.Ldsflda:
                 {
                     var field = ins.Operand as FieldReference;
+                    if (field is not null && IsSeStringBuilderType(field.FieldType))
+                    {
+                        stack.Add(GetOrCreateFieldBuilder(field.FullName, ref fieldBuilders));
+                        break;
+                    }
+
                     PushFieldValue(field, context, stack, mode);
                     break;
                 }
@@ -1603,6 +1637,206 @@ public static partial class StaticIlScanner
         {
             HandleInterpolatedStringHandler(callee, isNewObj, thisArg, args, stack, locals, handlerParts);
             return false;
+        }
+
+        // 1b1. Lumina/Dalamud SeStringInterpolatedStringHandler tracking
+        if (IsSeStringInterpolatedStringHandlerTypeName(declaringFullName))
+        {
+            if (methodName.Equals("Dispose", StringComparison.Ordinal))
+            {
+                if (thisArg is LocalAddrValue la)
+                {
+                    handlerParts.Remove(la.LocalIndex);
+                }
+                return false;
+            }
+
+            if (methodName.Equals(".ctor", StringComparison.Ordinal) ||
+                methodName.Equals("AppendLiteral", StringComparison.Ordinal) ||
+                methodName.Equals("AppendFormatted", StringComparison.Ordinal) ||
+                methodName.Equals("ToString", StringComparison.Ordinal) ||
+                methodName.Equals("ToStringAndClear", StringComparison.Ordinal))
+            {
+                HandleInterpolatedStringHandler(callee, isNewObj, thisArg, args, stack, locals, handlerParts);
+                return false;
+            }
+        }
+
+        // 1b2. Dalamud.Game.Text.SeStringHandling.Payloads.TextPayload construction & text access
+        if (declaringFullName.Equals(TextPayloadFullName, StringComparison.Ordinal))
+        {
+            if (methodName.Equals(".ctor", StringComparison.Ordinal))
+            {
+                EvalValue payloadVal = EvalValue.Unknown;
+                if (args.Length >= 1 &&
+                    callee.Parameters.Count >= 1 &&
+                    (IsUiTextType(callee.Parameters[0].ParameterType) || IsCharSpanType(callee.Parameters[0].ParameterType)))
+                {
+                    var resolved = ResolveArgValue(args[0], locals, handlerParts);
+                    payloadVal = resolved is UnknownValue uv
+                        ? new TemplateValue([new TemplatePart(IsSlot: true, string.Empty, IsNumeric: uv.IsNumeric)])
+                        : resolved;
+                }
+
+                if (isNewObj)
+                {
+                    stack.Add(payloadVal);
+                }
+                else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+                {
+                    handlerParts.Remove(la.LocalIndex);
+                    locals[la.LocalIndex] = payloadVal;
+                }
+                return false;
+            }
+
+            if (!isNewObj &&
+                (methodName.Equals("get_Text", StringComparison.Ordinal) ||
+                 methodName.Equals("ToString", StringComparison.Ordinal)))
+            {
+                stack.Add(thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown);
+                return false;
+            }
+        }
+
+        // 1b3. Dalamud.Game.Text.SeStringHandling.SeString conversions, constructors & mutations
+        if (declaringFullName.Equals(SeStringFullName, StringComparison.Ordinal))
+        {
+            if (methodName.Equals("op_Implicit", StringComparison.Ordinal) ||
+                methodName.Equals("op_Explicit", StringComparison.Ordinal))
+            {
+                if (args.Length >= 1 &&
+                    callee.Parameters.Count >= 1 &&
+                    (IsUiTextType(callee.Parameters[0].ParameterType) ||
+                     IsReadOnlySeStringSpanType(callee.Parameters[0].ParameterType) ||
+                     IsPayloadType(callee.Parameters[0].ParameterType) ||
+                     IsSeStringBuilderType(callee.Parameters[0].ParameterType)))
+                {
+                    stack.Add(ResolveArgValue(args[0], locals, handlerParts));
+                }
+                else
+                {
+                    stack.Add(EvalValue.Unknown);
+                }
+                return false;
+            }
+
+            if (methodName.Equals(".ctor", StringComparison.Ordinal))
+            {
+                var ctorVal = EvaluateSeStringCtor(callee, args, locals, handlerParts);
+                if (isNewObj)
+                {
+                    stack.Add(ctorVal);
+                }
+                else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+                {
+                    handlerParts.Remove(la.LocalIndex);
+                    locals[la.LocalIndex] = ctorVal;
+                }
+                return false;
+            }
+
+            if (!isNewObj && methodName.Equals("Append", StringComparison.Ordinal))
+            {
+                var updated = HandleSeStringAppend(callee, thisArg, args, locals, handlerParts);
+                if (callee.ReturnType is not null && !callee.ReturnType.FullName.Equals("System.Void", StringComparison.Ordinal))
+                {
+                    stack.Add(updated);
+                }
+                return false;
+            }
+
+            if (!isNewObj && methodName.Equals("op_Addition", StringComparison.Ordinal) && args.Length >= 2)
+            {
+                stack.Add(CombineSeStringValues([ResolveArgValue(args[0], locals, handlerParts), ResolveArgValue(args[1], locals, handlerParts)], treatUnknownAsSlot: false));
+                return false;
+            }
+
+            if (!isNewObj &&
+                (methodName.Equals("get_TextValue", StringComparison.Ordinal) ||
+                 methodName.Equals("ToString", StringComparison.Ordinal)))
+            {
+                stack.Add(thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown);
+                return false;
+            }
+        }
+
+        // 1b4. Lumina.Text.ReadOnly.ReadOnlySeString / ReadOnlySeStringSpan conversions & text extraction
+        if (declaringFullName.Equals(ReadOnlySeStringFullName, StringComparison.Ordinal) ||
+            declaringFullName.Equals(ReadOnlySeStringSpanFullName, StringComparison.Ordinal))
+        {
+            if (methodName.Equals("op_Implicit", StringComparison.Ordinal) ||
+                methodName.Equals("op_Explicit", StringComparison.Ordinal))
+            {
+                if (args.Length >= 1 &&
+                    callee.Parameters.Count >= 1 &&
+                    (IsUiTextType(callee.Parameters[0].ParameterType) ||
+                     IsReadOnlySeStringSpanType(callee.Parameters[0].ParameterType) ||
+                     IsCharSpanType(callee.Parameters[0].ParameterType)))
+                {
+                    stack.Add(ResolveArgValue(args[0], locals, handlerParts));
+                }
+                else
+                {
+                    stack.Add(EvalValue.Unknown);
+                }
+                return false;
+            }
+
+            if (methodName.Equals(".ctor", StringComparison.Ordinal))
+            {
+                var resolved = args.Length >= 1 &&
+                               callee.Parameters.Count >= 1 &&
+                               (IsUiTextType(callee.Parameters[0].ParameterType) ||
+                                IsReadOnlySeStringSpanType(callee.Parameters[0].ParameterType) ||
+                                IsCharSpanType(callee.Parameters[0].ParameterType))
+                    ? ResolveArgValue(args[0], locals, handlerParts)
+                    : EvalValue.Unknown;
+                if (isNewObj)
+                {
+                    stack.Add(resolved);
+                }
+                else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+                {
+                    handlerParts.Remove(la.LocalIndex);
+                    locals[la.LocalIndex] = resolved;
+                }
+                return false;
+            }
+
+            if (!isNewObj &&
+                (methodName.Equals("ExtractText", StringComparison.Ordinal) ||
+                 methodName.Equals("ToString", StringComparison.Ordinal) ||
+                 methodName.Equals("ToMacroString", StringComparison.Ordinal) ||
+                 methodName.Equals("AsSpan", StringComparison.Ordinal)))
+            {
+                stack.Add(thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown);
+                return false;
+            }
+        }
+
+        // 1b5. Dalamud.Utility.SeStringExtensions (ToDalamudString / ToReadOnlySeString / ExtractText)
+        if (!isNewObj &&
+            args.Length >= 1 &&
+            (declaringFullName.Equals(SeStringExtensionsFullName, StringComparison.Ordinal) ||
+             (declaringFullName.StartsWith("Dalamud.", StringComparison.Ordinal) && methodName.Equals("ToDalamudString", StringComparison.Ordinal))) &&
+            (methodName.Equals("ToDalamudString", StringComparison.Ordinal) ||
+             methodName.Equals("ToReadOnlySeString", StringComparison.Ordinal) ||
+             methodName.Equals("ToLuminaString", StringComparison.Ordinal) ||
+             methodName.Equals("ExtractText", StringComparison.Ordinal) ||
+             methodName.Equals("ToText", StringComparison.Ordinal)))
+        {
+            stack.Add(ResolveArgValue(args[0], locals, handlerParts));
+            return false;
+        }
+
+        // 1b6. Dalamud & Lumina SeStringBuilder chained/mutable builder tracking
+        if (IsSeStringBuilderTypeName(declaringFullName))
+        {
+            if (HandleSeStringBuilderCall(callee, isNewObj, thisArg, args, stack, locals, handlerParts))
+            {
+                return false;
+            }
         }
 
         // 1c. C# 12 inline array helpers (<PrivateImplementationDetails>.InlineArray* / MemoryMarshal.CreateReadOnlySpan)
@@ -2048,7 +2282,18 @@ public static partial class StaticIlScanner
 
             if (la.LocalIndex >= 0 && la.LocalIndex < locals.Length && locals[la.LocalIndex] is not null)
             {
-                return locals[la.LocalIndex];
+                var localVal = locals[la.LocalIndex];
+                if (localVal is HandlerValue localHv && localHv.Parts.Count > 0)
+                {
+                    return MaterializeTemplateParts(localHv.Parts);
+                }
+
+                if (localVal is SeStringBuilderValue localSb)
+                {
+                    return localSb.Parts.Count > 0 ? MaterializeTemplateParts(localSb.Parts) : EvalValue.Unknown;
+                }
+
+                return localVal;
             }
         }
 
@@ -2057,7 +2302,42 @@ public static partial class StaticIlScanner
             return MaterializeTemplateParts(hv.Parts);
         }
 
+        if (value is SeStringBuilderValue sbv)
+        {
+            return sbv.Parts.Count > 0 ? MaterializeTemplateParts(sbv.Parts) : EvalValue.Unknown;
+        }
+
         return value;
+    }
+
+    private static bool TryGetHandlerParts(
+        EvalValue? thisArg,
+        Dictionary<int, List<TemplatePart>> handlerParts,
+        bool createIfMissing,
+        out List<TemplatePart> parts)
+    {
+        if (thisArg is LocalAddrValue localAddr)
+        {
+            if (handlerParts.TryGetValue(localAddr.LocalIndex, out parts!))
+            {
+                return true;
+            }
+
+            if (createIfMissing)
+            {
+                parts = new List<TemplatePart>();
+                handlerParts[localAddr.LocalIndex] = parts;
+                return true;
+            }
+        }
+        else if (thisArg is HandlerValue hv)
+        {
+            parts = hv.Parts;
+            return true;
+        }
+
+        parts = null!;
+        return false;
     }
 
     private static void HandleInterpolatedStringHandler(
@@ -2091,15 +2371,10 @@ public static partial class StaticIlScanner
 
         if (name.Equals("AppendLiteral", StringComparison.Ordinal))
         {
-            if (thisArg is LocalAddrValue localAddr && args.Length >= 1)
+            if (TryGetHandlerParts(thisArg, handlerParts, createIfMissing: true, out var parts) && args.Length >= 1 && parts.Count < MaxTemplateParts)
             {
-                if (!handlerParts.TryGetValue(localAddr.LocalIndex, out var parts))
-                {
-                    parts = new List<TemplatePart>();
-                    handlerParts[localAddr.LocalIndex] = parts;
-                }
-
-                if (args[0] is ConstStringValue cs)
+                var litVal = ResolveArgValue(args[0], locals, handlerParts);
+                if (litVal is ConstStringValue cs)
                 {
                     parts.Add(new TemplatePart(IsSlot: false, cs.Value, IsNumeric: false));
                 }
@@ -2108,23 +2383,55 @@ public static partial class StaticIlScanner
                     parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false));
                 }
             }
+
+            if (callee.ReturnType is not null && !callee.ReturnType.FullName.Equals("System.Void", StringComparison.Ordinal))
+            {
+                stack.Add(IsNumericType(callee.ReturnType) ? EvalValue.NumericUnknown : EvalValue.Unknown);
+            }
             return;
         }
 
         if (name.Equals("AppendFormatted", StringComparison.Ordinal))
         {
-            if (thisArg is LocalAddrValue localAddr && args.Length >= 1)
+            HandleInterpolatedAppendFormatted(callee, thisArg, args, locals, handlerParts);
+            if (callee.ReturnType is not null && !callee.ReturnType.FullName.Equals("System.Void", StringComparison.Ordinal))
             {
-                if (!handlerParts.TryGetValue(localAddr.LocalIndex, out var parts))
-                {
-                    parts = new List<TemplatePart>();
-                    handlerParts[localAddr.LocalIndex] = parts;
-                }
+                stack.Add(IsNumericType(callee.ReturnType) ? EvalValue.NumericUnknown : EvalValue.Unknown);
+            }
+            return;
+        }
 
-                if (parts.Count >= MaxTemplateParts)
+        if (name.Equals("ToStringAndClear", StringComparison.Ordinal) ||
+            name.Equals("ToString", StringComparison.Ordinal))
+        {
+            if (TryGetHandlerParts(thisArg, handlerParts, createIfMissing: false, out var parts) &&
+                parts.Count > 0)
+            {
+                stack.Add(MaterializeTemplateParts(parts));
+                if (name.Equals("ToStringAndClear", StringComparison.Ordinal) && thisArg is LocalAddrValue localAddr)
                 {
-                    return;
+                    handlerParts.Remove(localAddr.LocalIndex);
                 }
+                return;
+            }
+
+            stack.Add(EvalValue.Unknown);
+        }
+    }
+
+    private static void HandleInterpolatedAppendFormatted(
+        MethodReference callee,
+        EvalValue? thisArg,
+        EvalValue[] args,
+        EvalValue[] locals,
+        Dictionary<int, List<TemplatePart>> handlerParts)
+    {
+        if (TryGetHandlerParts(thisArg, handlerParts, createIfMissing: true, out var parts) && args.Length >= 1)
+        {
+            if (parts.Count >= MaxTemplateParts)
+            {
+                return;
+            }
 
                 var formattedVal = ResolveArgValue(args[0], locals, handlerParts);
                 if (formattedVal is ConstStringValue constStr)
@@ -2206,28 +2513,400 @@ public static partial class StaticIlScanner
                     isFromColl = nestedAr.IsFromStringCollection;
                 }
 
-                parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: isNumeric, ArgParamIndex: argParamIdx, IsFromStringCollection: isFromColl));
+            parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: isNumeric, ArgParamIndex: argParamIdx, IsFromStringCollection: isFromColl));
+        }
+    }
+
+    private static EvalValue GetOrCreateFieldBuilder(string fieldFullName, ref Dictionary<string, SeStringBuilderValue>? fieldBuilders)
+    {
+        fieldBuilders ??= new Dictionary<string, SeStringBuilderValue>(StringComparer.Ordinal);
+        if (!fieldBuilders.TryGetValue(fieldFullName, out var sb))
+        {
+            if (fieldBuilders.Count >= 32)
+            {
+                return new SeStringBuilderValue(new List<TemplatePart>());
             }
+
+            sb = new SeStringBuilderValue(new List<TemplatePart>());
+            fieldBuilders[fieldFullName] = sb;
+        }
+
+        return sb;
+    }
+
+    private static SeStringBuilderValue GetOrCreateSeStringBuilder(EvalValue? thisArg, EvalValue[] locals)
+    {
+        if (thisArg is SeStringBuilderValue sbv)
+        {
+            return sbv;
+        }
+
+        if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+        {
+            if (locals[la.LocalIndex] is SeStringBuilderValue localSb)
+            {
+                return localSb;
+            }
+
+            var created = new SeStringBuilderValue(new List<TemplatePart>());
+            locals[la.LocalIndex] = created;
+            return created;
+        }
+
+        return new SeStringBuilderValue(new List<TemplatePart>());
+    }
+
+    private static bool HandleSeStringBuilderCall(
+        MethodReference callee,
+        bool isNewObj,
+        EvalValue? thisArg,
+        EvalValue[] args,
+        List<EvalValue> stack,
+        EvalValue[] locals,
+        Dictionary<int, List<TemplatePart>> handlerParts)
+    {
+        var methodName = callee.Name;
+
+        if (methodName.Equals(".ctor", StringComparison.Ordinal))
+        {
+            var sb = new SeStringBuilderValue(new List<TemplatePart>());
+            if (args.Length >= 1 &&
+                callee.Parameters.Count >= 1 &&
+                (IsUiTextType(callee.Parameters[0].ParameterType) ||
+                 IsReadOnlySeStringSpanType(callee.Parameters[0].ParameterType) ||
+                 IsSeStringBuilderType(callee.Parameters[0].ParameterType)))
+            {
+                AppendEvalValueToBuilder(sb, ResolveArgValue(args[0], locals, handlerParts), treatUnknownAsSlot: true);
+            }
+
+            if (isNewObj)
+            {
+                stack.Add(sb);
+            }
+            else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+            {
+                handlerParts.Remove(la.LocalIndex);
+                locals[la.LocalIndex] = sb;
+            }
+            return true;
+        }
+
+        if (isNewObj)
+        {
+            return false;
+        }
+
+        var builder = GetOrCreateSeStringBuilder(thisArg, locals);
+
+        if (methodName.Equals("Clear", StringComparison.Ordinal) ||
+            methodName.Equals("Reset", StringComparison.Ordinal))
+        {
+            builder.Parts.Clear();
+            PushSeStringBuilderReturnValue(callee, builder, stack);
+            return true;
+        }
+
+        if (methodName.Equals("get_BuiltString", StringComparison.Ordinal) ||
+            methodName.Equals("Build", StringComparison.Ordinal) ||
+            methodName.Equals("ToReadOnlySeString", StringComparison.Ordinal) ||
+            methodName.Equals("GetViewAsSpan", StringComparison.Ordinal) ||
+            methodName.Equals("ToString", StringComparison.Ordinal) ||
+            methodName.Equals("ToDalamudString", StringComparison.Ordinal))
+        {
+            stack.Add(builder.Parts.Count > 0 ? MaterializeTemplateParts(builder.Parts) : EvalValue.Unknown);
+            return true;
+        }
+
+        if (methodName.Equals("AddNewLine", StringComparison.Ordinal) ||
+            methodName.Equals("AppendNewLine", StringComparison.Ordinal))
+        {
+            if (builder.Parts.Count < MaxTemplateParts)
+            {
+                builder.Parts.Add(new TemplatePart(IsSlot: false, "\n", IsNumeric: false));
+            }
+
+            PushSeStringBuilderReturnValue(callee, builder, stack);
+            return true;
+        }
+
+        if (methodName.Equals("AddText", StringComparison.Ordinal) ||
+            methodName.Equals("Append", StringComparison.Ordinal) ||
+            methodName.Equals("Add", StringComparison.Ordinal) ||
+            methodName.Equals("AddUiForeground", StringComparison.Ordinal) ||
+            methodName.Equals("AddUiGlow", StringComparison.Ordinal) ||
+            methodName.Equals("AddItalics", StringComparison.Ordinal))
+        {
+            var paramCount = Math.Min(args.Length, callee.Parameters.Count);
+            for (var p = 0; p < paramCount; p++)
+            {
+                var pType = callee.Parameters[p].ParameterType;
+                if (IsSeStringInterpolatedStringHandlerType(pType))
+                {
+                    var resolved = ResolveArgValue(args[p], locals, handlerParts);
+                    AppendEvalValueToBuilder(builder, resolved, treatUnknownAsSlot: true);
+                    if (args[p] is LocalAddrValue handlerLa)
+                    {
+                        handlerParts.Remove(handlerLa.LocalIndex);
+                    }
+                    break;
+                }
+
+                if (IsUiTextType(pType) ||
+                    IsReadOnlySeStringSpanType(pType) ||
+                    IsCharSpanType(pType) ||
+                    IsSeStringBuilderType(pType))
+                {
+                    var resolved = ResolveArgValue(args[p], locals, handlerParts);
+                    AppendEvalValueToBuilder(builder, resolved, treatUnknownAsSlot: true);
+                    break;
+                }
+
+                if (IsPayloadType(pType) || IsPayloadCollectionType(pType))
+                {
+                    var resolved = ResolveArgValue(args[p], locals, handlerParts);
+                    AppendEvalValueToBuilder(builder, resolved, treatUnknownAsSlot: false);
+                    break;
+                }
+            }
+
+            PushSeStringBuilderReturnValue(callee, builder, stack);
+            return true;
+        }
+
+        // Chainable non-text builder methods (e.g. PushColorRgba, PopColor, AddUiForegroundOff, AddIcon)
+        if (IsSeStringBuilderType(callee.ReturnType))
+        {
+            stack.Add(builder);
+            return true;
+        }
+
+        if (IsSeStringType(callee.ReturnType) || IsReadOnlySeStringSpanType(callee.ReturnType))
+        {
+            stack.Add(builder.Parts.Count > 0 ? MaterializeTemplateParts(builder.Parts) : EvalValue.Unknown);
+            return true;
+        }
+
+        return false;
+    }
+
+    private static void PushSeStringBuilderReturnValue(MethodReference callee, SeStringBuilderValue builder, List<EvalValue> stack)
+    {
+        if (callee.ReturnType is null || callee.ReturnType.FullName.Equals("System.Void", StringComparison.Ordinal))
+        {
             return;
         }
 
-        if (name.Equals("ToStringAndClear", StringComparison.Ordinal) ||
-            name.Equals("ToString", StringComparison.Ordinal))
+        if (IsSeStringBuilderType(callee.ReturnType))
         {
-            if (thisArg is LocalAddrValue localAddr &&
-                handlerParts.TryGetValue(localAddr.LocalIndex, out var parts) &&
-                parts.Count > 0)
-            {
-                stack.Add(MaterializeTemplateParts(parts));
-                if (name.Equals("ToStringAndClear", StringComparison.Ordinal))
+            stack.Add(builder);
+        }
+        else if (IsSeStringType(callee.ReturnType) || IsReadOnlySeStringSpanType(callee.ReturnType))
+        {
+            stack.Add(builder.Parts.Count > 0 ? MaterializeTemplateParts(builder.Parts) : EvalValue.Unknown);
+        }
+        else
+        {
+            stack.Add(IsNumericType(callee.ReturnType) ? EvalValue.NumericUnknown : EvalValue.Unknown);
+        }
+    }
+
+    private static void AppendEvalValueToBuilder(SeStringBuilderValue builder, EvalValue value, bool treatUnknownAsSlot, int depth = 0)
+    {
+        if (depth >= MaxEvalDepth || builder.Parts.Count >= MaxTemplateParts)
+        {
+            return;
+        }
+
+        switch (value)
+        {
+            case ConstStringValue cs:
+                if (!string.IsNullOrEmpty(cs.Value))
                 {
-                    handlerParts.Remove(localAddr.LocalIndex);
+                    builder.Parts.Add(new TemplatePart(IsSlot: false, cs.Value, IsNumeric: false));
                 }
-                return;
+                break;
+
+            case TemplateValue tv:
+                for (var i = 0; i < tv.Parts.Count && builder.Parts.Count < MaxTemplateParts; i++)
+                {
+                    builder.Parts.Add(tv.Parts[i]);
+                }
+                break;
+
+            case SeStringBuilderValue otherSb:
+                for (var i = 0; i < otherSb.Parts.Count && builder.Parts.Count < MaxTemplateParts; i++)
+                {
+                    builder.Parts.Add(otherSb.Parts[i]);
+                }
+                break;
+
+            case ChoiceValue cv:
+                if (TryCollectExpandableChoices(cv, out var expandableBranches))
+                {
+                    if (expandableBranches.Count == 1)
+                    {
+                        AppendSingleExpandableValue(builder.Parts, expandableBranches[0]);
+                    }
+                    else if (expandableBranches.Count <= MaxChoiceBranches)
+                    {
+                        builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false, ChoiceBranches: expandableBranches));
+                    }
+                    else if (treatUnknownAsSlot)
+                    {
+                        builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false));
+                    }
+                }
+                else if (TryExtractSingleArgRef(cv, out var nestedAr))
+                {
+                    builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: nestedAr.IsNumeric, ArgParamIndex: nestedAr.ParamIndex, IsFromStringCollection: nestedAr.IsFromStringCollection));
+                }
+                else if (treatUnknownAsSlot)
+                {
+                    builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false));
+                }
+                break;
+
+            case ArgRefValue ar:
+                builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: ar.IsNumeric, ArgParamIndex: ar.ParamIndex, IsFromStringCollection: ar.IsFromStringCollection));
+                break;
+
+            case ArrayValue av:
+                for (var i = 0; i < av.Elements.Count && builder.Parts.Count < MaxTemplateParts; i++)
+                {
+                    AppendEvalValueToBuilder(builder, av.Elements[i], treatUnknownAsSlot: false, depth + 1);
+                }
+                break;
+
+            case UnknownValue uv:
+                if (treatUnknownAsSlot)
+                {
+                    builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: uv.IsNumeric));
+                }
+                break;
+
+            default:
+                if (treatUnknownAsSlot)
+                {
+                    builder.Parts.Add(new TemplatePart(IsSlot: true, string.Empty, IsNumeric: IsNumericEvalValue(value)));
+                }
+                break;
+        }
+    }
+
+    private static EvalValue EvaluateSeStringCtor(
+        MethodReference callee,
+        EvalValue[] args,
+        EvalValue[] locals,
+        Dictionary<int, List<TemplatePart>> handlerParts)
+    {
+        if (args.Length == 0)
+        {
+            return new SeStringBuilderValue(new List<TemplatePart>());
+        }
+
+        if (args.Length == 1)
+        {
+            var resolved = ResolveArgValue(args[0], locals, handlerParts);
+            if (resolved is ArrayValue av)
+            {
+                return CombineSeStringValues(av.Elements, treatUnknownAsSlot: false);
             }
 
-            stack.Add(EvalValue.Unknown);
+            if (callee.Parameters.Count == 1 &&
+                (IsUiTextType(callee.Parameters[0].ParameterType) ||
+                 IsReadOnlySeStringSpanType(callee.Parameters[0].ParameterType) ||
+                 IsPayloadType(callee.Parameters[0].ParameterType) ||
+                 IsPayloadCollectionType(callee.Parameters[0].ParameterType)))
+            {
+                return resolved;
+            }
+
+            return IsMergeableBranchValue(resolved) ? resolved : EvalValue.Unknown;
         }
+
+        var items = new List<EvalValue>(args.Length);
+        for (var i = 0; i < args.Length; i++)
+        {
+            items.Add(ResolveArgValue(args[i], locals, handlerParts));
+        }
+
+        return CombineSeStringValues(items, treatUnknownAsSlot: false);
+    }
+
+    private static EvalValue HandleSeStringAppend(
+        MethodReference callee,
+        EvalValue? thisArg,
+        EvalValue[] args,
+        EvalValue[] locals,
+        Dictionary<int, List<TemplatePart>> handlerParts)
+    {
+        SeStringBuilderValue? mutableBuilder = null;
+        if (thisArg is SeStringBuilderValue sbv)
+        {
+            mutableBuilder = sbv;
+        }
+        else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length && locals[la.LocalIndex] is SeStringBuilderValue localSb)
+        {
+            mutableBuilder = localSb;
+        }
+
+        var treatUnknownAsSlot = callee.Parameters.Count >= 1 &&
+                                 (IsUiTextType(callee.Parameters[0].ParameterType) ||
+                                  IsReadOnlySeStringSpanType(callee.Parameters[0].ParameterType) ||
+                                  IsCharSpanType(callee.Parameters[0].ParameterType));
+
+        var argVal = args.Length >= 1 ? ResolveArgValue(args[0], locals, handlerParts) : EvalValue.Unknown;
+        if (mutableBuilder is not null)
+        {
+            AppendEvalValueToBuilder(mutableBuilder, argVal, treatUnknownAsSlot);
+            return mutableBuilder;
+        }
+
+        var resolvedThis = thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown;
+        if (resolvedThis is UnknownValue)
+        {
+            return argVal is UnknownValue && !treatUnknownAsSlot ? EvalValue.Unknown : argVal;
+        }
+
+        if (argVal is UnknownValue && !treatUnknownAsSlot)
+        {
+            return resolvedThis;
+        }
+
+        return CombineSeStringValues([resolvedThis, argVal], treatUnknownAsSlot);
+    }
+
+    private static EvalValue CombineSeStringValues(IReadOnlyList<EvalValue> items, bool treatUnknownAsSlot)
+    {
+        var nonUnknown = new List<EvalValue>(items.Count);
+        for (var i = 0; i < items.Count; i++)
+        {
+            var item = items[i];
+            if (item is UnknownValue && !treatUnknownAsSlot)
+            {
+                continue;
+            }
+
+            nonUnknown.Add(item);
+        }
+
+        if (nonUnknown.Count == 0)
+        {
+            return EvalValue.Unknown;
+        }
+
+        if (nonUnknown.Count == 1)
+        {
+            return nonUnknown[0];
+        }
+
+        var builder = new SeStringBuilderValue(new List<TemplatePart>());
+        for (var i = 0; i < nonUnknown.Count; i++)
+        {
+            AppendEvalValueToBuilder(builder, nonUnknown[i], treatUnknownAsSlot);
+        }
+
+        return builder.Parts.Count > 0 ? MaterializeTemplateParts(builder.Parts) : EvalValue.Unknown;
     }
 
     private static EvalValue EvaluateStringConcat(
@@ -2947,6 +3626,40 @@ public static partial class StaticIlScanner
 
         if (isNewObj)
         {
+            return null;
+        }
+
+        // 1b. Dalamud native DTR Bar (IDtrBarEntry / DtrBarEntry / IDtrBar)
+        if (typeFullName.Equals(IDtrBarEntryFullName, StringComparison.Ordinal) ||
+            typeFullName.Equals(DtrBarEntryFullName, StringComparison.Ordinal) ||
+            typeName.Equals("IDtrBarEntry", StringComparison.Ordinal) ||
+            typeName.Equals("DtrBarEntry", StringComparison.Ordinal))
+        {
+            if (methodName.Equals("set_Tooltip", StringComparison.Ordinal))
+            {
+                return SingleStringTarget(callee, "DtrTooltip");
+            }
+
+            if (methodName.Equals("set_Text", StringComparison.Ordinal))
+            {
+                return SingleStringTarget(callee, "DtrText");
+            }
+
+            return null;
+        }
+
+        if (typeFullName.Equals(IDtrBarFullName, StringComparison.Ordinal) ||
+            typeFullName.Equals(DtrBarFullName, StringComparison.Ordinal) ||
+            typeName.Equals("IDtrBar", StringComparison.Ordinal))
+        {
+            // Only scan the 2nd parameter (SeString? text, index 1); NEVER scan index 0 (string title key)
+            if (methodName.Equals("Get", StringComparison.Ordinal) &&
+                callee.Parameters.Count >= 2 &&
+                IsSeStringType(callee.Parameters[1].ParameterType))
+            {
+                return [new UiParamTarget(1, "DtrText")];
+            }
+
             return null;
         }
 
@@ -4697,22 +5410,32 @@ public static partial class StaticIlScanner
                 return;
             }
 
+            var stackCopy = new EvalValue[stack.Count];
+            for (var s = 0; s < stack.Count; s++)
+            {
+                stackCopy[s] = CloneForBranchState(stack[s]);
+            }
+
             var localsCopy = new EvalValue[trackedLocalsLen];
-            Array.Copy(locals, localsCopy, trackedLocalsLen);
-            targetStates[target] = new BranchState(stack.ToArray(), localsCopy);
+            for (var i = 0; i < trackedLocalsLen; i++)
+            {
+                localsCopy[i] = CloneForBranchState(locals[i]);
+            }
+
+            targetStates[target] = new BranchState(stackCopy, localsCopy);
         }
         else
         {
             if (existing.Stack.Length == stack.Count && stack.Count > 0)
             {
                 var topIdx = stack.Count - 1;
-                existing.Stack[topIdx] = MergeBranchValues(existing.Stack[topIdx], stack[topIdx]);
+                existing.Stack[topIdx] = CloneForBranchState(MergeBranchValues(existing.Stack[topIdx], stack[topIdx]));
             }
 
             var mergeLen = Math.Min(existing.Locals.Length, trackedLocalsLen);
             for (var i = 0; i < mergeLen; i++)
             {
-                existing.Locals[i] = MergeBranchValues(existing.Locals[i], locals[i]);
+                existing.Locals[i] = CloneForBranchState(MergeBranchValues(existing.Locals[i], locals[i]));
             }
         }
     }
@@ -4724,7 +5447,10 @@ public static partial class StaticIlScanner
     {
         handlerParts.Clear();
         var copyLen = Math.Min(locals.Length, savedLocals.Length);
-        Array.Copy(savedLocals, locals, copyLen);
+        for (var i = 0; i < copyLen; i++)
+        {
+            locals[i] = CloneForBranchState(savedLocals[i]);
+        }
     }
 
     private static void MergeLocalsInPlace(EvalValue[] locals, EvalValue[] savedLocals)
@@ -4736,11 +5462,116 @@ public static partial class StaticIlScanner
         }
     }
 
+    private static EvalValue CloneForBranchState(EvalValue value)
+        => value is SeStringBuilderValue sbv
+            ? new SeStringBuilderValue(new List<TemplatePart>(sbv.Parts))
+            : value;
+
+    private static EvalValue MergeSeStringBuilders(SeStringBuilderValue a, SeStringBuilderValue b)
+    {
+        if (AreEquivalentTemplatePartLists(a.Parts, b.Parts))
+        {
+            return new SeStringBuilderValue(new List<TemplatePart>(a.Parts));
+        }
+
+        var valA = a.Parts.Count == 0 ? new ConstStringValue(string.Empty) : MaterializeTemplateParts(a.Parts);
+        var valB = b.Parts.Count == 0 ? new ConstStringValue(string.Empty) : MaterializeTemplateParts(b.Parts);
+
+        var choices = new List<EvalValue>();
+        if (CollectExpandableChoicesCore(valA, choices, depth: 0) &&
+            CollectExpandableChoicesCore(valB, choices, depth: 0) &&
+            choices.Count > 0 &&
+            choices.Count <= MaxChoiceBranches)
+        {
+            if (choices.Count == 1)
+            {
+                var singleParts = new List<TemplatePart>();
+                AppendSingleExpandableValue(singleParts, choices[0]);
+                return new SeStringBuilderValue(singleParts);
+            }
+
+            return new SeStringBuilderValue([new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false, ChoiceBranches: choices)]);
+        }
+
+        if (a.Parts.Count == 0 && b.Parts.Count > 0)
+        {
+            return new SeStringBuilderValue(new List<TemplatePart>(b.Parts));
+        }
+
+        return new SeStringBuilderValue(new List<TemplatePart>(a.Parts));
+    }
+
+    private static bool AreEquivalentTemplatePartLists(List<TemplatePart> a, List<TemplatePart> b)
+    {
+        if (a.Count != b.Count)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < a.Count; i++)
+        {
+            var pa = a[i];
+            var pb = b[i];
+            if (pa.IsSlot != pb.IsSlot ||
+                pa.IsNumeric != pb.IsNumeric ||
+                pa.ArgParamIndex != pb.ArgParamIndex ||
+                pa.IsFromStringCollection != pb.IsFromStringCollection ||
+                !string.Equals(pa.Literal, pb.Literal, StringComparison.Ordinal))
+            {
+                return false;
+            }
+
+            var ca = pa.ChoiceBranches;
+            var cb = pb.ChoiceBranches;
+            if (!ReferenceEquals(ca, cb))
+            {
+                if (ca is null || cb is null || ca.Count != cb.Count)
+                {
+                    return false;
+                }
+
+                for (var c = 0; c < ca.Count; c++)
+                {
+                    if (!AreEquivalentBranchValues(ca[c], cb[c]))
+                    {
+                        return false;
+                    }
+                }
+            }
+        }
+
+        return true;
+    }
+
     private static EvalValue MergeBranchValues(EvalValue a, EvalValue b)
     {
         if (ReferenceEquals(a, b))
         {
             return a;
+        }
+
+        if (a is SeStringBuilderValue sbA)
+        {
+            if (b is SeStringBuilderValue sbB)
+            {
+                return MergeSeStringBuilders(sbA, sbB);
+            }
+
+            if (!IsMergeableBranchValue(b))
+            {
+                return CloneForBranchState(sbA);
+            }
+
+            a = sbA.Parts.Count > 0 ? MaterializeTemplateParts(sbA.Parts) : EvalValue.Unknown;
+        }
+        else if (b is SeStringBuilderValue sbB)
+        {
+            if (!IsMergeableBranchValue(a))
+            {
+                return CloneForBranchState(sbB);
+            }
+
+            b = sbB.Parts.Count > 0 ? MaterializeTemplateParts(sbB.Parts) : EvalValue.Unknown;
         }
 
         if (!IsMergeableBranchValue(a) && !IsMergeableBranchValue(b))
@@ -4974,7 +5805,109 @@ public static partial class StaticIlScanner
 
         var fullName = type.FullName;
         return fullName.Equals("System.String", StringComparison.Ordinal) ||
-               fullName.Equals(ImU8StringFullName, StringComparison.Ordinal);
+               fullName.Equals(ImU8StringFullName, StringComparison.Ordinal) ||
+               fullName.Equals(SeStringFullName, StringComparison.Ordinal) ||
+               fullName.Equals(ReadOnlySeStringFullName, StringComparison.Ordinal);
+    }
+
+    private static TypeReference? UnwrapTypeModifiers(TypeReference? type)
+    {
+        while (type is ByReferenceType or OptionalModifierType or RequiredModifierType)
+        {
+            type = ((TypeSpecification)type).ElementType;
+        }
+
+        return type;
+    }
+
+    private static bool IsSeStringType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        if (type is null)
+        {
+            return false;
+        }
+
+        var fullName = type.FullName;
+        return fullName.Equals(SeStringFullName, StringComparison.Ordinal) ||
+               fullName.Equals(ReadOnlySeStringFullName, StringComparison.Ordinal);
+    }
+
+    private static bool IsReadOnlySeStringSpanType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        return type is not null && type.FullName.Equals(ReadOnlySeStringSpanFullName, StringComparison.Ordinal);
+    }
+
+    private static bool IsSeStringBuilderTypeName(string fullName)
+        => fullName.Equals(DalamudSeStringBuilderFullName, StringComparison.Ordinal) ||
+           fullName.Equals(LuminaSeStringBuilderFullName, StringComparison.Ordinal);
+
+    private static bool IsSeStringBuilderType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        return type is not null && IsSeStringBuilderTypeName(type.FullName);
+    }
+
+    private static bool IsSeStringInterpolatedStringHandlerTypeName(string fullName)
+        => fullName.Equals(LuminaSeStringInterpolatedStringHandlerFullName, StringComparison.Ordinal) ||
+           fullName.EndsWith("/SeStringInterpolatedStringHandler", StringComparison.Ordinal) ||
+           fullName.EndsWith("+SeStringInterpolatedStringHandler", StringComparison.Ordinal);
+
+    private static bool IsSeStringInterpolatedStringHandlerType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        return type is not null && IsSeStringInterpolatedStringHandlerTypeName(type.FullName);
+    }
+
+    private static bool IsPayloadType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        if (type is null)
+        {
+            return false;
+        }
+
+        var fullName = type.FullName;
+        return fullName.Equals(PayloadFullName, StringComparison.Ordinal) ||
+               fullName.Equals(TextPayloadFullName, StringComparison.Ordinal) ||
+               fullName.StartsWith("Dalamud.Game.Text.SeStringHandling.Payloads.", StringComparison.Ordinal);
+    }
+
+    private static bool IsPayloadCollectionType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        if (type is null)
+        {
+            return false;
+        }
+
+        if (type is ArrayType at)
+        {
+            return IsPayloadType(at.ElementType);
+        }
+
+        if (type is GenericInstanceType git && git.GenericArguments.Count == 1)
+        {
+            return IsPayloadType(git.GenericArguments[0]);
+        }
+
+        return false;
+    }
+
+    private static bool IsCharSpanType(TypeReference? type)
+    {
+        type = UnwrapTypeModifiers(type);
+        if (type is GenericInstanceType git &&
+            git.GenericArguments.Count == 1 &&
+            git.GenericArguments[0].FullName.Equals("System.Char", StringComparison.Ordinal))
+        {
+            var elemName = git.ElementType.FullName;
+            return elemName.Equals("System.ReadOnlySpan`1", StringComparison.Ordinal) ||
+                   elemName.Equals("System.Span`1", StringComparison.Ordinal);
+        }
+
+        return false;
     }
 
     private static bool IsUiTextCollectionType(TypeReference? type)

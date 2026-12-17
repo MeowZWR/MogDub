@@ -1634,6 +1634,48 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         return false;
     }
 
+    public bool TryTranslatePlainText(string originalText, out string translatedText)
+    {
+        if (Volatile.Read(ref this.disposed) != 0 || string.IsNullOrEmpty(originalText))
+        {
+            translatedText = string.Empty;
+            return false;
+        }
+
+        byte* translatedPtr;
+        int translatedByteLen;
+        bool matched;
+
+        var maxBytes = Encoding.UTF8.GetMaxByteCount(originalText.Length);
+        if (maxBytes <= 512)
+        {
+            Span<byte> stackBuf = stackalloc byte[maxBytes];
+            var len = Encoding.UTF8.GetBytes(originalText, stackBuf);
+            matched = this.TryGetRawTranslation(stackBuf[..len], out translatedPtr, out translatedByteLen);
+        }
+        else
+        {
+            var heapBuf = Encoding.UTF8.GetBytes(originalText);
+            matched = this.TryGetRawTranslation(heapBuf, out translatedPtr, out translatedByteLen);
+        }
+
+        if (!matched || translatedPtr == null || translatedByteLen <= 0)
+        {
+            translatedText = string.Empty;
+            return false;
+        }
+
+        var candidate = Encoding.UTF8.GetString(new ReadOnlySpan<byte>(translatedPtr, translatedByteLen));
+        if (string.IsNullOrWhiteSpace(candidate) || string.Equals(candidate, originalText, StringComparison.Ordinal))
+        {
+            translatedText = string.Empty;
+            return false;
+        }
+
+        translatedText = candidate;
+        return true;
+    }
+
     public bool TryGetIdSafeTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
     {
         if (Volatile.Read(ref this.disposed) != 0 || originalUtf8.IsEmpty)
