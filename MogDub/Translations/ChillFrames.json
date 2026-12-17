@@ -119,6 +119,14 @@
       "kind": "Text",
       "translation": "标签"
     },
+    "Left Click to Disable Limiter\nRight click to open Config Window": {
+      "kind": "DtrTooltip",
+      "translation": "左键点击禁用限制器\n右键点击打开配置窗口"
+    },
+    "Left Click to Enable Limiter\nRight click to open Config Window": {
+      "kind": "DtrTooltip",
+      "translation": "左键点击启用限制器\n右键点击打开配置窗口"
+    },
     "Limiter Conditions": {
       "kind": "Text",
       "translation": "限制器条件"
@@ -187,6 +195,11 @@
       "kind": "Combo",
       "template": "Use Upper Limit ({0:num} fps)",
       "translation": "使用较高上限 ({0:num} fps)"
+    },
+    {
+      "kind": "DtrText",
+      "template": "{0:num} FPS",
+      "translation": "{0:num} FPS"
     },
     {
       "kind": "Text",
