@@ -73,7 +73,7 @@ internal readonly struct UiTheme
     public static readonly Vector4 SegmentInactiveHover = new(1.0f, 1.0f, 1.0f, 0.08f);
     public static readonly Vector4 SegmentInactiveActive = new(1.0f, 1.0f, 1.0f, 0.14f);
 
-    private UiTheme(Vector4 accent, bool isLightTheme, Vector4 textDisabled)
+    private UiTheme(Vector4 accent, bool isLightTheme, Vector4 textPrimary, Vector4 textDisabled)
     {
         this.Accent = accent;
         this.AccentButton = accent with { W = 0.85f };
@@ -81,10 +81,49 @@ internal readonly struct UiTheme
         this.AccentActive = accent with { W = 0.72f };
         this.AccentBgSoft = accent with { W = 0.16f };
         this.IsLightTheme = isLightTheme;
+        this.PrimaryText = textPrimary;
         this.TextDisabled = textDisabled;
 
         if (isLightTheme)
         {
+            this.CardSurfaceBg = new Vector4(0.0f, 0.0f, 0.0f, 0.03f);
+            this.CardSurfaceBorder = new Vector4(0.0f, 0.0f, 0.0f, 0.12f);
+            this.CardHeaderHoverBg = new Vector4(0.0f, 0.0f, 0.0f, 0.045f);
+            this.CardExpandedBg = new Vector4(0.0f, 0.0f, 0.0f, 0.055f);
+            this.CardExpandedBorder = accent with { W = 0.42f };
+            this.CardDividerColor = new Vector4(0.0f, 0.0f, 0.0f, 0.09f);
+
+            this.SecondaryText = textDisabled.W > 0.1f
+                ? textDisabled with { W = MathF.Max(textDisabled.W, 0.62f) }
+                : new Vector4(0.0f, 0.0f, 0.0f, 0.62f);
+            this.ChevronDefault = new Vector4(0.0f, 0.0f, 0.0f, 0.42f);
+            this.ChevronHover = new Vector4(0.0f, 0.0f, 0.0f, 0.86f);
+            this.MutedPillBg = new Vector4(0.0f, 0.0f, 0.0f, 0.08f);
+            this.MutedPillText = new Vector4(0.0f, 0.0f, 0.0f, 0.64f);
+            this.ProgressTrackColor = new Vector4(0.0f, 0.0f, 0.0f, 0.10f);
+
+            this.FlatBtnBgColor = new Vector4(0.0f, 0.0f, 0.0f, 0.06f);
+            this.FlatBtnHoverColor = new Vector4(0.0f, 0.0f, 0.0f, 0.12f);
+            this.FlatBtnActiveColor = new Vector4(0.0f, 0.0f, 0.0f, 0.18f);
+
+            this.CheckboxUncheckedBg = new Vector4(0.0f, 0.0f, 0.0f, 0.05f);
+            this.CheckboxUncheckedHover = new Vector4(0.0f, 0.0f, 0.0f, 0.11f);
+            this.CheckboxUncheckedActive = new Vector4(0.0f, 0.0f, 0.0f, 0.16f);
+            this.CheckboxUncheckedBorder = new Vector4(0.0f, 0.0f, 0.0f, 0.28f);
+
+            this.DtrBadgeBg = new Vector4(0.08f, 0.48f, 0.60f, 0.15f);
+            this.DtrBadgeText = new Vector4(0.06f, 0.40f, 0.52f, 0.94f);
+
+            this.UpdateIconBg = accent with { W = 0.15f };
+            this.UpdateIconHover = accent with { W = 0.25f };
+            this.UpdateIconActive = accent with { W = 0.34f };
+            this.UpdateIconColor = new Vector4(accent.X * 0.76f, accent.Y * 0.76f, accent.Z * 0.76f, 0.96f);
+
+            this.AmberIconBg = new Vector4(0.84f, 0.54f, 0.10f, 0.16f);
+            this.AmberIconHover = new Vector4(0.84f, 0.54f, 0.10f, 0.26f);
+            this.AmberIconActive = new Vector4(0.84f, 0.54f, 0.10f, 0.34f);
+            this.AmberIconColor = new Vector4(0.72f, 0.44f, 0.04f, 0.96f);
+
             this.StandbyBadgeBg = new Vector4(0.16f, 0.48f, 0.32f, 0.16f);
             this.StandbyBadgeText = new Vector4(0.14f, 0.44f, 0.28f, 0.92f);
             this.StandbyPowerBg = new Vector4(0.16f, 0.46f, 0.30f, 0.10f);
@@ -105,6 +144,42 @@ internal readonly struct UiTheme
         }
         else
         {
+            this.CardSurfaceBg = CardBg;
+            this.CardSurfaceBorder = CardBorder;
+            this.CardHeaderHoverBg = new Vector4(1.0f, 1.0f, 1.0f, 0.045f);
+            this.CardExpandedBg = new Vector4(1.0f, 1.0f, 1.0f, 0.06f);
+            this.CardExpandedBorder = accent with { W = 0.36f };
+            this.CardDividerColor = DividerColor;
+
+            this.SecondaryText = TextSecondary;
+            this.ChevronDefault = TextMuted;
+            this.ChevronHover = IconHover;
+            this.MutedPillBg = MutedBadgeBg;
+            this.MutedPillText = MutedBadgeText;
+            this.ProgressTrackColor = ProgressTrack;
+
+            this.FlatBtnBgColor = FlatBtnBg;
+            this.FlatBtnHoverColor = FlatBtnHover;
+            this.FlatBtnActiveColor = FlatBtnActive;
+
+            this.CheckboxUncheckedBg = CheckboxBg;
+            this.CheckboxUncheckedHover = CheckboxHover;
+            this.CheckboxUncheckedActive = CheckboxActive;
+            this.CheckboxUncheckedBorder = CheckboxBorder;
+
+            this.DtrBadgeBg = new Vector4(0.22f, 0.66f, 0.78f, 0.20f);
+            this.DtrBadgeText = new Vector4(0.54f, 0.86f, 0.94f, 0.95f);
+
+            this.UpdateIconBg = accent with { W = 0.16f };
+            this.UpdateIconHover = accent with { W = 0.26f };
+            this.UpdateIconActive = accent with { W = 0.34f };
+            this.UpdateIconColor = BrightenForBadge(accent);
+
+            this.AmberIconBg = AmberWarning with { W = 0.16f };
+            this.AmberIconHover = AmberWarning with { W = 0.26f };
+            this.AmberIconActive = AmberWarning with { W = 0.34f };
+            this.AmberIconColor = AmberWarning;
+
             this.StandbyBadgeBg = new Vector4(0.24f, 0.52f, 0.36f, 0.24f);
             this.StandbyBadgeText = new Vector4(0.46f, 0.74f, 0.56f, 0.92f);
             this.StandbyPowerBg = new Vector4(0.22f, 0.48f, 0.34f, 0.14f);
@@ -137,7 +212,67 @@ internal readonly struct UiTheme
 
     public bool IsLightTheme { get; }
 
+    public Vector4 PrimaryText { get; }
+
+    public Vector4 SecondaryText { get; }
+
     public Vector4 TextDisabled { get; }
+
+    public Vector4 CardSurfaceBg { get; }
+
+    public Vector4 CardSurfaceBorder { get; }
+
+    public Vector4 CardHeaderHoverBg { get; }
+
+    public Vector4 CardExpandedBg { get; }
+
+    public Vector4 CardExpandedBorder { get; }
+
+    public Vector4 CardDividerColor { get; }
+
+    public Vector4 ChevronDefault { get; }
+
+    public Vector4 ChevronHover { get; }
+
+    public Vector4 MutedPillBg { get; }
+
+    public Vector4 MutedPillText { get; }
+
+    public Vector4 ProgressTrackColor { get; }
+
+    public Vector4 FlatBtnBgColor { get; }
+
+    public Vector4 FlatBtnHoverColor { get; }
+
+    public Vector4 FlatBtnActiveColor { get; }
+
+    public Vector4 CheckboxUncheckedBg { get; }
+
+    public Vector4 CheckboxUncheckedHover { get; }
+
+    public Vector4 CheckboxUncheckedActive { get; }
+
+    public Vector4 CheckboxUncheckedBorder { get; }
+
+    public Vector4 DtrBadgeBg { get; }
+
+    public Vector4 DtrBadgeText { get; }
+
+    public Vector4 UpdateIconBg { get; }
+
+    public Vector4 UpdateIconHover { get; }
+
+    public Vector4 UpdateIconActive { get; }
+
+    public Vector4 UpdateIconColor { get; }
+
+    public Vector4 AmberIconBg { get; }
+
+    public Vector4 AmberIconHover { get; }
+
+    public Vector4 AmberIconActive { get; }
+
+    public Vector4 AmberIconColor { get; }
 
     public Vector4 StandbyBadgeBg { get; }
 
@@ -186,13 +321,19 @@ internal readonly struct UiTheme
         var windowBg = colors[(int)ImGuiCol.WindowBg];
         var luminance = (0.299f * windowBg.X) + (0.587f * windowBg.Y) + (0.114f * windowBg.Z);
         var isLightTheme = luminance > 0.5f;
+        var textPrimary = colors[(int)ImGuiCol.Text];
+        if (textPrimary.W < 0.1f)
+        {
+            textPrimary = isLightTheme ? new Vector4(0.10f, 0.10f, 0.10f, 0.96f) : TextPrimary;
+        }
+
         var textDisabled = colors[(int)ImGuiCol.TextDisabled];
         if (textDisabled.W < 0.1f)
         {
             textDisabled = isLightTheme ? new Vector4(0.0f, 0.0f, 0.0f, 0.45f) : TextSecondary;
         }
 
-        return new UiTheme(accent with { W = 1.0f }, isLightTheme, textDisabled);
+        return new UiTheme(accent with { W = 1.0f }, isLightTheme, textPrimary, textDisabled);
     }
 
     public static Vector4 BrightenForBadge(Vector4 color)
@@ -216,6 +357,18 @@ internal readonly struct UiTheme
     public static void DrawPillBadge(string text, Vector4 color, bool alignToFrameHeight = true)
     {
         DrawPillBadge(text, color with { W = 0.16f }, BrightenForBadge(color), alignToFrameHeight);
+    }
+
+    public Vector4 GetBadgeForeground(Vector4 color)
+    {
+        return this.IsLightTheme
+            ? new Vector4(color.X * 0.76f, color.Y * 0.76f, color.Z * 0.76f, 0.96f)
+            : BrightenForBadge(color);
+    }
+
+    public static void DrawPillBadge(string text, Vector4 color, UiTheme theme, bool alignToFrameHeight = true)
+    {
+        DrawPillBadge(text, color with { W = theme.IsLightTheme ? 0.15f : 0.16f }, theme.GetBadgeForeground(color), alignToFrameHeight);
     }
 
     public static void DrawPillBadge(string text, Vector4 bgColor, Vector4 fgColor, bool alignToFrameHeight = true)
@@ -249,19 +402,21 @@ internal readonly struct UiTheme
         ImGui.Dummy(new Vector2(pillWidth, slotHeight));
     }
 
-    public static void DrawThinProgressBar(float width, float fraction, Vector4 fillColor)
+    public static void DrawThinProgressBar(float width, float fraction, Vector4 fillColor, Vector4? trackColor = null)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var barWidth = MathF.Max(16f * scale, width);
         var barHeight = 4.5f * scale;
         var rounding = 2.5f * scale;
         var clamped = Math.Clamp(fraction, 0f, 1f);
+        var alpha = ImGui.GetStyle().Alpha;
+        var resolvedTrack = trackColor ?? ProgressTrack;
 
         var min = ImGui.GetCursorScreenPos();
         var max = new Vector2(min.X + barWidth, min.Y + barHeight);
         var drawList = ImGui.GetWindowDrawList();
 
-        drawList.AddRectFilled(min, max, ImGui.ColorConvertFloat4ToU32(ProgressTrack), rounding);
+        drawList.AddRectFilled(min, max, ImGui.ColorConvertFloat4ToU32(resolvedTrack with { W = resolvedTrack.W * alpha }), rounding);
 
         var fillWidth = barWidth * clamped;
         if (fillWidth > 0.5f * scale)
@@ -271,11 +426,21 @@ internal readonly struct UiTheme
             drawList.AddRectFilled(
                 min,
                 new Vector2(fillMaxX, max.Y),
-                ImGui.ColorConvertFloat4ToU32(fillColor),
+                ImGui.ColorConvertFloat4ToU32(fillColor with { W = fillColor.W * alpha }),
                 fillRounding);
         }
 
         ImGui.Dummy(new Vector2(barWidth, barHeight));
+    }
+
+    public static float MeasureStyledCheckboxWidth(string displayText)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var boxSize = MathF.Round(ImGui.GetTextLineHeight() * 0.90f);
+        var hasText = !string.IsNullOrEmpty(displayText);
+        var textSize = hasText ? ImGui.CalcTextSize(displayText) : Vector2.Zero;
+        var labelGap = hasText ? 6f * scale : 0f;
+        return boxSize + labelGap + textSize.X;
     }
 
     public static bool DrawStyledCheckbox(string label, ref bool value, UiTheme theme, float slotHeight = 0f)
@@ -319,8 +484,8 @@ internal readonly struct UiTheme
         }
         else
         {
-            fillColor = active ? CheckboxActive : hovered ? CheckboxHover : CheckboxBg;
-            borderColor = CheckboxBorder;
+            fillColor = active ? theme.CheckboxUncheckedActive : hovered ? theme.CheckboxUncheckedHover : theme.CheckboxUncheckedBg;
+            borderColor = theme.CheckboxUncheckedBorder;
         }
 
         drawList.AddRectFilled(
@@ -338,7 +503,7 @@ internal readonly struct UiTheme
 
         if (value)
         {
-            var checkColor = BrightenForBadge(theme.Accent);
+            var checkColor = theme.GetBadgeForeground(theme.Accent);
             var checkU32 = ImGui.ColorConvertFloat4ToU32(checkColor with { W = checkColor.W * alpha });
             var p1 = new Vector2(boxMin.X + (boxSize * 0.22f), boxMin.Y + (boxSize * 0.52f));
             var p2 = new Vector2(boxMin.X + (boxSize * 0.42f), boxMin.Y + (boxSize * 0.72f));
