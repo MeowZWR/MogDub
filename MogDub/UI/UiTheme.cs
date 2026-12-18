@@ -109,8 +109,8 @@ internal readonly struct UiTheme
             this.CheckboxUncheckedActive = new Vector4(0.0f, 0.0f, 0.0f, 0.16f);
             this.CheckboxUncheckedBorder = new Vector4(0.0f, 0.0f, 0.0f, 0.28f);
 
-            this.DtrBadgeBg = new Vector4(0.08f, 0.48f, 0.60f, 0.15f);
-            this.DtrBadgeText = new Vector4(0.06f, 0.40f, 0.52f, 0.94f);
+            this.DtrBadgeBg = new Vector4(0.16f, 0.36f, 0.42f, 0.09f);
+            this.DtrBadgeText = new Vector4(0.18f, 0.36f, 0.42f, 0.72f);
 
             this.UpdateIconBg = accent with { W = 0.15f };
             this.UpdateIconHover = accent with { W = 0.25f };
@@ -163,8 +163,8 @@ internal readonly struct UiTheme
             this.CheckboxUncheckedActive = CheckboxActive;
             this.CheckboxUncheckedBorder = CheckboxBorder;
 
-            this.DtrBadgeBg = new Vector4(0.22f, 0.66f, 0.78f, 0.20f);
-            this.DtrBadgeText = new Vector4(0.54f, 0.86f, 0.94f, 0.95f);
+            this.DtrBadgeBg = new Vector4(0.42f, 0.56f, 0.62f, 0.12f);
+            this.DtrBadgeText = new Vector4(0.64f, 0.76f, 0.80f, 0.74f);
 
             this.UpdateIconBg = accent with { W = 0.16f };
             this.UpdateIconHover = accent with { W = 0.26f };

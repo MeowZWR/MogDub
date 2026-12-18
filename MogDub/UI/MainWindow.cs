@@ -45,6 +45,9 @@ public sealed class MainWindow : Window, IDisposable
 
     private string pluginSearchFilter = string.Empty;
     private string? expandedPluginName;
+    private string? pressedHeaderPluginName;
+    private uint pressedNameLeftId;
+    private uint pressedNameRightId;
     private string? pendingRemovePlugin;
     private bool focusRemoveConfirmWindow;
     private bool positionRemoveConfirmWindow;
@@ -144,6 +147,17 @@ public sealed class MainWindow : Window, IDisposable
 
         // 5. Remove Confirmation Modal
         this.DrawRemoveConfirmModal(theme);
+
+        if (!ImGui.IsMouseDown(ImGuiMouseButton.Left))
+        {
+            this.pressedHeaderPluginName = null;
+            this.pressedNameLeftId = 0;
+        }
+
+        if (!ImGui.IsMouseDown(ImGuiMouseButton.Right))
+        {
+            this.pressedNameRightId = 0;
+        }
     }
 
     private void DrawTopControlBar(UiTheme theme)
@@ -642,12 +656,13 @@ public sealed class MainWindow : Window, IDisposable
                 anyHeaderControlHovered = true;
             }
 
-            if (ImGui.IsItemClicked(ImGuiMouseButton.Left))
+            if (TryConsumeReleaseClick(nameLinkId, nameHovered, ImGuiMouseButton.Left, ref this.pressedNameLeftId, ref anyHeaderControlHovered))
             {
                 this.contextTracker.TryOpenPluginUi(canonicalName, preferConfigUi: false, out var notice);
                 this.statusNotice = notice;
             }
-            else if (loadedInfo!.HasConfigUi && ImGui.IsItemClicked(ImGuiMouseButton.Right))
+            else if (loadedInfo!.HasConfigUi &&
+                     TryConsumeReleaseClick(nameLinkId, nameHovered, ImGuiMouseButton.Right, ref this.pressedNameRightId, ref anyHeaderControlHovered))
             {
                 this.contextTracker.TryOpenPluginUi(canonicalName, preferConfigUi: true, out var notice);
                 this.statusNotice = notice;
@@ -824,12 +839,26 @@ public sealed class MainWindow : Window, IDisposable
         var headerExpandHovered = ImGui.IsWindowHovered() &&
                                   mouseInHeader &&
                                   !anyHeaderControlHovered &&
-                                  !ImGui.IsAnyItemActive();
+                                  !ImGui.IsAnyItemActive() &&
+                                  this.pressedNameLeftId == 0 &&
+                                  this.pressedNameRightId == 0 &&
+                                  (this.pressedHeaderPluginName is null ||
+                                   string.Equals(this.pressedHeaderPluginName, canonicalName, StringComparison.OrdinalIgnoreCase));
 
         if (headerExpandHovered)
         {
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
             if (ImGui.IsMouseClicked(ImGuiMouseButton.Left))
+            {
+                this.pressedHeaderPluginName = canonicalName;
+            }
+        }
+
+        if (string.Equals(this.pressedHeaderPluginName, canonicalName, StringComparison.OrdinalIgnoreCase) &&
+            ImGui.IsMouseReleased(ImGuiMouseButton.Left))
+        {
+            this.pressedHeaderPluginName = null;
+            if (headerExpandHovered)
             {
                 this.expandedPluginName = isExpanded ? null : canonicalName;
             }
@@ -2799,6 +2828,33 @@ public sealed class MainWindow : Window, IDisposable
 
             ImGui.EndPopup();
         }
+    }
+
+    private static bool TryConsumeReleaseClick(
+        uint itemId,
+        bool hovered,
+        ImGuiMouseButton button,
+        ref uint pressedId,
+        ref bool anyControlActive)
+    {
+        if (hovered && ImGui.IsMouseClicked(button))
+        {
+            pressedId = itemId;
+        }
+
+        if (pressedId != itemId)
+        {
+            return false;
+        }
+
+        anyControlActive = true;
+        if (!ImGui.IsMouseReleased(button))
+        {
+            return false;
+        }
+
+        pressedId = 0;
+        return hovered;
     }
 
     private void DrawPriorityMenuOption(
