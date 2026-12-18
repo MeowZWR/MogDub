@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1464",
+  "pluginVersion": "0.1.1514",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -758,6 +758,10 @@
     "Both started over from the first frame together.": {
       "kind": "Tooltip",
       "translation": "双方一起从第一帧重新开始播放。"
+    },
+    "Both your hands on your target's breasts - nobody targeted: your own -\nsqueezing, rolling, pulling and lifting them.": {
+      "kind": "Tooltip",
+      "translation": "双手放在目标的胸部上（未选中目标时为自己）——\n揉捏、搓弄、拉扯并托起它们。"
     },
     "Bounce speed": {
       "kind": "Text",
@@ -2067,6 +2071,10 @@
       "kind": "Tooltip",
       "translation": "直接依据鼠标在身体真实皮肤表面（从模型读取）的位置进行抓取 / 拍打，\n而不再依赖圆圈。在无法读取皮肤的部位仍会使用圆圈。"
     },
+    "Grab Tits": {
+      "kind": "Selectable",
+      "translation": "抓胸"
+    },
     "Grab surfaces (test)": {
       "kind": "Checkbox",
       "translation": "表面抓取（测试）"
@@ -2247,6 +2255,10 @@
       "kind": "Checkbox",
       "translation": "头部自动套弄"
     },
+    "Head size": {
+      "kind": "Text",
+      "translation": "头部大小"
+    },
     "Head turns at most": {
       "kind": "Text",
       "translation": "头部最大转动幅度"
@@ -2366,6 +2378,10 @@
     "Hold it instead of the grab key: both sides at once (both cheeks, both breasts).": {
       "kind": "Text",
       "translation": "按住此键代替抓取键：可同时抓取两侧（双颊、双胸）。"
+    },
+    "Hold it with a hand on a breast - yours or someone else's: it's squeezed and milk comes out of it, for as long as you hold.\nOnly the breasts held, and only if their owner has milk on (Liquids).": {
+      "kind": "Tooltip",
+      "translation": "手放在自己或他人的胸部上并按住：按住期间会持续挤压胸部并挤出乳汁。\n仅对被抓握的胸部生效，且需胸部主人已开启乳汁（液体）。"
     },
     "Hold it: you kiss your target on the lips - no click (nobody targeted: whoever's nearest). Let go: the kiss ends.\nKissing mode on or not.": {
       "kind": "Tooltip",
@@ -2583,6 +2599,10 @@
       "kind": "Tooltip",
       "translation": "晃动速度（应用“弹跳速度”设置之前）。"
     },
+    "How fast the hands go - right-click: back to 100%": {
+      "kind": "Tooltip",
+      "translation": "手部动作速度——右键点击恢复至 100%"
+    },
     "How fast you and your partner go (right-click: 100%)": {
       "kind": "Tooltip",
       "translation": "你与伴侣的动作速度（右键点击恢复 100%）"
@@ -2783,6 +2803,10 @@
       "kind": "Text",
       "translation": "拥抱"
     },
+    "Idk the first person POV+ plugin i could still see parts of my head so made this optional here haha": {
+      "kind": "Text",
+      "translation": "不知道为啥用第一人称 POV+ 插件时我还是能看到自己脑袋的一部分，所以在这里加了个可选功能哈哈"
+    },
     "If kisses miss your lips: click the middle of your lips on your character.": {
       "kind": "Tooltip",
       "translation": "如果亲吻位置偏离了你的嘴唇：请点击你角色嘴唇的正中间进行校准。"
@@ -2830,6 +2854,10 @@
     "In a DPS: the climax for everyone in it with you - otherwise you come.": {
       "kind": "Tooltip",
       "translation": "在 DPS 互动中：所有与你互动的参与者一同高潮；否则仅你高潮。"
+    },
+    "In first person your own head (hair, face, ears, hat) is shrunk and moved down into your neck,\nso a first-person body view doesn't show the inside of your head. Only on your screen.": {
+      "kind": "Tooltip",
+      "translation": "第一人称视角下会将你自己的头部（头发、脸部、耳朵、帽子）缩小并下移至颈部，\n这样第一人称观察身体时就不会看到头部内部。仅本地可见。"
     },
     "In front / behind (m)": {
       "kind": "Text",
@@ -3263,6 +3291,10 @@
       "kind": "Text",
       "translation": "转身背对时松开 (度)"
     },
+    "Let go.": {
+      "kind": "Tooltip",
+      "translation": "松手。"
+    },
     "Let go: left hand": {
       "kind": "Button",
       "translation": "松开：左手"
@@ -3411,6 +3443,10 @@
       "kind": "Button",
       "translation": "鼠标中键"
     },
+    "Milk": {
+      "kind": "Text",
+      "translation": "挤奶"
+    },
     "Milk thickness": {
       "kind": "Text",
       "translation": "乳汁浓稠度"
@@ -3474,6 +3510,10 @@
     "Move": {
       "kind": "Text",
       "translation": "移动"
+    },
+    "Move head down": {
+      "kind": "Text",
+      "translation": "头部下移"
     },
     "Move iv breast bones": {
       "kind": "Checkbox",
@@ -3843,6 +3883,10 @@
       "kind": "Text",
       "translation": "仅在以下 HUD 布局生效："
     },
+    "Open Slappy & Grabby settings. /slappy on | off: the whole plugin. /slappy stop (or letgo): let go of everything. /slappy clean: wipe all the cum around away (clean me: just you). /slappy climax: the heart's buttons out (again: away). /slappy cum: climax now. /slappy soft | hard: your penis (/slappy penis 0-100: how hard). /slappy flood (extreme) (pussy | anus): let it out. /slappy unleash: slip off a pair's leash.": {
+      "kind": "CommandHelp",
+      "translation": "打开 Slappy & Grabby 设置。/slappy on | off：开关整个插件。/slappy stop（或 letgo）：松开所有动作。/slappy clean：清除周围所有精液（clean me：仅清除自己身上的）。/slappy climax：展开爱心按钮（再次输入以收起）。/slappy cum：立即高潮。/slappy soft | hard：切换阴茎软硬状态（/slappy penis 0-100：设置勃起程度）。/slappy flood (extreme) (pussy | anus)：让液体涌出。/slappy unleash：解开双人牵引绳。"
+    },
     "Open the poses folder": {
       "kind": "Button",
       "translation": "打开姿势文件夹"
@@ -3950,6 +3994,10 @@
     "PHONE CAMERA ZOOM (shared)": {
       "kind": "CollapsingHeader",
       "translation": "手机镜头缩放（共用）"
+    },
+    "POV+ Tweak (Hides your head in first person)": {
+      "kind": "Checkbox",
+      "translation": "POV+ 微调（第一人称隐藏头部）"
     },
     "Pairs walking with me: their real character (held and placed - no copy)": {
       "kind": "Checkbox",
@@ -4582,6 +4630,10 @@
     "SFW": {
       "kind": "Text",
       "translation": "SFW"
+    },
+    "STOP": {
+      "kind": "Text",
+      "translation": "停止"
     },
     "STOP ALL": {
       "kind": "DrawListText",
@@ -6214,6 +6266,10 @@
     "What is Slappy & Grabby?": {
       "kind": "Text",
       "translation": "什么是 Slappy & Grabby？"
+    },
+    "What the hands do - Cycle: each in turn": {
+      "kind": "Tooltip",
+      "translation": "手部动作模式——循环：依次轮流执行各项动作"
     },
     "Whatever their heights": {
       "kind": "Checkbox",
