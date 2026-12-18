@@ -3,7 +3,7 @@
   "Name": "MogDub",
   "InternalName": "MogDub",
   "AssemblyVersion": "0.1.0.0",
-  "Description": "运行时插件汉化。",
+  "Description": "一款纯运行时、免修改原插件文件的 Dalamud 插件界面汉化工具。\n支持按插件独立管理译文词典、在线词典订阅与自动更新、静态扫描与运行时文本录制，以及 DTR 状态栏汉化。",
   "Punchline": "运行时插件汉化。",
   "ApplicableVersion": "any",
   "Tags": [

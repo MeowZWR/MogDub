@@ -35,6 +35,7 @@ public sealed class MainWindow : Window, IDisposable
     private readonly OnlineTranslationService onlineService;
     private readonly TextRecorder recorder;
     private readonly PluginContextTracker contextTracker;
+    private readonly PluginCommandService commandService;
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
     private readonly DiagnosticWindow diagnosticWindow;
@@ -64,6 +65,7 @@ public sealed class MainWindow : Window, IDisposable
         OnlineTranslationService onlineService,
         TextRecorder recorder,
         PluginContextTracker contextTracker,
+        PluginCommandService commandService,
         ImGuiHookManager hookManager,
         DtrBarTranslator dtrBarTranslator,
         DiagnosticWindow diagnosticWindow,
@@ -75,6 +77,7 @@ public sealed class MainWindow : Window, IDisposable
         this.onlineService = onlineService;
         this.recorder = recorder;
         this.contextTracker = contextTracker;
+        this.commandService = commandService;
         this.hookManager = hookManager;
         this.dtrBarTranslator = dtrBarTranslator;
         this.diagnosticWindow = diagnosticWindow;
@@ -668,35 +671,47 @@ public sealed class MainWindow : Window, IDisposable
                 this.statusNotice = notice;
             }
 
-            var openUiTooltip = loadedInfo!.HasMainUi && loadedInfo.HasConfigUi
-                ? "点击打开插件主界面（右键打开设置界面）"
-                : loadedInfo.HasMainUi
-                    ? "点击打开插件界面"
-                    : "点击打开插件设置界面";
-            if (!string.Equals(shownDisplayName, displayName, StringComparison.Ordinal) || hasDifferentInternalName)
+            if (nameHovered)
             {
-                openUiTooltip = hasDifferentInternalName
-                    ? $"{displayName} ({canonicalName})\n{openUiTooltip}"
-                    : $"{displayName}\n{openUiTooltip}";
-            }
+                var openUiTooltip = loadedInfo!.HasMainUi && loadedInfo.HasConfigUi
+                    ? "点击打开插件主界面（右键打开设置界面）"
+                    : loadedInfo.HasMainUi
+                        ? "点击打开插件界面"
+                        : "点击打开插件设置界面";
+                if (!string.Equals(shownDisplayName, displayName, StringComparison.Ordinal) || hasDifferentInternalName)
+                {
+                    openUiTooltip = hasDifferentInternalName
+                        ? $"{displayName} ({canonicalName})\n{openUiTooltip}"
+                        : $"{displayName}\n{openUiTooltip}";
+                }
 
-            SetItemTooltip(openUiTooltip);
+                openUiTooltip = this.AppendTopLevelCommandsTooltip(openUiTooltip, canonicalName);
+                SetItemTooltip(openUiTooltip);
+            }
         }
         else
         {
             this.hoveredIconIds.Remove(nameLinkId);
             ImGui.TextUnformatted(shownDisplayName);
-            var fallbackTooltip = loadedInfo is { IsLoaded: true }
-                ? "该插件未提供可打开的主界面或设置界面入口（点击展开/收起卡片）"
-                : "目标插件当前未加载，无法打开界面（点击展开/收起卡片）";
-            if (!string.Equals(shownDisplayName, displayName, StringComparison.Ordinal) || hasDifferentInternalName)
+            if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled))
             {
-                fallbackTooltip = hasDifferentInternalName
-                    ? $"{displayName} ({canonicalName})\n{fallbackTooltip}"
-                    : $"{displayName}\n{fallbackTooltip}";
-            }
+                var fallbackTooltip = loadedInfo is { IsLoaded: true }
+                    ? "该插件未提供可打开的主界面或设置界面入口（点击展开/收起卡片）"
+                    : "目标插件当前未加载，无法打开界面（点击展开/收起卡片）";
+                if (!string.Equals(shownDisplayName, displayName, StringComparison.Ordinal) || hasDifferentInternalName)
+                {
+                    fallbackTooltip = hasDifferentInternalName
+                        ? $"{displayName} ({canonicalName})\n{fallbackTooltip}"
+                        : $"{displayName}\n{fallbackTooltip}";
+                }
 
-            SetItemTooltip(fallbackTooltip);
+                if (loadedInfo is { IsLoaded: true })
+                {
+                    fallbackTooltip = this.AppendTopLevelCommandsTooltip(fallbackTooltip, canonicalName);
+                }
+
+                SetItemTooltip(fallbackTooltip);
+            }
         }
 
         if (ImGui.GetItemRectMax().X + itemGap + sourcePillWidth <= leftMaxScreenX + (2f * scale))
@@ -2102,10 +2117,27 @@ public sealed class MainWindow : Window, IDisposable
                     return;
                 }
 
+                var mergedEntries = scanResult.Entries;
+                var commandHelpMessages = this.commandService.GetCommandHelpMessagesForScan(internalName);
+                if (commandHelpMessages.Count > 0)
+                {
+                    var combined = new Dictionary<string, string>(scanResult.Entries, StringComparer.Ordinal);
+                    for (var i = 0; i < commandHelpMessages.Count; i++)
+                    {
+                        var helpMessage = commandHelpMessages[i];
+                        if (!string.IsNullOrWhiteSpace(helpMessage) && !combined.ContainsKey(helpMessage))
+                        {
+                            combined[helpMessage] = "CommandHelp";
+                        }
+                    }
+
+                    mergedEntries = combined;
+                }
+
                 var mergeResult = this.repository.MergeStaticScanToUserOverride(
                     internalName,
                     effectiveVersion,
-                    scanResult.Entries,
+                    mergedEntries,
                     scanResult.Patterns);
 
                 if (mergeResult.Success)
@@ -2113,7 +2145,7 @@ public sealed class MainWindow : Window, IDisposable
                     this.contextTracker.SyncPlugins();
                     this.log.Information(
                         $"[MogDub] 静态扫描 {internalName} 完成: Assemblies={scanResult.ScannedAssemblyCount}, " +
-                        $"Methods={scanResult.ScannedMethodCount}, FoundEntries={scanResult.Entries.Count}, " +
+                        $"Methods={scanResult.ScannedMethodCount}, FoundEntries={mergedEntries.Count}, " +
                         $"FoundPatterns={scanResult.Patterns.Count}, AddedEntries={mergeResult.AddedEntries}, " +
                         $"AddedPatterns={mergeResult.AddedPatterns}");
                 }
@@ -2630,6 +2662,33 @@ public sealed class MainWindow : Window, IDisposable
         }
 
         OpenFolderInExplorer(Path.GetDirectoryName(filePath) ?? TranslationRepository.GetDefaultExportDirectory());
+    }
+
+    private string AppendTopLevelCommandsTooltip(string tooltip, string internalName)
+    {
+        var commands = this.commandService.GetPluginCommands(internalName);
+        if (commands.Count == 0)
+        {
+            return tooltip;
+        }
+
+        var uniqueCommands = new List<string>(commands.Count);
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        for (var i = 0; i < commands.Count; i++)
+        {
+            var cmd = commands[i].Command;
+            if (!string.IsNullOrWhiteSpace(cmd) && seen.Add(cmd))
+            {
+                uniqueCommands.Add(cmd);
+            }
+        }
+
+        if (uniqueCommands.Count == 0)
+        {
+            return tooltip;
+        }
+
+        return $"{tooltip}\n指令: {string.Join(", ", uniqueCommands)}";
     }
 
     private static void SetItemTooltip(string text)

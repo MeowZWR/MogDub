@@ -25,6 +25,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly OnlineTranslationService onlineService;
     private readonly TextRecorder recorder;
     private readonly PluginContextTracker contextTracker;
+    private readonly PluginCommandService commandService;
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
     private readonly WindowSystem windowSystem;
@@ -66,6 +67,12 @@ public sealed class Plugin : IDalamudPlugin
 
         this.recorder = new TextRecorder(objectTable);
         this.contextTracker = new PluginContextTracker(this.pluginInterface, this.configuration, this.repository, this.log);
+        this.commandService = new PluginCommandService(
+            this.pluginInterface,
+            this.commandManager,
+            this.contextTracker,
+            this.repository,
+            this.log);
         this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
         this.repository.ReloadAll();
         this.repository.StartWatching();
@@ -91,6 +98,7 @@ public sealed class Plugin : IDalamudPlugin
             this.onlineService,
             this.recorder,
             this.contextTracker,
+            this.commandService,
             this.hookManager,
             this.dtrBarTranslator,
             this.diagnosticWindow,
