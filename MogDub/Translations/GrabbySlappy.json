@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1438",
+  "pluginVersion": "0.1.1461",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -463,6 +463,10 @@
       "kind": "Button",
       "translation": "Alt + Q"
     },
+    "Always Accept": {
+      "kind": "Button",
+      "translation": "总是接受"
+    },
     "Amount": {
       "kind": "Text",
       "translation": "强度"
@@ -771,6 +775,10 @@
       "kind": "CollapsingHeader",
       "translation": "胸部抓握"
     },
+    "Breast milk squirt climax": {
+      "kind": "Checkbox",
+      "translation": "喷乳高潮"
+    },
     "Breast movement": {
       "kind": "Text",
       "translation": "胸部运动"
@@ -971,6 +979,22 @@
       "kind": "Button",
       "translation": "在自己身上点击定位... (Esc)"
     },
+    "Click on a nipple - the other breast gets the same spot. Not picked: the breasts' tips.": {
+      "kind": "Tooltip",
+      "translation": "点击一侧乳头，另一侧胸部会自动同步相同位置。未选定时默认为胸部顶点。"
+    },
+    "Click on one of the nipples - the other gets the same spot. Not picked: the breasts' tips.": {
+      "kind": "Tooltip",
+      "translation": "点击其中一侧乳头，另一侧会自动同步相同位置。未选定时默认为胸部顶点。"
+    },
+    "Click on the body where it comes out. Not picked: the pussy's hole (Configure Holes).": {
+      "kind": "Tooltip",
+      "translation": "点击身体上液体流出的位置。未选定时默认为小穴孔位（配置孔位）。"
+    },
+    "Click on yourself where it comes out. Not picked: the pussy's hole (Configure Holes).": {
+      "kind": "Tooltip",
+      "translation": "点击自己身上液体流出的位置。未选定时默认为小穴孔位（配置孔位）。"
+    },
     "Click someone on your leash: a yank - their body jerked toward your hand\n(and, while you're walking, a step toward you).": {
       "kind": "Tooltip",
       "translation": "点击被你牵引的人可猛拉牵引绳——他们的身体会被扯向你的手\n（在你行走时，还会向你迈出一步）。"
@@ -1030,6 +1054,14 @@
     "Click where it is": {
       "kind": "Button",
       "translation": "点击定位"
+    },
+    "Click where milk comes out - a nipple (Esc: cancel)": {
+      "kind": "Text",
+      "translation": "点击乳汁流出的位置——即乳头 (Esc：取消)"
+    },
+    "Click where squirting comes out (Esc: cancel)": {
+      "kind": "Text",
+      "translation": "点击潮吹喷出的位置 (Esc：取消)"
     },
     "Click where to aim (Esc: cancel)": {
       "kind": "Text",
@@ -1111,6 +1143,10 @@
       "kind": "Tooltip",
       "translation": "比示例握姿更近（-）或更远（+）。"
     },
+    "Closing a toast declines the request.": {
+      "kind": "Text",
+      "translation": "关闭通知弹窗将拒绝该请求。"
+    },
     "Code": {
       "kind": "Text",
       "translation": "配对码"
@@ -1118,6 +1154,10 @@
     "Colour": {
       "kind": "Text",
       "translation": "颜色"
+    },
+    "Coming makes your breasts squirt milk - and the heart gets a Shoot milk button beside Cum / Squirt\n(those two on their own don't bring milk).": {
+      "kind": "Tooltip",
+      "translation": "高潮时胸部会喷出乳汁，且爱心界面中的“射精 / 潮吹”旁会新增“喷乳”按钮\n（单独触发前两者不会伴随喷乳）。"
     },
     "Command:": {
       "kind": "Text",
@@ -1311,6 +1351,10 @@
       "kind": "Checkbox",
       "translation": "DPS (18+) 音效"
     },
+    "DPS Settings": {
+      "kind": "Tooltip",
+      "translation": "DPS 设置"
+    },
     "DPS configurations": {
       "kind": "Button",
       "translation": "DPS 详细配置"
@@ -1494,6 +1538,14 @@
     "Drip after cumming, moved from the tip (blue dot):": {
       "kind": "Text",
       "translation": "射精后滴落位置，相对前端的偏移（蓝点）："
+    },
+    "Drip milk during penetration": {
+      "kind": "Checkbox",
+      "translation": "插入时滴乳"
+    },
+    "Drip milk during titjob": {
+      "kind": "Checkbox",
+      "translation": "乳交时滴乳"
     },
     "Droop": {
       "kind": "Text",
@@ -1742,6 +1794,10 @@
     "Finger direction (deg)": {
       "kind": "Text",
       "translation": "手指方向 (度)"
+    },
+    "Fingered for half a minute, your pussy starts dripping - till the fingers are out.": {
+      "kind": "Tooltip",
+      "translation": "被手指爱抚半分钟后，小穴会开始滴液，直到手指抽出为止。"
     },
     "Fingering": {
       "kind": "Text",
@@ -2067,6 +2123,10 @@
       "kind": "Checkbox",
       "translation": "头发"
     },
+    "Half a minute into any DPS using your mouth, anus, pussy or penis, your nipples start dripping milk - till it's over.": {
+      "kind": "Tooltip",
+      "translation": "使用口部、后庭、小穴或阴茎进行任何 DPS 互动半分钟后，乳头会开始滴乳，直到互动结束。"
+    },
     "Half a second's buzz at the max intensity.": {
       "kind": "Tooltip",
       "translation": "以最大强度震动半秒。"
@@ -2306,6 +2366,10 @@
     "Hold it: you kiss your target on the lips.": {
       "kind": "Tooltip",
       "translation": "按住：亲吻目标的嘴唇。"
+    },
+    "Hold it: you kiss your target on the lips. Let go: the kiss ends.\nToggle: press once to kiss, again to end it.": {
+      "kind": "Tooltip",
+      "translation": "按住模式：按住即亲吻目标嘴唇，松开则结束。\n切换模式：按一次开始亲吻，再按一次结束。"
     },
     "Hold the partner too": {
       "kind": "Checkbox",
@@ -2999,6 +3063,10 @@
       "kind": "Text",
       "translation": "左右"
     },
+    "Lactate": {
+      "kind": "Text",
+      "translation": "泌乳"
+    },
     "Landing on or by an eye shuts that eye.": {
       "kind": "Tooltip",
       "translation": "落在眼睛上或眼周时会闭上该侧眼睛。"
@@ -3219,6 +3287,10 @@
       "kind": "Tooltip",
       "translation": "开始前与伴侣对齐位置——由 SimpleHeels 移动你的位置，并与对方同步动画。"
     },
+    "Liquids": {
+      "kind": "CollapsingHeader",
+      "translation": "液体"
+    },
     "Load": {
       "kind": "Button",
       "translation": "加载"
@@ -3322,6 +3394,10 @@
     "Middle Click": {
       "kind": "Button",
       "translation": "鼠标中键"
+    },
+    "Milk thickness": {
+      "kind": "Text",
+      "translation": "乳汁浓稠度"
     },
     "Mirror tits": {
       "kind": "Checkbox",
@@ -3971,6 +4047,10 @@
       "kind": "Checkbox",
       "translation": "永久疲软"
     },
+    "Permission requests": {
+      "kind": "Combo",
+      "translation": "权限请求"
+    },
     "Phone": {
       "kind": "Text",
       "translation": "手机"
@@ -4003,9 +4083,21 @@
       "kind": "Text",
       "translation": "选择一条牵引绳拿在手中，然后按住 Ctrl 或 Alt 点击附近的玩家即可扣上。（/slappy leash）"
     },
+    "Pick nipple spot": {
+      "kind": "Button",
+      "translation": "选取乳头位置"
+    },
     "Pick parts on the body": {
       "kind": "Checkbox",
       "translation": "在身体上点选部位"
+    },
+    "Pick pussy liquid spot": {
+      "kind": "Button",
+      "translation": "选取爱液位置"
+    },
+    "Pick spot": {
+      "kind": "Button",
+      "translation": "选取位置"
     },
     "Pick the tip": {
       "kind": "Button",
@@ -4018,6 +4110,10 @@
     "Pick up your target (stand right by them) - a pair, who's asked first, or an NPC. Up to four at once.\nOn someone you carry: puts them down. Nobody targeted: the list of who you carry.  (/slappy carry)": {
       "kind": "Text",
       "translation": "抱起你的目标（需紧贴站立）——可以是配对玩家（会先询问同意）或 NPC，最多同时抱起四人。\n对已抱起的目标使用：放下对方。未选中任何目标：查看当前抱起列表。（/slappy carry）"
+    },
+    "Picking... (Esc: cancel)": {
+      "kind": "Button",
+      "translation": "选取中... (Esc：取消)"
     },
     "Pink": {
       "kind": "Tooltip",
@@ -4050,6 +4146,10 @@
     "Pops in after": {
       "kind": "Text",
       "translation": "滑入延迟时间"
+    },
+    "Power": {
+      "kind": "Text",
+      "translation": "力度"
     },
     "Pre-delay (ms)": {
       "kind": "Text",
@@ -4123,9 +4223,21 @@
       "kind": "Button",
       "translation": "前穴"
     },
+    "Pussy drip": {
+      "kind": "Checkbox",
+      "translation": "小穴滴液"
+    },
     "Pussy licking": {
       "kind": "CollapsingHeader",
       "translation": "舔阴"
+    },
+    "Pussy liquid thickness": {
+      "kind": "Text",
+      "translation": "爱液浓稠度"
+    },
+    "Pussy squirt climax": {
+      "kind": "Checkbox",
+      "translation": "潮吹高潮"
     },
     "Put everyone down": {
       "kind": "Button",
@@ -4575,6 +4687,10 @@
       "kind": "Text",
       "translation": "光泽度"
     },
+    "Shoot milk": {
+      "kind": "Text",
+      "translation": "喷乳"
+    },
     "Shoulder goes with it": {
       "kind": "Text",
       "translation": "肩膀随动"
@@ -4882,6 +4998,10 @@
     "Squelches pulling back in a hole - more and louder the wetter it gets.": {
       "kind": "Tooltip",
       "translation": "从穴内抽离时的湿滑水声——越湿润声音越频繁、越响亮。"
+    },
+    "Squirt": {
+      "kind": "Text",
+      "translation": "潮吹"
     },
     "Stagger animation": {
       "kind": "Checkbox",
@@ -5635,6 +5755,10 @@
       "kind": "Button",
       "translation": "细链条"
     },
+    "This actor's - only on your screen.": {
+      "kind": "Text",
+      "translation": "仅限当前角色，且仅在你的画面中可见。"
+    },
     "This actor's settings made a copy of yours again.": {
       "kind": "Tooltip",
       "translation": "已再次将你的设置复制给此演员。"
@@ -6187,6 +6311,10 @@
       "kind": "Tooltip",
       "translation": "当手放在某人身上时，脱掉你最后放手部位对应的衣物\n（头部、上衣、手套、裤子、鞋子）——通过 Glamourer 实现；脱下后的替换外观可在齿轮菜单的“脱衣”标签页设置。对配对对象会先征求同意，并由对方客户端执行。\n对自己则立即生效。输入 /slappy redress 可一键穿回所有衣物。"
     },
+    "With a pussy: coming makes you squirt - a stream, or bursting round what's in it.": {
+      "kind": "Tooltip",
+      "translation": "拥有女性私处时：高潮会触发潮吹——喷出一道水柱，或沿着插入物周围四溅。"
+    },
     "With the grab key held: your left hand.": {
       "kind": "Text",
       "translation": "按住抓取键时：控制你的左手。"
@@ -6347,6 +6475,10 @@
       "kind": "Tooltip",
       "translation": "舔肛时让你的嘴离肛门更远，或设为负值（低于 0）贴得更近。右键点击归零。"
     },
+    "Your nipples drip milk while your breasts are round a shaft.": {
+      "kind": "Tooltip",
+      "translation": "当胸部夹住肉棒时，乳头会滴出乳汁。"
+    },
     "Your own character: what each slot becomes as underwear (through Glamourer).": {
       "kind": "Text",
       "translation": "你自己的角色：各装备槽作为内衣层时显示的外观（通过 Glamourer 实现）。"
@@ -6358,6 +6490,10 @@
     "Your own moans while you're in a DPS - giving or taking: now and then, and more with the thrusts.\nFrom your head; pairs hear them.": {
       "kind": "Text",
       "translation": "你在进行 DPS（主动或被动）时发出的喘息声：时不时响起，抽插时更频繁。\n从你的头部发出；配对对象能听到。"
+    },
+    "Your pairs see them within 8 m of you.": {
+      "kind": "Text",
+      "translation": "8 米内的配对玩家可以看到这些效果。"
     },
     "Your settings (GPose only - put back when it ends)": {
       "kind": "Text",
@@ -6951,9 +7087,17 @@
       "kind": "Text",
       "translation": "想用嘴舔你的肛门（DPS）。"
     },
+    "wants their mouth on your anus.": {
+      "kind": "Text",
+      "translation": "想用嘴舔你的后庭。"
+    },
     "wants to fight you - punches and kicks, a silly minigame (keys 1-5 and F while it lasts).": {
       "kind": "Text",
       "translation": "想和你打一架——拳打脚踢的搞笑小游戏（期间使用按键 1-5 和 F）。"
+    },
+    "wants to fight you.": {
+      "kind": "Text",
+      "translation": "想和你打一架。"
     },
     "wants to finger you with their breasts (DPS).": {
       "kind": "Text",
@@ -6983,25 +7127,49 @@
       "kind": "Text",
       "translation": "想用胸部抠弄你的肛门（DPS）。"
     },
+    "wants to finger your anus with their breasts.": {
+      "kind": "Text",
+      "translation": "想用胸部玩弄你的后庭。"
+    },
     "wants to finger your anus with their butthole (DPS).": {
       "kind": "Text",
       "translation": "想用后穴抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their butthole.": {
+      "kind": "Text",
+      "translation": "想用后庭玩弄你的后庭。"
     },
     "wants to finger your anus with their left hand (DPS).": {
       "kind": "Text",
       "translation": "想用左手抠弄你的肛门（DPS）。"
     },
+    "wants to finger your anus with their left hand.": {
+      "kind": "Text",
+      "translation": "想用左手玩弄你的后庭。"
+    },
     "wants to finger your anus with their mouth (DPS).": {
       "kind": "Text",
       "translation": "想用嘴抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their mouth.": {
+      "kind": "Text",
+      "translation": "想用嘴玩弄你的后庭。"
     },
     "wants to finger your anus with their pussy (DPS).": {
       "kind": "Text",
       "translation": "想用小穴抠弄你的肛门（DPS）。"
     },
+    "wants to finger your anus with their pussy.": {
+      "kind": "Text",
+      "translation": "想用小穴玩弄你的后庭。"
+    },
     "wants to finger your anus with their right hand (DPS).": {
       "kind": "Text",
       "translation": "想用右手抠弄你的肛门（DPS）。"
+    },
+    "wants to finger your anus with their right hand.": {
+      "kind": "Text",
+      "translation": "想用右手玩弄你的后庭。"
     },
     "wants to go down on you (DPS).": {
       "kind": "Text",
@@ -7011,6 +7179,10 @@
       "kind": "Text",
       "translation": "想要牵你的手——牵手状态下，最后移动的一方会牵引另一方。"
     },
+    "wants to hold hands with you.": {
+      "kind": "Text",
+      "translation": "想和你牵手。"
+    },
     "wants to kiss you.": {
       "kind": "Text",
       "translation": "想亲吻你。"
@@ -7019,45 +7191,137 @@
       "kind": "Text",
       "translation": "想把你变成对方的气球——系在绳上飘在对方手上方并跟着走（输入 /slappy unleash 可挣脱）。"
     },
+    "wants to make you their balloon - floating above their hand on a string, walked along after them.": {
+      "kind": "Text",
+      "translation": "想把你变成他们的气球——用绳子牵着浮在他们手上方，跟着他们走。"
+    },
     "wants to pick you up and carry you - carried, they move your character (/slappy carry gets you down).": {
       "kind": "Text",
       "translation": "想要把你抱起来——被抱起时对方会移动你的角色（输入 /slappy carry 可下来）。"
+    },
+    "wants to pick you up and carry you.": {
+      "kind": "Text",
+      "translation": "想把你抱起来带着走。"
+    },
+    "wants to put theirs in your breasts.": {
+      "kind": "Text",
+      "translation": "想把自己的放进你的胸间。"
+    },
+    "wants to put theirs in your butthole.": {
+      "kind": "Text",
+      "translation": "想把自己的插进你的后庭。"
+    },
+    "wants to put theirs in your left hand.": {
+      "kind": "Text",
+      "translation": "想把自己的放进你的左手。"
+    },
+    "wants to put theirs in your mouth.": {
+      "kind": "Text",
+      "translation": "想把自己的放进你的嘴里。"
+    },
+    "wants to put theirs in your pussy.": {
+      "kind": "Text",
+      "translation": "想把自己的插进你的小穴。"
+    },
+    "wants to put theirs in your right hand.": {
+      "kind": "Text",
+      "translation": "想把自己的放进你的右手。"
     },
     "wants to put you on their classic - on it they walk your character (/slappy unleash slips it off).": {
       "kind": "Text",
       "translation": "想为你戴上经典款牵引绳——戴上后对方可以牵着你的角色走动（输入 /slappy unleash 可挣脱）。"
     },
+    "wants to put you on their classic - on it they walk your character.": {
+      "kind": "Text",
+      "translation": "想给你拴上经典牵引绳——拴上后他们可以牵着你的角色走。"
+    },
     "wants to put you on their leash - on it they walk your character (/slappy unleash slips it off).": {
       "kind": "Text",
       "translation": "想给你套上牵引绳——套上后他们可以牵着你的角色走（输入 /slappy unleash 可挣脱）。"
+    },
+    "wants to put you on their leash - on it they walk your character.": {
+      "kind": "Text",
+      "translation": "想给你拴上牵引绳——拴上后他们可以牵着你的角色走。"
     },
     "wants to put your clothes back on (what you wore before they came off).": {
       "kind": "Text",
       "translation": "想帮你把衣服穿回去（恢复脱下前的穿着）。"
     },
+    "wants to put your clothes back on.": {
+      "kind": "Text",
+      "translation": "想帮你把衣服穿回去。"
+    },
     "wants to take off PART OF your clothes (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分衣物（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
+    },
+    "wants to take off PART OF your clothes.": {
+      "kind": "Text",
+      "translation": "想脱掉你的部分衣物。"
     },
     "wants to take off PART OF your gloves (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分手部装备（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
     },
+    "wants to take off PART OF your gloves.": {
+      "kind": "Text",
+      "translation": "想脱掉你的部分手套。"
+    },
     "wants to take off PART OF your headwear (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分头部装备（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
+    },
+    "wants to take off PART OF your headwear.": {
+      "kind": "Text",
+      "translation": "想脱掉你的部分头饰。"
     },
     "wants to take off PART OF your legwear (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分腿部装备（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
     },
+    "wants to take off PART OF your legwear.": {
+      "kind": "Text",
+      "translation": "想脱掉你的部分下装。"
+    },
     "wants to take off PART OF your shoes (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分脚部装备（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
     },
+    "wants to take off PART OF your shoes.": {
+      "kind": "Text",
+      "translation": "想脱掉你的部分鞋子。"
+    },
     "wants to take off PART OF your top (your mod's options - /slappy redress puts it back).": {
       "kind": "Text",
       "translation": "想脱掉你的部分上衣（基于你的 Mod 选项——输入 /slappy redress 可穿回）。"
+    },
+    "wants to take off PART OF your top.": {
+      "kind": "Text",
+      "translation": "想脱掉你的部分上衣。"
+    },
+    "wants to take off your clothes.": {
+      "kind": "Text",
+      "translation": "想脱掉你的衣服。"
+    },
+    "wants to take off your gloves.": {
+      "kind": "Text",
+      "translation": "想脱掉你的手套。"
+    },
+    "wants to take off your headwear.": {
+      "kind": "Text",
+      "translation": "想脱掉你的头饰。"
+    },
+    "wants to take off your legwear.": {
+      "kind": "Text",
+      "translation": "想脱掉你的下装。"
+    },
+    "wants to take off your shoes.": {
+      "kind": "Text",
+      "translation": "想脱掉你的鞋子。"
+    },
+    "wants to take off your top.": {
+      "kind": "Text",
+      "translation": "想脱掉你的上衣。"
     },
     "wants you to finger their anus with your breasts (DPS).": {
       "kind": "Text",
@@ -7067,17 +7331,33 @@
       "kind": "Text",
       "translation": "想让你用后穴抠弄对方的肛门（DPS）。"
     },
+    "wants you to finger their anus with your butthole.": {
+      "kind": "Text",
+      "translation": "想让你用后庭玩弄他们的后庭。"
+    },
     "wants you to finger their anus with your left hand (DPS).": {
       "kind": "Text",
       "translation": "想让你用左手抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your left hand.": {
+      "kind": "Text",
+      "translation": "想让你用左手玩弄他们的后庭。"
     },
     "wants you to finger their anus with your mouth (DPS).": {
       "kind": "Text",
       "translation": "想让你用嘴抠弄对方的肛门（DPS）。"
     },
+    "wants you to finger their anus with your mouth.": {
+      "kind": "Text",
+      "translation": "想让你用嘴玩弄他们的后庭。"
+    },
     "wants you to finger their anus with your pussy (DPS).": {
       "kind": "Text",
       "translation": "想让你用小穴抠弄对方的肛门（DPS）。"
+    },
+    "wants you to finger their anus with your pussy.": {
+      "kind": "Text",
+      "translation": "想让你用小穴玩弄他们的后庭。"
     },
     "wants you to finger their anus with your right hand (DPS).": {
       "kind": "Text",
@@ -7111,9 +7391,37 @@
       "kind": "Text",
       "translation": "想让你用嘴舔对方的肛门（DPS）。"
     },
+    "wants your mouth on their anus.": {
+      "kind": "Text",
+      "translation": "想让你用嘴舔他们的后庭。"
+    },
     "wants your mouth on their pussy (DPS).": {
       "kind": "Text",
       "translation": "想让你舔对方的小穴（DPS）。"
+    },
+    "wants yours in their breasts.": {
+      "kind": "Text",
+      "translation": "想把你的放进他们的胸间。"
+    },
+    "wants yours in their butthole.": {
+      "kind": "Text",
+      "translation": "想把你的插进他们的后庭。"
+    },
+    "wants yours in their left hand.": {
+      "kind": "Text",
+      "translation": "想把你的放进他们的左手。"
+    },
+    "wants yours in their mouth.": {
+      "kind": "Text",
+      "translation": "想把你的放进他们的嘴里。"
+    },
+    "wants yours in their pussy.": {
+      "kind": "Text",
+      "translation": "想把你的插进他们的小穴。"
+    },
+    "wants yours in their right hand.": {
+      "kind": "Text",
+      "translation": "想把你的放进他们的右手。"
     },
     "what": {
       "kind": "Text",
