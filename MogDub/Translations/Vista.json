@@ -1,0 +1,1279 @@
+{
+  "schemaVersion": 1,
+  "internalName": "Vista",
+  "pluginVersion": "0.18.0.1",
+  "entries": {
+    "Action safe area": {
+      "kind": "MenuItem",
+      "translation": "动作安全区"
+    },
+    "Add a track with points to the playlist.": {
+      "kind": "Tooltip",
+      "translation": "将包含点位的轨道添加到播放列表。"
+    },
+    "Add after selected": {
+      "kind": "MenuItem",
+      "translation": "在选中项后添加"
+    },
+    "Add point": {
+      "kind": "MenuItem",
+      "translation": "添加点位"
+    },
+    "Add preset": {
+      "kind": "MenuItem",
+      "translation": "添加预设"
+    },
+    "Add to end": {
+      "kind": "MenuItem",
+      "translation": "添加到末尾"
+    },
+    "Add to playlist": {
+      "kind": "MenuItem",
+      "translation": "添加到播放列表"
+    },
+    "Add track": {
+      "kind": "MenuItem",
+      "translation": "添加轨道"
+    },
+    "Add track or preset": {
+      "kind": "Tooltip",
+      "translation": "添加轨道或预设"
+    },
+    "Add two points to shape timing.": {
+      "kind": "Text",
+      "translation": "添加两个点位以调整时间曲线。"
+    },
+    "Aim height": {
+      "kind": "Text",
+      "translation": "瞄准高度"
+    },
+    "Alt + drag to reorder": {
+      "kind": "Tooltip",
+      "translation": "按住 Alt 拖动以重新排序"
+    },
+    "Anchor only": {
+      "kind": "MenuItem",
+      "translation": "仅锚点"
+    },
+    "Angle": {
+      "kind": "Tooltip",
+      "translation": "角度"
+    },
+    "Aspect ratio": {
+      "kind": "MenuItem",
+      "translation": "宽高比"
+    },
+    "Assign": {
+      "kind": "MenuItem",
+      "translation": "指定"
+    },
+    "Auto Next": {
+      "kind": "Tooltip",
+      "translation": "自动下一个"
+    },
+    "Bar height": {
+      "kind": "Text",
+      "translation": "黑边高度"
+    },
+    "Break handles": {
+      "kind": "MenuItem",
+      "translation": "断开控制柄"
+    },
+    "Camera": {
+      "kind": "WindowTitle",
+      "translation": "镜头"
+    },
+    "Cancel": {
+      "kind": "Button",
+      "translation": "取消"
+    },
+    "Centre crosshair": {
+      "kind": "MenuItem",
+      "translation": "中心十字准星"
+    },
+    "Chimes": {
+      "kind": "MenuItem",
+      "translation": "提示音"
+    },
+    "Choose a character": {
+      "kind": "Combo",
+      "translation": "选择角色"
+    },
+    "Choose folder": {
+      "kind": "Tooltip",
+      "translation": "选择文件夹"
+    },
+    "Clean feed": {
+      "kind": "MenuItem",
+      "translation": "纯净画面"
+    },
+    "Clear": {
+      "kind": "MenuItem",
+      "translation": "清除"
+    },
+    "Clear rotation": {
+      "kind": "Tooltip",
+      "translation": "清除旋转"
+    },
+    "Clear track": {
+      "kind": "Tooltip",
+      "translation": "清除轨道"
+    },
+    "Click a slot to cut to it": {
+      "kind": "Text",
+      "translation": "点击槽位以直接切镜"
+    },
+    "Click a slot, then Cut": {
+      "kind": "Text",
+      "translation": "先点击槽位，再点击切镜"
+    },
+    "Colour path by turn speed": {
+      "kind": "MenuItem",
+      "translation": "按转向速度着色路径"
+    },
+    "Copy position, aim, roll and FoV": {
+      "kind": "Tooltip",
+      "translation": "复制位置、瞄准点、滚转和视野"
+    },
+    "Count-in": {
+      "kind": "Text",
+      "translation": "倒计时"
+    },
+    "Custom": {
+      "kind": "Combo",
+      "translation": "自定义"
+    },
+    "Custom bars": {
+      "kind": "MenuItem",
+      "translation": "自定义黑边"
+    },
+    "Custom ratio": {
+      "kind": "MenuItem",
+      "translation": "自定义比例"
+    },
+    "Cut": {
+      "kind": "Button",
+      "translation": "切镜"
+    },
+    "Default": {
+      "kind": "Combo",
+      "translation": "默认"
+    },
+    "Delete": {
+      "kind": "Tooltip",
+      "translation": "删除"
+    },
+    "Delete Expression": {
+      "kind": "Tooltip",
+      "translation": "删除表情"
+    },
+    "Delete Sitting": {
+      "kind": "Tooltip",
+      "translation": "删除坐姿"
+    },
+    "Delete Target": {
+      "kind": "Tooltip",
+      "translation": "删除目标"
+    },
+    "Delete action": {
+      "kind": "Tooltip",
+      "translation": "删除动作"
+    },
+    "Delete scene": {
+      "kind": "MenuItem",
+      "translation": "删除场景"
+    },
+    "Delete selected points": {
+      "kind": "MenuItem",
+      "translation": "删除选中点位"
+    },
+    "Direct cut": {
+      "kind": "Tooltip",
+      "translation": "直接切镜"
+    },
+    "Direction of travel": {
+      "kind": "Selectable",
+      "translation": "行进方向"
+    },
+    "Distance": {
+      "kind": "Tooltip",
+      "translation": "距离"
+    },
+    "Done": {
+      "kind": "Button",
+      "translation": "完成"
+    },
+    "Double-click the ground or add an emote": {
+      "kind": "Text",
+      "translation": "双击地面或添加情感动作"
+    },
+    "Drag tracks here, or click +.": {
+      "kind": "Text",
+      "translation": "将轨道拖到此处，或点击 +。"
+    },
+    "Drop shadow": {
+      "kind": "MenuItem",
+      "translation": "阴影"
+    },
+    "Duplicate": {
+      "kind": "Tooltip",
+      "translation": "复制"
+    },
+    "Duration (s)": {
+      "kind": "Text",
+      "translation": "时长 (秒)"
+    },
+    "Ease in": {
+      "kind": "Combo",
+      "translation": "缓入"
+    },
+    "Ease in-out": {
+      "kind": "Combo",
+      "translation": "缓入缓出"
+    },
+    "Ease out": {
+      "kind": "Combo",
+      "translation": "缓出"
+    },
+    "Edit": {
+      "kind": "MenuItem",
+      "translation": "编辑"
+    },
+    "Effects": {
+      "kind": "Tooltip",
+      "translation": "效果"
+    },
+    "Emote": {
+      "kind": "Text",
+      "translation": "情感动作"
+    },
+    "End colour": {
+      "kind": "Text",
+      "translation": "结束颜色"
+    },
+    "End rotation": {
+      "kind": "Text",
+      "translation": "结束旋转"
+    },
+    "End slate": {
+      "kind": "MenuItem",
+      "translation": "片尾场记板"
+    },
+    "End turn": {
+      "kind": "Text",
+      "translation": "结束转向"
+    },
+    "Enter GPose to direct the actors": {
+      "kind": "Text",
+      "translation": "进入集体动作 (GPose) 以指导演员"
+    },
+    "Expression": {
+      "kind": "Text",
+      "translation": "表情"
+    },
+    "Facing before the emote": {
+      "kind": "Tooltip",
+      "translation": "情感动作前的朝向"
+    },
+    "Facing on arrival": {
+      "kind": "Tooltip",
+      "translation": "到达时的朝向"
+    },
+    "Flash length": {
+      "kind": "Text",
+      "translation": "闪烁时长"
+    },
+    "Flat": {
+      "kind": "Tooltip",
+      "translation": "平直"
+    },
+    "Fly speed": {
+      "kind": "Tooltip",
+      "translation": "飞行速度"
+    },
+    "FoV": {
+      "kind": "Tooltip",
+      "translation": "视野 (FoV)"
+    },
+    "Follow Target": {
+      "kind": "WindowTitle",
+      "translation": "跟随目标"
+    },
+    "Follow Target needs a track with one point.": {
+      "kind": "Tooltip",
+      "translation": "“跟随目标”需要包含一个点位的轨道。"
+    },
+    "Follow Target tracks move with their character": {
+      "kind": "Tooltip",
+      "translation": "“跟随目标”轨道会随角色移动"
+    },
+    "Forward": {
+      "kind": "Tooltip",
+      "translation": "向前"
+    },
+    "Ghost camera": {
+      "kind": "MenuItem",
+      "translation": "幽灵镜头"
+    },
+    "Give feedback": {
+      "kind": "MenuItem",
+      "translation": "提交反馈"
+    },
+    "Give their actions to": {
+      "kind": "Text",
+      "translation": "将其动作转移给"
+    },
+    "Go to start": {
+      "kind": "Tooltip",
+      "translation": "跳至开头"
+    },
+    "Go to start of cut": {
+      "kind": "Tooltip",
+      "translation": "跳至当前镜头开头"
+    },
+    "Goes live on Cut": {
+      "kind": "Tooltip",
+      "translation": "切镜时进入实况"
+    },
+    "Guide colour": {
+      "kind": "Text",
+      "translation": "辅助线颜色"
+    },
+    "Guide style": {
+      "kind": "MenuItem",
+      "translation": "辅助线样式"
+    },
+    "Handheld": {
+      "kind": "Text",
+      "translation": "手持感"
+    },
+    "Height": {
+      "kind": "Tooltip",
+      "translation": "高度"
+    },
+    "Help": {
+      "kind": "MenuItem",
+      "translation": "帮助"
+    },
+    "Hide": {
+      "kind": "Tooltip",
+      "translation": "隐藏"
+    },
+    "Hierarchy": {
+      "kind": "MenuItem",
+      "translation": "层级面板"
+    },
+    "Hold (s)": {
+      "kind": "Text",
+      "translation": "停留 (秒)"
+    },
+    "Hotkeys": {
+      "kind": "MenuItem",
+      "translation": "快捷键"
+    },
+    "How far ahead the camera looks along the path. 0 faces straight along it.": {
+      "kind": "Tooltip",
+      "translation": "镜头沿路径向前预视的距离。设为 0 时正对路径方向。"
+    },
+    "How fast they turn as they set off": {
+      "kind": "Tooltip",
+      "translation": "出发时的转向速度"
+    },
+    "How fast they turn before the emote": {
+      "kind": "Tooltip",
+      "translation": "播放情感动作前的转向速度"
+    },
+    "How fast they turn on arrival": {
+      "kind": "Tooltip",
+      "translation": "到达时的转向速度"
+    },
+    "If you find a bug or have an idea, please reach out on Discord": {
+      "kind": "Text",
+      "translation": "如果发现漏洞或有任何建议，请在 Discord 上联系我们"
+    },
+    "In use: Live doesn't follow a playlist": {
+      "kind": "Text",
+      "translation": "使用中：实况模式不遵循播放列表"
+    },
+    "Keep rolling": {
+      "kind": "Tooltip",
+      "translation": "持续播放"
+    },
+    "LIVE": {
+      "kind": "Text",
+      "translation": "实况"
+    },
+    "Length": {
+      "kind": "Text",
+      "translation": "长度"
+    },
+    "Level camera roll": {
+      "kind": "MenuItem",
+      "translation": "校平镜头滚转"
+    },
+    "Line thickness": {
+      "kind": "Text",
+      "translation": "线条粗细"
+    },
+    "Linear": {
+      "kind": "Combo",
+      "translation": "线性"
+    },
+    "Link to camera": {
+      "kind": "Tooltip",
+      "translation": "链接至镜头"
+    },
+    "Live": {
+      "kind": "Combo",
+      "translation": "实况"
+    },
+    "Look At": {
+      "kind": "Selectable",
+      "translation": "注视目标"
+    },
+    "Look ahead": {
+      "kind": "Text",
+      "translation": "前瞻距离"
+    },
+    "Look at character": {
+      "kind": "Checkbox",
+      "translation": "注视角色"
+    },
+    "Loop": {
+      "kind": "Tooltip",
+      "translation": "循环"
+    },
+    "Loop playlist": {
+      "kind": "Tooltip",
+      "translation": "循环播放列表"
+    },
+    "Mask opacity": {
+      "kind": "Text",
+      "translation": "遮罩不透明度"
+    },
+    "Missing": {
+      "kind": "Text",
+      "translation": "缺失"
+    },
+    "Modified": {
+      "kind": "Text",
+      "translation": "已修改"
+    },
+    "Monitor": {
+      "kind": "MenuItem",
+      "translation": "监视器"
+    },
+    "More ways to add": {
+      "kind": "Tooltip",
+      "translation": "更多添加方式"
+    },
+    "Move": {
+      "kind": "Tooltip",
+      "translation": "移动"
+    },
+    "Move anchor to me": {
+      "kind": "MenuItem",
+      "translation": "将锚点移至当前位置"
+    },
+    "Move start to camera": {
+      "kind": "Button",
+      "translation": "将起点移至当前镜头"
+    },
+    "Move to": {
+      "kind": "MenuItem",
+      "translation": "移动至"
+    },
+    "Move to new track": {
+      "kind": "MenuItem",
+      "translation": "移至新轨道"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Next": {
+      "kind": "Text",
+      "translation": "下一个"
+    },
+    "No characters nearby": {
+      "kind": "Text",
+      "translation": "附近没有角色"
+    },
+    "No folder chosen": {
+      "kind": "Text",
+      "translation": "未选择文件夹"
+    },
+    "No matches": {
+      "kind": "Text",
+      "translation": "无匹配项"
+    },
+    "None": {
+      "kind": "MenuItem",
+      "translation": "无"
+    },
+    "Not found nearby.": {
+      "kind": "Tooltip",
+      "translation": "附近未找到。"
+    },
+    "Not found nearby: using recorded aim.": {
+      "kind": "Tooltip",
+      "translation": "附近未找到：改用已记录的瞄准点。"
+    },
+    "Nothing to play yet": {
+      "kind": "Tooltip",
+      "translation": "暂无可播放内容"
+    },
+    "Off": {
+      "kind": "Combo",
+      "translation": "关闭"
+    },
+    "Ok": {
+      "kind": "Button",
+      "translation": "确定"
+    },
+    "Open Timeline help": {
+      "kind": "Tooltip",
+      "translation": "打开时间轴帮助"
+    },
+    "Open playlist": {
+      "kind": "Tooltip",
+      "translation": "打开播放列表"
+    },
+    "Open presets folder": {
+      "kind": "MenuItem",
+      "translation": "打开预设文件夹"
+    },
+    "Open save folder": {
+      "kind": "MenuItem",
+      "translation": "打开保存文件夹"
+    },
+    "Open scene": {
+      "kind": "Tooltip",
+      "translation": "打开场景"
+    },
+    "Open timeline": {
+      "kind": "Tooltip",
+      "translation": "打开时间轴"
+    },
+    "Overwrite selected": {
+      "kind": "MenuItem",
+      "translation": "覆盖选中项"
+    },
+    "Pace": {
+      "kind": "Text",
+      "translation": "步调"
+    },
+    "Paste position, aim, roll and FoV": {
+      "kind": "Tooltip",
+      "translation": "粘贴位置、瞄准点、滚转和视野"
+    },
+    "Pause": {
+      "kind": "Tooltip",
+      "translation": "暂停"
+    },
+    "Pause cut": {
+      "kind": "Tooltip",
+      "translation": "暂停当前镜头"
+    },
+    "Pin to Leg speed": {
+      "kind": "Tooltip",
+      "translation": "锁定至分段速度"
+    },
+    "Pin to Track speed": {
+      "kind": "Tooltip",
+      "translation": "锁定至轨道速度"
+    },
+    "Ping-pong": {
+      "kind": "Selectable",
+      "translation": "往返"
+    },
+    "Pitch": {
+      "kind": "Tooltip",
+      "translation": "俯仰"
+    },
+    "Place on ground": {
+      "kind": "Button",
+      "translation": "放置在地面"
+    },
+    "Play": {
+      "kind": "Tooltip",
+      "translation": "播放"
+    },
+    "Play / Pause": {
+      "kind": "MenuItem",
+      "translation": "播放 / 暂停"
+    },
+    "Play cut": {
+      "kind": "Tooltip",
+      "translation": "播放当前镜头"
+    },
+    "Play once": {
+      "kind": "Tooltip",
+      "translation": "播放一次"
+    },
+    "Play with camera": {
+      "kind": "Tooltip",
+      "translation": "随镜头同步播放"
+    },
+    "Playback speed": {
+      "kind": "Text",
+      "translation": "播放速度"
+    },
+    "Playlist": {
+      "kind": "MenuItem",
+      "translation": "播放列表"
+    },
+    "Playlist 1": {
+      "kind": "Text",
+      "translation": "播放列表 1"
+    },
+    "Point": {
+      "kind": "WindowTitle",
+      "translation": "点位"
+    },
+    "Pose": {
+      "kind": "Text",
+      "translation": "姿势"
+    },
+    "Position": {
+      "kind": "Tooltip",
+      "translation": "位置"
+    },
+    "Preview": {
+      "kind": "MenuItem",
+      "translation": "预览"
+    },
+    "Program": {
+      "kind": "Text",
+      "translation": "主画面"
+    },
+    "Ratio": {
+      "kind": "Text",
+      "translation": "比例"
+    },
+    "Recorded aim": {
+      "kind": "Selectable",
+      "translation": "已记录瞄准点"
+    },
+    "Redo": {
+      "kind": "Tooltip",
+      "translation": "重做"
+    },
+    "Remove from playlist": {
+      "kind": "MenuItem",
+      "translation": "从播放列表移除"
+    },
+    "Remove hold": {
+      "kind": "Tooltip",
+      "translation": "移除停留"
+    },
+    "Rename": {
+      "kind": "Tooltip",
+      "translation": "重命名"
+    },
+    "Repeats": {
+      "kind": "Tooltip",
+      "translation": "重复次数"
+    },
+    "Replace": {
+      "kind": "Button",
+      "translation": "替换"
+    },
+    "Reset end turn": {
+      "kind": "Tooltip",
+      "translation": "重置结束转向"
+    },
+    "Reset handheld": {
+      "kind": "Tooltip",
+      "translation": "重置手持感"
+    },
+    "Reset pace": {
+      "kind": "Tooltip",
+      "translation": "重置步调"
+    },
+    "Reset shake": {
+      "kind": "Tooltip",
+      "translation": "重置抖动"
+    },
+    "Reset start turn": {
+      "kind": "Tooltip",
+      "translation": "重置起始转向"
+    },
+    "Reset to the camera's field of view": {
+      "kind": "Tooltip",
+      "translation": "重置为当前镜头视野"
+    },
+    "Reset to the game's field of view": {
+      "kind": "Tooltip",
+      "translation": "重置为游戏默认视野"
+    },
+    "Reset walk": {
+      "kind": "Tooltip",
+      "translation": "重置行走"
+    },
+    "Reverse": {
+      "kind": "Selectable",
+      "translation": "倒放"
+    },
+    "Right": {
+      "kind": "Tooltip",
+      "translation": "向右"
+    },
+    "Right-click to assign": {
+      "kind": "Tooltip",
+      "translation": "右键点击以指定"
+    },
+    "Roll": {
+      "kind": "Tooltip",
+      "translation": "滚转"
+    },
+    "Rotate": {
+      "kind": "Tooltip",
+      "translation": "旋转"
+    },
+    "Rotation": {
+      "kind": "Tooltip",
+      "translation": "旋转"
+    },
+    "Rule of thirds": {
+      "kind": "MenuItem",
+      "translation": "三分线"
+    },
+    "Run": {
+      "kind": "Button",
+      "translation": "奔跑"
+    },
+    "Save as preset": {
+      "kind": "Text",
+      "translation": "保存为预设"
+    },
+    "Scene": {
+      "kind": "Text",
+      "translation": "场景"
+    },
+    "Search": {
+      "kind": "Text",
+      "translation": "搜索"
+    },
+    "Search emotes": {
+      "kind": "Combo",
+      "translation": "搜索情感动作"
+    },
+    "Seat depth": {
+      "kind": "Text",
+      "translation": "座位深度"
+    },
+    "Seat height": {
+      "kind": "Text",
+      "translation": "座位高度"
+    },
+    "Seconds into the emote": {
+      "kind": "Tooltip",
+      "translation": "情感动作开始后的秒数"
+    },
+    "Select a character": {
+      "kind": "Combo",
+      "translation": "选择角色"
+    },
+    "Select a character to start": {
+      "kind": "Text",
+      "translation": "选择一个角色以开始"
+    },
+    "Select save folder": {
+      "kind": "MenuItem",
+      "translation": "选择保存文件夹"
+    },
+    "Select scene anchor": {
+      "kind": "Tooltip",
+      "translation": "选择场景锚点"
+    },
+    "Select track anchor": {
+      "kind": "Tooltip",
+      "translation": "选择轨道锚点"
+    },
+    "Shake": {
+      "kind": "Text",
+      "translation": "抖动"
+    },
+    "Show": {
+      "kind": "Tooltip",
+      "translation": "显示"
+    },
+    "Sitting": {
+      "kind": "Text",
+      "translation": "坐姿"
+    },
+    "Slate": {
+      "kind": "MenuItem",
+      "translation": "场记板"
+    },
+    "Smooth": {
+      "kind": "Combo",
+      "translation": "平滑"
+    },
+    "Smoothing": {
+      "kind": "Text",
+      "translation": "平滑度"
+    },
+    "Speed": {
+      "kind": "Text",
+      "translation": "速度"
+    },
+    "Standing": {
+      "kind": "Combo",
+      "translation": "站姿"
+    },
+    "Start at": {
+      "kind": "Text",
+      "translation": "开始于"
+    },
+    "Start colour": {
+      "kind": "Text",
+      "translation": "起始颜色"
+    },
+    "Start slate": {
+      "kind": "MenuItem",
+      "translation": "片头场记板"
+    },
+    "Start turn": {
+      "kind": "Text",
+      "translation": "起始转向"
+    },
+    "Switch to View or Edit to change actions": {
+      "kind": "Text",
+      "translation": "切换至“查看”或“编辑”模式以更改动作"
+    },
+    "Switch to View or Edit to use the Timeline": {
+      "kind": "Text",
+      "translation": "切换至“查看”或“编辑”模式以使用时间轴"
+    },
+    "Switchboard": {
+      "kind": "WindowTitle",
+      "translation": "导播台"
+    },
+    "Switchboard is off": {
+      "kind": "Tooltip",
+      "translation": "导播台已关闭"
+    },
+    "Target": {
+      "kind": "Text",
+      "translation": "目标"
+    },
+    "Thank you for helping test Vista!": {
+      "kind": "Text",
+      "translation": "感谢您参与测试 Vista！"
+    },
+    "Timeline": {
+      "kind": "MenuItem",
+      "translation": "时间轴"
+    },
+    "Timeline (beta)": {
+      "kind": "WindowTitle",
+      "translation": "时间轴（测试版）"
+    },
+    "Timeline 1": {
+      "kind": "Text",
+      "translation": "时间轴 1"
+    },
+    "Timing": {
+      "kind": "WindowTitle",
+      "translation": "时间曲线"
+    },
+    "To learn how it works, open the User Guide with the ? at the top right of the Vista window.": {
+      "kind": "Text",
+      "translation": "要了解使用方法，请点击 Vista 窗口右上角的 ? 打开用户指南。"
+    },
+    "Track duration": {
+      "kind": "Tooltip",
+      "translation": "轨道时长"
+    },
+    "Track name size": {
+      "kind": "Text",
+      "translation": "轨道名称大小"
+    },
+    "Track names": {
+      "kind": "MenuItem",
+      "translation": "轨道名称"
+    },
+    "Track speed": {
+      "kind": "Tooltip",
+      "translation": "轨道速度"
+    },
+    "Tracks": {
+      "kind": "Text",
+      "translation": "轨道"
+    },
+    "Turn speed": {
+      "kind": "Text",
+      "translation": "转向速度"
+    },
+    "Turn with character": {
+      "kind": "Checkbox",
+      "translation": "随角色转向"
+    },
+    "Turns to face the target": {
+      "kind": "Tooltip",
+      "translation": "转向以面向目标"
+    },
+    "Undo": {
+      "kind": "Tooltip",
+      "translation": "撤销"
+    },
+    "Unify handles": {
+      "kind": "MenuItem",
+      "translation": "统一控制柄"
+    },
+    "Unlink from camera": {
+      "kind": "Tooltip",
+      "translation": "取消链接镜头"
+    },
+    "Up": {
+      "kind": "Tooltip",
+      "translation": "向上"
+    },
+    "Use switchboard": {
+      "kind": "Tooltip",
+      "translation": "使用导播台"
+    },
+    "Use switchboard (toggle in Edit)": {
+      "kind": "Tooltip",
+      "translation": "使用导播台（在“编辑”模式中切换）"
+    },
+    "User Guide": {
+      "kind": "WindowTitle",
+      "translation": "用户指南"
+    },
+    "View": {
+      "kind": "MenuItem",
+      "translation": "查看"
+    },
+    "Vista": {
+      "kind": "WindowTitle",
+      "translation": "Vista"
+    },
+    "Vista Setup": {
+      "kind": "WindowTitle",
+      "translation": "Vista 初始设置"
+    },
+    "Vista can't find its save folder. Choose it again, or a new one, to continue.": {
+      "kind": "Text",
+      "translation": "Vista 找不到保存文件夹。请重新选择该文件夹或指定一个新文件夹以继续。"
+    },
+    "Vista has stopped. Reload it in /xlplugins, or check for an update if that doesn't help.": {
+      "kind": "Tooltip",
+      "translation": "Vista 已停止运行。请在 /xlplugins 中重新加载；如果无效，请检查更新。"
+    },
+    "Vista is in private beta and still a work in progress. Expect things to change, and some things to break.": {
+      "kind": "Text",
+      "translation": "Vista 目前处于封闭测试阶段，仍在持续开发中。功能可能会发生变化，部分内容也可能出现异常。"
+    },
+    "Vista needs a folder to save your scenes and presets. Choose one to continue.": {
+      "kind": "Text",
+      "translation": "Vista 需要一个文件夹来保存您的场景和预设。请选择一个文件夹以继续。"
+    },
+    "Walk": {
+      "kind": "Text",
+      "translation": "行走"
+    },
+    "Watch Target": {
+      "kind": "WindowTitle",
+      "translation": "注视目标"
+    },
+    "Welcome to Vista": {
+      "kind": "WindowTitle",
+      "translation": "欢迎使用 Vista"
+    },
+    "When Live": {
+      "kind": "Text",
+      "translation": "实况时"
+    },
+    "When Live: Hide all UI": {
+      "kind": "Tooltip",
+      "translation": "实况时：隐藏所有界面"
+    },
+    "When Live: Hide game UI": {
+      "kind": "Tooltip",
+      "translation": "实况时：隐藏游戏界面"
+    },
+    "When Live: Show all UI": {
+      "kind": "Tooltip",
+      "translation": "实况时：显示所有界面"
+    },
+    "With its points": {
+      "kind": "MenuItem",
+      "translation": "连同其点位"
+    },
+    "Yalms per second": {
+      "kind": "Tooltip",
+      "translation": "星码/秒"
+    },
+    "Yaw": {
+      "kind": "Tooltip",
+      "translation": "偏航"
+    },
+    "hierarchy": {
+      "kind": "Tooltip",
+      "translation": "层级面板"
+    },
+    "inspector": {
+      "kind": "Tooltip",
+      "translation": "检查器"
+    },
+    "playlist": {
+      "kind": "Tooltip",
+      "translation": "播放列表"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Tooltip",
+      "template": "Add point ({0})",
+      "translation": "添加点位 ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Chair Pose {0:num}",
+      "translation": "椅坐姿势 {0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete Expression ({0})",
+      "translation": "删除表情 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete Sitting ({0})",
+      "translation": "删除坐姿 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete Target ({0})",
+      "translation": "删除目标 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete action ({0})",
+      "translation": "删除动作 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete point ({0})",
+      "translation": "删除点位 ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Delete {0}?",
+      "translation": "确定要删除 {0} 吗？"
+    },
+    {
+      "kind": "Text",
+      "template": "Delete {0}? This can't be undone.",
+      "translation": "确定要删除 {0} 吗？此操作无法撤销。"
+    },
+    {
+      "kind": "Text",
+      "template": "Duplicate {0}",
+      "translation": "复制 {0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Edit {0}",
+      "translation": "编辑 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Expression at {0} s",
+      "translation": "{0} 秒处的表情"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Go to start ({0})",
+      "translation": "跳至开头 ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Ground Pose {0:num}",
+      "translation": "席地姿势 {0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Hide {0}",
+      "translation": "隐藏{0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Hide {0} and {1}",
+      "translation": "隐藏{0}和{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Idle Pose {0:num}",
+      "translation": "待机姿势 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Key: {0} s",
+      "translation": "关键帧：{0} 秒"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Level camera roll ({0})",
+      "translation": "校平镜头滚转 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Level roll ({0})",
+      "translation": "校平滚转 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Move (local) ({0})",
+      "translation": "移动（本地）({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Move (world) ({0})",
+      "translation": "移动（世界）({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Move ({0})",
+      "translation": "移动 ({0})"
+    },
+    {
+      "kind": "Button",
+      "template": "New {0}",
+      "translation": "新建{0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Pause ({0})",
+      "translation": "暂停 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Pause cut ({0})",
+      "translation": "暂停当前镜头 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Play ({0})",
+      "translation": "播放 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Play cut ({0})",
+      "translation": "播放当前镜头 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Point {0:num}",
+      "translation": "点位 {0:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Pose {0:num}",
+      "translation": "姿势 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Press {0} or + to add points.",
+      "translation": "按 {0} 或 + 添加点位。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Redo ({0})",
+      "translation": "重做 ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Rename {0}",
+      "translation": "重命名 {0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Reset {0} speed",
+      "translation": "重置{0}速度"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Rotate ({0})",
+      "translation": "旋转 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Select aim ({0})",
+      "translation": "选择瞄准点 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Select direction ({0})",
+      "translation": "选择方向 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Show {0}",
+      "translation": "显示{0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Show {0} and {1}",
+      "translation": "显示{0}和{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Sitting at {0} s",
+      "translation": "{0} 秒处的坐姿"
+    },
+    {
+      "kind": "Text",
+      "template": "Target at {0} s",
+      "translation": "{0} 秒处的目标"
+    },
+    {
+      "kind": "Selectable",
+      "template": "Track {0:num}",
+      "translation": "轨道 {0:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Undo ({0})",
+      "translation": "撤销 ({0})"
+    },
+    {
+      "kind": "Text",
+      "template": "Weapon Idle Pose {0:num}",
+      "translation": "拔武待机姿势 {0:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0} (missing)",
+      "translation": "{0}（缺失）"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0} copy",
+      "translation": "{0} 副本"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0} copy {1:num}",
+      "translation": "{0} 副本 {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} to mark {1:num}",
+      "translation": "{0}至标记 {1:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}, Default",
+      "translation": "{0}，默认"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}, Pose {1:num}",
+      "translation": "{0}，姿势 {1:num}"
+    }
+  ]
+}
