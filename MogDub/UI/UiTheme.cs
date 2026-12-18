@@ -89,8 +89,6 @@ internal readonly struct UiTheme
             this.CardSurfaceBg = new Vector4(0.0f, 0.0f, 0.0f, 0.03f);
             this.CardSurfaceBorder = new Vector4(0.0f, 0.0f, 0.0f, 0.12f);
             this.CardHeaderHoverBg = new Vector4(0.0f, 0.0f, 0.0f, 0.045f);
-            this.CardExpandedBg = new Vector4(0.0f, 0.0f, 0.0f, 0.055f);
-            this.CardExpandedBorder = accent with { W = 0.42f };
             this.CardDividerColor = new Vector4(0.0f, 0.0f, 0.0f, 0.09f);
 
             this.SecondaryText = textDisabled.W > 0.1f
@@ -147,8 +145,6 @@ internal readonly struct UiTheme
             this.CardSurfaceBg = CardBg;
             this.CardSurfaceBorder = CardBorder;
             this.CardHeaderHoverBg = new Vector4(1.0f, 1.0f, 1.0f, 0.045f);
-            this.CardExpandedBg = new Vector4(1.0f, 1.0f, 1.0f, 0.06f);
-            this.CardExpandedBorder = accent with { W = 0.36f };
             this.CardDividerColor = DividerColor;
 
             this.SecondaryText = TextSecondary;
@@ -223,10 +219,6 @@ internal readonly struct UiTheme
     public Vector4 CardSurfaceBorder { get; }
 
     public Vector4 CardHeaderHoverBg { get; }
-
-    public Vector4 CardExpandedBg { get; }
-
-    public Vector4 CardExpandedBorder { get; }
 
     public Vector4 CardDividerColor { get; }
 

@@ -412,6 +412,7 @@ public sealed class MainWindow : Window, IDisposable
                 var cardWidth = ImGui.GetContentRegionAvail().X;
                 var isImportBusy = Volatile.Read(ref this.importDialogActive) != 0;
 
+                ImGui.PushStyleVar(ImGuiStyleVar.ItemSpacing, new Vector2(ImGui.GetStyle().ItemSpacing.X, 0f));
                 for (var i = 0; i < sortedNames.Count; i++)
                 {
                     var name = sortedNames[i];
@@ -429,9 +430,18 @@ public sealed class MainWindow : Window, IDisposable
 
                     if (i < sortedNames.Count - 1)
                     {
-                        ImGui.Dummy(new Vector2(0f, 5f * scale));
+                        var nextName = sortedNames[i + 1];
+                        infoByName.TryGetValue(nextName, out var nextInfo);
+                        var nextCanonicalName = nextInfo?.InternalName ?? nextName;
+                        var isAdjacentToExpanded =
+                            string.Equals(this.expandedPluginName, canonicalName, StringComparison.OrdinalIgnoreCase) ||
+                            string.Equals(this.expandedPluginName, nextCanonicalName, StringComparison.OrdinalIgnoreCase);
+                        var cardGap = (isAdjacentToExpanded ? 10f : 7f) * scale;
+                        ImGui.Dummy(new Vector2(0f, cardGap));
                     }
                 }
+
+                ImGui.PopStyleVar();
             }
         }
 
@@ -492,12 +502,10 @@ public sealed class MainWindow : Window, IDisposable
             : runState == CardRunState.Active
                 ? UiTheme.MorandiGreen
                 : theme.StandbyStrip;
-        var cardBgColor = isExpanded ? theme.CardExpandedBg : theme.CardSurfaceBg;
+        var cardBgColor = theme.CardSurfaceBg;
         var borderColor = isRecordingThis
             ? UiTheme.RecordRed with { W = 0.55f }
-            : isExpanded
-                ? theme.CardExpandedBorder
-                : theme.CardSurfaceBorder;
+            : theme.CardSurfaceBorder;
         var borderSize = (isRecordingThis ? 1.25f : 1.0f) * scale;
 
         ImGui.PushID(canonicalName);
@@ -806,7 +814,7 @@ public sealed class MainWindow : Window, IDisposable
         });
 
         // Header hover & click detection (after all independent header controls are evaluated)
-        var dividerPad = 5f * scale;
+        var dividerPad = 4f * scale;
         var headerHoverMaxY = isExpanded
             ? MathF.Floor(row1Y + row1Height + dividerPad) + 0.5f
             : row1Y + row1Height + padY;
@@ -844,7 +852,8 @@ public sealed class MainWindow : Window, IDisposable
         if (isExpanded)
         {
             ImGui.SetCursorScreenPos(new Vector2(contentOrigin.X, row1Y + row1Height));
-            UiTheme.DrawHorizontalDivider(contentOrigin.X, contentRightScreenX, theme.CardDividerColor, verticalPad: 5f);
+            UiTheme.DrawHorizontalDivider(contentOrigin.X, contentRightScreenX, theme.CardDividerColor, verticalPad: 4f);
+            ImGui.SetCursorPosY(ImGui.GetCursorPosY() - (6f * scale));
 
             DrawExpandedVersionAndCountRow(
             canonicalName,
@@ -2158,6 +2167,35 @@ public sealed class MainWindow : Window, IDisposable
         return (iconStr, nativeSize * ratio, fontSize);
     }
 
+    private static unsafe Vector2 GetCenteredIconDrawPos(
+        string iconStr,
+        Vector2 fallbackIconSize,
+        float iconFontSize,
+        Vector2 boxMin,
+        Vector2 boxMax)
+    {
+        var boxCenter = (boxMin + boxMax) * 0.5f;
+        var font = UiBuilder.IconFont;
+        if (!string.IsNullOrEmpty(iconStr) && !font.IsNull && font.FontSize > 0f)
+        {
+            var glyph = font.FindGlyphNoFallback(iconStr[0]);
+            if (glyph != null && glyph->X1 > glyph->X0 && glyph->Y1 > glyph->Y0)
+            {
+                var glyphScale = iconFontSize / font.FontSize;
+                var visualCenterOffset = new Vector2(
+                    (glyph->X0 + glyph->X1) * 0.5f * glyphScale,
+                    (glyph->Y0 + glyph->Y1) * 0.5f * glyphScale);
+                return new Vector2(
+                    MathF.Round(boxCenter.X - visualCenterOffset.X),
+                    MathF.Round(boxCenter.Y - visualCenterOffset.Y));
+            }
+        }
+
+        return new Vector2(
+            MathF.Round(boxCenter.X - (fallbackIconSize.X * 0.5f)),
+            MathF.Round(boxCenter.Y - (fallbackIconSize.Y * 0.5f)));
+    }
+
     private static bool DrawGlobalPowerButton(string id, bool enabled, float height)
     {
         var scale = ImGuiHelpers.GlobalScale;
@@ -2253,9 +2291,7 @@ public sealed class MainWindow : Window, IDisposable
         ImGui.PopStyleColor(4);
         ImGui.PopStyleVar(2);
 
-        var iconPos = new Vector2(
-            rectMin.X + ((rectMax.X - rectMin.X) - iconSize.X) * 0.5f,
-            rectMin.Y + ((rectMax.Y - rectMin.Y) - iconSize.Y) * 0.5f);
+        var iconPos = GetCenteredIconDrawPos(iconStr, iconSize, iconFontSize, rectMin, rectMax);
         ImGui.GetWindowDrawList().AddText(
             UiBuilder.IconFont,
             iconFontSize,
@@ -2345,9 +2381,7 @@ public sealed class MainWindow : Window, IDisposable
                 : UiTheme.IconDefault;
 
             var (iconStr, iconSize, iconFontSize) = MeasureScaledIcon(icon, textFontSize * iconSizeScale);
-            var iconPos = new Vector2(
-                rectMin.X + ((rectMax.X - rectMin.X) - iconSize.X) * 0.5f,
-                rectMin.Y + ((rectMax.Y - rectMin.Y) - iconSize.Y) * 0.5f);
+            var iconPos = GetCenteredIconDrawPos(iconStr, iconSize, iconFontSize, rectMin, rectMax);
             ImGui.GetWindowDrawList().AddText(
                 UiBuilder.IconFont,
                 iconFontSize,
@@ -3422,9 +3456,7 @@ public sealed class MainWindow : Window, IDisposable
         ImGui.PopStyleColor(3);
         ImGui.PopStyleVar(2);
 
-        var iconPos = new Vector2(
-            rectMin.X + ((rectMax.X - rectMin.X) - iconSize.X) * 0.5f,
-            rectMin.Y + ((rectMax.Y - rectMin.Y) - iconSize.Y) * 0.5f);
+        var iconPos = GetCenteredIconDrawPos(iconStr, iconSize, iconFontSize, rectMin, rectMax);
         ImGui.GetWindowDrawList().AddText(
             UiBuilder.IconFont,
             iconFontSize,
