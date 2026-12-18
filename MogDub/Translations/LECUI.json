@@ -7,6 +7,10 @@
       "kind": "Text",
       "translation": "\n在会话进行期间创建（登录且开启了 LE-C UI 的修改，或上次会话未正常结束）：其中可能包含 LE-C UI 自身的修改。"
     },
+    " (HQ)": {
+      "kind": "Text",
+      "translation": " (高品质)"
+    },
     " (over the one of that name).": {
       "kind": "Text",
       "translation": "（覆盖同名配置）。"
@@ -111,6 +115,14 @@
       "kind": "Tooltip",
       "translation": "队员招募信息。点击打开队员招募窗口。"
     },
+    "A SAVED UI IS WAITING TO GO BACK": {
+      "kind": "Text",
+      "translation": "有已保存的界面等待还原"
+    },
+    "A UI IS WAITING TO BE COPIED": {
+      "kind": "Text",
+      "translation": "有界面等待复制"
+    },
     "A UI is waiting to be copied": {
       "kind": "Text",
       "translation": "有一份界面配置等待复制"
@@ -131,6 +143,10 @@
       "kind": "Text",
       "translation": "为与你同步的玩家显示徽章"
     },
+    "A bar for each bag and the count": {
+      "kind": "Text",
+      "translation": "每个背包一条进度条并显示数量"
+    },
     "A bar over each party member": {
       "kind": "Text",
       "translation": "在小队成员头顶显示血条"
@@ -143,6 +159,10 @@
       "kind": "Text",
       "translation": "血条高度"
     },
+    "A black chip": {
+      "kind": "Text",
+      "translation": "黑色标签块"
+    },
     "A border around it": {
       "kind": "Text",
       "translation": "显示外边框"
@@ -151,6 +171,14 @@
       "kind": "Text",
       "translation": "显示外边框"
     },
+    "A box a side": {
+      "kind": "Text",
+      "translation": "两侧各一个方框"
+    },
+    "A bubble": {
+      "kind": "Text",
+      "translation": "气泡"
+    },
     "A camera on anyone in group pose": {
       "kind": "Text",
       "translation": "为处于集体动作中的玩家显示相机图标"
@@ -158,6 +186,10 @@
     "A chime and a chat line for your friends too": {
       "kind": "Text",
       "translation": "好友被选中时也播放提示音并输出聊天提醒"
+    },
+    "A chunky arrow": {
+      "kind": "Text",
+      "translation": "粗箭头"
     },
     "A colour for each person": {
       "kind": "Text",
@@ -182,6 +214,10 @@
     "A crown on the leader": {
       "kind": "Text",
       "translation": "为队长显示皇冠图标"
+    },
+    "A dark pill": {
+      "kind": "Text",
+      "translation": "深色胶囊"
     },
     "A deciphered map's place:": {
       "kind": "Text",
@@ -215,6 +251,10 @@
       "kind": "Text",
       "translation": "爱心"
     },
+    "A heart, second colour": {
+      "kind": "Text",
+      "translation": "爱心（副色）"
+    },
     "A line in your look's colour round your target's row.": {
       "kind": "Text",
       "translation": "用当前风格的颜色框选目标所在行。"
@@ -226,6 +266,10 @@
     "A little arrow by each name pointing to where they are, as the camera sees it: up is ahead of you on the screen. It keeps following those who looked earlier too, until they leave the area.": {
       "kind": "Text",
       "translation": "在每个名字旁显示一个指向其方位的小箭头（以镜头视角为准：上方即屏幕正前方）。对于先前查看过你的人也会持续追踪，直到其离开当前区域。"
+    },
+    "A little round badge in your look before the name of anyone your sync plugin is syncing with you now (their mods and look shared), by a pair or by your zone. Nothing shows without a sync plugin.": {
+      "kind": "Text",
+      "translation": "在当前正通过同步插件与你同步（共享 Mod 与外观）的玩家名字前显示一个符合你主题风格的小圆形徽章，支持按配对或按区域同步。未安装同步插件时不会显示任何内容。"
     },
     "A little round badge in your look before the name of anyone your sync plugin is syncing with you now (their mods and look shared), by a pair or by your zone. Nothing shows without a sync plugin. Synced around you now: nobody.": {
       "kind": "Text",
@@ -303,6 +347,10 @@
       "kind": "Text",
       "translation": "夜空主题：拱门造型、纤细金线、弯月与漫天星辰。"
     },
+    "A number": {
+      "kind": "Text",
+      "translation": "数字"
+    },
     "A page of its own": {
       "kind": "Text",
       "translation": "独立配置页"
@@ -335,6 +383,10 @@
       "kind": "Text",
       "translation": "随倒计时递减的圆环"
     },
+    "A round": {
+      "kind": "Text",
+      "translation": "圆形"
+    },
     "A saved UI is waiting to go back": {
       "kind": "Text",
       "translation": "有一份备份界面等待还原"
@@ -343,6 +395,10 @@
       "kind": "Text",
       "translation": "姓名颜色的深色调"
     },
+    "A slanted tag": {
+      "kind": "Text",
+      "translation": "斜切标签"
+    },
     "A small pill above your HP while you fish: how long the line's been out, and when a fish bites, how hard (!, !! or !!!) in a word.": {
       "kind": "Text",
       "translation": "钓鱼时在体力条上方显示一个小型胶囊提示：显示抛竿已持续时间，以及咬钩时的杆型强度（!、!! 或 !!!）文字提示。"
@@ -350,6 +406,10 @@
     "A soft shadow down and to the right of the text, so it reads over a bright scene with nothing behind it.\n0% is none.": {
       "kind": "Tooltip",
       "translation": "在文字右下方添加柔和阴影，即使没有背景也能在明亮场景下清晰阅读。\n0% 为无阴影。"
+    },
+    "A solid triangle": {
+      "kind": "Text",
+      "translation": "实心三角形"
     },
     "A status": {
       "kind": "Text",
@@ -627,6 +687,10 @@
       "kind": "Text",
       "translation": "按默认顺序"
     },
+    "As your look has them": {
+      "kind": "Text",
+      "translation": "跟随主题风格"
+    },
     "Ask again": {
       "kind": "Text",
       "translation": "重新查询"
@@ -674,6 +738,26 @@
     "Average": {
       "kind": "Text",
       "translation": "平均"
+    },
+    "BARS": {
+      "kind": "Text",
+      "translation": "计量条"
+    },
+    "BARS OVER MOBS": {
+      "kind": "Text",
+      "translation": "怪物头顶血条"
+    },
+    "BARS OVER YOUR PARTY": {
+      "kind": "Text",
+      "translation": "小队成员头顶血条"
+    },
+    "BETWEEN CHARACTERS": {
+      "kind": "Text",
+      "translation": "角色之间"
+    },
+    "BIG WORDS ACROSS THE SCREEN": {
+      "kind": "Text",
+      "translation": "屏幕中央大字提示"
     },
     "Back": {
       "kind": "Text",
@@ -819,6 +903,10 @@
       "kind": "Text",
       "translation": "屏幕中央大字横幅"
     },
+    "Big, in the middle": {
+      "kind": "Text",
+      "translation": "大号，居中显示"
+    },
     "Bigger": {
       "kind": "Text",
       "translation": "放大"
@@ -887,13 +975,25 @@
       "kind": "Text",
       "translation": "下方“显示哪些列表”中已将另外两支团队全部关闭，因此不会绘制任何内容。"
     },
+    "Bottom right": {
+      "kind": "Text",
+      "translation": "右下角"
+    },
     "Bracelets": {
       "kind": "Text",
       "translation": "手镯"
     },
+    "Bramble Oaks": {
+      "kind": "DrawListText",
+      "translation": "布兰布尔·橡木"
+    },
     "Bright, loud colours for every channel.": {
       "kind": "Text",
       "translation": "所有频道采用明亮鲜艳的高饱和配色。"
+    },
+    "Brighter, easier to see": {
+      "kind": "Text",
+      "translation": "更明亮，更易辨认"
     },
     "Bring the pieces into the middle": {
       "kind": "Text",
@@ -902,6 +1002,10 @@
     "Broken": {
       "kind": "Text",
       "translation": "已损坏"
+    },
+    "Bubble": {
+      "kind": "DrawListText",
+      "translation": "气泡音"
     },
     "Bubblegum": {
       "kind": "Text",
@@ -919,6 +1023,34 @@
       "kind": "Text",
       "translation": "C4"
     },
+    "CASTS AND STATUSES": {
+      "kind": "Text",
+      "translation": "咏唱与状态效果"
+    },
+    "CHAT BUBBLES": {
+      "kind": "Text",
+      "translation": "聊天气泡"
+    },
+    "CLICKING THEM": {
+      "kind": "Text",
+      "translation": "点击交互"
+    },
+    "COLOUR SET": {
+      "kind": "Text",
+      "translation": "配色方案"
+    },
+    "COLOURS": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "COMMANDS": {
+      "kind": "Text",
+      "translation": "命令"
+    },
+    "COOLDOWNS, CHARGES AND COSTS": {
+      "kind": "Text",
+      "translation": "冷却、充能与消耗"
+    },
     "COUNTDOWN": {
       "kind": "Text",
       "translation": "倒计时"
@@ -926,6 +1058,10 @@
     "CP": {
       "kind": "Text",
       "translation": "CP"
+    },
+    "CUTE": {
+      "kind": "Text",
+      "translation": "可爱"
     },
     "CUTSCENE": {
       "kind": "Text",
@@ -1023,6 +1159,10 @@
       "kind": "Checkbox",
       "translation": "聊天过滤设置"
     },
+    "Chat, quests and map": {
+      "kind": "Text",
+      "translation": "聊天、任务与地图"
+    },
     "Check them all again": {
       "kind": "Text",
       "translation": "全部重新校验"
@@ -1050,6 +1190,10 @@
     "Claws Win!": {
       "kind": "Text",
       "translation": "蓝爪队获胜！"
+    },
+    "Clem Lark": {
+      "kind": "DrawListText",
+      "translation": "克莱姆·拉克"
     },
     "Click a member to target them. Right-click one for the game's own menu (examine, invite, their plate). Both work on whoever's near enough for the game to target.": {
       "kind": "Text",
@@ -1171,6 +1315,10 @@
       "kind": "Text",
       "translation": "珊瑚守卫"
     },
+    "Corin Thatch": {
+      "kind": "DrawListText",
+      "translation": "科林·萨奇"
+    },
     "Corner brackets": {
       "kind": "Text",
       "translation": "角标括号"
@@ -1239,6 +1387,10 @@
       "kind": "Text",
       "translation": "可爱"
     },
+    "DAMAGE NUMBERS": {
+      "kind": "Text",
+      "translation": "伤害数字"
+    },
     "DEAD": {
       "kind": "Text",
       "translation": "阵亡"
@@ -1250,6 +1402,10 @@
     "DRG": {
       "kind": "Text",
       "translation": "DRG"
+    },
+    "DUTY FINDER AND DUTY WINDOWS": {
+      "kind": "Text",
+      "translation": "任务搜索器与副本窗口"
     },
     "Dalamud's": {
       "kind": "Text",
@@ -1287,6 +1443,10 @@
       "kind": "Text",
       "translation": "深沉静谧：内置八套配色方案，亦可自由调色。"
     },
+    "Dark, like your HUD": {
+      "kind": "Text",
+      "translation": "深色，与 HUD 风格一致"
+    },
     "Darkside": {
       "kind": "Text",
       "translation": "暗黑"
@@ -1294,6 +1454,10 @@
     "Dawn": {
       "kind": "Text",
       "translation": "黎明"
+    },
+    "Dax Ironbark": {
+      "kind": "DrawListText",
+      "translation": "达克斯·铁木"
     },
     "Dead": {
       "kind": "Text",
@@ -1358,6 +1522,10 @@
     "Doom": {
       "kind": "Text",
       "translation": "死亡宣告"
+    },
+    "Dots": {
+      "kind": "Text",
+      "translation": "圆点"
     },
     "Double cross hotbar, left  (its own)": {
       "kind": "Combo",
@@ -1438,6 +1606,14 @@
     "Duty list": {
       "kind": "Text",
       "translation": "任务情报"
+    },
+    "EDGY": {
+      "kind": "Text",
+      "translation": "酷炫"
+    },
+    "EXCELLENT WORK!": {
+      "kind": "Text",
+      "translation": "干得漂亮！"
     },
     "Each alliance drawn as LE-C UI's own party list draws your party, with every one of its settings (below, under \"Like the party list\"): its bars, names, casts, statuses, what Esuna takes off, raised. What's near you shows the most; someone far off shows their HP.": {
       "kind": "Text",
@@ -1530,6 +1706,10 @@
     "Egeiro": {
       "kind": "Text",
       "translation": "复苏"
+    },
+    "Elowen Frost": {
+      "kind": "DrawListText",
+      "translation": "艾洛温·寒霜"
     },
     "Emerald": {
       "kind": "Text",
@@ -1739,6 +1919,10 @@
       "kind": "Text",
       "translation": "展开全部设置说明"
     },
+    "FADING, GROUP POSE AND MOVING": {
+      "kind": "Text",
+      "translation": "淡出、集体动作与移动"
+    },
     "FC": {
       "kind": "Text",
       "translation": "部队"
@@ -1774,6 +1958,14 @@
     "FFLogs' numbers shown in the game": {
       "kind": "Text",
       "translation": "在游戏内直接显示 FFLogs 数据"
+    },
+    "FISHING": {
+      "kind": "Text",
+      "translation": "捕鱼"
+    },
+    "FULL": {
+      "kind": "Text",
+      "translation": "已满"
     },
     "Fade the background while nothing's happening": {
       "kind": "Text",
@@ -1850,6 +2042,10 @@
     "Fit it to your screen": {
       "kind": "Text",
       "translation": "适配当前屏幕"
+    },
+    "Fits the cross": {
+      "kind": "Text",
+      "translation": "适配十字热键栏"
     },
     "Flags you put down go on the chat line": {
       "kind": "Text",
@@ -1975,6 +2171,14 @@
       "kind": "Text",
       "translation": "斗气"
     },
+    "GATHERING": {
+      "kind": "Text",
+      "translation": "采集"
+    },
+    "GO!": {
+      "kind": "Text",
+      "translation": "开始！"
+    },
     "GP": {
       "kind": "Text",
       "translation": "GP"
@@ -2087,6 +2291,18 @@
       "kind": "Text",
       "translation": "绝枪战士"
     },
+    "HOW BIG THEY ARE": {
+      "kind": "Text",
+      "translation": "尺寸大小"
+    },
+    "HOW IT LOOKS": {
+      "kind": "Text",
+      "translation": "外观样式"
+    },
+    "HOW THE BARS LOOK": {
+      "kind": "Text",
+      "translation": "计量条外观"
+    },
     "HP": {
       "kind": "Text",
       "translation": "HP"
@@ -2155,6 +2371,10 @@
       "kind": "Text",
       "translation": "心形戒指"
     },
+    "Hearts": {
+      "kind": "Text",
+      "translation": "爱心"
+    },
     "Heat Gauge": {
       "kind": "Text",
       "translation": "热量"
@@ -2170,6 +2390,10 @@
     "Hero": {
       "kind": "Text",
       "translation": "英雄"
+    },
+    "Hidden": {
+      "kind": "Text",
+      "translation": "隐藏"
     },
     "Hide all": {
       "kind": "Text",
@@ -2279,6 +2503,10 @@
       "kind": "Text",
       "translation": "热键栏和宏通常需要一起复制。套装、背包物品排序及各角色专属数据绝不会被复制。"
     },
+    "Hotbars and menus": {
+      "kind": "Text",
+      "translation": "热键栏与菜单"
+    },
     "Hover one to see what it is. While \"Your enfeeblements\" is on, the bad ones are there instead.": {
       "kind": "Text",
       "translation": "鼠标悬停可查看状态详情。开启“自身负面状态”组件后，负面状态会移至该组件显示。"
@@ -2359,6 +2587,10 @@
       "kind": "Text",
       "translation": "方式："
     },
+    "Hugo Tallow": {
+      "kind": "DrawListText",
+      "translation": "雨果·塔洛"
+    },
     "I understand": {
       "kind": "Text",
       "translation": "我已了解"
@@ -2378,6 +2610,46 @@
     "I've lost my saved UIs": {
       "kind": "Checkbox",
       "translation": "我的界面备份已丢失"
+    },
+    "ICONS": {
+      "kind": "Text",
+      "translation": "图标"
+    },
+    "IF SOMETHING WENT WRONG": {
+      "kind": "Text",
+      "translation": "如果出了问题"
+    },
+    "IF SOMETHING'S WRONG": {
+      "kind": "Text",
+      "translation": "如果遇到异常"
+    },
+    "IF THE GAME RUNS SLOWER": {
+      "kind": "Text",
+      "translation": "如果游戏变卡"
+    },
+    "IN BUSY PLACES": {
+      "kind": "Text",
+      "translation": "在人多拥挤处"
+    },
+    "IN CHAT": {
+      "kind": "Text",
+      "translation": "在聊天栏中"
+    },
+    "INSTA RAISED": {
+      "kind": "Text",
+      "translation": "瞬发复活"
+    },
+    "INVENTORY": {
+      "kind": "Text",
+      "translation": "背包"
+    },
+    "ITS BARS": {
+      "kind": "Text",
+      "translation": "其计量条"
+    },
+    "ITS BOX": {
+      "kind": "Text",
+      "translation": "其外框"
     },
     "Ice": {
       "kind": "Text",
@@ -2423,9 +2695,21 @@
       "kind": "Text",
       "translation": "若开启 LE-C UI 后掉帧，请在卡顿场景中打开此窗口，等待数秒后点击其中的“复制用于反馈”并发送结果，即可看出哪部分在你的电脑上耗时最高。开销最大的通常是热键栏外观、人群中的头顶姓名与血条以及聊天框，可在“开始”页逐一关闭排查。"
     },
+    "In a black chip": {
+      "kind": "Text",
+      "translation": "置于黑色标签块内"
+    },
+    "In a bubble": {
+      "kind": "Text",
+      "translation": "置于气泡内"
+    },
     "In a colour of my own": {
       "kind": "Text",
       "translation": "自定义颜色"
+    },
+    "In a dark round": {
+      "kind": "Text",
+      "translation": "置于深色圆内"
     },
     "In a duty": {
       "kind": "Text",
@@ -2439,9 +2723,17 @@
       "kind": "Text",
       "translation": "战斗中按游戏原生列表标注仇恨顺位：1 为当前目标的一仇，2 为二仇，依此类推。"
     },
+    "In a heart": {
+      "kind": "Text",
+      "translation": "置于爱心内"
+    },
     "In a party, a flag you put on the map yourself (clicking on the map, or confirm on a controller) puts /p <flag> on LE-C UI's chat line for you to press Enter. Never sent by itself, and never someone else's flag: not one from a map link in chat, and not one another plugin puts down.": {
       "kind": "Text",
       "translation": "在小队中，你亲自在地图上插旗（鼠标点击或手柄确认）时，会自动在 LE-C UI 聊天输入栏填入 /p <flag> 待你按 Enter 发送。绝不会自动发送，也不会触发他人旗标（如聊天链接或其他插件放置的旗标）。"
+    },
+    "In a pill": {
+      "kind": "Text",
+      "translation": "置于胶囊内"
     },
     "In an alliance raid, the other two parties where the game has its lists, drawn by LE-C UI in your look, while the game's own are kept off the screen. Click someone to target them, hover them for your mouseover macros (a raise on <mo>), right-click them for the game's menu. Off, they're the game's own.": {
       "kind": "Text",
@@ -2487,6 +2779,18 @@
       "kind": "Text",
       "translation": "同时添加到游戏原生玩家右键菜单"
     },
+    "In the look's badge": {
+      "kind": "Text",
+      "translation": "置于主题徽章内"
+    },
+    "In your colour": {
+      "kind": "Text",
+      "translation": "采用你的配色"
+    },
+    "In your look": {
+      "kind": "Text",
+      "translation": "采用你的主题风格"
+    },
     "In your look, over every player around you (or your party only): their name, their free company's tag, and their title, a custom one from Honorific in its own colours (moving as it moves) when they have one. It works with the game's own names switched off too. Off, the game's names are back.": {
       "kind": "Text",
       "translation": "以当前风格在周围所有玩家（或仅小队成员）头顶绘制姓名、部队简称与称号；若对方使用 Honorific 自定义称号，也会还原其自带颜色与动态光效。即使关闭游戏原生姓名板也可正常工作。关闭则恢复游戏原生姓名板。"
@@ -2510,6 +2814,10 @@
     "Invite to your party": {
       "kind": "Selectable",
       "translation": "邀请加入小队"
+    },
+    "Isolde Fairwin.": {
+      "kind": "DrawListText",
+      "translation": "伊索尔德·费温"
     },
     "It breathes gently in your look's warning colour while the gear needs repairing.": {
       "kind": "Text",
@@ -2691,6 +2999,14 @@
       "kind": "Text",
       "translation": "职业量谱：各职业独立位置"
     },
+    "Job icons only": {
+      "kind": "Text",
+      "translation": "仅显示职业图标"
+    },
+    "Job, name and HP bar": {
+      "kind": "Text",
+      "translation": "职业、名称与体力条"
+    },
     "Job, name and HP bar: a row each, as the game's. Names over a thin HP line: narrower and shorter rows. Job icons only: four across with an HP bar under each, the smallest; hover one for the name.": {
       "kind": "Text",
       "translation": "职业、姓名与血条：与游戏原生一样每人一行。姓名配细血条：更窄更紧凑的行布局。仅职业图标：每排 4 个图标下配细血条，最省空间，鼠标悬停可看姓名。"
@@ -2706,6 +3022,10 @@
     "Just the glow": {
       "kind": "Text",
       "translation": "仅发光"
+    },
+    "KEYBINDS": {
+      "kind": "Text",
+      "translation": "按键绑定"
     },
     "Kael Ashford": {
       "kind": "Text",
@@ -2806,6 +3126,10 @@
     "LE-C UI has taken itself out of your UI. Your saved UIs stay where they are.": {
       "kind": "Text",
       "translation": "LE-C UI 已从你的界面中完全退出。你的界面备份仍安全保留在原处。"
+    },
+    "LE-C UI has taken itself out of your UI: it draws nothing and changes nothing of the game's. Your saved UIs stay where they are.": {
+      "kind": "Text",
+      "translation": "LE-C UI 已退出你的界面接管：不再绘制任何元素，也不修改游戏原版界面。你已保存的界面配置仍保留在原处。"
     },
     "LE-C UI has taken itself out of your UI: it draws nothing and changes nothing of the game's. Your saved UIs stay where they are. You can remove LE-C UI in /xlplugins now.": {
       "kind": "Text",
@@ -2919,9 +3243,25 @@
       "kind": "WindowTitle",
       "translation": "LE-C UI：卸载"
     },
+    "LEGENDARY BITE": {
+      "kind": "Text",
+      "translation": "鱼王杆"
+    },
+    "LIKE THE PARTY LIST": {
+      "kind": "Text",
+      "translation": "与小队列表一致"
+    },
+    "LIMIT BREAK": {
+      "kind": "Text",
+      "translation": "极限技"
+    },
     "LINE OUT ": {
       "kind": "Text",
       "translation": "已抛竿 "
+    },
+    "LOOKING PEOPLE UP": {
+      "kind": "Text",
+      "translation": "查询玩家"
     },
     "Lace Parasol": {
       "kind": "Text",
@@ -2991,6 +3331,10 @@
       "kind": "Text",
       "translation": "红莲龙血"
     },
+    "Light": {
+      "kind": "Text",
+      "translation": "浅色"
+    },
     "Light Party": {
       "kind": "Text",
       "translation": "轻锐小队"
@@ -3050,6 +3394,10 @@
     "Linkshells": {
       "kind": "Text",
       "translation": "通讯贝"
+    },
+    "Liora Sunvale": {
+      "kind": "DrawListText",
+      "translation": "莉奥拉·阳谷"
     },
     "Little hearts and sparkles": {
       "kind": "Text",
@@ -3122,6 +3470,18 @@
     "Lv100  9:41": {
       "kind": "Text",
       "translation": "Lv100  9:41"
+    },
+    "MAIN MENU, SERVER INFO AND GIL": {
+      "kind": "Text",
+      "translation": "主菜单、服务器信息与金币"
+    },
+    "MAPS AND FLAGS": {
+      "kind": "Text",
+      "translation": "地图与标点"
+    },
+    "MENUS, TOOLTIPS AND WINDOWS": {
+      "kind": "Text",
+      "translation": "菜单、悬浮提示与窗口"
     },
     "MP": {
       "kind": "Text",
@@ -3303,6 +3663,10 @@
       "kind": "Text",
       "translation": "月光石"
     },
+    "More": {
+      "kind": "Text",
+      "translation": "更多"
+    },
     "More about tells and saved chat": {
       "kind": "Button",
       "translation": "关于悄悄话与聊天记录保存的更多说明"
@@ -3310,6 +3674,10 @@
     "More from Husk & Bone": {
       "kind": "Text",
       "translation": "来自 Husk & Bone 的更多作品"
+    },
+    "Moss Hollow": {
+      "kind": "DrawListText",
+      "translation": "莫斯·霍洛"
     },
     "Most chat colours are light, and on a background this light they're hard to read. A darker one, or your own darker channel colours, will read better.": {
       "kind": "Text",
@@ -3343,6 +3711,22 @@
       "kind": "Text",
       "translation": "随 LE-C UI 组件一起移动"
     },
+    "Moving or sizing the gauge moves only the job you're on; each job keeps its own place (and follows the HUD layout or not on its own). Off, one place for every job.": {
+      "kind": "Text",
+      "translation": "移动或缩放量谱时仅影响当前职业；每个职业各自保留独立位置（并各自决定是否跟随 HUD 布局）。关闭时，所有职业共用同一位置。"
+    },
+    "Moving or sizing the gauge moves only the job you're on; each job keeps its own place (and follows the HUD layout or not on its own). Off, one place for every job. 1 job has a place of its own; the others take the one the gauge has always had.": {
+      "kind": "Text",
+      "translation": "移动或缩放量谱时仅影响当前职业；每个职业各自保留独立位置（并各自决定是否跟随 HUD 布局）。关闭时，所有职业共用同一位置。当前有 1 个职业拥有独立位置；其余职业沿用默认量谱位置。"
+    },
+    "Moving or sizing the gauge moves only the job you're on; each job keeps its own place (and follows the HUD layout or not on its own). Off, one place for every job. No job has a place of its own yet: each takes the one the gauge has always had until it's moved on that job.": {
+      "kind": "Text",
+      "translation": "移动或缩放量谱时仅影响当前职业；每个职业各自保留独立位置（并各自决定是否跟随 HUD 布局）。关闭时，所有职业共用同一位置。目前尚无职业设置独立位置：在切换至对应职业并移动量谱前，均沿用默认位置。"
+    },
+    "Music box": {
+      "kind": "DrawListText",
+      "translation": "八音盒"
+    },
     "My UI as it is now": {
       "kind": "RadioButton",
       "translation": "保持我现在的界面"
@@ -3366,6 +3750,22 @@
     "My whole HUD": {
       "kind": "Text",
       "translation": "接管我的全部界面"
+    },
+    "NAMES": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "NAMES OVER HEADS": {
+      "kind": "Text",
+      "translation": "头顶名称"
+    },
+    "NAMES, HP AND MP": {
+      "kind": "Text",
+      "translation": "名称、体力与魔力"
+    },
+    "NEARLY FULL": {
+      "kind": "Text",
+      "translation": "即将满"
     },
     "NPC dialogue": {
       "kind": "Text",
@@ -3398,6 +3798,10 @@
     "Names in their channel's colour (each channel's is yours to pick in the colours above), never the colours the game sends with them, so a name can't come out black.": {
       "kind": "Text",
       "translation": "姓名始终使用所属频道的颜色（可在上方自定义各频道色），忽略游戏附带的颜色，避免出现纯黑文字。"
+    },
+    "Names over a thin HP line": {
+      "kind": "Text",
+      "translation": "细体力线上方显示名称"
     },
     "Names over heads": {
       "kind": "Text",
@@ -3438,6 +3842,10 @@
     "Necklace": {
       "kind": "Text",
       "translation": "项链"
+    },
+    "Nell Pippin": {
+      "kind": "DrawListText",
+      "translation": "内尔·皮平"
     },
     "Neon": {
       "kind": "Text",
@@ -3643,6 +4051,34 @@
       "kind": "Text",
       "translation": "Nyx Hollow"
     },
+    "ONE BAR ON ITS OWN": {
+      "kind": "Text",
+      "translation": "单个热键栏"
+    },
+    "ONTO WHOM?": {
+      "kind": "Text",
+      "translation": "应用到哪个角色？"
+    },
+    "OTHER UI MODS": {
+      "kind": "Text",
+      "translation": "其他界面 Mod"
+    },
+    "OUT OF A FIGHT": {
+      "kind": "Text",
+      "translation": "非战斗状态"
+    },
+    "OUTSTANDING WORK!": {
+      "kind": "Text",
+      "translation": "表现非凡！"
+    },
+    "OVER THE GAME": {
+      "kind": "Text",
+      "translation": "覆盖于游戏之上"
+    },
+    "OVER YOUR TARGET": {
+      "kind": "Text",
+      "translation": "目标头顶"
+    },
     "Oat": {
       "kind": "Text",
       "translation": "燕麦"
@@ -3738,6 +4174,22 @@
     "Olive": {
       "kind": "Text",
       "translation": "橄榄绿"
+    },
+    "On a dark band": {
+      "kind": "Text",
+      "translation": "深色条带底"
+    },
+    "On a dark pill": {
+      "kind": "Text",
+      "translation": "深色胶囊底"
+    },
+    "On a slanted tag": {
+      "kind": "Text",
+      "translation": "斜切标签底"
+    },
+    "On a slash": {
+      "kind": "Text",
+      "translation": "斜线底"
     },
     "On as it comes, your tells kept for good: the channels picked here (tells to start with) are written to a file a day, on this computer only, and never sent anywhere. Other people's words are in it too, so it's yours to keep to yourself. Read them back in the saved chat window (/lecui history), or everything with one person from History in the tells window. Works with or without LE-C UI's chat box. Off, nothing more is written; what's saved stays until you delete it.": {
       "kind": "Text",
@@ -3839,6 +4291,10 @@
       "kind": "Text",
       "translation": "仅在装备需要修理时显示"
     },
+    "Only the count": {
+      "kind": "Text",
+      "translation": "仅显示数量"
+    },
     "Only the statuses you put on an enemy": {
       "kind": "Text",
       "translation": "仅显示你施加给敌人的状态"
@@ -3931,6 +4387,10 @@
       "kind": "Text",
       "translation": "卓越表现！"
     },
+    "Over a slash": {
+      "kind": "Text",
+      "translation": "斜线上方"
+    },
     "Over each mob with one of LE-C UI's bars: its name over the bar, and the game's own name, level, target letter and icon left out (only what's shown; switched off, the game's are back). Mobs without a bar keep the game's.": {
       "kind": "Text",
       "translation": "在每个带有 LE-C UI 血条的怪物上方绘制名称，并隐藏游戏原生的怪物名、等级、目标字母与图标（仅影响显示，关闭即恢复）。没有血条的怪物保留游戏原生显示。"
@@ -3987,6 +4447,14 @@
       "kind": "Text",
       "translation": "PCT"
     },
+    "PIANO": {
+      "kind": "Text",
+      "translation": "钢琴"
+    },
+    "PLACE AND SIZE": {
+      "kind": "Text",
+      "translation": "位置与尺寸"
+    },
     "PLD": {
       "kind": "Text",
       "translation": "PLD"
@@ -4022,6 +4490,10 @@
     "Party": {
       "kind": "Text",
       "translation": "小队"
+    },
+    "Party and fights": {
+      "kind": "Text",
+      "translation": "小队与战斗"
     },
     "Party list": {
       "kind": "Text",
@@ -4066,6 +4538,10 @@
     "Peekaboo": {
       "kind": "Text",
       "translation": "窥视提醒"
+    },
+    "Peekaboo: who's targeting you (and your friends), the way to them, a gentle chime when someone starts looking.": {
+      "kind": "Text",
+      "translation": "窥视提示：显示谁正在选中你（及你的好友）、对方所在方向，并在有人开始注视时播放轻柔提示音。"
     },
     "People only": {
       "kind": "Text",
@@ -4118,6 +4594,10 @@
     "Pills, no pictures": {
       "kind": "Text",
       "translation": "纯文字胶囊条"
+    },
+    "Pip Marigold": {
+      "kind": "DrawListText",
+      "translation": "皮普·金盏"
     },
     "Place and size": {
       "kind": "Text",
@@ -4239,6 +4719,10 @@
       "kind": "Text",
       "translation": "任务完成"
     },
+    "Quests you follow, the duty you're in with its time, FATEs and the duty finder, as the game's own list has them.": {
+      "kind": "Text",
+      "translation": "追踪中的任务、当前副本与剩余时间、危命任务以及任务搜索器状态，与游戏原版任务情报列表一致。"
+    },
     "Quiet in duties, fights and PvP": {
       "kind": "Text",
       "translation": "副本、战斗与 PvP 中保持静默"
@@ -4246,6 +4730,22 @@
     "Quiet writing": {
       "kind": "Text",
       "translation": "次要文字"
+    },
+    "RAISED": {
+      "kind": "Text",
+      "translation": "已复活"
+    },
+    "REMOVING LE-C UI": {
+      "kind": "Text",
+      "translation": "移除 LE-C UI"
+    },
+    "ROLE COLOURS": {
+      "kind": "Text",
+      "translation": "职能配色"
+    },
+    "ROWS AND COLUMNS": {
+      "kind": "Text",
+      "translation": "行列排布"
     },
     "Raid": {
       "kind": "Text",
@@ -4467,13 +4967,49 @@
       "kind": "Text",
       "translation": "荷叶边大衣"
     },
+    "Ryo Kitsune": {
+      "kind": "DrawListText",
+      "translation": "凉·狐"
+    },
+    "SAVED CHAT": {
+      "kind": "Text",
+      "translation": "已保存的聊天记录"
+    },
+    "SAVED UIS": {
+      "kind": "Text",
+      "translation": "已保存的界面"
+    },
+    "SCENARIO GUIDE AND NOTICES": {
+      "kind": "Text",
+      "translation": "主线剧情引导与通知"
+    },
     "SGE": {
       "kind": "Text",
       "translation": "SGE"
     },
+    "SHAPE": {
+      "kind": "Text",
+      "translation": "形状"
+    },
+    "SIZE AND PLACE": {
+      "kind": "Text",
+      "translation": "尺寸与位置"
+    },
+    "SOUND": {
+      "kind": "Text",
+      "translation": "音效"
+    },
+    "STRONG BITE": {
+      "kind": "Text",
+      "translation": "中杆"
+    },
     "Sable Morrow": {
       "kind": "Text",
       "translation": "Sable Morrow"
+    },
+    "Saffi Brooke": {
+      "kind": "DrawListText",
+      "translation": "萨菲·布鲁克"
     },
     "Sage": {
       "kind": "Text",
@@ -4735,6 +5271,10 @@
       "kind": "Text",
       "translation": "斜切"
     },
+    "Slanted bars": {
+      "kind": "Text",
+      "translation": "斜切进度条"
+    },
     "Slashes and cut corners": {
       "kind": "Text",
       "translation": "斜切线与切角"
@@ -4755,6 +5295,10 @@
       "kind": "Text",
       "translation": "像游戏原生姓名板一样近大远小"
     },
+    "Smaller, above your HP": {
+      "kind": "Text",
+      "translation": "较小，位于体力条上方"
+    },
     "Snap pieces to each other and the screen while placing them": {
       "kind": "Text",
       "translation": "摆放时自动吸附到其他组件与屏幕边缘"
@@ -4774,6 +5318,10 @@
     "Soft": {
       "kind": "Text",
       "translation": "柔和"
+    },
+    "Soft bell": {
+      "kind": "DrawListText",
+      "translation": "轻柔铃声"
     },
     "Soft, sweet colours for every channel.": {
       "kind": "Text",
@@ -4807,9 +5355,17 @@
       "kind": "Text",
       "translation": "十字热键栏栏位间距"
     },
+    "Sparkle": {
+      "kind": "DrawListText",
+      "translation": "星光音"
+    },
     "Square": {
       "kind": "Text",
       "translation": "直角"
+    },
+    "Squares": {
+      "kind": "Text",
+      "translation": "方块"
     },
     "Stack the rows upward": {
       "kind": "Text",
@@ -4870,6 +5426,10 @@
     "Steps": {
       "kind": "Text",
       "translation": "舞步"
+    },
+    "Sticker letters": {
+      "kind": "Text",
+      "translation": "贴纸字母"
     },
     "Stone": {
       "kind": "Text",
@@ -4935,6 +5495,54 @@
       "kind": "Text",
       "translation": "系统消息"
     },
+    "TABS": {
+      "kind": "Text",
+      "translation": "标签页"
+    },
+    "TELLS WINDOW": {
+      "kind": "Text",
+      "translation": "悄悄话窗口"
+    },
+    "THE BAR": {
+      "kind": "Text",
+      "translation": "计量条"
+    },
+    "THE BARS AND THEIR SLOTS": {
+      "kind": "Text",
+      "translation": "热键栏与栏位"
+    },
+    "THE COUNTDOWN": {
+      "kind": "Text",
+      "translation": "倒计时"
+    },
+    "THE GAME'S HP BARS OVER HEADS": {
+      "kind": "Text",
+      "translation": "游戏原版头顶血条"
+    },
+    "THE LIST": {
+      "kind": "Text",
+      "translation": "列表"
+    },
+    "THEIR BOX": {
+      "kind": "Text",
+      "translation": "外框"
+    },
+    "THEIR PLACE": {
+      "kind": "Text",
+      "translation": "位置"
+    },
+    "THEIR STYLE": {
+      "kind": "Text",
+      "translation": "样式"
+    },
+    "THIS SESSION": {
+      "kind": "Text",
+      "translation": "本次登录"
+    },
+    "TYPING AND LINKS": {
+      "kind": "Text",
+      "translation": "输入与链接"
+    },
     "Tab": {
       "kind": "Text",
       "translation": "分页"
@@ -4942,6 +5550,10 @@
     "Tabs": {
       "kind": "Text",
       "translation": "分页管理"
+    },
+    "Tamsin Reed": {
+      "kind": "DrawListText",
+      "translation": "塔姆辛·里德"
     },
     "Tank": {
       "kind": "Text",
@@ -5107,6 +5719,10 @@
       "kind": "Text",
       "translation": "背景不透明度"
     },
+    "The badge, second colour": {
+      "kind": "Text",
+      "translation": "徽章（副色）"
+    },
     "The bar": {
       "kind": "Text",
       "translation": "进度条"
@@ -5215,6 +5831,10 @@
       "kind": "Text",
       "translation": "自定义空槽背景颜色"
     },
+    "The enemies with you on their list, and whose attention you have.": {
+      "kind": "Text",
+      "translation": "仇恨列表中有你的敌人，以及当前正以你为目标的敌人。"
+    },
     "The fight's pieces on (party list with HP numbers, enemy list, target, focus target, cast bar, your statuses and enfeeblements), the party's bars on a dark edge so they stand out, and the hotbars' lit marks brighter. Everything else stays as you have it, and what you had is kept as \"Before the last load\".": {
       "kind": "Text",
       "translation": "开启全部战斗相关组件（带体力数值的小队列表、仇恨列表、目标、焦点目标、咏唱条、自身状态与负面状态），小队血条加深色底边以更清晰，并提亮热键栏触发高亮。其余设置不变，原配置会保存为“上次加载前”。"
@@ -5263,6 +5883,10 @@
       "kind": "Text",
       "translation": "游戏原生头顶体力条"
     },
+    "The game's dots, in your look": {
+      "kind": "Text",
+      "translation": "游戏原版圆点（套用主题风格）"
+    },
     "The game's framed job icons": {
       "kind": "Text",
       "translation": "游戏原生带框职业图标"
@@ -5299,6 +5923,10 @@
       "kind": "Text",
       "translation": "将游戏屏幕提示同步写入聊天框"
     },
+    "The game's own": {
+      "kind": "Text",
+      "translation": "游戏原版"
+    },
     "The game's own HP bars under names:": {
       "kind": "Text",
       "translation": "游戏原生姓名板体力条："
@@ -5330,6 +5958,10 @@
     "The game's own, repainted in your look: they work, sit and are sized as the game has them.": {
       "kind": "Text",
       "translation": "按当前风格重绘的游戏原生界面元素：交互、位置与大小均完全沿用游戏原本设置。"
+    },
+    "The game's parchment": {
+      "kind": "Text",
+      "translation": "游戏原版羊皮纸"
     },
     "The game's setting": {
       "kind": "Text",
@@ -5379,6 +6011,10 @@
       "kind": "Text",
       "translation": "在咏唱条末尾用当前风格的第二颜色标出最后 0.5 秒（移动不会打断咏唱的滑步窗口）；进入可移动阶段后整条咏唱条也会转为该颜色。"
     },
+    "The limit gauge.": {
+      "kind": "Text",
+      "translation": "极限技量谱。"
+    },
     "The line around the box, while it has one (a background, and its border on).": {
       "kind": "Text",
       "translation": "框体四周的边线颜色（开启背景且启用边框时生效）。"
@@ -5414,6 +6050,10 @@
     "The look's again": {
       "kind": "Text",
       "translation": "恢复风格默认"
+    },
+    "The look's badge": {
+      "kind": "Text",
+      "translation": "主题徽章"
     },
     "The look's little drawings on its corners": {
       "kind": "Text",
@@ -5534,6 +6174,10 @@
     "The part of a name, bar or speech bubble that someone nearer the camera covers is left out, as their body would hide it. Your target's frame always stays whole.": {
       "kind": "Text",
       "translation": "当更靠近镜头的角色挡住后方的姓名、血条或聊天气泡时，被遮挡的部分会被裁切隐藏，如同被真实身体挡住一般。当前目标的目标框始终完整显示。"
+    },
+    "The party in the game's order: HP and barriers, MP, casts, statuses. Click to target, right-click for the game's menu.": {
+      "kind": "Text",
+      "translation": "按游戏内顺序显示小队成员：体力与护盾、魔力、咏唱与状态效果。左键选中目标，右键打开游戏菜单。"
     },
     "The party's banner": {
       "kind": "Text",
@@ -5831,6 +6475,10 @@
       "kind": "Text",
       "translation": "粗细"
     },
+    "Thin bars": {
+      "kind": "Text",
+      "translation": "细条"
+    },
     "This is here once LE-C UI's setup is done.": {
       "kind": "Text",
       "translation": "完成 LE-C UI 初次配置后即可使用此功能。"
@@ -5923,6 +6571,10 @@
       "kind": "Text",
       "translation": "在玩家菜单中显示 Tomestone.gg"
     },
+    "Toned to your look": {
+      "kind": "Text",
+      "translation": "匹配主题配色"
+    },
     "Tooltips": {
       "kind": "Text",
       "translation": "浮窗说明"
@@ -5930,6 +6582,10 @@
     "Top": {
       "kind": "Combo",
       "translation": "顶部"
+    },
+    "Top left": {
+      "kind": "Text",
+      "translation": "左上角"
     },
     "Toxic": {
       "kind": "Text",
@@ -5947,6 +6603,10 @@
       "kind": "Text",
       "translation": "同时启用了两个 LE-C UI 实例"
     },
+    "Two notes": {
+      "kind": "DrawListText",
+      "translation": "双音"
+    },
     "Type into a channel the open tab doesn't show (Say, with your Party tab open) and the chat box goes to the first tab that does, so you see your line and the answers. Off, it stays on the tab you're on.": {
       "kind": "Text",
       "translation": "当你向当前分页未包含的频道发言（例如在小队分页发“说话”消息）时，聊天框会自动切至首个包含该频道的分页，方便查看自己的发言与回复。关闭则停留在原分页。"
@@ -5954,6 +6614,14 @@
     "Typing and links": {
       "kind": "Text",
       "translation": "输入与链接"
+    },
+    "UNDER THE GAME'S UI": {
+      "kind": "Text",
+      "translation": "位于游戏界面下方"
+    },
+    "USUAL": {
+      "kind": "Text",
+      "translation": "常规"
     },
     "Umbral Hearts": {
       "kind": "Text",
@@ -6047,6 +6715,10 @@
       "kind": "Text",
       "translation": "蒸汽波"
     },
+    "Vesper Ash": {
+      "kind": "DrawListText",
+      "translation": "维斯珀·阿什"
+    },
     "Victory!": {
       "kind": "Text",
       "translation": "胜利！"
@@ -6079,13 +6751,77 @@
       "kind": "Text",
       "translation": "受伤加重"
     },
+    "WALLS AND PEOPLE IN FRONT": {
+      "kind": "Text",
+      "translation": "墙体与前方人物遮挡"
+    },
     "WAR": {
       "kind": "Text",
       "translation": "WAR"
     },
+    "WEAK BITE": {
+      "kind": "Text",
+      "translation": "轻杆"
+    },
+    "WHAT IT SHOWS": {
+      "kind": "Text",
+      "translation": "显示内容"
+    },
+    "WHAT THEY SHOW": {
+      "kind": "Text",
+      "translation": "显示内容"
+    },
+    "WHAT WILL HAPPEN": {
+      "kind": "Text",
+      "translation": "将执行的操作"
+    },
+    "WHEN IT NEEDS REPAIRING": {
+      "kind": "Text",
+      "translation": "需要修理时"
+    },
+    "WHEN IT SHOWS": {
+      "kind": "Text",
+      "translation": "显示时机"
+    },
+    "WHERE THEY GO": {
+      "kind": "Text",
+      "translation": "放置位置"
+    },
+    "WHICH LISTS": {
+      "kind": "Text",
+      "translation": "包含哪些列表"
+    },
+    "WHICH PARTS?": {
+      "kind": "Text",
+      "translation": "选择哪些部分？"
+    },
+    "WHICH SAVED UI?": {
+      "kind": "Text",
+      "translation": "选择哪份已保存的界面？"
+    },
+    "WHICH UI DO YOU WANT AFTERWARDS?": {
+      "kind": "Text",
+      "translation": "之后希望使用哪个界面？"
+    },
+    "WHILE YOU'RE LOGGED IN": {
+      "kind": "Text",
+      "translation": "登录期间"
+    },
     "WHM": {
       "kind": "Text",
       "translation": "WHM"
+    },
+    "WHO IT WATCHES": {
+      "kind": "Text",
+      "translation": "关注对象"
+    },
+    "WHOSE UI?": {
+      "kind": "Text",
+      "translation": "哪个角色的界面？"
+    },
+    "WRITING": {
+      "kind": "Text",
+      "translation": "文字"
     },
     "Waist": {
       "kind": "Text",
@@ -6271,6 +7007,10 @@
       "kind": "Text",
       "translation": "登录期间"
     },
+    "White": {
+      "kind": "Text",
+      "translation": "白色"
+    },
     "White Mage": {
       "kind": "Text",
       "translation": "白魔法师"
@@ -6319,6 +7059,10 @@
       "kind": "Text",
       "translation": "宽度"
     },
+    "Wind chime": {
+      "kind": "DrawListText",
+      "translation": "风铃"
+    },
     "Windows": {
       "kind": "Text",
       "translation": "游戏窗口"
@@ -6347,6 +7091,10 @@
       "kind": "Text",
       "translation": "即使完全没有 LE-C UI：每份备份都是附带“How to put this back.txt”的 zip 压缩包。关闭游戏，将里面的文件夹复制回游戏设置目录即可完成还原。"
     },
+    "Wren Lacewi.": {
+      "kind": "DrawListText",
+      "translation": "伦·莱斯温"
+    },
     "Writing": {
       "kind": "Text",
       "translation": "主要文字"
@@ -6355,6 +7103,10 @@
       "kind": "Text",
       "translation": "显示格式："
     },
+    "Written small": {
+      "kind": "Text",
+      "translation": "小号文字"
+    },
     "Y2K jelly, as candy or frosted pearl: round glassy boxes with a curved shine and a pearly rim, jelly bars, sparkles and bubbles.": {
       "kind": "Text",
       "translation": "Y2K 千禧果冻风（可选糖果或磨砂珍珠质感）：圆润琉璃框体配弧面高光与珠光镶边、果冻进度条、星光与泡泡点缀。"
@@ -6362,6 +7114,10 @@
     "YOU": {
       "kind": "Text",
       "translation": "自己"
+    },
+    "YOUR GAME'S UI STAYS YOURS": {
+      "kind": "Text",
+      "translation": "保留你的游戏原版界面"
     },
     "Yell": {
       "kind": "Text",
@@ -6378,6 +7134,10 @@
     "Yesterday": {
       "kind": "Selectable",
       "translation": "昨天"
+    },
+    "You": {
+      "kind": "Text",
+      "translation": "自身"
     },
     "You can change this any time on the \"The game's own HUD\" page of /lecui.": {
       "kind": "Text",
@@ -6398,6 +7158,10 @@
     "Your HP and MP": {
       "kind": "Text",
       "translation": "自身体力与魔力"
+    },
+    "Your HP and MP (GP or CP on gatherers and crafters).": {
+      "kind": "Text",
+      "translation": "你的体力与魔力（采集职业为采集力，能工巧匠为制作力）。"
     },
     "Your HP and MP, the target, the cast bar and the rest take this list's bar finish, shape, edge and empty part. Each can be given the look's or its own again on its page (Its bars).": {
       "kind": "Text",
@@ -6435,9 +7199,17 @@
       "kind": "Text",
       "translation": "自定义团队成员的姓名颜色"
     },
+    "Your cast bar.": {
+      "kind": "Text",
+      "translation": "你的咏唱条。"
+    },
     "Your chat colours from the game's settings": {
       "kind": "Text",
       "translation": "沿用游戏设置中的聊天频道颜色"
+    },
+    "Your chat: tabs of your own, your chat colours, links you can click, and the line you type in (Enter opens it).": {
+      "kind": "Text",
+      "translation": "你的聊天栏：自定义标签页、聊天配色、可点击的链接以及输入框（按 Enter 打开）。"
     },
     "Your colour": {
       "kind": "Text",
@@ -6450,6 +7222,18 @@
     "Your enfeeblements": {
       "kind": "Text",
       "translation": "自身负面状态"
+    },
+    "Your enfeeblements (your debuffs) on their own, with their own size, where the game's enfeeblements box is in your HUD layout.": {
+      "kind": "Text",
+      "translation": "独立显示你的弱化状态（负面效果），拥有独立尺寸，位置与 HUD 布局中游戏原版的弱化状态框一致。"
+    },
+    "Your experience and the rested bonus.": {
+      "kind": "Text",
+      "translation": "你的经验值与休息奖励。"
+    },
+    "Your focus target.": {
+      "kind": "Text",
+      "translation": "你的焦点目标。"
     },
     "Your free company's names in a colour of their own": {
       "kind": "Text",
@@ -6470,6 +7254,14 @@
     "Your gear's condition": {
       "kind": "Text",
       "translation": "装备耐久度"
+    },
+    "Your gear's condition as a bar that turns your look's warning colour when it needs repairing; point at it for every piece, click it for the game's Repair.": {
+      "kind": "Text",
+      "translation": "以进度条显示装备耐久度，需要修理时会变为主题警示色；鼠标悬停可查看每件装备耐久，点击可打开游戏修理窗口。"
+    },
+    "Your job's gauge as the game has it, every job: its bars with their numbers, its pips and marks, no names over them.": {
+      "kind": "Text",
+      "translation": "涵盖全职业的游戏职业量谱：包含带数值的计量条、点数与标记，且不叠加多余文字名称。"
     },
     "Your key's look-ups for this hour are used up. They come back within the hour.": {
       "kind": "Text",
@@ -6523,9 +7315,17 @@
       "kind": "Text",
       "translation": "自身状态效果"
     },
+    "Your statuses, the good and the bad apart (the bad in your enfeeblements while that's on).": {
+      "kind": "Text",
+      "translation": "你的状态效果，将增益与减益分开显示（开启独立弱化状态时，减益显示在弱化状态栏中）。"
+    },
     "Your target framed": {
       "kind": "Text",
       "translation": "目标头顶框"
+    },
+    "Your target: HP, cast, statuses, and who it's targeting.": {
+      "kind": "Text",
+      "translation": "你的目标：体力、咏唱、状态效果及其当前目标。"
     },
     "Your tells": {
       "kind": "Text",
@@ -6563,9 +7363,17 @@
       "kind": "Text",
       "translation": "圆润低沉的小气泡音。选择即可试听。"
     },
+    "a saved ui is waiting to go back": {
+      "kind": "Text",
+      "translation": "有已保存的界面等待还原"
+    },
     "a soft rising ding-ding. Picking one plays it.": {
       "kind": "Text",
       "translation": "轻柔上扬的“叮叮”两声。选择即可试听。"
+    },
+    "a ui is waiting to be copied": {
+      "kind": "Text",
+      "translation": "有界面等待复制"
     },
     "already yours": {
       "kind": "Text",
@@ -6579,6 +7387,34 @@
       "kind": "Text",
       "translation": "离开。"
     },
+    "bars": {
+      "kind": "Text",
+      "translation": "计量条"
+    },
+    "bars over mobs": {
+      "kind": "Text",
+      "translation": "怪物头顶血条"
+    },
+    "bars over your party": {
+      "kind": "Text",
+      "translation": "小队成员头顶血条"
+    },
+    "between characters": {
+      "kind": "Text",
+      "translation": "角色之间"
+    },
+    "big words across the screen": {
+      "kind": "Text",
+      "translation": "屏幕中央大字提示"
+    },
+    "casts and statuses": {
+      "kind": "Text",
+      "translation": "咏唱与状态效果"
+    },
+    "chat bubbles": {
+      "kind": "Text",
+      "translation": "聊天气泡"
+    },
     "checked, both places": {
       "kind": "Text",
       "translation": "已校验（双处完整）"
@@ -6587,13 +7423,45 @@
       "kind": "Text",
       "translation": "已校验（单处完整）"
     },
+    "clicking them": {
+      "kind": "Text",
+      "translation": "点击交互"
+    },
+    "colour set": {
+      "kind": "Text",
+      "translation": "配色方案"
+    },
+    "colours": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "commands": {
+      "kind": "Text",
+      "translation": "命令"
+    },
+    "cooldowns, charges and costs": {
+      "kind": "Text",
+      "translation": "冷却、充能与消耗"
+    },
     "couldn't be set": {
       "kind": "Text",
       "translation": "无法设置"
     },
+    "damage numbers": {
+      "kind": "Text",
+      "translation": "伤害数字"
+    },
+    "duty finder and duty windows": {
+      "kind": "Text",
+      "translation": "任务搜索器与副本窗口"
+    },
     "each look has its own": {
       "kind": "Text",
       "translation": "随风格自动切换"
+    },
+    "fading, group pose and moving": {
+      "kind": "Text",
+      "translation": "淡出、集体动作与移动"
     },
     "fainted": {
       "kind": "Text",
@@ -6603,29 +7471,129 @@
       "kind": "Text",
       "translation": "无法战斗。"
     },
+    "fishing": {
+      "kind": "Text",
+      "translation": "捕鱼"
+    },
     "full": {
       "kind": "Text",
       "translation": "已满"
+    },
+    "gathering": {
+      "kind": "Text",
+      "translation": "采集"
     },
     "goes back at logout": {
       "kind": "Text",
       "translation": "登出时自动还原"
     },
+    "how big they are": {
+      "kind": "Text",
+      "translation": "尺寸大小"
+    },
+    "how it looks": {
+      "kind": "Text",
+      "translation": "外观样式"
+    },
+    "how the bars look": {
+      "kind": "Text",
+      "translation": "计量条外观"
+    },
+    "icons": {
+      "kind": "Text",
+      "translation": "图标"
+    },
+    "if something went wrong": {
+      "kind": "Text",
+      "translation": "如果出了问题"
+    },
+    "if something's wrong": {
+      "kind": "Text",
+      "translation": "如果遇到异常"
+    },
+    "if the game runs slower": {
+      "kind": "Text",
+      "translation": "如果游戏变卡"
+    },
     "in a cutscene": {
       "kind": "Text",
       "translation": "过场动画中"
+    },
+    "in busy places": {
+      "kind": "Text",
+      "translation": "在人多拥挤处"
+    },
+    "in chat": {
+      "kind": "Text",
+      "translation": "在聊天栏中"
+    },
+    "insta raised": {
+      "kind": "Text",
+      "translation": "瞬发复活"
+    },
+    "inventory": {
+      "kind": "Text",
+      "translation": "背包"
+    },
+    "its bars": {
+      "kind": "Text",
+      "translation": "其计量条"
+    },
+    "its box": {
+      "kind": "Text",
+      "translation": "其外框"
+    },
+    "just now": {
+      "kind": "Text",
+      "translation": "刚刚"
+    },
+    "keybinds": {
+      "kind": "Text",
+      "translation": "按键绑定"
     },
     "legendary bite": {
       "kind": "Text",
       "translation": "鱼王咬钩"
     },
+    "like the party list": {
+      "kind": "Text",
+      "translation": "与小队列表一致"
+    },
+    "looking people up": {
+      "kind": "Text",
+      "translation": "查询玩家"
+    },
+    "main menu, server info and gil": {
+      "kind": "Text",
+      "translation": "主菜单、服务器信息与金币"
+    },
+    "maps and flags": {
+      "kind": "Text",
+      "translation": "地图与标点"
+    },
     "may hold LE-C UI's changes": {
       "kind": "Text",
       "translation": "可能包含 LE-C UI 改动"
     },
+    "menus, tooltips and windows": {
+      "kind": "Text",
+      "translation": "菜单、悬浮提示与窗口"
+    },
     "ms": {
       "kind": "Text",
       "translation": "毫秒"
+    },
+    "names": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "names over heads": {
+      "kind": "Text",
+      "translation": "头顶名称"
+    },
+    "names, hp and mp": {
+      "kind": "Text",
+      "translation": "名称、体力与魔力"
     },
     "nearly full": {
       "kind": "Text",
@@ -6639,21 +7607,117 @@
       "kind": "Text",
       "translation": "未改动任何游戏设置"
     },
+    "one bar on its own": {
+      "kind": "Text",
+      "translation": "单个热键栏"
+    },
     "one small bell, rung gently. Picking one plays it.": {
       "kind": "Text",
       "translation": "轻轻敲响的一声小铃铛。选择即可试听。"
+    },
+    "onto whom?": {
+      "kind": "Text",
+      "translation": "应用到哪个角色？"
+    },
+    "other ui mods": {
+      "kind": "Text",
+      "translation": "其他界面 Mod"
+    },
+    "out of a fight": {
+      "kind": "Text",
+      "translation": "非战斗状态"
+    },
+    "over the game": {
+      "kind": "Text",
+      "translation": "覆盖于游戏之上"
+    },
+    "over your target": {
+      "kind": "Text",
+      "translation": "目标头顶"
+    },
+    "piano": {
+      "kind": "Text",
+      "translation": "钢琴"
+    },
+    "place and size": {
+      "kind": "Text",
+      "translation": "位置与尺寸"
+    },
+    "raised": {
+      "kind": "Text",
+      "translation": "已复活"
+    },
+    "removing le-c ui": {
+      "kind": "Text",
+      "translation": "移除 LE-C UI"
+    },
+    "role colours": {
+      "kind": "Text",
+      "translation": "职能配色"
+    },
+    "rows and columns": {
+      "kind": "Text",
+      "translation": "行列排布"
     },
     "s use another character's settings through the game's own sharing. They already match whoever they share with, so they aren't listed.": {
       "kind": "Text",
       "translation": " 个角色通过游戏自带的共享功能使用了其他角色的设置。其设置已与共享对象一致，因此未在此列出。"
     },
+    "saved chat": {
+      "kind": "Text",
+      "translation": "已保存的聊天记录"
+    },
+    "saved uis": {
+      "kind": "Text",
+      "translation": "已保存的界面"
+    },
+    "scenario guide and notices": {
+      "kind": "Text",
+      "translation": "主线剧情引导与通知"
+    },
+    "shape": {
+      "kind": "Text",
+      "translation": "形状"
+    },
+    "size and place": {
+      "kind": "Text",
+      "translation": "尺寸与位置"
+    },
+    "sound": {
+      "kind": "Text",
+      "translation": "音效"
+    },
     "strong bite": {
       "kind": "Text",
       "translation": "强力咬钩"
     },
+    "tabs": {
+      "kind": "Text",
+      "translation": "标签页"
+    },
+    "tells window": {
+      "kind": "Text",
+      "translation": "悄悄话窗口"
+    },
     "that world. Someone who has never been in a log has no page.": {
       "kind": "Text",
       "translation": "所在服务器。从未被上传过日志的玩家没有主页。"
+    },
+    "the bar": {
+      "kind": "Text",
+      "translation": "计量条"
+    },
+    "the bars and their slots": {
+      "kind": "Text",
+      "translation": "热键栏与栏位"
+    },
+    "the countdown": {
+      "kind": "Text",
+      "translation": "倒计时"
+    },
+    "the game's hp bars over heads": {
+      "kind": "Text",
+      "translation": "游戏原版头顶血条"
     },
     "the game's names restyled, LE-C UI's bars under them": {
       "kind": "Text",
@@ -6667,9 +7731,29 @@
       "kind": "Text",
       "translation": "游戏原生元素已移出屏幕"
     },
+    "the list": {
+      "kind": "Text",
+      "translation": "列表"
+    },
     "the pasted setup": {
       "kind": "Text",
       "translation": "粘贴的配置"
+    },
+    "their box": {
+      "kind": "Text",
+      "translation": "外框"
+    },
+    "their place": {
+      "kind": "Text",
+      "translation": "位置"
+    },
+    "their style": {
+      "kind": "Text",
+      "translation": "样式"
+    },
+    "this session": {
+      "kind": "Text",
+      "translation": "本次登录"
     },
     "three notes going up, like a music box. Picking one plays it.": {
       "kind": "Text",
@@ -6678,6 +7762,10 @@
     "tiny high tings, very light. Picking one plays it.": {
       "kind": "Text",
       "translation": "极轻盈纤细的高音叮当声。选择即可试听。"
+    },
+    "typing and links": {
+      "kind": "Text",
+      "translation": "输入与链接"
     },
     "u:0": {
       "kind": "Text",
@@ -6691,21 +7779,89 @@
       "kind": "Text",
       "translation": "u:2"
     },
+    "under the game's ui": {
+      "kind": "Text",
+      "translation": "位于游戏界面下方"
+    },
     "v?": {
       "kind": "Text",
       "translation": "v?"
+    },
+    "walls and people in front": {
+      "kind": "Text",
+      "translation": "墙体与前方人物遮挡"
     },
     "weak bite": {
       "kind": "Text",
       "translation": "轻咬"
     },
+    "what it shows": {
+      "kind": "Text",
+      "translation": "显示内容"
+    },
+    "what they show": {
+      "kind": "Text",
+      "translation": "显示内容"
+    },
+    "what will happen": {
+      "kind": "Text",
+      "translation": "将执行的操作"
+    },
+    "when it needs repairing": {
+      "kind": "Text",
+      "translation": "需要修理时"
+    },
+    "when it shows": {
+      "kind": "Text",
+      "translation": "显示时机"
+    },
+    "where they go": {
+      "kind": "Text",
+      "translation": "放置位置"
+    },
+    "which lists": {
+      "kind": "Text",
+      "translation": "包含哪些列表"
+    },
+    "which parts?": {
+      "kind": "Text",
+      "translation": "选择哪些部分？"
+    },
+    "which saved ui?": {
+      "kind": "Text",
+      "translation": "选择哪份已保存的界面？"
+    },
+    "which ui do you want afterwards?": {
+      "kind": "Text",
+      "translation": "之后希望使用哪个界面？"
+    },
+    "while you're logged in": {
+      "kind": "Text",
+      "translation": "登录期间"
+    },
+    "who it watches": {
+      "kind": "Text",
+      "translation": "关注对象"
+    },
+    "whose ui?": {
+      "kind": "Text",
+      "translation": "哪个角色的界面？"
+    },
     "worst": {
       "kind": "Text",
       "translation": "最差"
     },
+    "writing": {
+      "kind": "Text",
+      "translation": "文字"
+    },
     "you": {
       "kind": "Text",
       "translation": "你"
+    },
+    "your game's ui stays yours": {
+      "kind": "Text",
+      "translation": "保留你的游戏原版界面"
     },
     "yours, in every look": {
       "kind": "Text",
@@ -6735,13 +7891,58 @@
   "patterns": [
     {
       "kind": "Tooltip",
+      "template": "\nLooking at you for {0:num}:{1:num}\nClick: target them. Right-click: their menu.",
+      "translation": "\n已注视你 {0}:{1}\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "\nLooking at you for {0:num}:{1:num}\n{2:num} yalms away\nClick: target them. Right-click: their menu.",
+      "translation": "\n已注视你 {0}:{1}\n距离 {2} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "\nLooking at you for {0:num}h {1:num}m\nClick: target them. Right-click: their menu.",
+      "translation": "\n已注视你 {0}小时 {1}分\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "\nLooking at you for {0:num}h {1:num}m\n{2:num} yalms away\nClick: target them. Right-click: their menu.",
+      "translation": "\n已注视你 {0}小时 {1}分\n距离 {2} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "\nLooking at you for {0:num}m\nClick: target them. Right-click: their menu.",
+      "translation": "\n已注视你 {0}分钟\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "\nLooking at you for {0:num}m\n{1:num} yalms away\nClick: target them. Right-click: their menu.",
+      "translation": "\n已注视你 {0}分钟\n距离 {1} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": " @ {0}\nLooking at you for {1:num}:{2:num}\nClick: target them. Right-click: their menu.",
+      "translation": " @ {0}\n已注视你 {1}:{2}\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
       "template": " @ {0}\nLooking at you for {1:num}:{2:num}\n{3:num} yalms away\nClick: target them. Right-click: their menu.",
       "translation": " @ {0}\n已注视你 {1:num}:{2:num}\n距离 {3:num} 米\n左键：选中目标。右键：打开菜单。"
     },
     {
       "kind": "Tooltip",
+      "template": " @ {0}\nLooking at you for {1:num}h {2:num}m\nClick: target them. Right-click: their menu.",
+      "translation": " @ {0}\n已注视你 {1}小时 {2}分\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
       "template": " @ {0}\nLooking at you for {1:num}h {2:num}m\n{3:num} yalms away\nClick: target them. Right-click: their menu.",
       "translation": " @ {0}\n已注视你 {1:num}小时 {2:num}分\n距离 {3:num} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": " @ {0}\nLooking at you for {1:num}m\nClick: target them. Right-click: their menu.",
+      "translation": " @ {0}\n已注视你 {1}分钟\n左键：选中目标。右键：打开菜单。"
     },
     {
       "kind": "Tooltip",
@@ -6757,6 +7958,76 @@
       "kind": "Text",
       "template": "\"{0}\" removed.",
       "translation": "已移除“{0}”。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}:{1:num} in all\nNot around any more\nClick: target them. Right-click: their menu.",
+      "translation": "，总计 {0}:{1}\n已不在附近\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}:{1:num} in all\nNot around any more\nRight-click: their menu.",
+      "translation": "，总计 {0}:{1}\n已不在附近\n右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}:{1:num} in all\n{2:num} yalms away\nClick: target them. Right-click: their menu.",
+      "translation": "，总计 {0}:{1}\n距离 {2} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}:{1:num} in all\n{2:num} yalms away\nRight-click: their menu.",
+      "translation": "，总计 {0}:{1}\n距离 {2} 米\n右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}h {1:num}m in all\nNot around any more\nClick: target them. Right-click: their menu.",
+      "translation": "，总计 {0}小时 {1}分\n已不在附近\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}h {1:num}m in all\nNot around any more\nRight-click: their menu.",
+      "translation": "，总计 {0}小时 {1}分\n已不在附近\n右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}h {1:num}m in all\n{2:num} yalms away\nClick: target them. Right-click: their menu.",
+      "translation": "，总计 {0}小时 {1}分\n距离 {2} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}h {1:num}m in all\n{2:num} yalms away\nRight-click: their menu.",
+      "translation": "，总计 {0}小时 {1}分\n距离 {2} 米\n右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}m in all\nNot around any more\nClick: target them. Right-click: their menu.",
+      "translation": "，总计 {0}分钟\n已不在附近\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}m in all\nNot around any more\nRight-click: their menu.",
+      "translation": "，总计 {0}分钟\n已不在附近\n右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}m in all\n{1:num} yalms away\nClick: target them. Right-click: their menu.",
+      "translation": "，总计 {0}分钟\n距离 {1} 米\n左键：选中目标。右键：打开菜单。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": ", {0:num}m in all\n{1:num} yalms away\nRight-click: their menu.",
+      "translation": "，总计 {0}分钟\n距离 {1} 米\n右键：打开菜单。"
+    },
+    {
+      "kind": "Text",
+      "template": ", {0} to {1}. Each one was read in full and checked just now.",
+      "translation": "，从 {0} 到 {1}。每一项均已完整读取并刚刚完成校验。"
+    },
+    {
+      "kind": "Text",
+      "template": ", {0}, in both places.",
+      "translation": "，{0}，两处均包含。"
     },
     {
       "kind": "Text",
@@ -6785,6 +8056,11 @@
     },
     {
       "kind": "Text",
+      "template": "ALLIANCE {0}",
+      "translation": "团队 {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Alliance {0:num}",
       "translation": "团队 {0:num}"
     },
@@ -6802,6 +8078,21 @@
       "kind": "Text",
       "template": "Before removing LE-C UI, log in once on {0}: the last session there didn't end properly, and logging in puts their own settings back.",
       "translation": "移除 LE-C UI 前，请先登录一次 {0}：该角色上次会话未正常结束，重新登录一次即可还原其自身设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "Best {0}: {1}\nBest {2}%, median {3}%",
+      "translation": "最佳{0}：{1}\n最高 {2}%，中位数 {3}%"
+    },
+    {
+      "kind": "Text",
+      "template": "Best {0}: {1}\nBest {2}%, median {3}%\nIn patch {4}, with the Echo",
+      "translation": "最佳{0}：{1}\n最高 {2}%，中位数 {3}%\n版本 {4}（含超越之力）"
+    },
+    {
+      "kind": "Text",
+      "template": "Best {0}: {1} as {2}\nBest {3}%, median {4}%",
+      "translation": "最佳{0}：{1}（{2}）\n最高 {3}%，中位数 {4}%"
     },
     {
       "kind": "Text",
@@ -6839,9 +8130,24 @@
       "translation": "复制 {0}"
     },
     {
+      "kind": "Combo",
+      "template": "Cross hotbar{0}",
+      "translation": "十字热键栏{0}"
+    },
+    {
       "kind": "Text",
       "template": "Cross-world Linkshell {0:num}",
       "translation": "跨服通讯贝 {0:num}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Double cross hotbar, left{0}",
+      "translation": "双十字热键栏（左）{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Double cross hotbar, right{0}",
+      "translation": "双十字热键栏（右）{0}"
     },
     {
       "kind": "Text",
@@ -6889,6 +8195,66 @@
       "translation": "为 {0} 设置专属姓名颜色"
     },
     {
+      "kind": "Combo",
+      "template": "Hotbar 10{0}",
+      "translation": "热键栏 10{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 1{0}",
+      "translation": "热键栏 1{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 2{0}",
+      "translation": "热键栏 2{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 3{0}",
+      "translation": "热键栏 3{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 4{0}",
+      "translation": "热键栏 4{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 5{0}",
+      "translation": "热键栏 5{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 6{0}",
+      "translation": "热键栏 6{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 7{0}",
+      "translation": "热键栏 7{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 8{0}",
+      "translation": "热键栏 8{0}"
+    },
+    {
+      "kind": "Combo",
+      "template": "Hotbar 9{0}",
+      "translation": "热键栏 9{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "INSTA RAISED BY {0}",
+      "translation": "由 {0} 瞬发复活"
+    },
+    {
+      "kind": "Text",
+      "template": "In {0}, a file a day (\"2026-11-23.txt\": time, channel, who, what).",
+      "translation": "保存在 {0}，每天一个文件（\"2026-11-23.txt\"：时间、频道、发言人、内容）。"
+    },
+    {
       "kind": "Text",
       "template": "In {0}, a file a day (\"2026-11-23.txt\": time, channel, who, what). {1:num} lines saved since LE-C UI started.",
       "translation": "保存在 {0}，每天一个文件（如“2026-11-23.txt”，含时间、频道、发言者、内容）。自 LE-C UI 启动以来已保存 {1:num} 行。"
@@ -6927,6 +8293,11 @@
       "kind": "Text",
       "template": "LE-C UI takes {0:num} ms of each (worst {1:num})",
       "translation": "LE-C UI 每帧占用 {0:num} 毫秒（峰值 {1:num}）"
+    },
+    {
+      "kind": "Text",
+      "template": "LIMIT BREAK {0:num}",
+      "translation": "极限技 {0}"
     },
     {
       "kind": "Text",
@@ -6972,6 +8343,11 @@
       "kind": "Text",
       "template": "Moving or sizing the gauge moves only the job you're on; each job keeps its own place (and follows the HUD layout or not on its own). Off, one place for every job. This is {0}'s place (and Follow my HUD layout below is {1}'s). {2:num} jobs have places of their own; the others take the one the gauge has always had.",
       "translation": "移动或缩放量谱时仅影响当前职业；每个职业保留各自的位置（并独立决定是否跟随界面布局）。关闭则所有职业共用同一位置。当前为 {0} 的位置（下方“跟随游戏界面布局”亦仅作用于 {1}）。目前有 {2:num} 个职业拥有独立位置，其余沿用通用位置。"
+    },
+    {
+      "kind": "Text",
+      "template": "Moving or sizing the gauge moves only the job you're on; each job keeps its own place (and follows the HUD layout or not on its own). Off, one place for every job. {0:num} jobs have places of their own; the others take the one the gauge has always had.",
+      "translation": "移动或缩放量谱时仅影响当前职业；每个职业各自保留独立位置（并各自决定是否跟随 HUD 布局）。关闭时，所有职业共用同一位置。当前有 {0} 个职业拥有独立位置；其余职业沿用默认量谱位置。"
     },
     {
       "kind": "Text",
@@ -7032,6 +8408,16 @@
       "kind": "Text",
       "template": "Opens the {0} page at it",
       "translation": "跳转到“{0}”页面的对应位置"
+    },
+    {
+      "kind": "Combo",
+      "template": "Pet hotbar{0}",
+      "translation": "宠物热键栏{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "RAISED, {0} RAISING",
+      "translation": "已复活，{0} 正在复活"
     },
     {
       "kind": "Text",
@@ -7380,6 +8766,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num} h ago",
+      "translation": "{0} 小时前"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} h ago ×{1:num}",
       "translation": "{0:num} 小时前 ×{1:num}"
     },
@@ -7392,6 +8783,11 @@
       "kind": "Text",
       "template": "{0:num} looking",
       "translation": "{0:num} 人注视中"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} min ago",
+      "translation": "{0} 分钟前"
     },
     {
       "kind": "Text",
@@ -7450,6 +8846,11 @@
     },
     {
       "kind": "Tooltip",
+      "template": "{0}\nRight-click to close the conversation.",
+      "translation": "{0}\n右键关闭此对话。"
+    },
+    {
+      "kind": "Tooltip",
       "template": "{0}  fainted",
       "translation": "{0}  无法战斗"
     },
@@ -7470,8 +8871,28 @@
     },
     {
       "kind": "Text",
+      "template": "{0} RAISING",
+      "translation": "{0} 正在复活"
+    },
+    {
+      "kind": "Text",
       "template": "{0} The small dots: its good, careful and bad colours (healing, nearly full, low HP).",
       "translation": "{0} 小圆点依次代表正向、注意与警示色（治疗、即将满格、低血量）。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} by {1}: {2:num} points",
+      "translation": "{0}（{1}）：{2} 分"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} by {1}: {2:num} points ({3})",
+      "translation": "{0}（{1}）：{2} 分（{3}）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} by {1}: {2:num} points, rank {3:num}",
+      "translation": "{0}（{1}）：{2} 分，第 {3} 名"
     },
     {
       "kind": "Text",
