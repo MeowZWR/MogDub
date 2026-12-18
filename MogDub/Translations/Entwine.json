@@ -3,6 +3,14 @@
   "internalName": "Entwine",
   "pluginVersion": "1.5.0.0",
   "entries": {
+    "\n\nNot there now: . It goes back when it can.": {
+      "kind": "Text",
+      "translation": "\n\n当前未就位。条件允许时会自动恢复。"
+    },
+    "\n\nSaved for when you switch this on.": {
+      "kind": "Text",
+      "translation": "\n\n已保存，将在你开启此功能后生效。"
+    },
     "\nRight-click: back to Entwine's own.": {
       "kind": "Text",
       "translation": "\n右键点击：恢复为 Entwine 自带音效。"
@@ -10,6 +18,26 @@
     "\nRight-click: forget them.": {
       "kind": "Text",
       "translation": "\n右键点击：清除已选文件。"
+    },
+    " updated": {
+      "kind": "Text",
+      "translation": " 已更新"
+    },
+    "'s setup arrived: .": {
+      "kind": "Text",
+      "translation": "的配置已接收。"
+    },
+    "'s setup arrived: 1 hand.": {
+      "kind": "Text",
+      "translation": "的配置已接收：1 只手。"
+    },
+    "'s setup arrived: 1 plug, 1 socket, 1 hand.": {
+      "kind": "Text",
+      "translation": "的配置已接收：1 个插头、1 个插槽、1 只手。"
+    },
+    "'s setup arrived: every part is off.": {
+      "kind": "Text",
+      "translation": "的配置已接收：所有部位均已关闭。"
     },
     "+X": {
       "kind": "Combo",
@@ -22,6 +50,10 @@
     "+Z": {
       "kind": "Combo",
       "translation": "+Z"
+    },
+    ", fully bent": {
+      "kind": "Text",
+      "translation": "，已完全弯曲"
     },
     "-X": {
       "kind": "Combo",
@@ -118,6 +150,10 @@
     "4 at once": {
       "kind": "Combo",
       "translation": "同时 4 个"
+    },
+    ": leaning in, hands stay where they were put.": {
+      "kind": "Text",
+      "translation": "：正在倾身靠近，双手保持在原位。"
     },
     "A Customize+ profile: your active one, one you pick, or none from Entwine.": {
       "kind": "Text",
@@ -987,6 +1023,14 @@
       "kind": "Text",
       "translation": "服装与装备"
     },
+    "Come here: it gets up and walks to you.": {
+      "kind": "Text",
+      "translation": "过来：起身并向你走来。"
+    },
+    "Come here: it walks to you.": {
+      "kind": "Text",
+      "translation": "过来：向你走来。"
+    },
     "Common": {
       "kind": "Text",
       "translation": "常用"
@@ -1594,6 +1638,10 @@
     "Goes over to this one.\nOnly on your screen: they need Entwine 1.0.": {
       "kind": "Text",
       "translation": "切换到该角色。\n仅显示在你的屏幕上：对方需要 Entwine 1.0 及以上版本。"
+    },
+    "Going on with .": {
+      "kind": "Text",
+      "translation": "正在继续互动。"
     },
     "Going on.": {
       "kind": "Text",
@@ -2474,6 +2522,10 @@
     "My target (nobody targeted)": {
       "kind": "MenuItem",
       "translation": "我的目标（未选中任何目标）"
+    },
+    "My target: ": {
+      "kind": "MenuItem",
+      "translation": "我的目标："
     },
     "Myself": {
       "kind": "MenuItem",
@@ -3831,6 +3883,10 @@
       "kind": "Text",
       "translation": "开启它"
     },
+    "Switch on Pet and hold. Then press the fist button on that row and click someone to pet them. Keep the mouse button down to hold, and drag to move your hand. Touch with, under it, picks hands, feet or Auto.": {
+      "kind": "Text",
+      "translation": "开启“抚摸与握持”，然后点击该行的拳头按钮并点击某人即可抚摸对方。按住鼠标键不放可保持握持，拖动即可移动手部。下方的“触碰方式”可选择手部、足部或自动。"
+    },
     "Switch on a socket under My character first.": {
       "kind": "Text",
       "translation": "请先在“我的角色”中开启一个接收端。"
@@ -4594,6 +4650,10 @@
     "Your face shows the climax.": {
       "kind": "Text",
       "translation": "面部会展现出高潮表情。"
+    },
+    "Your hand is off.": {
+      "kind": "Text",
+      "translation": "你的手已关闭。"
     },
     "Your hands are off: none of this happens.": {
       "kind": "Text",
@@ -5455,6 +5515,10 @@
       "kind": "Text",
       "translation": "等待中"
     },
+    "waiting: ": {
+      "kind": "Text",
+      "translation": "等待中："
+    },
     "what": {
       "kind": "Text",
       "translation": "内容"
@@ -5513,6 +5577,21 @@
     }
   },
   "patterns": [
+    {
+      "kind": "Text",
+      "template": "\nHand on {0}'s {1}",
+      "translation": "\n手放在{0}的{1}上"
+    },
+    {
+      "kind": "Text",
+      "template": "\nHand on {0}'s {1}\n\nNot there now: . It goes back when it can.",
+      "translation": "\n手放在{0}的{1}上\n\n当前未就位。条件允许时会自动恢复。"
+    },
+    {
+      "kind": "Text",
+      "template": "\nHand on {0}'s {1}\n\nSaved for when you switch this on.",
+      "translation": "\n手放在{0}的{1}上\n\n已保存，将在你开启此功能后生效。"
+    },
     {
       "kind": "Text",
       "template": "    model  {0:num}, {1:num}, {2:num}",
@@ -5595,6 +5674,46 @@
     },
     {
       "kind": "Text",
+      "template": "'s setup arrived: 1 plug, 1 socket, {0:num} hands.",
+      "translation": "的配置已接收：1 个插头、1 个插槽、{0} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: 1 plug, {0:num} sockets, 1 hand.",
+      "translation": "的配置已接收：1 个插头、{0} 个插槽、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: 1 plug, {0:num} sockets, {1:num} hands.",
+      "translation": "的配置已接收：1 个插头、{0} 个插槽、{1} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: {0:num} hands.",
+      "translation": "的配置已接收：{0} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: {0:num} plugs, 1 socket, 1 hand.",
+      "translation": "的配置已接收：{0} 个插头、1 个插槽、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: {0:num} plugs, 1 socket, {1:num} hands.",
+      "translation": "的配置已接收：{0} 个插头、1 个插槽、{1} 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: {0:num} plugs, {1:num} sockets, 1 hand.",
+      "translation": "的配置已接收：{0} 个插头、{1} 个插槽、1 只手。"
+    },
+    {
+      "kind": "Text",
+      "template": "'s setup arrived: {0:num} plugs, {1:num} sockets, {2:num} hands.",
+      "translation": "的配置已接收：{0} 个插头、{1} 个插槽、{2} 只手。"
+    },
+    {
+      "kind": "Text",
       "template": "(unnamed)  #{0:num}",
       "translation": "（未命名） #{0:num}"
     },
@@ -5662,6 +5781,26 @@
       "kind": "Text",
       "template": "All set with {0}: your free hands reach out when you stand close.",
       "translation": "与 {0} 已准备就绪：你们站近时，空闲的手会自动伸出。"
+    },
+    {
+      "kind": "Text",
+      "template": "Alt+Mouse {0:num}",
+      "translation": "Alt+鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Alt+Num {0}",
+      "translation": "Alt+小键盘 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Alt+Shift+Mouse {0:num}",
+      "translation": "Alt+Shift+鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Alt+Shift+Num {0}",
+      "translation": "Alt+Shift+小键盘 {0}"
     },
     {
       "kind": "Text",
@@ -5745,6 +5884,16 @@
     },
     {
       "kind": "Text",
+      "template": "Ctrl+Alt+Mouse {0:num}",
+      "translation": "Ctrl+Alt+鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Alt+Num {0}",
+      "translation": "Ctrl+Alt+小键盘 {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Ctrl+Alt+Shift+Mouse {0:num}",
       "translation": "Ctrl+Alt+Shift+鼠标键 {0:num}"
     },
@@ -5757,6 +5906,26 @@
       "kind": "Text",
       "template": "Ctrl+Alt+Shift+{0}",
       "translation": "Ctrl+Alt+Shift+{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Mouse {0:num}",
+      "translation": "Ctrl+鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Num {0}",
+      "translation": "Ctrl+小键盘 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Shift+Mouse {0:num}",
+      "translation": "Ctrl+Shift+鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Ctrl+Shift+Num {0}",
+      "translation": "Ctrl+Shift+小键盘 {0}"
     },
     {
       "kind": "Text",
@@ -5835,8 +6004,18 @@
     },
     {
       "kind": "Text",
+      "template": "Hand on {0}'s {1}\n\nNot there now: . It goes back when it can.",
+      "translation": "手放在{0}的{1}上\n\n当前未就位。条件允许时会自动恢复。"
+    },
+    {
+      "kind": "Text",
       "template": "Hand on {0}'s {1}\n\nNot there now: {2}.",
       "translation": "手放在 {0} 的{1}\n\n当前未放置：{2}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hand on {0}'s {1}\n\nSaved for when you switch this on.",
+      "translation": "手放在{0}的{1}上\n\n已保存，将在你开启此功能后生效。"
     },
     {
       "kind": "Text",
@@ -5852,6 +6031,16 @@
       "kind": "Text",
       "template": "Hands that come close take hold. Off: {0}'s hands hold nobody's.",
       "translation": "靠近的手会自动牵起。关闭：{0} 的手不会与任何人牵手。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while {1}",
+      "translation": "手部：点击时使用双手进行抚摸与握持。\n足部：使用双脚。左键：左脚；右键：右脚。{0} 脚的触及范围取决于腿长：请就近坐下或躺下。\n自动：手能触及处用手，仅脚能触及处用脚。鼠标旁的标记会显示当前部位。\n依次切换以上模式：输入 /entwine feet、使用快捷键（设置 -> 按键），或在 {1} 时点击鼠标中键"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while {1}",
+      "translation": "手部：点击时使用双手进行抚摸与握持。\n足部：使用双脚。左键：左脚；右键：右脚。{0} 脚的触及范围取决于腿长：请就近坐下或躺下。\n作用于阴茎时，单脚会进行爱抚。\n自动：手能触及处用手，仅脚能触及处用脚。鼠标旁的标记会显示当前部位。\n依次切换以上模式：输入 /entwine feet、使用快捷键（设置 -> 按键），或在 {1} 时点击鼠标中键"
     },
     {
       "kind": "Text",
@@ -5880,6 +6069,11 @@
     },
     {
       "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Alt, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while {1}",
+      "translation": "手部：点击时使用双手进行抚摸与握持。\n足部：使用双脚。左键：左脚；右键：右脚。{0} 脚的触及范围取决于腿长：请就近坐下或躺下。\n作用于阴茎时，单脚会进行爱抚。按住 Alt 键时，双脚会将其夹在中间。\n自动：手能触及处用手，仅脚能触及处用脚。鼠标旁的标记会显示当前部位。\n依次切换以上模式：输入 /entwine feet、使用快捷键（设置 -> 按键），或在 {1} 时点击鼠标中键"
+    },
+    {
+      "kind": "Text",
       "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while Keep on is on.",
       "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在“保持开启”打开时点击鼠标中键。"
     },
@@ -5902,6 +6096,11 @@
       "kind": "Text",
       "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold no key or Keep on is on.",
       "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；按住 Ctrl 时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在不按键或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Ctrl, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while {1}",
+      "translation": "手部：点击时使用双手进行抚摸与握持。\n足部：使用双脚。左键：左脚；右键：右脚。{0} 脚的触及范围取决于腿长：请就近坐下或躺下。\n作用于阴茎时，单脚会进行爱抚。按住 Ctrl 键时，双脚会将其夹在中间。\n自动：手能触及处用手，仅脚能触及处用脚。鼠标旁的标记会显示当前部位。\n依次切换以上模式：输入 /entwine feet、使用快捷键（设置 -> 按键），或在 {1} 时点击鼠标中键"
     },
     {
       "kind": "Text",
@@ -5930,6 +6129,11 @@
     },
     {
       "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With Shift, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while {1}",
+      "translation": "手部：点击时使用双手进行抚摸与握持。\n足部：使用双脚。左键：左脚；右键：右脚。{0} 脚的触及范围取决于腿长：请就近坐下或躺下。\n作用于阴茎时，单脚会进行爱抚。按住 Shift 键时，双脚会将其夹在中间。\n自动：手能触及处用手，仅脚能触及处用脚。鼠标旁的标记会显示当前部位。\n依次切换以上模式：输入 /entwine feet、使用快捷键（设置 -> 按键），或在 {1} 时点击鼠标中键"
+    },
+    {
+      "kind": "Text",
       "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while Keep on is on.",
       "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在“保持开启”打开时点击鼠标中键。"
     },
@@ -5952,6 +6156,11 @@
       "kind": "Text",
       "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while you hold no key or Keep on is on.",
       "translation": "双手：点击时用双手抚摸并按住。\n双脚：用双脚。左键：左脚。右键：右脚。{0} 脚最远只能伸到腿长所及之处：请坐近或躺近一些。\n对准阴茎时，单脚会进行抚弄；不按键时，双脚会将其夹在中间。\n自动：手能触及处用手，只有脚能触及处用脚。鼠标旁的标记会提示当前使用的部位。\n可通过以下方式依次切换：输入 /entwine feet、按下快捷键（设置 > 按键），或在不按键或“保持开启”打开时点击鼠标中键。"
+    },
+    {
+      "kind": "Text",
+      "template": "Hands: clicks pet and hold with your hands.\nFeet: with your feet. Left button: left foot. Right button: right foot.{0} A foot only goes as far as its leg: sit or lie close.\nOn a penis one foot strokes it. With no key, both feet take it between them.\nAuto: a hand where a hand gets there, a foot where only a foot does. The mark by the mouse shows which.\nEach of these in turn: /entwine feet, a key (Settings, Keys), or a middle click while {1}",
+      "translation": "手部：点击时使用双手进行抚摸与握持。\n足部：使用双脚。左键：左脚；右键：右脚。{0} 脚的触及范围取决于腿长：请就近坐下或躺下。\n作用于阴茎时，单脚会进行爱抚。不按修饰键时，双脚会将其夹在中间。\n自动：手能触及处用手，仅脚能触及处用脚。鼠标旁的标记会显示当前部位。\n依次切换以上模式：输入 /entwine feet、使用快捷键（设置 -> 按键），或在 {1} 时点击鼠标中键"
     },
     {
       "kind": "Text",
@@ -6065,6 +6274,11 @@
     },
     {
       "kind": "Text",
+      "template": "Mouse {0:num}",
+      "translation": "鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Moves {0} 1 cm back. Shift: 10 cm.",
       "translation": "将 {0} 向后移动 1 cm。按住 Shift：10 cm。"
     },
@@ -6142,6 +6356,11 @@
       "kind": "Text",
       "template": "Not there now: {0}. It goes back when it can.",
       "translation": "当前不在该位置：{0}。条件满足时会重新放回。"
+    },
+    {
+      "kind": "Text",
+      "template": "Num {0}",
+      "translation": "小键盘 {0}"
     },
     {
       "kind": "Text",
@@ -6439,6 +6658,16 @@
       "translation": "为其他角色保留的配置数量：{0:num}"
     },
     {
+      "kind": "Text",
+      "template": "Shift+Mouse {0:num}",
+      "translation": "Shift+鼠标键 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Shift+Num {0}",
+      "translation": "Shift+小键盘 {0}"
+    },
+    {
       "kind": "Combo",
       "template": "Sit (chair) {0:num}",
       "translation": "坐下（椅子） {0:num}"
@@ -6467,6 +6696,11 @@
       "kind": "Text",
       "template": "Starts in {0:num} seconds...",
       "translation": "将在 {0} 秒后开始..."
+    },
+    {
+      "kind": "Text",
+      "template": "Switch on Pet and hold. Then hold {0} and click someone to pet them. Keep the mouse button down to hold, and drag to move your hand. Touch with, under it, picks hands, feet or Auto.",
+      "translation": "开启“抚摸与握持”，然后按住 {0} 并点击某人即可抚摸对方。按住鼠标键不放可保持握持，拖动即可移动手部。下方的“触碰方式”可选择手部、足部或自动。"
     },
     {
       "kind": "Text",
@@ -6780,6 +7014,11 @@
     },
     {
       "kind": "Text",
+      "template": "holding {0}'s hand",
+      "translation": "正牵着{0}的手"
+    },
+    {
+      "kind": "Text",
       "template": "holding {0}'s {1}",
       "translation": "正握着 {0} 的{1}"
     },
@@ -6800,8 +7039,28 @@
     },
     {
       "kind": "Text",
+      "template": "in {0}'s socket",
+      "translation": "在{0}的插槽内"
+    },
+    {
+      "kind": "Text",
+      "template": "in {0}'s socket, fully bent",
+      "translation": "在{0}的插槽内，已完全弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "in {0}'s {1}",
+      "translation": "在{0}的{1}内"
+    },
+    {
+      "kind": "Text",
       "template": "in {0}'s {1}, fully bent",
       "translation": "已进入 {0} 的{1}，达到最大弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "leaning in with {0}",
+      "translation": "正与{0}倾身靠近"
     },
     {
       "kind": "Text",
@@ -6812,6 +7071,11 @@
       "kind": "Text",
       "template": "leaning in with {0} (hands placed): leaning in, hands stay where they were put.",
       "translation": "正与 {0} 前倾靠近（已放置手部）：身体前倾靠近，手部保持在原放置位置。"
+    },
+    {
+      "kind": "Text",
+      "template": "leaning in with {0}: leaning in, hands stay where they were put.",
+      "translation": "正与{0}倾身靠近：正在倾身靠近，双手保持在原位。"
     },
     {
       "kind": "Text",
@@ -6830,6 +7094,11 @@
     },
     {
       "kind": "Text",
+      "template": "not pointing at {0}'s socket ({1:num} degrees off, at most {2:num})",
+      "translation": "未对准{0}的插槽（偏离 {1} 度，最大允许 {2} 度）"
+    },
+    {
+      "kind": "Text",
       "template": "not pointing at {0}'s {1} ({2:num} degrees off, at most {3:num})",
       "translation": "未指向 {0} 的{1}（偏差 {2:num} 度，最大允许 {3:num} 度）"
     },
@@ -6840,6 +7109,11 @@
     },
     {
       "kind": "Text",
+      "template": "on {0}'s spot",
+      "translation": "在{0}的点位上"
+    },
+    {
+      "kind": "Text",
       "template": "on {0}'s {1}",
       "translation": "位于 {0} 的{1}"
     },
@@ -6847,6 +7121,21 @@
       "kind": "Text",
       "template": "reaching for {0}'s Socket, fully bent",
       "translation": "正伸向 {0} 的受入端，达到最大弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "reaching for {0}'s socket",
+      "translation": "正在伸向{0}的插槽"
+    },
+    {
+      "kind": "Text",
+      "template": "reaching for {0}'s socket, fully bent",
+      "translation": "正在伸向{0}的插槽，已完全弯曲"
+    },
+    {
+      "kind": "Text",
+      "template": "reaching for {0}'s {1}",
+      "translation": "正在伸向{0}的{1}"
     },
     {
       "kind": "Text",
@@ -6897,6 +7186,11 @@
       "kind": "Text",
       "template": "too far from {0}'s Socket ({1:num} cm away, reaches {2:num} cm)",
       "translation": "距离 {0} 的受入端太远（相距 {1:num} cm，可达范围 {2:num} cm）"
+    },
+    {
+      "kind": "Text",
+      "template": "too far from {0}'s socket ({1:num} cm away, reaches {2:num} cm)",
+      "translation": "距离{0}的插槽过远（相距 {1} 厘米，最远可达 {2} 厘米）"
     },
     {
       "kind": "Text",
@@ -7535,6 +7829,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0}'s hand is off.",
+      "translation": "{0}的手已关闭。"
+    },
+    {
+      "kind": "Text",
       "template": "{0}'s hands are off: none of this happens.",
       "translation": "{0} 的手部功能已关闭：这些效果都不会触发。"
     },
@@ -7607,6 +7906,11 @@
       "kind": "Text",
       "template": "{0}'s setup arrived: {1}.",
       "translation": "已收到 {0} 的配置：{1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s socket is turned away from it",
+      "translation": "{0}的插槽背对着它"
     },
     {
       "kind": "Text",
