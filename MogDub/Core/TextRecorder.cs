@@ -18,6 +18,56 @@ public sealed class TextRecorder
     private const int MaxDynamicTokensPerText = 12;
     private const int MaxDynamicTextLength = 512;
     private const int MaxDynamicTemplateSlots = 6;
+    private const int MinRepeatedIdListItems = 3;
+    private const int MaxCompactIdItemLength = 64;
+
+    private static readonly char[] CommaSeparators = new[] { ',', '，' };
+
+    private static readonly Regex DateTimeRegex = new(
+        @"\b\d{4}-\d{2}-\d{2}[ T]\d{2}[:.]\d{2}(?:[:.]\d{2})?\b",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex LeadingClockTimeRegex = new(
+        @"^\d{1,2}:\d{2}(?::\d{2})?(?=\s+)",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.Multiline);
+
+    private static readonly Regex StandaloneClockTimeRegex = new(
+        @"\b\d{1,2}:\d{2}:\d{2}\b",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex SemVerRegex = new(
+        @"\bv?\d+\.\d+\.\d+(?:[+-][0-9A-Za-z.-]+)?\b",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex StandaloneNumberRegex = new(
+        @"(?<![A-Za-z0-9_])(?:(?<=^|[\s(\[:=,/|])-)?\d+(?:[.,]\d+)*(?![A-Za-z0-9_])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex RelativeTimeRegex = new(
+        @"(?:\b(?<numAgo>\d+)\s+(?:sec|secs|second|seconds|min|mins|minute|minutes|hr|hrs|h|hour|hours|day|days)\s+ago\b|\bin\s+(?<numIn>\d+)\s+(?:sec|secs|second|seconds|min|mins|minute|minutes|hr|hrs|h|hour|hours|day|days)\b)",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant | RegexOptions.IgnoreCase);
+
+    private static readonly Regex StrongHexOrNumericIdTokenRegex = new(
+        @"(?<![A-Za-z0-9_])(?:0[xX][0-9A-Fa-f]{4,}|(?=[0-9A-Fa-f]*\d)[0-9A-Fa-f]{4,})(?![A-Za-z0-9_])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private static readonly Regex UppercaseHexIdTokenRegex = new(
+        @"(?<![A-Za-z0-9_])[A-F]{4,}(?![A-Za-z0-9_])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
+    private enum DynamicSpanKind
+    {
+        Generic,
+        DateTime,
+        ClockTime,
+        SemVer,
+        Number,
+    }
+
+    private readonly record struct DynamicSpan(int Start, int Length, DynamicSpanKind Kind)
+    {
+        public int End => this.Start + this.Length;
+    }
 
     private readonly record struct CapturedPatternRecord(string Kind, bool IsTemplate);
 
@@ -166,8 +216,38 @@ public sealed class TextRecorder
         IReadOnlyList<string>? cachedPlayerNames,
         out string pattern)
     {
+        return TryAnonymizeInternal(
+            visibleText,
+            cachedPlayerNames,
+            preferTemplate: false,
+            out pattern,
+            out _);
+    }
+
+    internal static bool TryAnonymizeToPattern(
+        string visibleText,
+        IReadOnlyList<string>? cachedPlayerNames,
+        out string pattern,
+        out bool isTemplate)
+    {
+        return TryAnonymizeInternal(
+            visibleText,
+            cachedPlayerNames,
+            preferTemplate: true,
+            out pattern,
+            out isTemplate);
+    }
+
+    private static bool TryAnonymizeInternal(
+        string visibleText,
+        IReadOnlyList<string>? cachedPlayerNames,
+        bool preferTemplate,
+        out string pattern,
+        out bool isTemplate)
+    {
         pattern = string.Empty;
-        if (string.IsNullOrWhiteSpace(visibleText))
+        isTemplate = false;
+        if (string.IsNullOrWhiteSpace(visibleText) || IsHighEntropyRepeatedIdList(visibleText))
         {
             return false;
         }
@@ -268,9 +348,9 @@ public sealed class TextRecorder
             return false;
         }
 
-        // Build ^...$ pattern with (.+) for masked segments and Regex.Escape for static parts
-        var sb = new StringBuilder(len + 16);
-        sb.Append('^');
+        // Collect merged player-name / CJK mask runs as Generic spans
+        var spans = new List<DynamicSpan>(6);
+        var spanStart = 0;
 
         var pos = 0;
         var captureCount = 0;
@@ -278,42 +358,465 @@ public sealed class TextRecorder
         {
             if (mask[pos])
             {
+                spanStart = pos;
                 while (pos < len && mask[pos])
                 {
                     pos++;
                 }
 
-                sb.Append("(.+)");
+                spans.Add(new DynamicSpan(spanStart, pos - spanStart, DynamicSpanKind.Generic));
                 captureCount++;
             }
             else
             {
-                var staticStart = pos;
+                // Advance past static characters
                 while (pos < len && !mask[pos])
                 {
                     pos++;
                 }
 
-                var staticSlice = visibleText[staticStart..pos];
-                sb.Append(Regex.Escape(staticSlice));
+                // Static slices are emitted by TryBuildRuleFromSpans
+                continue;
             }
         }
 
-        sb.Append('$');
+        // Also mask explicit date-time, leading/standalone clock time, semantic versions, and standalone numbers
+        if (ContainsDigit(visibleText))
+        {
+            if (visibleText.IndexOf('-') >= 0)
+            {
+                AddNonOverlappingMatches(spans, DateTimeRegex, visibleText, DynamicSpanKind.DateTime);
+            }
+
+            if (visibleText.IndexOf(':') >= 0)
+            {
+                AddNonOverlappingMatches(spans, LeadingClockTimeRegex, visibleText, DynamicSpanKind.ClockTime);
+                AddNonOverlappingMatches(spans, StandaloneClockTimeRegex, visibleText, DynamicSpanKind.ClockTime);
+            }
+
+            if (visibleText.IndexOf('.') >= 0)
+            {
+                AddNonOverlappingMatches(spans, SemVerRegex, visibleText, DynamicSpanKind.SemVer);
+            }
+
+            AddNonOverlappingMatches(spans, StandaloneNumberRegex, visibleText, DynamicSpanKind.Number);
+        }
+
+        spans.Sort(static (a, b) => a.Start.CompareTo(b.Start));
 
         if (captureCount == 0)
         {
             return false;
         }
 
-        var candidate = sb.ToString();
-        if (string.Equals(candidate, "^(.+)$", StringComparison.Ordinal))
+        // Build final template or anchored regex from all collected spans
+        if (!TryBuildRuleFromSpans(visibleText, spans, preferTemplate, out var candidate, out isTemplate))
         {
             return false;
         }
 
         pattern = candidate;
         return true;
+    }
+
+    private static bool TryGeneralizeTimestampText(
+        string visibleText,
+        out bool matchedTimestamp,
+        out string ruleKey,
+        out bool isTemplate)
+    {
+        matchedTimestamp = false;
+        ruleKey = string.Empty;
+        isTemplate = false;
+
+        if (string.IsNullOrWhiteSpace(visibleText) ||
+            !ContainsDigit(visibleText) ||
+            (visibleText.IndexOf('-') < 0 && visibleText.IndexOf(':') < 0) ||
+            IsHighEntropyRepeatedIdList(visibleText))
+        {
+            return false;
+        }
+
+        var spans = new List<DynamicSpan>(4);
+        if (visibleText.IndexOf('-') >= 0)
+        {
+            AddNonOverlappingMatches(spans, DateTimeRegex, visibleText, DynamicSpanKind.DateTime);
+        }
+
+        if (visibleText.IndexOf(':') >= 0)
+        {
+            AddNonOverlappingMatches(spans, LeadingClockTimeRegex, visibleText, DynamicSpanKind.ClockTime);
+            AddNonOverlappingMatches(spans, StandaloneClockTimeRegex, visibleText, DynamicSpanKind.ClockTime);
+        }
+
+        if (spans.Count == 0)
+        {
+            return false;
+        }
+
+        matchedTimestamp = true;
+
+        if (visibleText.IndexOf('.') >= 0)
+        {
+            AddNonOverlappingMatches(spans, SemVerRegex, visibleText, DynamicSpanKind.SemVer);
+        }
+
+        AddNonOverlappingMatches(spans, StandaloneNumberRegex, visibleText, DynamicSpanKind.Number);
+
+        spans.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+        return TryBuildRuleFromSpans(visibleText, spans, preferTemplate: true, out ruleKey, out isTemplate);
+    }
+
+    private static bool TryGeneralizeRelativeTimeText(
+        string visibleText,
+        out bool matchedRelativeTime,
+        out string ruleKey,
+        out bool isTemplate)
+    {
+        matchedRelativeTime = false;
+        ruleKey = string.Empty;
+        isTemplate = false;
+
+        if (string.IsNullOrWhiteSpace(visibleText) ||
+            !ContainsDigit(visibleText) ||
+            !ContainsWhitespace(visibleText) ||
+            IsHighEntropyRepeatedIdList(visibleText))
+        {
+            return false;
+        }
+
+        var spans = new List<DynamicSpan>(2);
+        foreach (Match match in RelativeTimeRegex.Matches(visibleText))
+        {
+            if (!match.Success)
+            {
+                continue;
+            }
+
+            var numGroup = match.Groups["numAgo"];
+            if (!numGroup.Success)
+            {
+                numGroup = match.Groups["numIn"];
+            }
+
+            if (numGroup.Success && numGroup.Length > 0)
+            {
+                AddSpanIfNonOverlapping(spans, new DynamicSpan(numGroup.Index, numGroup.Length, DynamicSpanKind.Number));
+            }
+        }
+
+        if (spans.Count == 0)
+        {
+            return false;
+        }
+
+        matchedRelativeTime = true;
+        spans.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+        return TryBuildRuleFromSpans(visibleText, spans, preferTemplate: true, out ruleKey, out isTemplate);
+    }
+
+    private static bool IsHighEntropyRepeatedIdList(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return false;
+        }
+
+        var commaCount = 0;
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (text[i] is ',' or '，')
+            {
+                commaCount++;
+                if (commaCount >= MinRepeatedIdListItems - 1)
+                {
+                    break;
+                }
+            }
+        }
+
+        if (commaCount < MinRepeatedIdListItems - 1)
+        {
+            return false;
+        }
+
+        var candidate = text;
+        if (ContainsDigit(candidate) && (candidate.IndexOf('-') >= 0 || candidate.IndexOf(':') >= 0))
+        {
+            candidate = DateTimeRegex.Replace(candidate, " ");
+            candidate = LeadingClockTimeRegex.Replace(candidate, " ");
+            candidate = StandaloneClockTimeRegex.Replace(candidate, " ");
+        }
+
+        var parts = candidate.Split(CommaSeparators);
+        if (parts.Length < MinRepeatedIdListItems)
+        {
+            return false;
+        }
+
+        var idItemCount = 0;
+        for (var i = 0; i < parts.Length; i++)
+        {
+            var segment = parts[i].Trim();
+            if (segment.Length == 0)
+            {
+                continue;
+            }
+
+            if (i == 0)
+            {
+                var colonIdx = segment.LastIndexOf(':');
+                if (colonIdx >= 0 && colonIdx + 1 < segment.Length)
+                {
+                    var afterColon = segment[(colonIdx + 1)..].Trim();
+                    if (afterColon.Length > 0)
+                    {
+                        segment = afterColon;
+                    }
+                }
+            }
+
+            var isEdge = i == 0 || i == parts.Length - 1;
+            var maxWords = isEdge ? 6 : 5;
+            if (segment.Length > MaxCompactIdItemLength || CountWords(segment) > maxWords)
+            {
+                continue;
+            }
+
+            if (StrongHexOrNumericIdTokenRegex.IsMatch(segment) || UppercaseHexIdTokenRegex.IsMatch(segment))
+            {
+                idItemCount++;
+                if (idItemCount >= MinRepeatedIdListItems)
+                {
+                    return true;
+                }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool TryBuildRuleFromSpans(
+        string visibleText,
+        List<DynamicSpan> spans,
+        bool preferTemplate,
+        out string ruleKey,
+        out bool isTemplate)
+    {
+        ruleKey = string.Empty;
+        isTemplate = false;
+
+        if (spans.Count == 0)
+        {
+            return false;
+        }
+
+        // Verify remaining static context has at least 3 ASCII letters ([A-Za-z])
+        var staticAsciiLetters = 0;
+        var cursor = 0;
+        var hasAdjacentSlots = false;
+
+        for (var i = 0; i < spans.Count; i++)
+        {
+            var span = spans[i];
+            if (i > 0 && span.Start <= spans[i - 1].End)
+            {
+                hasAdjacentSlots = true;
+            }
+
+            for (var k = cursor; k < span.Start; k++)
+            {
+                if (IsAsciiLetter(visibleText[k]))
+                {
+                    staticAsciiLetters++;
+                }
+            }
+
+            cursor = span.End;
+        }
+
+        for (var k = cursor; k < visibleText.Length; k++)
+        {
+            if (IsAsciiLetter(visibleText[k]))
+            {
+                staticAsciiLetters++;
+            }
+        }
+
+        if (staticAsciiLetters < 3)
+        {
+            return false;
+        }
+
+        if (preferTemplate &&
+            !hasAdjacentSlots &&
+            spans.Count <= MaxDynamicTemplateSlots &&
+            !visibleText.Contains('{') &&
+            !visibleText.Contains('}'))
+        {
+            var sb = new StringBuilder(visibleText.Length + 16);
+            var pos = 0;
+            for (var i = 0; i < spans.Count; i++)
+            {
+                var span = spans[i];
+                if (span.Start > pos)
+                {
+                    sb.Append(visibleText, pos, span.Start - pos);
+                }
+
+                sb.Append('{');
+                sb.Append(i);
+                if (span.Kind == DynamicSpanKind.Number &&
+                    IsTemplateNumCompatible(visibleText.AsSpan(span.Start, span.Length)))
+                {
+                    sb.Append(":num");
+                }
+
+                sb.Append('}');
+                pos = span.End;
+            }
+
+            if (pos < visibleText.Length)
+            {
+                sb.Append(visibleText, pos, visibleText.Length - pos);
+            }
+
+            var candidateTemplate = sb.ToString();
+            if (!string.IsNullOrWhiteSpace(candidateTemplate) &&
+                !candidateTemplate.Contains("##", StringComparison.Ordinal) &&
+                TranslationSnapshot.TryCompileTemplate(candidateTemplate, string.Empty, out _, out _, out _))
+            {
+                ruleKey = candidateTemplate;
+                isTemplate = true;
+                return true;
+            }
+        }
+
+        // Fallback: anchored ^...$ regex with typed groups / non-greedy (.+?)
+        var patSb = new StringBuilder(visibleText.Length * 2 + 16);
+        patSb.Append('^');
+        var patCursor = 0;
+
+        for (var i = 0; i < spans.Count; i++)
+        {
+            var span = spans[i];
+            if (span.Start > patCursor)
+            {
+                patSb.Append(Regex.Escape(visibleText[patCursor..span.Start]));
+            }
+
+            patSb.Append(GetRegexGroupForSpan(visibleText, span));
+            patCursor = span.End;
+        }
+
+        if (patCursor < visibleText.Length)
+        {
+            patSb.Append(Regex.Escape(visibleText[patCursor..]));
+        }
+
+        patSb.Append('$');
+        var candidatePattern = patSb.ToString();
+        if (string.Equals(candidatePattern, "^(.+?)$", StringComparison.Ordinal) ||
+            string.Equals(candidatePattern, "^(.+)$", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        ruleKey = candidatePattern;
+        isTemplate = false;
+        return true;
+    }
+
+    private static string GetRegexGroupForSpan(string text, DynamicSpan span)
+        => span.Kind switch
+        {
+            DynamicSpanKind.DateTime => @"(\d{4}-\d{2}-\d{2}[ T]\d{2}[:.]\d{2}(?:[:.]\d{2})?)",
+            DynamicSpanKind.ClockTime => @"(\d{1,2}:\d{2}(?::\d{2})?)",
+            DynamicSpanKind.SemVer => @"(v?\d+\.\d+\.\d+(?:[+-][0-9A-Za-z.-]+)?)",
+            DynamicSpanKind.Number => IsTemplateNumCompatible(text.AsSpan(span.Start, span.Length))
+                ? @"(-?\d+(?:[.,]\d+)?)"
+                : @"(-?\d+(?:[.,]\d+)*)",
+            _ => "(.+?)",
+        };
+
+    private static void AddNonOverlappingMatches(
+        List<DynamicSpan> spans,
+        Regex regex,
+        string text,
+        DynamicSpanKind kind)
+    {
+        foreach (Match match in regex.Matches(text))
+        {
+            if (!match.Success || match.Length == 0)
+            {
+                continue;
+            }
+
+            AddSpanIfNonOverlapping(spans, new DynamicSpan(match.Index, match.Length, kind));
+        }
+    }
+
+    private static void AddSpanIfNonOverlapping(List<DynamicSpan> spans, DynamicSpan candidate)
+    {
+        for (var i = 0; i < spans.Count; i++)
+        {
+            var existing = spans[i];
+            if (candidate.Start < existing.End && existing.Start < candidate.End)
+            {
+                return;
+            }
+        }
+
+        spans.Add(candidate);
+    }
+
+    private static bool IsAsciiLetter(char ch)
+        => ch is (>= 'A' and <= 'Z') or (>= 'a' and <= 'z');
+
+    private static bool ContainsDigit(string text)
+    {
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (text[i] is >= '0' and <= '9')
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static bool ContainsWhitespace(string text)
+    {
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (char.IsWhiteSpace(text[i]))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private static int CountWords(string text)
+    {
+        var count = 0;
+        var inWord = false;
+        for (var i = 0; i < text.Length; i++)
+        {
+            if (char.IsWhiteSpace(text[i]))
+            {
+                inWord = false;
+            }
+            else if (!inWord)
+            {
+                inWord = true;
+                count++;
+            }
+        }
+
+        return count;
     }
 
     private static bool ContainsAnyCachedPlayerName(string text, string[] playerNames)
@@ -434,13 +937,18 @@ public sealed class TextRecorder
             return;
         }
 
+        if (IsHighEntropyRepeatedIdList(visibleText))
+        {
+            return;
+        }
+
         var playerSnapshot = this.cachedPlayerNames;
         var hasCjk = ContainsCjk(visibleText);
         var hasPlayerName = ContainsAnyCachedPlayerName(visibleText, playerSnapshot);
 
         if (hasCjk || hasPlayerName)
         {
-            if (TryAnonymizeToPattern(visibleText, playerSnapshot, out var pattern))
+            if (TryAnonymizeToPattern(visibleText, playerSnapshot, out var pattern, out var isTemplate))
             {
                 if (!string.IsNullOrWhiteSpace(pluginVersion))
                 {
@@ -451,7 +959,7 @@ public sealed class TextRecorder
                     internalName,
                     static _ => new ConcurrentDictionary<string, CapturedPatternRecord>(StringComparer.Ordinal));
 
-                patterns.TryAdd(pattern, new CapturedPatternRecord(kind ?? string.Empty, IsTemplate: false));
+                patterns.TryAdd(pattern, new CapturedPatternRecord(kind ?? string.Empty, IsTemplate: isTemplate));
             }
 
             return;
@@ -465,6 +973,30 @@ public sealed class TextRecorder
         if (!string.IsNullOrWhiteSpace(pluginVersion))
         {
             this.pluginVersions[internalName] = pluginVersion;
+        }
+
+        // Immediate generalization for explicit date-time or leading/standalone clock time
+        if (TryGeneralizeTimestampText(visibleText, out var matchedTimestamp, out var timestampRuleKey, out var timestampIsTemplate))
+        {
+            this.RecordCapturedPattern(internalName, pluginVersion, timestampRuleKey, kind ?? string.Empty, timestampIsTemplate);
+            return;
+        }
+
+        if (matchedTimestamp)
+        {
+            return;
+        }
+
+        // Immediate templating for English relative-time phrases
+        if (TryGeneralizeRelativeTimeText(visibleText, out var matchedRelativeTime, out var relativeTimeRuleKey, out var relativeTimeIsTemplate))
+        {
+            this.RecordCapturedPattern(internalName, pluginVersion, relativeTimeRuleKey, kind ?? string.Empty, relativeTimeIsTemplate);
+            return;
+        }
+
+        if (matchedRelativeTime)
+        {
+            return;
         }
 
         // Fast-path: if already recorded as a static entry, no need to re-evaluate dynamic skeleton
@@ -484,6 +1016,25 @@ public sealed class TextRecorder
         }
 
         entries.TryAdd(visibleText, kind ?? string.Empty);
+    }
+
+    private void RecordCapturedPattern(
+        string internalName,
+        string pluginVersion,
+        string patternKey,
+        string kind,
+        bool isTemplate)
+    {
+        if (!string.IsNullOrWhiteSpace(pluginVersion))
+        {
+            this.pluginVersions[internalName] = pluginVersion;
+        }
+
+        var patterns = this.capturedPatternsByPlugin.GetOrAdd(
+            internalName,
+            static _ => new ConcurrentDictionary<string, CapturedPatternRecord>(StringComparer.Ordinal));
+
+        patterns.TryAdd(patternKey, new CapturedPatternRecord(kind, isTemplate));
     }
 
     private bool TryHandleDynamicNumericFolding(
