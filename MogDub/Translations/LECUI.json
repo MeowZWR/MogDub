@@ -8851,6 +8851,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0}  LE-C UI has taken itself out of your UI. Your game's UI is your own, as it is now. You can remove LE-C UI in /xlplugins.",
+      "translation": "{0}  LE-C UI 已退出你的界面接管。现在游戏界面已完全归还给你，保持当前原样。你可以在 /xlplugins 中移除 LE-C UI。"
+    },
+    {
+      "kind": "Text",
       "template": "{0}  Saved and checked: {1}, {2}, before LE-C UI ({3:num} characters), in both places.",
       "translation": "{0}  已保存并校验：{1}，{2}，启用 LE-C UI 前（{3} 个角色），两处均已保存。"
     },
@@ -8963,6 +8968,11 @@
       "kind": "Text",
       "template": "{0}, {1}, before LE-C UI",
       "translation": "{0}，{1}，启用 LE-C UI 前"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, {1}, before uninstalling",
+      "translation": "{0}，{1}，卸载前"
     },
     {
       "kind": "Text",
