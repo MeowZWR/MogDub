@@ -8850,6 +8850,16 @@
       "translation": "{0}\n右键关闭此对话。"
     },
     {
+      "kind": "Text",
+      "template": "{0}  Saved and checked: {1}, {2}, before LE-C UI ({3:num} characters), in both places.",
+      "translation": "{0}  已保存并校验：{1}，{2}，启用 LE-C UI 前（{3} 个角色），两处均已保存。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}  Setup is finished. It's done once: updates won't ask again.",
+      "translation": "{0}  设置已完成。仅需设置一次，后续更新不会再次询问。"
+    },
+    {
       "kind": "Tooltip",
       "template": "{0}  fainted",
       "translation": "{0}  无法战斗"
@@ -8948,6 +8958,11 @@
       "kind": "Text",
       "template": "{0}, made up (while it's being placed)",
       "translation": "{0}，模拟预览（摆放组件时显示）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, {1}, before LE-C UI",
+      "translation": "{0}，{1}，启用 LE-C UI 前"
     },
     {
       "kind": "Text",
