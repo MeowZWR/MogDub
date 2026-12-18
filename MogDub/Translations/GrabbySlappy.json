@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1461",
+  "pluginVersion": "0.1.1464",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -1075,6 +1075,10 @@
       "kind": "Text",
       "translation": "左键点击：轻拉一下。拖到其他位置可移动对方（拖到他人身上可互换位置）。\n右键点击：调整颜色、放手。"
     },
+    "Click: a yank. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: unclip.": {
+      "kind": "Tooltip",
+      "translation": "点击：拽一下。拖到其他位置可将其移到该处（拖到他人身上：交换位置）。\n右键点击：解开。"
+    },
     "Click: a yank. Mouse wheel: their leash shorter / longer. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: colours, let go.": {
       "kind": "Tooltip",
       "translation": "左键点击：轻拉一下。鼠标滚轮：缩短 / 拉长牵绳。拖到其他位置可移动对方（拖到他人身上可互换位置）。\n右键点击：调整颜色、放手。"
@@ -1514,6 +1518,14 @@
     "Drag left or right - Shift: faster, Alt: finer.\nCtrl + click to type a number.": {
       "kind": "Tooltip",
       "translation": "左右拖动调整——按住 Shift 加快，按住 Alt 微调。\nCtrl + 单击可直接输入数值。"
+    },
+    "Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: colours, let go.": {
+      "kind": "Tooltip",
+      "translation": "拖到其他位置可将其移到该处（拖到他人身上：交换位置）。\n右键点击：颜色、松开。"
+    },
+    "Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: unclip.": {
+      "kind": "Tooltip",
+      "translation": "拖到其他位置可将其移到该处（拖到他人身上：交换位置）。\n右键点击：解开。"
     },
     "Drag to move the fight bar. Double-click: back to the bottom middle.": {
       "kind": "Tooltip",
@@ -3023,6 +3035,10 @@
       "kind": "Text",
       "translation": "亲吻。\n勾选：对方无需询问即可亲吻你。\n未勾选：会先询问你——可选择始终接受、接受一次或拒绝。"
     },
+    "Kissing.\nTicked: they can kiss you without asking.\nUnticked: you get asked first - Accept Once, Always Accept or Deny.": {
+      "kind": "Tooltip",
+      "translation": "亲吻。\n勾选：对方无需询问即可亲吻你。\n取消勾选：会先询问你——接受一次、始终接受或拒绝。"
+    },
     "Kneel down to clip it on (when it's low)": {
       "kind": "Checkbox",
       "translation": "扣环位置较低时蹲下扣上"
@@ -3434,6 +3450,14 @@
     "Most (zoomed out all the way)": {
       "kind": "Text",
       "translation": "最大（拉到最远）"
+    },
+    "Mouse wheel: their leash shorter / longer. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: colours, let go.": {
+      "kind": "Tooltip",
+      "translation": "鼠标滚轮：缩短 / 放长牵引绳。拖到其他位置可将其移到该处（拖到他人身上：交换位置）。\n右键点击：颜色、松开。"
+    },
+    "Mouse wheel: their leash shorter / longer. Drag onto another spot to move them there (onto someone: you swap them).\nRight-click: unclip.": {
+      "kind": "Tooltip",
+      "translation": "鼠标滚轮：缩短 / 放长牵引绳。拖到其他位置可将其移到该处（拖到他人身上：交换位置）。\n右键点击：解开。"
     },
     "Mouth": {
       "kind": "Button",
@@ -4922,6 +4946,10 @@
     "Someone": {
       "kind": "Text",
       "translation": "某人"
+    },
+    "Someone  (asking)": {
+      "kind": "Button",
+      "translation": "某人  (请求中)"
     },
     "Someone (yours)": {
       "kind": "Combo",
@@ -7680,8 +7708,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Kick [1]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重踢 [1]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heavy Kick [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "重踢 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [2]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重踢 [2]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7690,8 +7728,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Kick [3]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重踢 [3]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heavy Kick [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "重踢 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [4]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重踢 [4]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7700,8 +7748,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Kick [5]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重踢 [5]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heavy Kick [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "重踢 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Kick [F]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重踢 [F]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7710,8 +7768,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Punch [1]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重拳 [1]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heavy Punch [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "重拳 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [2]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重拳 [2]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7720,8 +7788,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Punch [3]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重拳 [3]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heavy Punch [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "重拳 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [4]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重拳 [4]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7730,8 +7808,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Heavy Punch [5]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重拳 [5]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Heavy Punch [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "重拳 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Heavy Punch [F]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "重拳 [F]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7755,8 +7843,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Kick [1]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "踢击 [1]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Kick [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "踢击 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [2]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "踢击 [2]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7765,8 +7863,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Kick [3]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "踢击 [3]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Kick [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "踢击 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [4]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "踢击 [4]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7775,8 +7883,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Kick [5]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "踢击 [5]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Kick [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "踢击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Kick [F]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "踢击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Text",
@@ -7825,6 +7943,16 @@
     },
     {
       "kind": "Text",
+      "template": "No penis found: {0:num} models, {1:num} read, {2:num} with shaft bones, {3:num} meshes on them, {4:num} points - using the thickness setting.",
+      "translation": "未检测到阴茎模型：共 {0:num} 个模型，已读取 {1:num} 个，含杆部骨骼 {2:num} 个，其上网格 {3:num} 个，顶点 {4:num} 个——将使用粗细设置。"
+    },
+    {
+      "kind": "Text",
+      "template": "No penis found: {0:num} models, {1:num} read, {2:num} with shaft bones, {3:num} meshes on them, {4:num} points - using the thickness setting.\nFirst problem: ",
+      "translation": "未检测到阴茎模型：共 {0:num} 个模型，已读取 {1:num} 个，含杆部骨骼 {2:num} 个，其上网格 {3:num} 个，顶点 {4:num} 个——将使用粗细设置。\n首个问题："
+    },
+    {
+      "kind": "Text",
       "template": "No penis found: {0:num} models, {1:num} read, {2:num} with shaft bones, {3:num} meshes on them, {4:num} points - using the thickness setting.\nFirst problem: not found: {5}",
       "translation": "未检测到阴茎：{0:num} 个模型，已读取 {1:num} 个，含茎身骨骼 {2:num} 个，关联网格 {3:num} 个，采样点 {4:num} 个——将使用粗细设置值。\n首个问题：未找到：{5}"
     },
@@ -7865,8 +7993,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Punch [1]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "拳击 [1]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Punch [2]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "拳击 [2]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [2]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "拳击 [2]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7875,8 +8013,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Punch [3]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "拳击 [3]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Punch [4]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "拳击 [4]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [4]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "拳击 [4]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Tooltip",
@@ -7885,8 +8033,18 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Punch [5]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "拳击 [5]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Punch [F]\n{0:num} damage - every {1:num} s.\n{2:num}% to stagger: no moving or attacking for {3:num} s.",
       "translation": "拳击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。\n{2:num}% 几率造成硬直：{3:num} 秒内无法移动或攻击。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Punch [F]\n{0:num} damage - every {1:num} s.{2}",
+      "translation": "拳击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
       "kind": "Text",
@@ -7962,6 +8120,11 @@
       "kind": "Text",
       "template": "Some spots are further than the chain reaches ({0:num} m) - it'll stretch.",
       "translation": "部分站位超出了链条长度 ({0:num} m)——链条将会被拉长。"
+    },
+    {
+      "kind": "Button",
+      "template": "Someone  {0:num}%",
+      "translation": "某人  {0:num}%"
     },
     {
       "kind": "Button",
