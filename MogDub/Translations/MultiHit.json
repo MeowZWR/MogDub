@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "internalName": "MultiHit",
+  "pluginVersion": "0.0.4.2",
+  "entries": {
+    "30 = 1 second": {
+      "kind": "Tooltip",
+      "translation": "30 = 1 秒"
+    },
+    "Add": {
+      "kind": "Button",
+      "translation": "添加"
+    },
+    "Add Group": {
+      "kind": "Button",
+      "translation": "添加分组"
+    },
+    "Add Hit": {
+      "kind": "Button",
+      "translation": "添加分段"
+    },
+    "Add new action": {
+      "kind": "MenuItem",
+      "translation": "添加新技能"
+    },
+    "Apply Changes": {
+      "kind": "Button",
+      "translation": "应用更改"
+    },
+    "Apply to all hits": {
+      "kind": "Selectable",
+      "translation": "应用到所有分段"
+    },
+    "Clear": {
+      "kind": "Button",
+      "translation": "清空"
+    },
+    "ColorPicker": {
+      "kind": "Text",
+      "translation": "取色器"
+    },
+    "Custom Name": {
+      "kind": "Checkbox",
+      "translation": "自定义名称"
+    },
+    "Custom colors only work when alpha is not 0.": {
+      "kind": "Tooltip",
+      "translation": "自定义颜色仅在透明度（Alpha）不为 0 时生效。"
+    },
+    "Customize action names in flytext.": {
+      "kind": "Tooltip",
+      "translation": "自定义悬浮文字中的技能名称。"
+    },
+    "Delay the final hit (after the last hit).": {
+      "kind": "Tooltip",
+      "translation": "延迟最终段（在最后一段之后）。"
+    },
+    "Delay: ": {
+      "kind": "Text",
+      "translation": "延迟： "
+    },
+    "Delete": {
+      "kind": "Selectable",
+      "translation": "删除"
+    },
+    "Disable": {
+      "kind": "Selectable",
+      "translation": "禁用"
+    },
+    "Edit Name": {
+      "kind": "MenuItem",
+      "translation": "编辑名称"
+    },
+    "Enable": {
+      "kind": "Selectable",
+      "translation": "启用"
+    },
+    "Enabled": {
+      "kind": "Checkbox",
+      "translation": "启用"
+    },
+    "Export": {
+      "kind": "Button",
+      "translation": "导出"
+    },
+    "Hello, world": {
+      "kind": "Text",
+      "translation": "你好，世界"
+    },
+    "Import": {
+      "kind": "Button",
+      "translation": "导入"
+    },
+    "Interruptible": {
+      "kind": "Checkbox",
+      "translation": "可打断"
+    },
+    "MultiHit": {
+      "kind": "WindowTitle",
+      "translation": "MultiHit"
+    },
+    "MultiHit Configuration Window": {
+      "kind": "WindowTitle",
+      "translation": "MultiHit 设置窗口"
+    },
+    "Open MultiHit window.": {
+      "kind": "CommandHelp",
+      "translation": "打开 MultiHit 窗口。"
+    },
+    "Percentage: ": {
+      "kind": "Text",
+      "translation": "百分比： "
+    },
+    "Please select action": {
+      "kind": "Text",
+      "translation": "请选择技能"
+    },
+    "Save": {
+      "kind": "Button",
+      "translation": "保存"
+    },
+    "Show Final": {
+      "kind": "Checkbox",
+      "translation": "显示最终段"
+    },
+    "Show Hit": {
+      "kind": "Checkbox",
+      "translation": "显示分段编号"
+    },
+    "Show Settings": {
+      "kind": "Button",
+      "translation": "显示设置"
+    },
+    "Validate Groups": {
+      "kind": "Checkbox",
+      "translation": "校验分组"
+    },
+    "Whether other animation can interrupt the upcoming flytext.": {
+      "kind": "Tooltip",
+      "translation": "其他动画是否可以打断即将显示的悬浮文字。"
+    },
+    "Whether to show the Hit#i in flytext.": {
+      "kind": "Tooltip",
+      "translation": "是否在悬浮文字中显示 Hit#i。"
+    },
+    "Whether to show the original hit as final hit.": {
+      "kind": "Tooltip",
+      "translation": "是否将原始伤害作为最终段显示。"
+    },
+    "Whether to validate the sum of action percentage does not exceed 100%%": {
+      "kind": "Tooltip",
+      "translation": "是否校验技能百分比总和不超过 100%%"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "Hit {0:num}: ",
+      "translation": "第 {0:num} 段： "
+    }
+  ]
+}
