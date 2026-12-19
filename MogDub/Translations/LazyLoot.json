@@ -1,0 +1,562 @@
+{
+  "schemaVersion": 1,
+  "internalName": "LazyLoot",
+  "pluginVersion": "5.4.0.0",
+  "entries": {
+    " by 53m1k0l0n/Gidedin, published by Puni.sh": {
+      "kind": "Text",
+      "translation": " 开发，作者 53m1k0l0n/Gidedin，由 Puni.sh 发布"
+    },
+    "About": {
+      "kind": "Text",
+      "translation": "关于"
+    },
+    "Accent colour": {
+      "kind": "Tooltip",
+      "translation": "强调色"
+    },
+    "Accent: Coral (default)": {
+      "kind": "Tooltip",
+      "translation": "强调色：珊瑚红（默认）"
+    },
+    "Add duty...": {
+      "kind": "Button",
+      "translation": "添加副本..."
+    },
+    "Add item...": {
+      "kind": "Button",
+      "translation": "添加物品..."
+    },
+    "Click Add duty below to start adding duties.": {
+      "kind": "Text",
+      "translation": "点击下方的“添加副本...”以开始添加副本。"
+    },
+    "Click Add item below to start adding items.": {
+      "kind": "Text",
+      "translation": "点击下方的“添加物品...”以开始添加物品。"
+    },
+    "Click to copy": {
+      "kind": "Tooltip",
+      "translation": "点击复制"
+    },
+    "Comfortable": {
+      "kind": "DrawListText",
+      "translation": "舒适"
+    },
+    "Command": {
+      "kind": "Text",
+      "translation": "命令"
+    },
+    "Compact": {
+      "kind": "DrawListText",
+      "translation": "紧凑"
+    },
+    "Debug": {
+      "kind": "Text",
+      "translation": "调试"
+    },
+    "Debug Value Tester": {
+      "kind": "Text",
+      "translation": "调试数值测试器"
+    },
+    "Dense": {
+      "kind": "DrawListText",
+      "translation": "密集"
+    },
+    "Description": {
+      "kind": "Text",
+      "translation": "说明"
+    },
+    "Developed with ": {
+      "kind": "Text",
+      "translation": "用 "
+    },
+    "Diagnostics": {
+      "kind": "Text",
+      "translation": "诊断"
+    },
+    "Diagnostics & Troubleshooting": {
+      "kind": "Text",
+      "translation": "诊断与故障排查"
+    },
+    "Diagnostics Mode": {
+      "kind": "Text",
+      "translation": "诊断模式"
+    },
+    "Disabled": {
+      "kind": "Text",
+      "translation": "已禁用"
+    },
+    "Discord": {
+      "kind": "Button",
+      "translation": "Discord"
+    },
+    "Display as Toasts": {
+      "kind": "Text",
+      "translation": "以弹窗提示显示"
+    },
+    "Display roll information in chat.": {
+      "kind": "Text",
+      "translation": "在聊天栏中显示掷骰信息。"
+    },
+    "Don't pass on items that fail to roll.": {
+      "kind": "Text",
+      "translation": "掷骰失败时不自动放弃物品。"
+    },
+    "Don't roll on items or duties with a weekly lockout.": {
+      "kind": "Text",
+      "translation": "不对有每周拾取限制的物品或副本进行掷骰。"
+    },
+    "Duty": {
+      "kind": "Text",
+      "translation": "副本"
+    },
+    "Duty Rules": {
+      "kind": "Text",
+      "translation": "副本规则"
+    },
+    "Enable/Disable FULF with /fulf [on|off] or change the loot rule with /fulf need | greed | pass.": {
+      "kind": "CommandHelp",
+      "translation": "使用 /fulf [on|off] 启用或禁用 FULF，或使用 /fulf need | greed | pass 更改拾取规则。"
+    },
+    "Enabled": {
+      "kind": "Text",
+      "translation": "已启用"
+    },
+    "Error": {
+      "kind": "Text",
+      "translation": "错误"
+    },
+    "Export": {
+      "kind": "Button",
+      "translation": "导出"
+    },
+    "FULF": {
+      "kind": "Text",
+      "translation": "FULF"
+    },
+    "FULF Disabled": {
+      "kind": "DtrText",
+      "translation": "FULF 已禁用"
+    },
+    "FULF Disabled (Disabled | WLD)": {
+      "kind": "DtrText",
+      "translation": "FULF 已禁用（已暂停 | 周CD）"
+    },
+    "Fancy Ultimate Lazy Feature": {
+      "kind": "Text",
+      "translation": "终极懒人自动掷骰功能 (FULF)"
+    },
+    "Fancy Ultimate Lazy Feature (FULF) is a set and forget feature that will automatically roll on items for you instead of having to use the commands on the Rolling page.": {
+      "kind": "Text",
+      "translation": "终极懒人自动掷骰功能（FULF）是一项“设完即忘”的功能，它会自动为你掷骰拾取物品，无需再手动输入“掷骰”页面中的命令。"
+    },
+    "Fancy Ultimate Lazy Feature: set it and forget it.": {
+      "kind": "Text",
+      "translation": "终极懒人自动掷骰功能：设完即忘。"
+    },
+    "First Roll Delay Range (In seconds)": {
+      "kind": "Text",
+      "translation": "首次掷骰延迟范围（秒）"
+    },
+    "Fixed rolls for everything that drops in specific duties.": {
+      "kind": "Text",
+      "translation": "为特定副本中掉落的所有物品设置固定掷骰方式。"
+    },
+    "Fixed rolls for specific items.": {
+      "kind": "Text",
+      "translation": "为特定物品设置固定掷骰方式。"
+    },
+    "Gear & Item Level": {
+      "kind": "Text",
+      "translation": "装备与品级"
+    },
+    "Greed": {
+      "kind": "Text",
+      "translation": "贪婪"
+    },
+    "Greeding": {
+      "kind": "DtrText",
+      "translation": "贪婪中"
+    },
+    "Greeding (Disabled | WLD)": {
+      "kind": "DtrText",
+      "translation": "贪婪中（已暂停 | 周CD）"
+    },
+    "How LazyLoot tells you what it rolled.": {
+      "kind": "Text",
+      "translation": "设置 LazyLoot 如何通知你它的掷骰结果。"
+    },
+    "How tightly the window is laid out. Compact and Dense\nshrink gaps, padding and rows to fit more on screen.": {
+      "kind": "Text",
+      "translation": "窗口布局的紧凑程度。“紧凑”和“密集”模式\n会缩小间距、内边距和行高，以在屏幕上显示更多内容。"
+    },
+    "Icon": {
+      "kind": "Text",
+      "translation": "图标"
+    },
+    "Import": {
+      "kind": "Button",
+      "translation": "导入"
+    },
+    "Is Item Unlocked?": {
+      "kind": "Text",
+      "translation": "物品是否已解锁？"
+    },
+    "Item": {
+      "kind": "Text",
+      "translation": "物品"
+    },
+    "Item Rules": {
+      "kind": "Text",
+      "translation": "物品规则"
+    },
+    "Join our Discord community for project announcements, updates, and support.": {
+      "kind": "Text",
+      "translation": "加入我们的 Discord 社区，获取项目公告、更新动态与支持。"
+    },
+    "LazyLoot": {
+      "kind": "WindowTitle",
+      "translation": "LazyLoot"
+    },
+    "LazyLoot - 5.4.0.0": {
+      "kind": "Text",
+      "translation": "LazyLoot - 5.4.0.0"
+    },
+    "LazyLoot Rolling Commands": {
+      "kind": "Text",
+      "translation": "LazyLoot 掷骰命令"
+    },
+    "Loot": {
+      "kind": "Text",
+      "translation": "战利品"
+    },
+    "Maximum Delay in seconds. ": {
+      "kind": "Text",
+      "translation": "最大延迟（秒）。 "
+    },
+    "Minimum Delay in seconds. ": {
+      "kind": "Text",
+      "translation": "最小延迟（秒）。 "
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Need": {
+      "kind": "Text",
+      "translation": "需求"
+    },
+    "Needing": {
+      "kind": "DtrText",
+      "translation": "需求中"
+    },
+    "Needing (Disabled | WLD)": {
+      "kind": "DtrText",
+      "translation": "需求中（已暂停 | 周CD）"
+    },
+    "Never pass on glamour items (Items that have an item and iLvl of 1)": {
+      "kind": "Text",
+      "translation": "永不放弃投影装备（等级与品级均为 1 的物品）"
+    },
+    "No duties added.": {
+      "kind": "Text",
+      "translation": "尚未添加任何副本。"
+    },
+    "No items added.": {
+      "kind": "Text",
+      "translation": "尚未添加任何物品。"
+    },
+    "No, cancel": {
+      "kind": "Button",
+      "translation": "否，取消"
+    },
+    "Normal": {
+      "kind": "Text",
+      "translation": "普通"
+    },
+    "Normally LazyLoot will pass on items that fail to roll. Enabling this option will prevent it from passing in those situations. Be warned there could be weird side effects doing this and should only be used if you're running into issues with emergency passing appearing.": {
+      "kind": "Text",
+      "translation": "通常情况下，LazyLoot 会放弃掷骰失败的物品。启用此选项可防止在这些情况下自动放弃。请注意，这样做可能会产生异常副作用，仅建议在你遇到频繁触发紧急放弃问题时使用。"
+    },
+    "Nothing": {
+      "kind": "Text",
+      "translation": "无操作"
+    },
+    "Only Untradeables": {
+      "kind": "Text",
+      "translation": "仅不可交易物品"
+    },
+    "Open Lazy Loot config by default. Add need | greed | pass to roll on current items.": {
+      "kind": "CommandHelp",
+      "translation": "默认打开 LazyLoot 设置窗口。附加 need | greed | pass 可对当前战利品进行掷骰。"
+    },
+    "Open Lazy Loot config.": {
+      "kind": "CommandHelp",
+      "translation": "打开 LazyLoot 设置窗口。"
+    },
+    "Output": {
+      "kind": "Text",
+      "translation": "输出"
+    },
+    "Outputs additional messages to chat whenever an item is passed, with reasons. This is useful for helping to diagnose issues with the developers or for understanding why LazyLoot makes decisions to pass on items.\r\n\r\nThese messages will only be displayed to you, nobody else in-game can see them.": {
+      "kind": "Text",
+      "translation": "每当放弃物品时，在聊天栏输出附带原因的额外消息。这有助于协助开发者排查问题，或了解 LazyLoot 为何决定放弃某件物品。\r\n\r\n这些消息仅对你自己可见，游戏中的其他玩家不会看到。"
+    },
+    "Pass": {
+      "kind": "Text",
+      "translation": "放弃"
+    },
+    "Pass on all items already unlocked. (Triple Triad Cards, Orchestrions, Faded Copies, Minions, Mounts, Emotes, Hairstyles)": {
+      "kind": "Text",
+      "translation": "放弃所有已解锁的收藏品。（九宫幻卡、管弦乐琴乐谱、陈旧的乐谱、宠物、坐骑、情感动作、发型）"
+    },
+    "Pass on items I can't use with current job.": {
+      "kind": "Text",
+      "translation": "放弃当前职业无法装备的物品。"
+    },
+    "Pass on items with an expert delivery seal value of less than": {
+      "kind": "Text",
+      "translation": "放弃稀有品筹备军票价值低于"
+    },
+    "Pass on items with an item level below": {
+      "kind": "Text",
+      "translation": "放弃品级低于"
+    },
+    "Pass on things you haven't rolled for yet.": {
+      "kind": "Text",
+      "translation": "放弃所有你尚未掷骰的物品。"
+    },
+    "Pass on unlocked Bardings.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的陆行鸟装甲。"
+    },
+    "Pass on unlocked Emotes and Hairstyle.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的情感动作和发型。"
+    },
+    "Pass on unlocked Faded Copies.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的陈旧的乐谱。"
+    },
+    "Pass on unlocked Minions.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的宠物。"
+    },
+    "Pass on unlocked Mounts.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的坐骑。"
+    },
+    "Pass on unlocked Orchestrion Rolls.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的管弦乐琴乐谱。"
+    },
+    "Pass on unlocked Triple Triad cards.": {
+      "kind": "Text",
+      "translation": "放弃已解锁的九宫幻卡。"
+    },
+    "Passing": {
+      "kind": "DtrText",
+      "translation": "放弃中"
+    },
+    "Passing (Disabled | WLD)": {
+      "kind": "DtrText",
+      "translation": "放弃中（已暂停 | 周CD）"
+    },
+    "Quest": {
+      "kind": "Text",
+      "translation": "任务"
+    },
+    "Remove": {
+      "kind": "Button",
+      "translation": "移除"
+    },
+    "Repository": {
+      "kind": "Button",
+      "translation": "插件仓库"
+    },
+    "Restrictions": {
+      "kind": "Text",
+      "translation": "限制规则"
+    },
+    "Roll": {
+      "kind": "Text",
+      "translation": "掷骰"
+    },
+    "Roll Result Information": {
+      "kind": "Text",
+      "translation": "掷骰结果信息"
+    },
+    "Roll greed for everything. If impossible, roll pass.": {
+      "kind": "Text",
+      "translation": "对所有物品进行贪婪。若无法贪婪，则放弃。"
+    },
+    "Roll need for everything. If impossible, roll greed (or pass if greed is impossible).": {
+      "kind": "Text",
+      "translation": "对所有物品进行需求。若无法需求，则贪婪（若无法贪婪，则放弃）。"
+    },
+    "Roll on everything in the loot window with a single command.": {
+      "kind": "Text",
+      "translation": "使用单条命令对战利品窗口中的所有物品进行掷骰。"
+    },
+    "Roll options": {
+      "kind": "Combo",
+      "translation": "掷骰选项"
+    },
+    "Rolling": {
+      "kind": "Text",
+      "translation": "掷骰"
+    },
+    "Rolling Command Delay": {
+      "kind": "Text",
+      "translation": "掷骰命令延迟"
+    },
+    "Rolling delay between items": {
+      "kind": "Drag",
+      "translation": "物品间掷骰延迟"
+    },
+    "Rules that apply to every item, tradeable or not.": {
+      "kind": "Text",
+      "translation": "适用于所有物品的规则（无论是否可交易）。"
+    },
+    "Search by name or ID...": {
+      "kind": "Text",
+      "translation": "按名称或 ID 搜索..."
+    },
+    "Search for duty:": {
+      "kind": "Text",
+      "translation": "搜索副本："
+    },
+    "Search for item:": {
+      "kind": "Text",
+      "translation": "搜索物品："
+    },
+    "Server Info Bar (DTR)": {
+      "kind": "Text",
+      "translation": "服务器信息栏 (DTR)"
+    },
+    "Set FULF to Greeding mode, where it will follow the /lazy greed rules.": {
+      "kind": "Text",
+      "translation": "将 FULF 设为贪婪模式，此时将遵循 /lazy greed 规则。"
+    },
+    "Set FULF to Needing mode, where it will follow the /lazy need rules.": {
+      "kind": "Text",
+      "translation": "将 FULF 设为需求模式，此时将遵循 /lazy need 规则。"
+    },
+    "Set FULF to Passing mode, where it will follow the /lazy pass rules.": {
+      "kind": "Text",
+      "translation": "将 FULF 设为放弃模式，此时将遵循 /lazy pass 规则。"
+    },
+    "Settings": {
+      "kind": "Text",
+      "translation": "设置"
+    },
+    "Show LazyLoot in the Server Info Bar": {
+      "kind": "Text",
+      "translation": "在服务器信息栏中显示 LazyLoot"
+    },
+    "Show your roll information as a pop-up toast, using the various styles below.": {
+      "kind": "Text",
+      "translation": "使用下方的不同样式，以弹窗提示形式显示你的掷骰信息。"
+    },
+    "Show/hide LazyLoot in the Dalamud Server Info Bar (DTR).": {
+      "kind": "Text",
+      "translation": "在 Dalamud 服务器信息栏 (DTR) 中显示或隐藏 LazyLoot。"
+    },
+    "Source Code": {
+      "kind": "Button",
+      "translation": "源代码"
+    },
+    "Switch to the dark theme": {
+      "kind": "Tooltip",
+      "translation": "切换至深色主题"
+    },
+    "Switch to the light theme": {
+      "kind": "Tooltip",
+      "translation": "切换至浅色主题"
+    },
+    "These rules override any other restriction settings, but the weekly lockout.": {
+      "kind": "Text",
+      "translation": "这些规则的优先级高于除每周拾取限制以外的所有其他限制设置。"
+    },
+    "These rules override the main restriction settings, but is overriden by the item restriction settings if they happen to collide.": {
+      "kind": "Text",
+      "translation": "这些规则会覆盖常规限制设置，但若与物品规则发生冲突，则以物品规则为准。"
+    },
+    "This action cannot be undone.": {
+      "kind": "Text",
+      "translation": "此操作无法撤销。"
+    },
+    "This setting will only apply to gear able to be turned in for expert delivery.": {
+      "kind": "Text",
+      "translation": "此设置仅适用于可提交稀有品筹备的装备。"
+    },
+    "This setting will only apply to gear you can need on.": {
+      "kind": "Text",
+      "translation": "此设置仅适用于你可以进行需求的装备。"
+    },
+    "Tools for working out why LazyLoot made a decision.": {
+      "kind": "Text",
+      "translation": "用于排查 LazyLoot 做出特定掷骰决策原因的工具。"
+    },
+    "Type": {
+      "kind": "Text",
+      "translation": "类型"
+    },
+    "UI spacing": {
+      "kind": "Text",
+      "translation": "界面间距"
+    },
+    "Unlockables": {
+      "kind": "Text",
+      "translation": "可解锁物品"
+    },
+    "Weekly Lockout Duty detected: FULF and /lazy rolls are temporarily disabled until you leave this duty or disable the weekly lockout setting.": {
+      "kind": "Text",
+      "translation": "检测到每周拾取限制副本：FULF 与 /lazy 掷骰已暂时禁用，直到你离开此副本或关闭每周拾取限制设置。"
+    },
+    "Weekly Lockouts": {
+      "kind": "Text",
+      "translation": "每周拾取限制"
+    },
+    "Yes, replace": {
+      "kind": "Button",
+      "translation": "是，替换"
+    },
+    "on items if the current equipped item of the same type has a higher item level.": {
+      "kind": "Text",
+      "translation": "品级低于当前已装备同类型装备的物品。"
+    },
+    "on items that are": {
+      "kind": "Text",
+      "translation": "比当前职业品级低"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "(item level {0:num} and below)",
+      "translation": "（品级 {0:num} 及以下）"
+    },
+    {
+      "kind": "Text",
+      "template": "Are you sure you want to replace your current {0} restrictions configuration?",
+      "translation": "确定要替换当前的 {0} 限制规则配置吗？"
+    },
+    {
+      "kind": "Text",
+      "template": "Is Unlocked: {0}",
+      "translation": "是否已解锁：{0}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "UI spacing: {0}",
+      "translation": "界面间距：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "item levels lower than your current job item level (★ {0:num}).",
+      "translation": "个品级的物品（★ {0:num}）。"
+    }
+  ]
+}
