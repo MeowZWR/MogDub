@@ -19,10 +19,31 @@ public sealed class DtrBarTranslator : IDisposable
     private sealed class TrackedFieldState
     {
         public SeString? Original;
+        public SeString? CachedTranslated;
         public SeString? LastApplied;
         public TranslationSnapshot? LastSnapshot;
         public SeString? LastRecordedOriginal;
         public string? LastRecordedText;
+
+        public void ClearTranslationCache()
+        {
+            this.CachedTranslated = null;
+            this.LastApplied = null;
+            this.LastSnapshot = null;
+        }
+
+        public void ClearRecordingState()
+        {
+            this.LastRecordedOriginal = null;
+            this.LastRecordedText = null;
+        }
+
+        public void Reset()
+        {
+            this.Original = null;
+            this.ClearTranslationCache();
+            this.ClearRecordingState();
+        }
     }
 
     private sealed class TrackedDtrEntryState
@@ -388,45 +409,60 @@ public sealed class DtrBarTranslator : IDisposable
         TranslationSnapshot? snapshot,
         ref long hitCounter)
     {
+        var externalContentUnchanged = false;
+
         // 1. Detect external updates from the owning plugin
         if (fieldState.LastApplied is not null)
         {
             if (!ReferenceEquals(current, fieldState.LastApplied))
             {
-                fieldState.Original = current;
-                fieldState.LastApplied = null;
-                fieldState.LastSnapshot = null;
-                fieldState.LastRecordedOriginal = null;
-                fieldState.LastRecordedText = null;
+                if (current is not null && AreSeStringsEqual(fieldState.Original, current))
+                {
+                    // Owning plugin re-created an identical SeString (e.g. per-frame allocation in Framework.Update).
+                    // Keep CachedTranslated / LastSnapshot intact so we can re-apply without re-translating.
+                    fieldState.Original = current;
+                    fieldState.LastApplied = null;
+                    externalContentUnchanged = true;
+                }
+                else
+                {
+                    fieldState.Reset();
+                    fieldState.Original = current;
+                }
             }
         }
         else if (!ReferenceEquals(current, fieldState.Original))
         {
-            fieldState.Original = current;
-            fieldState.LastSnapshot = null;
-            fieldState.LastRecordedOriginal = null;
-            fieldState.LastRecordedText = null;
+            if (current is not null && AreSeStringsEqual(fieldState.Original, current))
+            {
+                fieldState.Original = current;
+                externalContentUnchanged = true;
+            }
+            else
+            {
+                fieldState.Reset();
+                fieldState.Original = current;
+            }
         }
 
         var original = fieldState.Original;
         if (original is null)
         {
-            fieldState.LastApplied = null;
-            fieldState.LastSnapshot = null;
-            fieldState.LastRecordedOriginal = null;
-            fieldState.LastRecordedText = null;
+            fieldState.Reset();
             return false;
         }
 
         // 2. Record original text when author recording targets this plugin (deduplicated per text change)
         if (shouldRecord)
         {
-            this.RecordSeStringIfChanged(ownerName, kind, original, fieldState, snapshot);
+            if (!externalContentUnchanged || fieldState.LastRecordedText is null)
+            {
+                this.RecordSeStringIfChanged(ownerName, kind, original, fieldState, snapshot);
+            }
         }
         else if (fieldState.LastRecordedOriginal is not null || fieldState.LastRecordedText is not null)
         {
-            fieldState.LastRecordedOriginal = null;
-            fieldState.LastRecordedText = null;
+            fieldState.ClearRecordingState();
         }
 
         // 3. If translation is disabled or no snapshot is available, restore Original losslessly
@@ -437,15 +473,26 @@ public sealed class DtrBarTranslator : IDisposable
                 setField(entry, original);
             }
 
-            fieldState.LastApplied = null;
-            fieldState.LastSnapshot = null;
+            fieldState.ClearTranslationCache();
             return false;
         }
 
-        // 4. Fast path: neither original SeString nor active TranslationSnapshot changed
+        // 4. Fast path: neither original SeString content nor active TranslationSnapshot changed
         if (ReferenceEquals(fieldState.LastSnapshot, snapshot))
         {
-            return fieldState.LastApplied is not null;
+            if (fieldState.CachedTranslated is not null)
+            {
+                if (!ReferenceEquals(current, fieldState.CachedTranslated))
+                {
+                    setField(entry, fieldState.CachedTranslated);
+                }
+
+                fieldState.LastApplied = fieldState.CachedTranslated;
+                return true;
+            }
+
+            fieldState.LastApplied = null;
+            return false;
         }
 
         fieldState.LastSnapshot = snapshot;
@@ -454,6 +501,7 @@ public sealed class DtrBarTranslator : IDisposable
         if (TryTranslateSeString(original, snapshot, out var translatedSeString) && translatedSeString is not null)
         {
             setField(entry, translatedSeString);
+            fieldState.CachedTranslated = translatedSeString;
             fieldState.LastApplied = translatedSeString;
             Interlocked.Increment(ref hitCounter);
             return true;
@@ -465,8 +513,79 @@ public sealed class DtrBarTranslator : IDisposable
             setField(entry, original);
         }
 
+        fieldState.CachedTranslated = null;
         fieldState.LastApplied = null;
         return false;
+    }
+
+    private static bool AreSeStringsEqual(SeString? left, SeString? right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left is null || right is null)
+        {
+            return false;
+        }
+
+        var leftPayloads = left.Payloads;
+        var rightPayloads = right.Payloads;
+        if (ReferenceEquals(leftPayloads, rightPayloads))
+        {
+            return true;
+        }
+
+        if (leftPayloads is null || rightPayloads is null || leftPayloads.Count != rightPayloads.Count)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < leftPayloads.Count; i++)
+        {
+            if (!ArePayloadsEqual(leftPayloads[i], rightPayloads[i]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool ArePayloadsEqual(Payload left, Payload right)
+    {
+        if (ReferenceEquals(left, right))
+        {
+            return true;
+        }
+
+        if (left.GetType() != right.GetType())
+        {
+            return false;
+        }
+
+        switch (left)
+        {
+            case TextPayload leftText:
+                return string.Equals(leftText.Text, ((TextPayload)right).Text, StringComparison.Ordinal);
+            case IconPayload leftIcon:
+                return leftIcon.Icon == ((IconPayload)right).Icon;
+            case UIForegroundPayload leftFg:
+            {
+                var rightFg = (UIForegroundPayload)right;
+                return leftFg.ColorKey == rightFg.ColorKey && leftFg.IsEnabled == rightFg.IsEnabled;
+            }
+            case UIGlowPayload leftGlow:
+            {
+                var rightGlow = (UIGlowPayload)right;
+                return leftGlow.ColorKey == rightGlow.ColorKey && leftGlow.IsEnabled == rightGlow.IsEnabled;
+            }
+            case NewLinePayload:
+                return true;
+            default:
+                return left.Encode().AsSpan().SequenceEqual(right.Encode());
+        }
     }
 
     private void RecordSeStringIfChanged(
@@ -720,32 +839,23 @@ public sealed class DtrBarTranslator : IDisposable
             return;
         }
 
-        try
-        {
-            if (state.Tooltip.LastApplied is not null &&
-                state.Tooltip.Original is not null &&
-                ReferenceEquals(entry.Tooltip, state.Tooltip.LastApplied))
-            {
-                entry.Tooltip = state.Tooltip.Original;
-            }
-        }
-        catch
-        {
-            // Ignore entries whose underlying Dalamud object was already torn down
-        }
-        finally
-        {
-            state.Tooltip.LastApplied = null;
-            state.Tooltip.LastSnapshot = null;
-        }
+        RestoreFieldIfApplied(entry, state.Tooltip, static e => e.Tooltip, static (e, value) => e.Tooltip = value);
+        RestoreFieldIfApplied(entry, state.Text, static e => e.Text, static (e, value) => e.Text = value);
+    }
 
+    private static void RestoreFieldIfApplied(
+        IDtrBarEntry entry,
+        TrackedFieldState fieldState,
+        Func<IDtrBarEntry, SeString?> getField,
+        Action<IDtrBarEntry, SeString> setField)
+    {
         try
         {
-            if (state.Text.LastApplied is not null &&
-                state.Text.Original is not null &&
-                ReferenceEquals(entry.Text, state.Text.LastApplied))
+            if (fieldState.LastApplied is not null &&
+                fieldState.Original is not null &&
+                ReferenceEquals(getField(entry), fieldState.LastApplied))
             {
-                entry.Text = state.Text.Original;
+                setField(entry, fieldState.Original);
             }
         }
         catch
@@ -754,8 +864,7 @@ public sealed class DtrBarTranslator : IDisposable
         }
         finally
         {
-            state.Text.LastApplied = null;
-            state.Text.LastSnapshot = null;
+            fieldState.ClearTranslationCache();
         }
     }
 

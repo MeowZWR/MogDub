@@ -213,6 +213,9 @@ public sealed class Plugin : IDalamudPlugin
 
     private void DrawUi()
     {
+        // Re-apply DTR translations after all plugins' Framework.Update handlers have finished,
+        // so plugins that overwrite IDtrBarEntry.Text every frame (e.g. LazyLoot) don't clobber translations.
+        this.dtrBarTranslator.Update();
         this.windowSystem.Draw();
     }
 
