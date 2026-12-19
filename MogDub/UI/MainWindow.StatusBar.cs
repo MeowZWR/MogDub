@@ -23,9 +23,18 @@ public sealed partial class MainWindow
         UiControls.DrawHorizontalDivider(barStartX, barStartX + barWidth, theme.BarSeparatorColor, verticalPad: 2f);
 
         var isHealthy = this.contextTracker.IsHealthy && !this.hookManager.HasUnhealthyHooks;
-        var healthText = isHealthy ? "引擎正常" : "▲ Hook 异常";
-        var healthDotColor = isHealthy ? theme.Accent : theme.WarningColor;
-        var healthTextColor = isHealthy ? theme.TextSecondary : theme.WarningText;
+        var isGlobalPaused = !this.configuration.GlobalEnabled;
+        var healthText = !isHealthy
+            ? "▲ Hook 异常"
+            : isGlobalPaused
+                ? "汉化已暂停"
+                : "引擎正常";
+        var healthDotColor = !isHealthy
+            ? theme.WarningColor
+            : isGlobalPaused
+                ? theme.PausedStatusDot
+                : theme.Accent;
+        var healthTextColor = !isHealthy ? theme.WarningText : theme.TextSecondary;
 
         var activeCount = 0;
         var standbyCount = 0;
@@ -51,12 +60,14 @@ public sealed partial class MainWindow
         }
 
         var residentMetrics = this.repository.GetResidentMetrics();
-        var healthHeader = isHealthy
-            ? "所有核心 Hook 运行正常"
-            : "检测到 Hook 或上下文追踪异常";
+        var healthHeader = !isHealthy
+            ? "检测到 Hook 或上下文追踪异常"
+            : isGlobalPaused
+                ? "汉化引擎已暂停（Hook 保持就绪）"
+                : "所有核心 Hook 运行正常";
         var pluginLine = this.configuration.GlobalEnabled
             ? $"插件: {loadedPluginCount} 已发现 | {activeCount} 生效中 ({standbyCount} 待机)"
-            : $"插件: {loadedPluginCount} 已发现 | 0 生效中 ({standbyCount} 待机，全局已停用)";
+            : $"插件: {loadedPluginCount} 已发现 | 0 生效中 ({standbyCount} 待机，汉化已暂停)";
         var residentLine =
             $"词库: {residentMetrics.ResidentEntryCount:N0} 条常驻 | 快照占用: ~{FormatByteSize(residentMetrics.EstimatedMemoryBytes)}";
 

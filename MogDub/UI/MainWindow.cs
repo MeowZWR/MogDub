@@ -5,6 +5,7 @@ using System.Linq;
 using System.Numerics;
 using System.Threading;
 using Dalamud.Bindings.ImGui;
+using Dalamud.Interface;
 using Dalamud.Interface.Utility;
 using Dalamud.Interface.Windowing;
 using Dalamud.Plugin.Services;
@@ -22,7 +23,10 @@ public sealed partial class MainWindow : Window, IDisposable
         Disabled,
     }
 
+    private const float LockedWindowBaseWidth = 420f;
+    private const float MinWindowBaseHeight = 360f;
     private const float CardRightIconBtnBaseWidth = 26f;
+    private const float DimmedCardAlpha = 0.58f;
     private const string StandbyTooltip = "目标插件当前未运行，处于待机状态，未加载词库内存。";
 
     private readonly Configuration configuration;
@@ -43,6 +47,8 @@ public sealed partial class MainWindow : Window, IDisposable
 
     private UiThemeScope activeThemeScope;
     private UiThemeStyle activeFrameStyle = UiThemeStyle.Dalamud;
+    private float topOverflowAlpha;
+    private float bottomOverflowAlpha;
 
     private string pluginSearchFilter = string.Empty;
     private string? expandedPluginName;
@@ -84,12 +90,8 @@ public sealed partial class MainWindow : Window, IDisposable
 
         this.onlineService.StatusNoticeReceived += this.OnOnlineStatusNotice;
 
-        this.SizeConstraints = new WindowSizeConstraints
-        {
-            MinimumSize = new Vector2(420, 360),
-            MaximumSize = new Vector2(float.MaxValue, float.MaxValue),
-        };
-        this.Size = new Vector2(480, 520);
+        this.SizeConstraints = null;
+        this.Size = new Vector2(LockedWindowBaseWidth, 520f);
         this.SizeCondition = ImGuiCond.FirstUseEver;
     }
 
@@ -103,6 +105,13 @@ public sealed partial class MainWindow : Window, IDisposable
 
         this.AllowBackgroundBlur = this.activeFrameStyle != UiThemeStyle.Lightless;
         this.activeThemeScope = UiThemeScope.Push(this.activeFrameStyle);
+
+        var scale = ImGuiHelpers.GlobalScale;
+        var lockedWidth = LockedWindowBaseWidth * scale;
+        ImGui.SetNextWindowSizeConstraints(
+            new Vector2(lockedWidth, MinWindowBaseHeight * scale),
+            new Vector2(lockedWidth, float.MaxValue));
+
         base.PreDraw();
     }
 
@@ -114,10 +123,11 @@ public sealed partial class MainWindow : Window, IDisposable
 
     public override void Draw()
     {
+        var theme = UiTheme.Resolve(this.activeFrameStyle);
         if (this.activeFrameStyle == UiThemeStyle.Lightless)
         {
             LightlessAtmosphere.DrawBackdrop();
-            this.lightlessAtmosphere.DrawWindowAtmosphere();
+            this.lightlessAtmosphere.DrawWindowAtmosphere(theme);
         }
 
         var loadedPlugins = this.contextTracker.GetDiscoveredPluginInfos();
@@ -152,27 +162,25 @@ public sealed partial class MainWindow : Window, IDisposable
             .OrderBy(static n => n, StringComparer.OrdinalIgnoreCase)
             .ToList();
 
-        var theme = UiTheme.Resolve(this.activeFrameStyle);
         var scale = ImGuiHelpers.GlobalScale;
         var contentStartX = ImGui.GetCursorScreenPos().X;
         var contentEndX = contentStartX + ImGui.GetContentRegionAvail().X;
 
-        // 1. Top Control Bar (single line)
         this.DrawTopControlBar(theme);
         UiControls.DrawHorizontalDivider(contentStartX, contentEndX, theme.BarSeparatorColor, verticalPad: 3f);
 
-        // 2. Add Plugin Bar (available in both User Mode and Author Mode)
         this.DrawAddPluginBar(loadedPlugins, managedAndLoadedNames, theme);
         UiControls.DrawHorizontalDivider(contentStartX, contentEndX, theme.BarSeparatorColor, verticalPad: 3f);
 
-        // 3. Single-Column Accordion Card List
+        if (!this.configuration.GlobalEnabled)
+        {
+            this.DrawPausedTranslationBanner(theme);
+        }
+
         var footerHeight = ImGui.GetFrameHeight() + (14f * scale);
         this.DrawPluginCardGrid(sortedNames, infoByName, loadedByName, footerHeight, theme);
 
-        // 4. Bottom Status Bar (compact permanent metrics / transient override notice + right actions & theme switch)
         this.DrawBottomStatusBar(loadedPlugins.Count, infos, loadedByName, theme);
-
-        // 5. Remove Confirmation Modal
         this.DrawRemoveConfirmModal(theme);
 
         if (!ImGui.IsMouseDown(ImGuiMouseButton.Left))
@@ -192,23 +200,18 @@ public sealed partial class MainWindow : Window, IDisposable
         var scale = ImGuiHelpers.GlobalScale;
         var frameHeight = ImGui.GetFrameHeight();
 
-        // Left: Global enable power status button
         var globalEnabled = this.configuration.GlobalEnabled;
         if (UiControls.DrawGlobalPowerButton("###GlobalEnabledToggle", globalEnabled, frameHeight, theme))
         {
-            this.configuration.GlobalEnabled = !globalEnabled;
-            this.configuration.Save();
-            this.contextTracker.SyncPlugins();
-            this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
-            this.PostNotice(
-                this.configuration.GlobalEnabled ? "已开启全局汉化。" : "已关闭全局汉化。",
-                this.configuration.GlobalEnabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
+            var nextEnabled = !globalEnabled;
+            this.SetGlobalTranslationEnabled(
+                nextEnabled,
+                nextEnabled ? "已启用汉化引擎。" : "已暂停汉化引擎。");
         }
 
         var leftEndLocalX = (ImGui.GetItemRectMax().X - ImGui.GetWindowPos().X) + ImGui.GetScrollX();
-        UiControls.SetItemTooltip(globalEnabled ? "点击关闭全局汉化总开关" : "点击开启全局汉化总开关");
+        UiControls.SetItemTooltip(globalEnabled ? "点击暂停汉化引擎" : "点击启用汉化引擎");
 
-        // Right: Restrained Segmented Mode Control (用户模式 / 译制模式)
         var totalSegmentWidth = UiControls.MeasureSegmentedModeSwitchWidth();
         var targetX = ImGui.GetWindowContentRegionMax().X - totalSegmentWidth;
         if (targetX > leftEndLocalX + (12f * scale))
@@ -377,6 +380,87 @@ public sealed partial class MainWindow : Window, IDisposable
 
             ImGui.EndCombo();
         }
+    }
+
+    private void DrawPausedTranslationBanner(UiTheme theme)
+    {
+        var scale = ImGuiHelpers.GlobalScale;
+        var width = ImGui.GetContentRegionAvail().X;
+        var textLineH = ImGui.GetTextLineHeight();
+        var compactBtnH = textLineH + (4f * scale);
+        var bannerHeight = MathF.Max(ImGui.GetFrameHeight() + (2f * scale), compactBtnH + (6f * scale));
+        var rounding = 5f * scale;
+        var padX = 10f * scale;
+        var btnPadRight = 6f * scale;
+
+        var bannerMin = ImGui.GetCursorScreenPos();
+        var bannerMax = new Vector2(bannerMin.X + width, bannerMin.Y + bannerHeight);
+        var drawList = ImGui.GetWindowDrawList();
+        var alpha = ImGui.GetStyle().Alpha;
+
+        drawList.AddRectFilled(
+            bannerMin,
+            bannerMax,
+            ImGui.ColorConvertFloat4ToU32(theme.PauseBannerBg with { W = theme.PauseBannerBg.W * alpha }),
+            rounding);
+        drawList.AddRect(
+            bannerMin,
+            bannerMax,
+            ImGui.ColorConvertFloat4ToU32(theme.PauseBannerBorder with { W = theme.PauseBannerBorder.W * alpha }),
+            rounding,
+            ImDrawFlags.None,
+            1.0f);
+
+        var textFont = ImGui.GetFont();
+        var textFontSize = ImGui.GetFontSize();
+        var (iconStr, iconSize, iconFontSize) = UiControls.MeasureScaledIcon(FontAwesomeIcon.PauseCircle, textFontSize * 0.88f);
+        const string label = "汉化已暂停";
+        var labelSize = ImGui.CalcTextSize(label);
+        var iconGap = 6f * scale;
+
+        var iconPos = new Vector2(
+            bannerMin.X + padX,
+            bannerMin.Y + ((bannerHeight - iconSize.Y) * 0.5f));
+        var textPos = new Vector2(
+            iconPos.X + iconSize.X + iconGap,
+            bannerMin.Y + ((bannerHeight - labelSize.Y) * 0.5f));
+
+        drawList.AddText(
+            UiBuilder.IconFont,
+            iconFontSize,
+            iconPos,
+            ImGui.ColorConvertFloat4ToU32(theme.PauseBannerIcon with { W = theme.PauseBannerIcon.W * alpha }),
+            iconStr);
+        drawList.AddText(
+            textFont,
+            textFontSize,
+            textPos,
+            ImGui.ColorConvertFloat4ToU32(theme.PauseBannerText with { W = theme.PauseBannerText.W * alpha }),
+            label);
+
+        const string resumeLabel = "恢复";
+        var resumeBtnWidth = ImGui.CalcTextSize(resumeLabel).X + (16f * scale);
+        var btnX = bannerMax.X - btnPadRight - resumeBtnWidth;
+        var btnY = bannerMin.Y + ((bannerHeight - compactBtnH) * 0.5f);
+        ImGui.SetCursorScreenPos(new Vector2(btnX, btnY));
+        if (UiControls.DrawCompactActionButton($"{resumeLabel}###ResumeGlobalTranslation", theme, accent: true))
+        {
+            this.SetGlobalTranslationEnabled(true, "已恢复汉化引擎。");
+        }
+
+        UiControls.SetItemTooltip("恢复汉化引擎");
+
+        ImGui.SetCursorScreenPos(new Vector2(bannerMin.X, bannerMax.Y));
+        ImGui.Dummy(new Vector2(width, 6f * scale));
+    }
+
+    private void SetGlobalTranslationEnabled(bool enabled, string noticeMessage)
+    {
+        this.configuration.GlobalEnabled = enabled;
+        this.configuration.Save();
+        this.contextTracker.SyncPlugins();
+        this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+        this.PostNotice(noticeMessage, enabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
     }
 
     private void PostNotice(string? message, StatusNoticeLevel? level = null)

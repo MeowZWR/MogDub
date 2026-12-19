@@ -58,7 +58,7 @@ internal sealed class LightlessAtmosphere
             noiseOpacity: 0.10f * ImGui.GetStyle().Alpha);
     }
 
-    public void DrawWindowAtmosphere()
+    public void DrawWindowAtmosphere(UiTheme theme)
     {
         var origin = ImGui.GetWindowPos();
         var min = origin + ImGui.GetWindowContentRegionMin();
@@ -70,19 +70,20 @@ internal sealed class LightlessAtmosphere
 
         var drawList = ImGui.GetWindowDrawList();
         drawList.PushClipRect(min, max, true);
-        DrawDots(drawList, min, max);
-        this.UpdateAndDrawSparks(drawList, min, max - min);
+        DrawDots(drawList, min, max, theme);
+        this.UpdateAndDrawSparks(drawList, min, max - min, theme);
         drawList.PopClipRect();
     }
 
-    private static void DrawDots(ImDrawListPtr drawList, Vector2 min, Vector2 max)
+    private static void DrawDots(ImDrawListPtr drawList, Vector2 min, Vector2 max, UiTheme theme)
     {
         var scale = MathF.Max(ImGuiHelpers.GlobalScale, 0.5f);
         var spacing = BaseDotSpacing * scale;
         var radius = 0.75f * scale;
         var inset = 3f * scale;
         var alpha = ImGui.GetStyle().Alpha;
-        var color = ImGui.ColorConvertFloat4ToU32(new Vector4(0.72f, 0.62f, 0.95f, 0.13f * alpha));
+        var dotBase = theme.AtmosphereDotColor;
+        var color = ImGui.ColorConvertFloat4ToU32(dotBase with { W = dotBase.W * alpha });
 
         for (var y = min.Y + inset; y < max.Y - inset; y += spacing)
         {
@@ -96,7 +97,7 @@ internal sealed class LightlessAtmosphere
         }
     }
 
-    private void UpdateAndDrawSparks(ImDrawListPtr drawList, Vector2 origin, Vector2 size)
+    private void UpdateAndDrawSparks(ImDrawListPtr drawList, Vector2 origin, Vector2 size, UiTheme theme)
     {
         var dt = Math.Clamp(ImGui.GetIO().DeltaTime, 0f, 0.05f);
         var scale = MathF.Max(ImGuiHelpers.GlobalScale, 0.5f);
@@ -169,27 +170,30 @@ internal sealed class LightlessAtmosphere
 
             if (spark.Shooting)
             {
-                DrawShooting(drawList, origin, spark, alpha, scale);
+                DrawShooting(drawList, origin, spark, alpha, scale, theme);
             }
             else
             {
                 var twinkle = alpha * (0.42f + (0.52f * (0.5f + (0.5f * MathF.Sin(spark.Twinkle)))));
+                var sparkCol = theme.AtmosphereSparkColor;
                 drawList.AddCircleFilled(
                     origin + spark.Position,
                     spark.Size,
-                    ImGui.ColorConvertFloat4ToU32(new Vector4(0.92f, 0.90f, 1.0f, twinkle)),
+                    ImGui.ColorConvertFloat4ToU32(sparkCol with { W = sparkCol.W * twinkle }),
                     8);
             }
         }
     }
 
-    private static void DrawShooting(ImDrawListPtr drawList, Vector2 origin, Spark spark, float alpha, float scale)
+    private static void DrawShooting(ImDrawListPtr drawList, Vector2 origin, Spark spark, float alpha, float scale, UiTheme theme)
     {
         if (spark.Trail is null || spark.TrailCount < 2)
         {
             return;
         }
 
+        var glowBase = theme.AtmosphereTrailGlowColor;
+        var coreBase = theme.AtmosphereTrailCoreColor;
         var length = spark.Trail.Length;
         for (var t = 1; t < spark.TrailCount; t++)
         {
@@ -204,12 +208,12 @@ internal sealed class LightlessAtmosphere
             drawList.AddLine(
                 a,
                 b,
-                ImGui.ColorConvertFloat4ToU32(new Vector4(0.40f, 0.80f, 1.0f, trailAlpha * 0.32f)),
+                ImGui.ColorConvertFloat4ToU32(glowBase with { W = glowBase.W * trailAlpha }),
                 width + (2.2f * scale));
             drawList.AddLine(
                 a,
                 b,
-                ImGui.ColorConvertFloat4ToU32(new Vector4(0.75f, 0.92f, 1.0f, trailAlpha * 0.92f)),
+                ImGui.ColorConvertFloat4ToU32(coreBase with { W = coreBase.W * trailAlpha }),
                 width);
         }
     }

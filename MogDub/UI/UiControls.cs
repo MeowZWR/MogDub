@@ -277,7 +277,7 @@ internal static class UiControls
     public static bool DrawGlobalPowerButton(string id, bool enabled, float height, UiTheme theme)
     {
         var scale = ImGuiHelpers.GlobalScale;
-        var label = enabled ? "全局启用" : "全局停用";
+        const string label = "启用汉化";
         var textFont = ImGui.GetFont();
         var textFontSize = ImGui.GetFontSize();
         var textSize = ImGui.CalcTextSize(label);
@@ -429,7 +429,8 @@ internal static class UiControls
         bool isStandby,
         float width,
         float height,
-        UiTheme theme)
+        UiTheme theme,
+        bool isDormant = false)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var textFontSize = ImGui.GetFontSize();
@@ -450,11 +451,13 @@ internal static class UiControls
         ImGui.PopStyleColor(3);
         ImGui.PopStyleVar(2);
 
-        var iconColor = isActive
-            ? theme.CardPowerActiveIcon
-            : isStandby
-                ? (hovered ? theme.TextPrimary : theme.CardPowerStandbyIcon)
-                : (hovered ? theme.TextSecondary : theme.CardPowerDisabledIcon);
+        var iconColor = isDormant
+            ? (hovered ? theme.TextSecondary : theme.DormantPowerIcon)
+            : isActive
+                ? theme.CardPowerActiveIcon
+                : isStandby
+                    ? (hovered ? theme.TextPrimary : theme.CardPowerStandbyIcon)
+                    : (hovered ? theme.TextSecondary : theme.CardPowerDisabledIcon);
 
         var iconPos = GetCenteredIconDrawPos(iconStr, iconSize, iconFontSize, rectMin, rectMax);
         ImGui.GetWindowDrawList().AddText(
@@ -790,48 +793,59 @@ internal static class UiControls
         return clicked;
     }
 
-    public static void DrawInlineDot(float radius, float slotHeight, Vector4 color)
+    public static void DrawScrollOverflowCue(
+        ImDrawListPtr drawList,
+        Vector2 childMin,
+        Vector2 childMax,
+        bool isTop,
+        float cueAlpha,
+        UiTheme theme)
     {
-        var cursor = ImGui.GetCursorScreenPos();
-        var diameter = radius * 2f;
-        var center = new Vector2(cursor.X + radius, cursor.Y + (slotHeight * 0.5f));
-        var alpha = ImGui.GetStyle().Alpha;
-        ImGui.GetWindowDrawList().AddCircleFilled(
-            center,
-            radius,
-            ImGui.ColorConvertFloat4ToU32(color with { W = color.W * alpha }));
-        ImGui.Dummy(new Vector2(diameter, slotHeight));
-    }
+        if (cueAlpha <= 0.005f)
+        {
+            return;
+        }
 
-    public static void DrawStatusDotWithLabel(
-        string label,
-        float dotRadius,
-        float dotGap,
-        float slotHeight,
-        Vector4 dotColor,
-        Vector4? textColor = null)
-    {
-        var cursor = ImGui.GetCursorScreenPos();
-        var textFont = ImGui.GetFont();
-        var textFontSize = ImGui.GetFontSize();
-        var textSize = ImGui.CalcTextSize(label);
-        var dotDiameter = dotRadius * 2f;
-        var totalWidth = dotDiameter + dotGap + textSize.X;
-        var alpha = ImGui.GetStyle().Alpha;
-        var dotU32 = ImGui.ColorConvertFloat4ToU32(dotColor with { W = dotColor.W * alpha });
-        var resolvedTextColor = textColor ?? dotColor;
-        var textU32 = ImGui.ColorConvertFloat4ToU32(resolvedTextColor with { W = resolvedTextColor.W * alpha });
-        var drawList = ImGui.GetWindowDrawList();
+        var width = childMax.X - childMin.X;
+        var height = childMax.Y - childMin.Y;
+        if (width <= 16f || height <= 16f)
+        {
+            return;
+        }
 
-        var dotCenter = new Vector2(cursor.X + dotRadius, cursor.Y + (slotHeight * 0.5f));
-        drawList.AddCircleFilled(dotCenter, dotRadius, dotU32);
+        var scale = ImGuiHelpers.GlobalScale;
+        var effectiveAlpha = Math.Clamp(cueAlpha, 0f, 1f) * ImGui.GetStyle().Alpha;
+        if (effectiveAlpha <= 0.005f)
+        {
+            return;
+        }
 
-        var textPos = new Vector2(
-            cursor.X + dotDiameter + dotGap,
-            cursor.Y + ((slotHeight - textSize.Y) * 0.5f));
-        drawList.AddText(textFont, textFontSize, textPos, textU32, label);
+        var lineHalfSpan = width * 0.225f;
+        var centerX = (childMin.X + childMax.X) * 0.5f;
+        var lineLeft = centerX - lineHalfSpan;
+        var lineRight = centerX + lineHalfSpan;
+        var lineThickness = MathF.Max(1.5f, 1.5f * scale);
+        var lineTop = isTop ? childMin.Y : childMax.Y - lineThickness;
+        var lineBottom = isTop ? childMin.Y + lineThickness : childMax.Y;
 
-        ImGui.Dummy(new Vector2(totalWidth, slotHeight));
+        var lineCenterColor = theme.OverflowLineColor with { W = theme.OverflowLineColor.W * effectiveAlpha };
+        var centerU32 = ImGui.ColorConvertFloat4ToU32(lineCenterColor);
+        var edgeU32 = ImGui.ColorConvertFloat4ToU32(lineCenterColor with { W = 0f });
+
+        drawList.AddRectFilledMultiColor(
+            new Vector2(lineLeft, lineTop),
+            new Vector2(centerX, lineBottom),
+            edgeU32,
+            centerU32,
+            centerU32,
+            edgeU32);
+        drawList.AddRectFilledMultiColor(
+            new Vector2(centerX, lineTop),
+            new Vector2(lineRight, lineBottom),
+            centerU32,
+            edgeU32,
+            edgeU32,
+            centerU32);
     }
 
     public static void SetItemTooltip(string text)

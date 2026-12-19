@@ -33,10 +33,10 @@ internal static class UiThemeStyleExtensions
     public static string GetDisplayName(this UiThemeStyle style)
         => style.Normalize() switch
         {
-            UiThemeStyle.Dalamud => "Dalamud主题",
+            UiThemeStyle.Dalamud => "卫月主题",
             UiThemeStyle.BuiltIn => "内置主题",
             UiThemeStyle.Lightless => "Lightless",
-            _ => "Dalamud主题",
+            _ => "卫月主题",
         };
 
     public static FontAwesomeIcon GetIcon(this UiThemeStyle style)

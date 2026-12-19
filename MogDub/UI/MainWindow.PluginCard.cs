@@ -23,7 +23,7 @@ public sealed partial class MainWindow
             "###PluginCardGrid",
             new Vector2(0f, -footerHeight),
             false,
-            ImGuiWindowFlags.None))
+            ImGuiWindowFlags.NoScrollbar))
         {
             if (sortedNames.Count == 0)
             {
@@ -70,6 +70,23 @@ public sealed partial class MainWindow
                 }
 
                 ImGui.PopStyleVar();
+            }
+
+            var scrollY = ImGui.GetScrollY();
+            var scrollMaxY = ImGui.GetScrollMaxY();
+            var dt = Math.Clamp(ImGui.GetIO().DeltaTime, 0f, 0.05f);
+            var blend = 1f - MathF.Exp(-14f * dt);
+
+            ApproachAlpha(ref this.topOverflowAlpha, scrollY > 1f ? 1f : 0f, blend);
+            ApproachAlpha(ref this.bottomOverflowAlpha, scrollY < scrollMaxY - 1f ? 1f : 0f, blend);
+
+            if (this.topOverflowAlpha > 0f || this.bottomOverflowAlpha > 0f)
+            {
+                var childMin = ImGui.GetWindowPos();
+                var childMax = childMin + ImGui.GetWindowSize();
+                var childDrawList = ImGui.GetWindowDrawList();
+                UiControls.DrawScrollOverflowCue(childDrawList, childMin, childMax, isTop: true, this.topOverflowAlpha, theme);
+                UiControls.DrawScrollOverflowCue(childDrawList, childMin, childMax, isTop: false, this.bottomOverflowAlpha, theme);
             }
         }
 
@@ -123,12 +140,16 @@ public sealed partial class MainWindow
         var fraction = hasDownloadedEntries ? Math.Clamp((float)translated / total, 0f, 1f) : 0f;
         var percent = hasDownloadedEntries ? (int)Math.Round(fraction * 100f) : 0;
 
+        var isGlobalPaused = !this.configuration.GlobalEnabled;
+        var isDormant = isGlobalPaused && runState == CardRunState.Active;
         var drawStrip = isRecordingThis || runState != CardRunState.Disabled;
         var stripColor = isRecordingThis
             ? theme.RecordColor
-            : runState == CardRunState.Active
-                ? theme.Accent
-                : theme.StandbyStrip;
+            : isDormant
+                ? theme.DormantStrip
+                : runState == CardRunState.Active
+                    ? theme.Accent
+                    : theme.StandbyStrip;
         var cardBgColor = isExpanded ? theme.CardExpandedBg : theme.CardCollapsedBg;
         var borderColor = isRecordingThis
             ? theme.RecordBorder
@@ -186,7 +207,7 @@ public sealed partial class MainWindow
 
         if (dimmed)
         {
-            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
+            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, DimmedCardAlpha);
         }
 
         var sourceText = info is null
@@ -194,10 +215,6 @@ public sealed partial class MainWindow
             : info.PriorityMode == TranslationPriorityMode.BundledOnly && info.BundledPath != null
                 ? "仅用在线"
                 : FormatSourceLabel(info.Source);
-        var isMutedSourceBadge = info is null || info.Source == TranslationSource.None;
-        var isLocalOnlySourceBadge = info is not null &&
-                                     info.Source == TranslationSource.UserOverride &&
-                                     !(info.PriorityMode == TranslationPriorityMode.BundledOnly && info.BundledPath != null);
         var sourcePillWidth = UiControls.MeasurePillBadge(sourceText).X;
         var sourceTooltip = BuildSourceBadgeTooltip(info, onlineState);
 
@@ -316,63 +333,48 @@ public sealed partial class MainWindow
             }
         }
 
-        // Source pill: 双源 & 在线 & 仅用在线 share identical cloud-active pill style
-        if (ImGui.GetItemRectMax().X + itemGap + sourcePillWidth <= leftMaxScreenX + (2f * scale))
-        {
-            ImGui.SameLine(0f, itemGap);
-            ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
-            if (isMutedSourceBadge)
-            {
-                UiControls.DrawPillBadge(sourceText, theme.MutedBadgeBg, theme.MutedBadgeText, theme.MutedBadgeBorder);
-            }
-            else if (isLocalOnlySourceBadge)
-            {
-                UiControls.DrawPillBadge(sourceText, theme.AuxBadgeBg, theme.AuxBadgeText, theme.AuxBadgeBorder);
-            }
-            else
-            {
-                UiControls.DrawPillBadge(sourceText, theme.AccentSoftBg, theme.AccentText, theme.AccentSoftBorder);
-            }
+        var useMutedTags = runState != CardRunState.Active;
+        var regularTagBg = useMutedTags ? theme.StandbyBg : theme.TagBg;
+        var regularTagText = useMutedTags ? theme.StandbyText : theme.TagText;
+        var regularTagBorder = useMutedTags ? theme.StandbyBorder : theme.TagBorder;
+        var pillMaxX = leftMaxScreenX + (2f * scale);
 
-            UiControls.SetItemTooltip(sourceTooltip);
+        TryDrawHeaderPill(sourceText, sourcePillWidth, itemGap, row1Y, pillMaxX, regularTagBg, regularTagText, regularTagBorder, sourceTooltip);
+
+        if (showStandbyPill)
+        {
+            TryDrawHeaderPill(standbyPillText, standbyPillWidth, itemGap, row1Y, pillMaxX, theme.StandbyBg, theme.StandbyText, theme.StandbyBorder, StandbyTooltip);
         }
 
-        // Standby pill: neutral dark gray muted state
-        if (showStandbyPill && ImGui.GetItemRectMax().X + itemGap + standbyPillWidth <= leftMaxScreenX + (2f * scale))
+        if (showDtrPill)
         {
-            ImGui.SameLine(0f, itemGap);
-            ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
-            UiControls.DrawPillBadge(standbyPillText, theme.StandbyBadgeBg, theme.StandbyBadgeText, theme.StandbyBadgeBorder);
-            UiControls.SetItemTooltip(StandbyTooltip);
+            var useTintedDtr = !useMutedTags && dtrEnabled;
+            TryDrawHeaderPill(
+                dtrPillText,
+                dtrPillWidth,
+                itemGap,
+                row1Y,
+                pillMaxX,
+                useTintedDtr ? theme.TagBg : theme.StandbyBg,
+                useTintedDtr ? theme.TagText : theme.StandbyText,
+                useTintedDtr ? theme.TagBorder : theme.StandbyBorder,
+                dtrEnabled
+                    ? "已检测到 DTR 信息栏条目 · DTR 汉化已开启（展开卡片可单独开关）"
+                    : "已检测到 DTR 信息栏条目 · DTR 汉化已关闭（展开卡片可重新开启）");
         }
 
-        // DTR pill: low-saturation auxiliary semantic color when active, muted when disabled
-        if (showDtrPill && ImGui.GetItemRectMax().X + itemGap + dtrPillWidth <= leftMaxScreenX + (2f * scale))
-        {
-            ImGui.SameLine(0f, itemGap);
-            ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
-            if (dtrEnabled)
-            {
-                UiControls.DrawPillBadge(dtrPillText, theme.AuxBadgeBg, theme.AuxBadgeText, theme.AuxBadgeBorder);
-                UiControls.SetItemTooltip("已检测到 DTR 信息栏条目 · DTR 汉化已开启（展开卡片可单独开关）");
-            }
-            else
-            {
-                UiControls.DrawPillBadge(dtrPillText, theme.MutedBadgeBg, theme.MutedBadgeText, theme.MutedBadgeBorder);
-                UiControls.SetItemTooltip("已检测到 DTR 信息栏条目 · DTR 汉化已关闭（展开卡片可重新开启）");
-            }
-        }
-
-        // Optional live status pill on Row 1
         string? liveBadgeTooltip = null;
         string? liveBadgeText = null;
-        Vector4 liveBadgeBg = theme.AccentSoftBg;
-        Vector4 liveBadgeFg = theme.AccentText;
-        Vector4 liveBadgeBorder = theme.AccentSoftBorder;
+        var liveBadgeBg = regularTagBg;
+        var liveBadgeFg = regularTagText;
+        var liveBadgeBorder = regularTagBorder;
         if (isScanningThis)
         {
             liveBadgeText = "扫描中";
             liveBadgeTooltip = "正在后台静态扫描该插件的程序集文本...";
+            liveBadgeBg = theme.AccentSoftBg;
+            liveBadgeFg = theme.AccentText;
+            liveBadgeBorder = theme.AccentSoftBorder;
         }
         else if (isRecordingThis)
         {
@@ -392,17 +394,16 @@ public sealed partial class MainWindow
 
         if (liveBadgeText != null)
         {
-            var livePillWidth = UiControls.MeasurePillBadge(liveBadgeText).X;
-            if (ImGui.GetItemRectMax().X + itemGap + livePillWidth <= leftMaxScreenX)
-            {
-                ImGui.SameLine(0f, itemGap);
-                ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
-                UiControls.DrawPillBadge(liveBadgeText, liveBadgeBg, liveBadgeFg, liveBadgeBorder);
-                if (!string.IsNullOrEmpty(liveBadgeTooltip))
-                {
-                    UiControls.SetItemTooltip(liveBadgeTooltip);
-                }
-            }
+            TryDrawHeaderPill(
+                liveBadgeText,
+                UiControls.MeasurePillBadge(liveBadgeText).X,
+                itemGap,
+                row1Y,
+                leftMaxScreenX,
+                liveBadgeBg,
+                liveBadgeFg,
+                liveBadgeBorder,
+                liveBadgeTooltip);
         }
 
         if (dimmed)
@@ -459,7 +460,8 @@ public sealed partial class MainWindow
             isStandby: runState == CardRunState.Standby,
             powerBtnWidth,
             row1Height,
-            theme))
+            theme,
+            isDormant: isDormant))
         {
             if (pluginEnabled)
             {
@@ -525,7 +527,7 @@ public sealed partial class MainWindow
 
         // Draw Chevron icon
         var chevronColor = headerExpandHovered ? theme.ChevronHover : theme.ChevronDefault;
-        var chevronAlpha = ImGui.GetStyle().Alpha * (dimmed && !headerExpandHovered ? 0.58f : 1.0f);
+        var chevronAlpha = ImGui.GetStyle().Alpha * (dimmed && !headerExpandHovered ? DimmedCardAlpha : 1.0f);
         var chevronPos = new Vector2(
             chevronSlotMin.X + ((chevronSlotWidth - chevronSize.X) * 0.5f),
             chevronSlotMin.Y + ((row1Height - chevronSize.Y) * 0.5f));
@@ -543,7 +545,8 @@ public sealed partial class MainWindow
             UiControls.DrawHorizontalDivider(contentOrigin.X, contentRightScreenX, theme.DividerColor, verticalPad: 4f);
             ImGui.SetCursorPosY(ImGui.GetCursorPosY() - (6f * scale));
 
-            DrawExpandedVersionAndCountRow(
+            this.DrawExpandedVersionAndCountRow(
+                canonicalName,
                 info,
                 onlineState,
                 loadedVersion,
@@ -557,7 +560,7 @@ public sealed partial class MainWindow
             {
                 if (dimmed)
                 {
-                    ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
+                    ImGui.PushStyleVar(ImGuiStyleVar.Alpha, DimmedCardAlpha);
                 }
 
                 ImGui.SetCursorPosY(ImGui.GetCursorPosY() - (2f * scale));
@@ -670,6 +673,28 @@ public sealed partial class MainWindow
     {
         var scale = ImGuiHelpers.GlobalScale;
         var remotePack = onlineState.RemotePack;
+        var showDownloadBtn = onlineState.HasOnlinePack && !onlineState.IsOfficialDownloaded;
+        var showAutoUpdate = onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded;
+        var showDtrCheckbox = this.dtrBarTranslator.HasDtrEntry(canonicalName);
+        var showSwitchToBundled = !this.configuration.IsAuthorMode &&
+                                  localInfo?.BundledPath != null &&
+                                  localInfo?.UserOverridePath != null &&
+                                  !localInfo.HasBundledUpdate;
+        var showPriorityDropdown = this.configuration.IsAuthorMode && localInfo?.BundledPath != null;
+        var showUserRemoveBtn = !this.configuration.IsAuthorMode;
+        var showDownloadStatus = onlineState.IsDownloading && onlineState.DownloadProgress is not null;
+
+        if (!showDownloadBtn &&
+            !showAutoUpdate &&
+            !showDtrCheckbox &&
+            !showSwitchToBundled &&
+            !showPriorityDropdown &&
+            !showUserRemoveBtn &&
+            !showDownloadStatus)
+        {
+            return;
+        }
+
         var rowY = ImGui.GetCursorScreenPos().Y;
         var textLineH = ImGui.GetTextLineHeight();
         var compactPadY = 2f * scale;
@@ -680,7 +705,7 @@ public sealed partial class MainWindow
         var wrapRowGap = 4f * scale;
         var leftEndX = contentStartX;
 
-        if (onlineState.HasOnlinePack && !onlineState.IsOfficialDownloaded)
+        if (showDownloadBtn)
         {
             ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + btnOffsetY));
             ImGui.BeginDisabled(onlineState.IsDownloading);
@@ -707,105 +732,8 @@ public sealed partial class MainWindow
                     $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
             }
         }
-        else if (onlineState.IsOfficialDownloaded && onlineState.HasRemoteUpdate)
-        {
-            ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + btnOffsetY));
-            ImGui.BeginDisabled(onlineState.IsDownloading);
-            var btnLabel = onlineState.IsDownloading
-                ? FormatDownloadButtonLabel(onlineState.DownloadProgress, isUpdate: true)
-                : "有更新 · 点击更新";
-            if (UiControls.DrawCompactActionButton($"{btnLabel}###UpdateOnline_{canonicalName}", theme, accent: true))
-            {
-                this.StartOnlineDownload(canonicalName, isUpdate: true);
-            }
 
-            ImGui.EndDisabled();
-            leftEndX = ImGui.GetItemRectMax().X;
-
-            if (onlineState.IsDownloading && onlineState.DownloadProgress is { } downloadProgress)
-            {
-                UiControls.SetItemTooltip(BuildDownloadProgressTooltip(downloadProgress, remotePack));
-            }
-            else if (remotePack != null)
-            {
-                var localVer = FormatRemoteVersion(localInfo?.BundledPluginVersion);
-                var remoteVer = FormatRemoteVersion(remotePack.PluginVersion);
-                UiControls.SetItemTooltip(
-                    $"检测到在线词库有新版本，点击手动更新\n" +
-                    $"当前已下：{localVer} → 在线新版：{remoteVer}（已译 {remotePack.TranslatedCount} 条）\n" +
-                    $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}\n" +
-                    "若下载或校验失败，将自动保留本地旧词库。");
-            }
-        }
-        else if (onlineState.IsOfficialDownloaded && onlineState.HasOnlinePack)
-        {
-            ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + textOffsetY));
-            if (onlineState.IsDownloading)
-            {
-                ImGui.TextColored(
-                    theme.AccentText,
-                    FormatDownloadButtonLabel(onlineState.DownloadProgress, isUpdate: true));
-                leftEndX = ImGui.GetItemRectMax().X;
-                if (onlineState.DownloadProgress is { } downloadProgress)
-                {
-                    UiControls.SetItemTooltip(BuildDownloadProgressTooltip(downloadProgress, remotePack));
-                }
-            }
-            else
-            {
-                var textFontSize = ImGui.GetFontSize();
-                var (checkStr, checkSize, checkFontSize) = UiControls.MeasureScaledIcon(FontAwesomeIcon.Check, textFontSize * 0.84f);
-                var labelSize = ImGui.CalcTextSize("已最新");
-                var iconGap = 4f * scale;
-                var totalW = checkSize.X + iconGap + labelSize.X;
-                var totalH = MathF.Max(checkSize.Y, labelSize.Y);
-                var groupPos = new Vector2(contentStartX, rowY + ((rowHeight - totalH) * 0.5f));
-                var drawList = ImGui.GetWindowDrawList();
-                var styleAlpha = ImGui.GetStyle().Alpha;
-                var accentU32 = ImGui.ColorConvertFloat4ToU32(theme.AccentText with { W = theme.AccentText.W * styleAlpha });
-
-                drawList.AddText(
-                    UiBuilder.IconFont,
-                    checkFontSize,
-                    new Vector2(groupPos.X, groupPos.Y + ((totalH - checkSize.Y) * 0.5f)),
-                    accentU32,
-                    checkStr);
-
-                drawList.AddText(
-                    ImGui.GetFont(),
-                    textFontSize,
-                    new Vector2(groupPos.X + checkSize.X + iconGap, groupPos.Y + ((totalH - labelSize.Y) * 0.5f)),
-                    accentU32,
-                    "已最新");
-
-                ImGui.SetCursorScreenPos(groupPos);
-                ImGui.Dummy(new Vector2(totalW, totalH));
-                leftEndX = groupPos.X + totalW;
-
-                if (remotePack != null)
-                {
-                    UiControls.SetItemTooltip(
-                        $"当前已下载词库与在线最新一致\n" +
-                        $"版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条\n" +
-                        $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}");
-                }
-            }
-        }
-        else if (onlineState.IsOfficialDownloaded)
-        {
-            ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + textOffsetY));
-            ImGui.TextColored(theme.TextSecondary, "已缓存词库");
-            leftEndX = ImGui.GetItemRectMax().X;
-            UiControls.SetItemTooltip("已存在本地缓存的在线词库文件（当前在线索引中未包含该插件或尚未加载索引）");
-        }
-        else
-        {
-            ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY + textOffsetY));
-            ImGui.TextColored(theme.TextSecondary, "暂无在线词库");
-            leftEndX = ImGui.GetItemRectMax().X;
-        }
-
-        if (onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded)
+        if (showAutoUpdate)
         {
             var autoGap = 10f * scale;
             var autoWidth = UiControls.MeasureStyledCheckboxWidth("自动更新");
@@ -836,7 +764,7 @@ public sealed partial class MainWindow
             UiControls.SetItemTooltip("开启后，每次刷新在线索引发现新版时自动后台更新；失败时保留本地旧词库");
         }
 
-        if (this.dtrBarTranslator.HasDtrEntry(canonicalName))
+        if (showDtrCheckbox)
         {
             var sepHalfGap = 6.5f * scale;
             var dtrWidth = UiControls.MeasureStyledCheckboxWidth("DTR 汉化");
@@ -873,10 +801,7 @@ public sealed partial class MainWindow
             UiControls.SetItemTooltip("控制是否汉化该插件注入到游戏原生服务器信息栏 DTR 的文本与悬浮提示；若此插件 DTR 出现异常可单独关闭");
         }
 
-        if (!this.configuration.IsAuthorMode &&
-            localInfo?.BundledPath != null &&
-            localInfo?.UserOverridePath != null &&
-            !localInfo.HasBundledUpdate)
+        if (showSwitchToBundled)
         {
             var switchGap = 8f * scale;
             var switchBtnWidth = ImGui.CalcTextSize("切回在线").X + (16f * scale);
@@ -908,8 +833,6 @@ public sealed partial class MainWindow
 
         // Right-aligned live download status or priority dropdown / user remove button
         var minGap = 8f * scale;
-        var showPriorityDropdown = this.configuration.IsAuthorMode && localInfo?.BundledPath != null;
-        var showUserRemoveBtn = !this.configuration.IsAuthorMode;
         var rightCtrlWidth = showPriorityDropdown
             ? MeasurePriorityModeDropdownWidth(localInfo!.PriorityMode)
             : showUserRemoveBtn
@@ -952,7 +875,7 @@ public sealed partial class MainWindow
             var fitsSameLine = rightCtrlWidth <= 0f || (leftEndX + minGap + rightCtrlWidth <= contentRightScreenX);
             if (dimmed)
             {
-                ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
+                ImGui.PushStyleVar(ImGuiStyleVar.Alpha, DimmedCardAlpha);
             }
 
             if (fitsSameLine)
@@ -1551,7 +1474,7 @@ public sealed partial class MainWindow
             : hasDownloadedEntries
                 ? theme.TextSecondary
                 : theme.TextMuted;
-        var percentAlpha = ImGui.GetStyle().Alpha * (dimmed ? 0.58f : 1.0f);
+        var percentAlpha = ImGui.GetStyle().Alpha * (dimmed ? DimmedCardAlpha : 1.0f);
 
         drawList.AddText(
             ImGui.GetFont(),
@@ -1584,7 +1507,8 @@ public sealed partial class MainWindow
         UiControls.SetItemTooltip(percentTooltip);
     }
 
-    private static void DrawExpandedVersionAndCountRow(
+    private void DrawExpandedVersionAndCountRow(
+        string canonicalName,
         PluginTranslationInfo? info,
         OnlinePluginState onlineState,
         string loadedVersion,
@@ -1599,28 +1523,73 @@ public sealed partial class MainWindow
         var hasLoadedVer = !string.IsNullOrWhiteSpace(loadedVersion);
         var hasJsonVer = !string.IsNullOrWhiteSpace(jsonVersion);
 
-        string leftPrefix;
-        string? leftHighlight = null;
-        if (hasLoadedVer && hasJsonVer && hasVersionMismatch)
+        string versionText;
+        if (hasLoadedVer && hasJsonVer)
         {
-            leftPrefix = $"插件 {FormatVersionDisplay(loadedVersion)} · 词库 ";
-            leftHighlight = FormatVersionDisplay(jsonVersion);
-        }
-        else if (hasLoadedVer && hasJsonVer)
-        {
-            leftPrefix = $"版本 {FormatVersionDisplay(jsonVersion)}";
+            versionText = hasVersionMismatch
+                ? $"{FormatVersionDisplay(loadedVersion)} · 词条 {FormatVersionDisplay(jsonVersion)}"
+                : FormatVersionDisplay(loadedVersion);
         }
         else if (hasJsonVer)
         {
-            leftPrefix = $"词库 {FormatVersionDisplay(jsonVersion)}";
+            versionText = $"词条 {FormatVersionDisplay(jsonVersion)}";
         }
         else if (hasLoadedVer)
         {
-            leftPrefix = $"插件 {FormatVersionDisplay(loadedVersion)}";
+            versionText = FormatVersionDisplay(loadedVersion);
         }
         else
         {
-            leftPrefix = "版本未知";
+            versionText = "版本未知";
+        }
+
+        FontAwesomeIcon? statusIcon = null;
+        string? statusLabel = null;
+        var statusColor = theme.AccentText;
+        var statusClickableUpdate = false;
+        var statusTooltip = string.Empty;
+        var remotePack = onlineState.RemotePack;
+
+        if (onlineState.IsDownloading)
+        {
+            statusLabel = FormatDownloadButtonLabel(onlineState.DownloadProgress, isUpdate: onlineState.IsOfficialDownloaded);
+            statusColor = theme.AccentText;
+            if (onlineState.DownloadProgress is { } downloadProgress)
+            {
+                statusTooltip = BuildDownloadProgressTooltip(downloadProgress, remotePack);
+            }
+        }
+        else if (onlineState.IsOfficialDownloaded && onlineState.HasRemoteUpdate)
+        {
+            statusIcon = FontAwesomeIcon.ArrowUp;
+            statusLabel = "有更新";
+            statusColor = theme.WarningText;
+            statusClickableUpdate = true;
+            if (remotePack != null)
+            {
+                var localVer = FormatRemoteVersion(info?.BundledPluginVersion);
+                var remoteVer = FormatRemoteVersion(remotePack.PluginVersion);
+                statusTooltip =
+                    $"检测到在线词库有新版本，点击立即更新\n" +
+                    $"当前已下：{localVer} → 在线新版：{remoteVer}（已译 {remotePack.TranslatedCount} 条）\n" +
+                    $"更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}";
+            }
+            else
+            {
+                statusTooltip = "检测到在线词库有新版本，点击立即更新";
+            }
+        }
+        else if (onlineState.IsOfficialDownloaded && onlineState.HasOnlinePack)
+        {
+            statusIcon = FontAwesomeIcon.Check;
+            statusLabel = hasVersionMismatch ? "无更新" : "已最新";
+            statusColor = theme.AccentText;
+            if (remotePack != null)
+            {
+                statusTooltip = hasVersionMismatch
+                    ? $"在线暂无更新版本词库\n当前在线版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条\n更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}"
+                    : $"当前已下载词库与在线最新一致\n版本：{FormatRemoteVersion(remotePack.PluginVersion)}  |  已译：{remotePack.TranslatedCount} 条\n更新时间：{FormatUtcToLocalDisplay(remotePack.UpdatedAtUtc)}";
+            }
         }
 
         var translated = info?.TranslatedEntries ?? 0;
@@ -1635,7 +1604,7 @@ public sealed partial class MainWindow
 
         if (dimmed)
         {
-            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, 0.58f);
+            ImGui.PushStyleVar(ImGuiStyleVar.Alpha, DimmedCardAlpha);
         }
 
         var styleAlpha = ImGui.GetStyle().Alpha;
@@ -1645,9 +1614,22 @@ public sealed partial class MainWindow
         var textFontSize = ImGui.GetFontSize();
         var drawList = ImGui.GetWindowDrawList();
 
-        var prefixSize = ImGui.CalcTextSize(leftPrefix);
-        var highlightSize = leftHighlight != null ? ImGui.CalcTextSize(leftHighlight) : Vector2.Zero;
-        var leftTotalWidth = prefixSize.X + highlightSize.X;
+        var versionSize = ImGui.CalcTextSize(versionText);
+        var statusGap = 6f * scale;
+        var iconTextGap = 3f * scale;
+        string statusIconStr = string.Empty;
+        Vector2 statusIconSize = Vector2.Zero;
+        float statusIconFontSize = 0f;
+        var statusLabelWidth = statusLabel != null ? ImGui.CalcTextSize(statusLabel).X : 0f;
+        if (statusIcon is { } icon)
+        {
+            (statusIconStr, statusIconSize, statusIconFontSize) = UiControls.MeasureScaledIcon(icon, textFontSize * 0.78f);
+        }
+
+        var statusTotalWidth = statusLabel != null
+            ? (statusIcon.HasValue ? statusIconSize.X + iconTextGap : 0f) + statusLabelWidth
+            : 0f;
+        var leftTotalWidth = versionSize.X + (statusTotalWidth > 0f ? statusGap + statusTotalWidth : 0f);
 
         var countHighlightWidth = hasDownloadedEntries ? ImGui.CalcTextSize(countHighlightPart).X : 0f;
         var countMutedWidth = ImGui.CalcTextSize(countMutedPart).X;
@@ -1659,18 +1641,60 @@ public sealed partial class MainWindow
         var countBrightU32 = ImGui.ColorConvertFloat4ToU32(theme.MetricHighlightText with { W = theme.MetricHighlightText.W * styleAlpha });
         var countMutedU32 = ImGui.ColorConvertFloat4ToU32(theme.TextSecondary with { W = theme.TextSecondary.W * styleAlpha });
 
-        drawList.AddText(textFont, textFontSize, new Vector2(contentStartX, rowY), versionU32, leftPrefix);
-        if (leftHighlight != null)
-        {
-            var mismatchU32 = ImGui.ColorConvertFloat4ToU32(theme.VersionMismatchText with { W = theme.VersionMismatchText.W * styleAlpha });
-            drawList.AddText(textFont, textFontSize, new Vector2(contentStartX + prefixSize.X, rowY), mismatchU32, leftHighlight);
-        }
-
+        drawList.AddText(textFont, textFontSize, new Vector2(contentStartX, rowY), versionU32, versionText);
         ImGui.SetCursorScreenPos(new Vector2(contentStartX, rowY));
-        ImGui.Dummy(new Vector2(MathF.Max(1f, leftTotalWidth), textLineH));
+        ImGui.Dummy(new Vector2(MathF.Max(1f, versionSize.X), textLineH));
         if (!string.IsNullOrEmpty(versionTooltip))
         {
             UiControls.SetItemTooltip(versionTooltip);
+        }
+
+        if (statusLabel != null)
+        {
+            var statusX = contentStartX + versionSize.X + statusGap;
+            var statusU32 = ImGui.ColorConvertFloat4ToU32(statusColor with { W = statusColor.W * styleAlpha });
+            var drawX = statusX;
+            if (statusIcon.HasValue)
+            {
+                drawList.AddText(
+                    UiBuilder.IconFont,
+                    statusIconFontSize,
+                    new Vector2(drawX, rowY + ((textLineH - statusIconSize.Y) * 0.5f)),
+                    statusU32,
+                    statusIconStr);
+                drawX += statusIconSize.X + iconTextGap;
+            }
+
+            drawList.AddText(textFont, textFontSize, new Vector2(drawX, rowY), statusU32, statusLabel);
+
+            ImGui.SetCursorScreenPos(new Vector2(statusX, rowY));
+            if (statusClickableUpdate)
+            {
+                if (ImGui.InvisibleButton($"###InfoRowUpdate_{canonicalName}", new Vector2(MathF.Max(1f, statusTotalWidth), textLineH)))
+                {
+                    this.StartOnlineDownload(canonicalName, isUpdate: true);
+                }
+
+                if (ImGui.IsItemHovered())
+                {
+                    ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+                    var underlineY = MathF.Floor(rowY + textLineH) + 0.5f;
+                    drawList.AddLine(
+                        new Vector2(statusX, underlineY),
+                        new Vector2(statusX + statusTotalWidth, underlineY),
+                        statusU32,
+                        1f);
+                }
+            }
+            else
+            {
+                ImGui.Dummy(new Vector2(MathF.Max(1f, statusTotalWidth), textLineH));
+            }
+
+            if (!string.IsNullOrEmpty(statusTooltip))
+            {
+                UiControls.SetItemTooltip(statusTooltip);
+            }
         }
 
         float countY;
@@ -1779,5 +1803,39 @@ public sealed partial class MainWindow
 
         pressedId = 0;
         return hovered;
+    }
+
+    private static void ApproachAlpha(ref float current, float target, float blend)
+    {
+        current += (target - current) * blend;
+        if (current < 0.005f)
+        {
+            current = 0f;
+        }
+    }
+
+    private static void TryDrawHeaderPill(
+        string text,
+        float pillWidth,
+        float itemGap,
+        float row1Y,
+        float maxX,
+        Vector4 bg,
+        Vector4 fg,
+        Vector4 border,
+        string? tooltip)
+    {
+        if (ImGui.GetItemRectMax().X + itemGap + pillWidth > maxX)
+        {
+            return;
+        }
+
+        ImGui.SameLine(0f, itemGap);
+        ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, row1Y));
+        UiControls.DrawPillBadge(text, bg, fg, border);
+        if (!string.IsNullOrEmpty(tooltip))
+        {
+            UiControls.SetItemTooltip(tooltip);
+        }
     }
 }

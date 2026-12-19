@@ -8,12 +8,9 @@ internal sealed class UiTheme
 {
     private static readonly Vector4 BuiltInAccentBase = FromHex(0x3BB89A);
     private static readonly Vector4 BuiltInAccentBright = FromHex(0x4ED2B2);
-    private static readonly Vector4 BuiltInAuxBase = FromHex(0x4D8FD6);
-    private static readonly Vector4 BuiltInAuxText = FromHex(0x6BA8E8);
 
     private static readonly Vector4 LightlessAccentBase = new(0.678f, 0.541f, 0.961f, 1.0f);
     private static readonly Vector4 LightlessAccentHot = new(0.765f, 0.655f, 1.0f, 1.0f);
-    private static readonly Vector4 LightlessAuxBase = new(0.400f, 0.760f, 0.980f, 1.0f);
 
     public UiThemeStyle Style { get; init; }
 
@@ -81,27 +78,44 @@ internal sealed class UiTheme
 
     public Vector4 AccentSoftBorder { get; init; }
 
-    // Auxiliary semantic accent (DTR, etc.)
-    public Vector4 AuxBadgeBg { get; init; }
+    // Tags, standby & dormant states
+    public Vector4 TagBg { get; init; }
 
-    public Vector4 AuxBadgeText { get; init; }
+    public Vector4 TagText { get; init; }
 
-    public Vector4 AuxBadgeBorder { get; init; }
+    public Vector4 TagBorder { get; init; }
 
-    // Neutral / Standby / Muted
     public Vector4 StandbyStrip { get; init; }
 
-    public Vector4 StandbyBadgeBg { get; init; }
+    public Vector4 StandbyBg { get; init; }
 
-    public Vector4 StandbyBadgeText { get; init; }
+    public Vector4 StandbyText { get; init; }
 
-    public Vector4 StandbyBadgeBorder { get; init; }
+    public Vector4 StandbyBorder { get; init; }
 
-    public Vector4 MutedBadgeBg { get; init; }
+    public Vector4 DormantStrip { get; init; }
 
-    public Vector4 MutedBadgeText { get; init; }
+    public Vector4 DormantPowerIcon { get; init; }
 
-    public Vector4 MutedBadgeBorder { get; init; }
+    public Vector4 PausedStatusDot { get; init; }
+
+    public Vector4 PauseBannerBg { get; init; }
+
+    public Vector4 PauseBannerBorder { get; init; }
+
+    public Vector4 PauseBannerIcon { get; init; }
+
+    public Vector4 PauseBannerText { get; init; }
+
+    public Vector4 OverflowLineColor { get; init; }
+
+    public Vector4 AtmosphereDotColor { get; init; }
+
+    public Vector4 AtmosphereSparkColor { get; init; }
+
+    public Vector4 AtmosphereTrailGlowColor { get; init; }
+
+    public Vector4 AtmosphereTrailCoreColor { get; init; }
 
     // Semantic status colors
     public Vector4 WarningColor { get; init; }
@@ -263,9 +277,6 @@ internal sealed class UiTheme
             _ => this.AccentText,
         };
 
-    public Vector4 GetBadgeForeground(Vector4 color)
-        => this.IsLightTheme ? DarkenForLightBg(color) : BrightenForDarkBg(color);
-
     public static Vector4 WithAlpha(Vector4 color, float alpha)
         => new(color.X, color.Y, color.Z, alpha);
 
@@ -284,30 +295,12 @@ internal sealed class UiTheme
         var luminance = GetLuminance(windowBg);
         var isLight = luminance > 0.50f;
 
+        var fallbackBackdrop = isLight
+            ? new Vector4(0.92f, 0.92f, 0.94f, 1.0f)
+            : new Vector4(0.10f, 0.10f, 0.12f, 1.0f);
+        var baseSurface = CompositeOver(windowBg, fallbackBackdrop);
+
         var accent = ExtractDalamudAccent(style, isLight);
-        var accentText = isLight ? DarkenForLightBg(accent) : BrightenForDarkBg(accent);
-
-        var textPrimary = colors[(int)ImGuiCol.Text];
-        if (textPrimary.W < 0.15f)
-        {
-            textPrimary = isLight ? new Vector4(0.11f, 0.12f, 0.14f, 0.96f) : new Vector4(0.93f, 0.94f, 0.96f, 0.96f);
-        }
-
-        var rawDisabled = colors[(int)ImGuiCol.TextDisabled];
-        var textSecondary = rawDisabled.W >= 0.25f
-            ? rawDisabled with { W = Math.Clamp(rawDisabled.W * (isLight ? 1.15f : 1.08f), 0.56f, 0.80f) }
-            : isLight
-                ? new Vector4(0.18f, 0.20f, 0.24f, 0.66f)
-                : new Vector4(textPrimary.X, textPrimary.Y, textPrimary.Z, 0.62f);
-
-        var textMuted = isLight
-            ? new Vector4(textPrimary.X, textPrimary.Y, textPrimary.Z, 0.44f)
-            : new Vector4(textPrimary.X, textPrimary.Y, textPrimary.Z, 0.44f);
-
-        var textDisabled = rawDisabled.W >= 0.15f ? rawDisabled : textMuted;
-
-        var popupBg = colors[(int)ImGuiCol.PopupBg];
-        var childBg = colors[(int)ImGuiCol.ChildBg];
 
         // Subtle luminance steps over the user's WindowBg without heavy nested boxes
         var cardCollapsedBg = isLight
@@ -319,6 +312,40 @@ internal sealed class UiTheme
         var cardHeaderHoverBg = isLight
             ? new Vector4(0.0f, 0.0f, 0.0f, 0.042f)
             : new Vector4(1.0f, 1.0f, 1.0f, 0.046f);
+
+        var cardSurface = CompositeOver(cardCollapsedBg, baseSurface);
+
+        var textPrimary = colors[(int)ImGuiCol.Text];
+        if (textPrimary.W < 0.15f)
+        {
+            textPrimary = isLight ? new Vector4(0.11f, 0.12f, 0.14f, 0.96f) : new Vector4(0.93f, 0.94f, 0.96f, 0.96f);
+        }
+
+        textPrimary = EnsureContrast(textPrimary, cardSurface, minContrast: 5.5f, preferDarker: isLight);
+
+        var rawDisabled = colors[(int)ImGuiCol.TextDisabled];
+        var rawTextSecondary = rawDisabled.W >= 0.25f
+            ? rawDisabled with { W = Math.Clamp(rawDisabled.W * (isLight ? 1.15f : 1.08f), 0.58f, 0.84f) }
+            : isLight
+                ? new Vector4(0.18f, 0.20f, 0.24f, 0.68f)
+                : new Vector4(textPrimary.X, textPrimary.Y, textPrimary.Z, 0.64f);
+        var textSecondary = EnsureContrast(rawTextSecondary, cardSurface, minContrast: 4.2f, preferDarker: isLight);
+
+        var rawTextMuted = new Vector4(textPrimary.X, textPrimary.Y, textPrimary.Z, 0.48f);
+        var textMuted = EnsureContrast(rawTextMuted, cardSurface, minContrast: 3.0f, preferDarker: isLight);
+
+        var textDisabled = rawDisabled.W >= 0.15f
+            ? EnsureContrast(rawDisabled, cardSurface, minContrast: 2.8f, preferDarker: isLight)
+            : textMuted;
+
+        var accentText = EnsureContrast(
+            isLight ? DarkenForLightBg(accent) : BrightenForDarkBg(accent),
+            cardSurface,
+            minContrast: 4.5f,
+            preferDarker: isLight);
+
+        var popupBg = colors[(int)ImGuiCol.PopupBg];
+        var childBg = colors[(int)ImGuiCol.ChildBg];
 
         var controlBg = isLight
             ? new Vector4(0.0f, 0.0f, 0.0f, 0.045f)
@@ -344,21 +371,50 @@ internal sealed class UiTheme
             ? new Vector4(0.0f, 0.0f, 0.0f, 0.085f)
             : new Vector4(1.0f, 1.0f, 1.0f, 0.065f);
 
-        var auxBase = isLight ? FromHex(0x2E6CA8) : FromHex(0x5292D4);
-        var auxText = isLight ? FromHex(0x255B90) : FromHex(0x74AFE8);
-
         var warningBase = isLight ? FromHex(0xB87314) : FromHex(0xE0A23B);
-        var warningText = isLight ? FromHex(0x9C5E0A) : FromHex(0xE8B254);
+        var warningText = EnsureContrast(
+            isLight ? FromHex(0x9C5E0A) : FromHex(0xE8B254),
+            cardSurface,
+            minContrast: 4.5f,
+            preferDarker: isLight);
 
         var dangerBase = isLight ? FromHex(0xC23B36) : FromHex(0xDC5652);
-        var dangerText = isLight ? FromHex(0xB22E2A) : FromHex(0xEA6B66);
+        var dangerText = EnsureContrast(
+            isLight ? FromHex(0xB22E2A) : FromHex(0xEA6B66),
+            cardSurface,
+            minContrast: 4.5f,
+            preferDarker: isLight);
 
-        var neutralPillBg = isLight
+        var tagBg = WithAlpha(accent, 0.11f);
+        var tagBorder = Vector4.Zero;
+        var tagSurface = CompositeOver(tagBg, cardSurface);
+        var rawTagText = MixColors(accent, textMuted, weightA: 0.45f, alpha: 0.88f);
+        var tagText = EnsureContrast(rawTagText, tagSurface, minContrast: 3.8f, preferDarker: isLight);
+
+        var standbyBg = isLight
             ? new Vector4(0.0f, 0.0f, 0.0f, 0.065f)
-            : new Vector4(1.0f, 1.0f, 1.0f, 0.065f);
-        var neutralPillBorder = isLight
-            ? new Vector4(0.0f, 0.0f, 0.0f, 0.10f)
-            : new Vector4(1.0f, 1.0f, 1.0f, 0.08f);
+            : new Vector4(1.0f, 1.0f, 1.0f, 0.060f);
+        var standbyBorder = isLight
+            ? new Vector4(0.0f, 0.0f, 0.0f, 0.09f)
+            : new Vector4(1.0f, 1.0f, 1.0f, 0.07f);
+        var standbySurface = CompositeOver(standbyBg, cardSurface);
+        var standbyText = EnsureContrast(textMuted, standbySurface, minContrast: 3.6f, preferDarker: isLight);
+
+        var pauseBannerBg = isLight
+            ? new Vector4(0.0f, 0.0f, 0.0f, 0.045f)
+            : new Vector4(1.0f, 1.0f, 1.0f, 0.045f);
+        var pauseBannerBorder = isLight
+            ? new Vector4(0.0f, 0.0f, 0.0f, 0.13f)
+            : new Vector4(1.0f, 1.0f, 1.0f, 0.10f);
+        var pauseBannerSurface = CompositeOver(pauseBannerBg, baseSurface);
+        var pauseBannerText = EnsureContrast(textSecondary, pauseBannerSurface, minContrast: 4.5f, preferDarker: isLight);
+        var pauseBannerIcon = EnsureContrast(warningText, pauseBannerSurface, minContrast: 4.0f, preferDarker: isLight);
+
+        var dormantMuted = isLight
+            ? new Vector4(0.0f, 0.0f, 0.0f, 0.28f)
+            : new Vector4(1.0f, 1.0f, 1.0f, 0.26f);
+
+        var overflowLineColor = WithAlpha(accent, 0.45f);
 
         return new UiTheme
         {
@@ -397,18 +453,30 @@ internal sealed class UiTheme
             AccentSoftActive = WithAlpha(accent, isLight ? 0.25f : 0.24f),
             AccentSoftBorder = WithAlpha(accent, isLight ? 0.34f : 0.30f),
 
-            AuxBadgeBg = WithAlpha(auxBase, isLight ? 0.10f : 0.11f),
-            AuxBadgeText = auxText,
-            AuxBadgeBorder = WithAlpha(auxBase, isLight ? 0.24f : 0.22f),
+            TagBg = tagBg,
+            TagText = tagText,
+            TagBorder = tagBorder,
 
             StandbyStrip = isLight ? new Vector4(0.0f, 0.0f, 0.0f, 0.24f) : new Vector4(1.0f, 1.0f, 1.0f, 0.22f),
-            StandbyBadgeBg = neutralPillBg,
-            StandbyBadgeText = textSecondary,
-            StandbyBadgeBorder = neutralPillBorder,
+            StandbyBg = standbyBg,
+            StandbyText = standbyText,
+            StandbyBorder = standbyBorder,
 
-            MutedBadgeBg = neutralPillBg,
-            MutedBadgeText = textSecondary,
-            MutedBadgeBorder = neutralPillBorder,
+            DormantStrip = dormantMuted,
+            DormantPowerIcon = textMuted,
+            PausedStatusDot = dormantMuted,
+
+            PauseBannerBg = pauseBannerBg,
+            PauseBannerBorder = pauseBannerBorder,
+            PauseBannerIcon = pauseBannerIcon,
+            PauseBannerText = pauseBannerText,
+
+            OverflowLineColor = overflowLineColor,
+
+            AtmosphereDotColor = Vector4.Zero,
+            AtmosphereSparkColor = Vector4.Zero,
+            AtmosphereTrailGlowColor = Vector4.Zero,
+            AtmosphereTrailCoreColor = Vector4.Zero,
 
             WarningColor = warningBase,
             WarningSoftBg = WithAlpha(warningBase, isLight ? 0.13f : 0.14f),
@@ -556,18 +624,30 @@ internal sealed class UiTheme
             AccentSoftActive = WithAlpha(accent, 0.24f),
             AccentSoftBorder = WithAlpha(accent, 0.30f),
 
-            AuxBadgeBg = WithAlpha(BuiltInAuxBase, 0.10f),
-            AuxBadgeText = BuiltInAuxText,
-            AuxBadgeBorder = WithAlpha(BuiltInAuxBase, 0.22f),
+            TagBg = WithAlpha(accent, 0.10f),
+            TagText = MixColors(accent, textMuted, weightA: 0.45f, alpha: 0.88f),
+            TagBorder = Vector4.Zero,
 
             StandbyStrip = FromHex(0x4E555E, 0.85f),
-            StandbyBadgeBg = new Vector4(1.0f, 1.0f, 1.0f, 0.055f),
-            StandbyBadgeText = FromHex(0x8B929B, 1.0f),
-            StandbyBadgeBorder = new Vector4(1.0f, 1.0f, 1.0f, 0.075f),
+            StandbyBg = new Vector4(1.0f, 1.0f, 1.0f, 0.055f),
+            StandbyText = FromHex(0x6E7580, 1.0f),
+            StandbyBorder = new Vector4(1.0f, 1.0f, 1.0f, 0.065f),
 
-            MutedBadgeBg = new Vector4(1.0f, 1.0f, 1.0f, 0.055f),
-            MutedBadgeText = textSecondary,
-            MutedBadgeBorder = new Vector4(1.0f, 1.0f, 1.0f, 0.075f),
+            DormantStrip = FromHex(0x525A63, 0.78f),
+            DormantPowerIcon = FromHex(0x6A727C, 1.0f),
+            PausedStatusDot = FromHex(0x68707A, 0.90f),
+
+            PauseBannerBg = new Vector4(1.0f, 1.0f, 1.0f, 0.035f),
+            PauseBannerBorder = new Vector4(1.0f, 1.0f, 1.0f, 0.09f),
+            PauseBannerIcon = warningText,
+            PauseBannerText = FromHex(0xB4BAC2, 1.0f),
+
+            OverflowLineColor = WithAlpha(accent, 0.45f),
+
+            AtmosphereDotColor = Vector4.Zero,
+            AtmosphereSparkColor = Vector4.Zero,
+            AtmosphereTrailGlowColor = Vector4.Zero,
+            AtmosphereTrailCoreColor = Vector4.Zero,
 
             WarningColor = warningBase,
             WarningSoftBg = WithAlpha(warningBase, 0.13f),
@@ -714,18 +794,30 @@ internal sealed class UiTheme
             AccentSoftActive = WithAlpha(accent, 0.28f),
             AccentSoftBorder = WithAlpha(accent, 0.38f),
 
-            AuxBadgeBg = WithAlpha(LightlessAuxBase, 0.11f),
-            AuxBadgeText = new Vector4(0.58f, 0.86f, 1.0f, 1.0f),
-            AuxBadgeBorder = WithAlpha(LightlessAuxBase, 0.28f),
+            TagBg = WithAlpha(accent, 0.10f),
+            TagText = MixColors(accent, textMuted, weightA: 0.45f, alpha: 0.88f),
+            TagBorder = Vector4.Zero,
 
             StandbyStrip = new Vector4(0.55f, 0.50f, 0.68f, 0.65f),
-            StandbyBadgeBg = new Vector4(0.76f, 0.72f, 0.88f, 0.08f),
-            StandbyBadgeText = textSecondary,
-            StandbyBadgeBorder = new Vector4(0.76f, 0.72f, 0.88f, 0.13f),
+            StandbyBg = new Vector4(0.76f, 0.72f, 0.88f, 0.075f),
+            StandbyText = textMuted,
+            StandbyBorder = new Vector4(0.76f, 0.72f, 0.88f, 0.11f),
 
-            MutedBadgeBg = new Vector4(0.76f, 0.72f, 0.88f, 0.08f),
-            MutedBadgeText = textSecondary,
-            MutedBadgeBorder = new Vector4(0.76f, 0.72f, 0.88f, 0.12f),
+            DormantStrip = new Vector4(0.55f, 0.50f, 0.68f, 0.60f),
+            DormantPowerIcon = textMuted,
+            PausedStatusDot = new Vector4(0.60f, 0.55f, 0.74f, 0.80f),
+
+            PauseBannerBg = new Vector4(0.118f, 0.086f, 0.176f, 0.82f),
+            PauseBannerBorder = WithAlpha(accent, 0.24f),
+            PauseBannerIcon = warningText,
+            PauseBannerText = FromHex(0xC6BEDC, 1.0f),
+
+            OverflowLineColor = WithAlpha(accent, 0.45f),
+
+            AtmosphereDotColor = new Vector4(0.72f, 0.62f, 0.95f, 0.13f),
+            AtmosphereSparkColor = new Vector4(0.92f, 0.90f, 1.0f, 1.0f),
+            AtmosphereTrailGlowColor = new Vector4(0.40f, 0.80f, 1.0f, 0.32f),
+            AtmosphereTrailCoreColor = new Vector4(0.75f, 0.92f, 1.0f, 0.92f),
 
             WarningColor = warningBase,
             WarningSoftBg = WithAlpha(warningBase, 0.14f),
@@ -852,8 +944,92 @@ internal sealed class UiTheme
         return fallbackReadable ?? (isLightTheme ? FromHex(0x2F6DB3) : FromHex(0x5288C8));
     }
 
+    private static Vector4 MixColors(Vector4 a, Vector4 b, float weightA, float alpha)
+    {
+        var wa = Math.Clamp(weightA, 0f, 1f);
+        var wb = 1f - wa;
+        return new Vector4(
+            Math.Clamp((a.X * wa) + (b.X * wb), 0f, 1f),
+            Math.Clamp((a.Y * wa) + (b.Y * wb), 0f, 1f),
+            Math.Clamp((a.Z * wa) + (b.Z * wb), 0f, 1f),
+            Math.Clamp(alpha, 0f, 1f));
+    }
+
     private static float GetLuminance(Vector4 color)
         => (0.299f * color.X) + (0.587f * color.Y) + (0.114f * color.Z);
+
+    private static float LinearizeChannel(float c)
+    {
+        var clamped = Math.Clamp(c, 0f, 1f);
+        return clamped <= 0.03928f
+            ? clamped / 12.92f
+            : MathF.Pow((clamped + 0.055f) / 1.055f, 2.4f);
+    }
+
+    private static float GetRelativeLuminance(Vector4 color)
+        => (0.2126f * LinearizeChannel(color.X))
+         + (0.7152f * LinearizeChannel(color.Y))
+         + (0.0722f * LinearizeChannel(color.Z));
+
+    private static Vector4 CompositeOver(Vector4 fg, Vector4 bg)
+    {
+        var a = Math.Clamp(fg.W, 0f, 1f);
+        var invA = 1f - a;
+        return new Vector4(
+            (fg.X * a) + (bg.X * invA),
+            (fg.Y * a) + (bg.Y * invA),
+            (fg.Z * a) + (bg.Z * invA),
+            1.0f);
+    }
+
+    private static float GetContrastRatio(Vector4 fg, Vector4 bg)
+    {
+        var blended = CompositeOver(fg, bg);
+        var l1 = GetRelativeLuminance(blended);
+        var l2 = GetRelativeLuminance(bg);
+        var lighter = MathF.Max(l1, l2);
+        var darker = MathF.Min(l1, l2);
+        return (lighter + 0.05f) / (darker + 0.05f);
+    }
+
+    private static Vector4 EnsureContrast(Vector4 fg, Vector4 bg, float minContrast, bool preferDarker)
+    {
+        if (GetContrastRatio(fg, bg) >= minContrast)
+        {
+            return fg;
+        }
+
+        var primaryAdjusted = AdjustTowardTarget(fg, bg, minContrast, preferDarker);
+        if (GetContrastRatio(primaryAdjusted, bg) >= minContrast)
+        {
+            return primaryAdjusted;
+        }
+
+        var oppositeAdjusted = AdjustTowardTarget(fg, bg, minContrast, !preferDarker);
+        return GetContrastRatio(oppositeAdjusted, bg) > GetContrastRatio(primaryAdjusted, bg)
+            ? oppositeAdjusted
+            : primaryAdjusted;
+    }
+
+    private static Vector4 AdjustTowardTarget(Vector4 fg, Vector4 bg, float minContrast, bool darken)
+    {
+        var target = darken ? new Vector4(0.05f, 0.05f, 0.07f, 1.0f) : new Vector4(0.96f, 0.96f, 0.98f, 1.0f);
+        var current = fg;
+        for (var step = 0; step < 14; step++)
+        {
+            current = new Vector4(
+                current.X + ((target.X - current.X) * 0.16f),
+                current.Y + ((target.Y - current.Y) * 0.16f),
+                current.Z + ((target.Z - current.Z) * 0.16f),
+                MathF.Min(0.98f, current.W + ((0.98f - current.W) * 0.18f)));
+            if (GetContrastRatio(current, bg) >= minContrast)
+            {
+                return current;
+            }
+        }
+
+        return current;
+    }
 
     private static Vector4 BrightenForDarkBg(Vector4 color)
         => new(
