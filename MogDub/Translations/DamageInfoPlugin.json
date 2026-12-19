@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "internalName": "DamageInfoPlugin",
+  "pluginVersion": "2.4.2.0",
+  "entries": {
+    "Action Text": {
+      "kind": "Text",
+      "translation": "技能文本"
+    },
+    "All": {
+      "kind": "Text",
+      "translation": "全部"
+    },
+    "April Fools 2023 (Rare Damage Types)": {
+      "kind": "CollapsingHeader",
+      "translation": "2023 愚人节彩蛋（稀有伤害类型）"
+    },
+    "Cancel": {
+      "kind": "Button",
+      "translation": "取消"
+    },
+    "Castbar Gauge Border Colors:": {
+      "kind": "Text",
+      "translation": "咏唱条边框颜色："
+    },
+    "Castbar Gauge Colors:": {
+      "kind": "Text",
+      "translation": "咏唱条颜色："
+    },
+    "Castbars": {
+      "kind": "CollapsingHeader",
+      "translation": "咏唱条"
+    },
+    "Color": {
+      "kind": "Text",
+      "translation": "颜色"
+    },
+    "Continue": {
+      "kind": "Button",
+      "translation": "继续"
+    },
+    "Copy Hit to Miss": {
+      "kind": "Button",
+      "translation": "复制“命中”到“未命中”"
+    },
+    "Copy Miss to Hit": {
+      "kind": "Button",
+      "translation": "复制“未命中”到“命中”"
+    },
+    "Damage Info": {
+      "kind": "WindowTitle",
+      "translation": "Damage Info"
+    },
+    "Damage Info Config": {
+      "kind": "WindowTitle",
+      "translation": "Damage Info 设置"
+    },
+    "Damage type information": {
+      "kind": "CollapsingHeader",
+      "translation": "伤害类型说明"
+    },
+    "Debug": {
+      "kind": "CollapsingHeader",
+      "translation": "调试"
+    },
+    "Debug Log Enabled": {
+      "kind": "Checkbox",
+      "translation": "启用调试日志"
+    },
+    "Delete": {
+      "kind": "Text",
+      "translation": "删除"
+    },
+    "Disable vanilla damage type icons": {
+      "kind": "Checkbox",
+      "translation": "禁用原版伤害类型图标"
+    },
+    "Display the Damage Info configuration interface.": {
+      "kind": "CommandHelp",
+      "translation": "打开 Damage Info 设置界面。"
+    },
+    "Due to the castbar border texture being yellow, the blue channel does not appear properly on the castbar border.": {
+      "kind": "Text",
+      "translation": "由于咏唱条边框贴图本身呈黄色，蓝色通道在咏唱条边框上无法正常显示。"
+    },
+    "Each attack in the game has a specific damage type, such as blunt, piercing, magic, limit break, \"breath\", and more. The only important damage types for mitigation are physical (encompassing slashing, blunt, and piercing), magic, and unique (sometimes referred to by the community as \"darkness\" damage).": {
+      "kind": "Text",
+      "translation": "游戏中的每次攻击都具有特定的伤害类型，例如打击、突刺、魔法、极限技、“吐息”等。对于减伤而言，真正重要的伤害类型只有物理（包含斩击、打击和突刺）、魔法和特殊（社区有时也称为“暗属性”伤害）。"
+    },
+    "Enable new rare damage types": {
+      "kind": "Checkbox",
+      "translation": "启用新的稀有伤害类型"
+    },
+    "Enable positional hit color": {
+      "kind": "Text",
+      "translation": "启用身位命中颜色"
+    },
+    "Enable positional miss color": {
+      "kind": "Text",
+      "translation": "启用身位未命中颜色"
+    },
+    "Enable vanilla damage icons under the Flytext category to use this feature.": {
+      "kind": "Tooltip",
+      "translation": "请在“悬浮文字”分类下启用原版伤害图标以使用此功能。"
+    },
+    "Enabled": {
+      "kind": "Checkbox",
+      "translation": "启用"
+    },
+    "Flytext": {
+      "kind": "CollapsingHeader",
+      "translation": "悬浮文字"
+    },
+    "Flytext Colors": {
+      "kind": "Text",
+      "translation": "悬浮文字颜色"
+    },
+    "Flytext Options": {
+      "kind": "Text",
+      "translation": "悬浮文字选项"
+    },
+    "Focus target": {
+      "kind": "Text",
+      "translation": "焦点目标"
+    },
+    "Heals": {
+      "kind": "Text",
+      "translation": "治疗"
+    },
+    "Hit": {
+      "kind": "Text",
+      "translation": "命中"
+    },
+    "Icon": {
+      "kind": "Text",
+      "translation": "图标"
+    },
+    "Icon ID": {
+      "kind": "Text",
+      "translation": "图标 ID"
+    },
+    "Incoming Damage": {
+      "kind": "Text",
+      "translation": "受到的伤害"
+    },
+    "Invalid Icon ID": {
+      "kind": "Text",
+      "translation": "无效的图标 ID"
+    },
+    "Magical": {
+      "kind": "Text",
+      "translation": "魔法"
+    },
+    "Main target": {
+      "kind": "Text",
+      "translation": "主目标"
+    },
+    "Miss": {
+      "kind": "Text",
+      "translation": "未命中"
+    },
+    "Name": {
+      "kind": "Text",
+      "translation": "名称"
+    },
+    "Note that sounds are the same as chat <se.X> sound effects.": {
+      "kind": "Text",
+      "translation": "注意：此处的音效与聊天栏中的 <se.X> 提示音一致。"
+    },
+    "Outgoing Damage": {
+      "kind": "Text",
+      "translation": "造成的伤害"
+    },
+    "Pet": {
+      "kind": "Text",
+      "translation": "召唤兽"
+    },
+    "Physical": {
+      "kind": "Text",
+      "translation": "物理"
+    },
+    "Physical damage can be mitigated by reducing an enemy's strength stat, or with moves that specifically mention physical damage reduction. Magic damage can be mitigated by reducing an enemy's intelligence stat, or with moves that specifically mention magic damage reduction. Unique damage cannot be mitigated by reducing an enemy's stats or mitigating against physical or magic damage - only moves that \"reduce a target's damage dealt\" will affect unique damage.": {
+      "kind": "Text",
+      "translation": "物理伤害可以通过降低敌人的力量属性，或使用明确说明降低物理伤害的技能来减伤。魔法伤害可以通过降低敌人的智力属性，或使用明确说明降低魔法伤害的技能来减伤。特殊伤害无法通过降低敌人属性或针对物理/魔法的减伤来削弱——只有说明“降低目标所造成伤害”的技能才能对特殊伤害生效。"
+    },
+    "Please note this 'feature' is in maintenance mode and will not have anything new added, but will be fixed in case of bugs.": {
+      "kind": "Text",
+      "translation": "请注意，此“功能”目前处于维护模式，不会再添加新内容，但如出现 Bug 仍会修复。"
+    },
+    "Positional Attack Text options": {
+      "kind": "Text",
+      "translation": "身位技能文本选项"
+    },
+    "Positional Color options": {
+      "kind": "Text",
+      "translation": "身位颜色选项"
+    },
+    "Positional Hit": {
+      "kind": "Text",
+      "translation": "身位命中"
+    },
+    "Positional Log Enabled": {
+      "kind": "Checkbox",
+      "translation": "启用身位日志"
+    },
+    "Positional Miss": {
+      "kind": "Text",
+      "translation": "身位未命中"
+    },
+    "Positional Sound options": {
+      "kind": "Text",
+      "translation": "身位音效选项"
+    },
+    "Positional Text overrides Attack Text options": {
+      "kind": "Checkbox",
+      "translation": "身位文本覆盖技能文本选项"
+    },
+    "Positional hit:": {
+      "kind": "Text",
+      "translation": "身位命中："
+    },
+    "Positional miss:": {
+      "kind": "Text",
+      "translation": "身位未命中："
+    },
+    "Positionals": {
+      "kind": "CollapsingHeader",
+      "translation": "身位"
+    },
+    "Prefix": {
+      "kind": "Text",
+      "translation": "前缀"
+    },
+    "Print Positional Report to Chat": {
+      "kind": "Checkbox",
+      "translation": "在聊天栏输出身位报告"
+    },
+    "QoLBar's Icon Browser (/qolicons) is recommended for finding icon IDs.": {
+      "kind": "Text",
+      "translation": "推荐使用 QoLBar 的图标浏览器（/qolicons）来查找图标 ID。"
+    },
+    "Rare damage type occurrence chance:": {
+      "kind": "Text",
+      "translation": "稀有伤害类型出现概率："
+    },
+    "Set colors to match vanilla damage type icons": {
+      "kind": "Button",
+      "translation": "将颜色设为与原版伤害类型图标一致"
+    },
+    "Sound ID:": {
+      "kind": "Text",
+      "translation": "音效 ID："
+    },
+    "Source Text": {
+      "kind": "Text",
+      "translation": "来源文本"
+    },
+    "Suffix": {
+      "kind": "Text",
+      "translation": "后缀"
+    },
+    "The Positional Action Text options will not override the Action Text options for Positional Attacks. For example, if Action Text is disabled for outgoing damage, Positional Text will not show, even if you have any prefixes or suffixes enabled.": {
+      "kind": "Text",
+      "translation": "身位技能文本选项不会覆盖身位攻击的技能文本选项。例如，如果你禁用了造成伤害的技能文本，即使启用了前缀或后缀，身位文本也不会显示。"
+    },
+    "The Positional Action Text options will override the Action Text options for Positional Attacks. For example, if Action Text is disabled for outgoing damage, Positional Text will still show if you have any prefixes or suffixes enabled.": {
+      "kind": "Text",
+      "translation": "身位技能文本选项将覆盖身位攻击的技能文本选项。例如，即使你禁用了造成伤害的技能文本，只要启用了前缀或后缀，身位文本仍会显示。"
+    },
+    "This will wipe your existing flytext colors for physical, magical,\nand unique damage, and replace them with pre-set colors\nthat match the vanilla flytext damage type icons.\nThis is meant to complement the vanilla damage icons\nrather than improve damage type visibility.\n\nThis cannot be undone automatically.\nAre you sure you want to continue?": {
+      "kind": "Text",
+      "translation": "此操作将清除你现有的物理、魔法与特殊伤害悬浮文字颜色，\n并将其替换为与原版悬浮文字伤害类型图标相匹配的预设颜色。\n该配色旨在搭配原版伤害图标使用，\n而非用于提高伤害类型的辨识度。\n\n此操作无法自动撤销。\n确定要继续吗？"
+    },
+    "Unique": {
+      "kind": "Text",
+      "translation": "特殊"
+    },
+    "Unlock this feature by using the command '/dmginfo fools2023' in chat.": {
+      "kind": "Tooltip",
+      "translation": "在聊天栏输入命令 '/dmginfo fools2023' 即可解锁此功能。"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "A rare damage type will occur for 1 in every {0:num} named attacks.",
+      "translation": "每 {0:num} 次具名攻击中会出现 1 次稀有伤害类型。"
+    }
+  ]
+}
