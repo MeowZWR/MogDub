@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1514",
+  "pluginVersion": "0.1.1519",
   "entries": {
     "  TOO FAR": {
       "kind": "Text",
@@ -466,6 +466,14 @@
     "Always Accept": {
       "kind": "Button",
       "translation": "总是接受"
+    },
+    "Always counted as having one (and no penis), even if it isn't found on the body.\nOff: found on the body as usual.": {
+      "kind": "Tooltip",
+      "translation": "即使身体上未检测到，也始终视为拥有（且无阴茎）。\n关闭：按常规方式在身体上检测。"
+    },
+    "Always counted as having one, even if it isn't found on the body.\nOff: found on the body as usual.": {
+      "kind": "Tooltip",
+      "translation": "即使身体上未检测到，也始终视为拥有。\n关闭：按常规方式在身体上检测。"
     },
     "Amount": {
       "kind": "Text",
@@ -2803,6 +2811,14 @@
       "kind": "Text",
       "translation": "拥抱"
     },
+    "I have a penis": {
+      "kind": "Checkbox",
+      "translation": "我有阴茎"
+    },
+    "I have a pussy": {
+      "kind": "Checkbox",
+      "translation": "我有阴道"
+    },
     "Idk the first person POV+ plugin i could still see parts of my head so made this optional here haha": {
       "kind": "Text",
       "translation": "不知道为啥用第一人称 POV+ 插件时我还是能看到自己脑袋的一部分，所以在这里加了个可选功能哈哈"
@@ -2910,6 +2926,14 @@
     "It has a flaccid penis on.": {
       "kind": "Text",
       "translation": "当前装有疲软状态的阴茎。"
+    },
+    "It has a penis": {
+      "kind": "Checkbox",
+      "translation": "它有阴茎"
+    },
+    "It has a pussy": {
+      "kind": "Checkbox",
+      "translation": "它有阴道"
     },
     "It has an erect penis on.": {
       "kind": "Text",
