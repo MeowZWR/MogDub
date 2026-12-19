@@ -12,11 +12,6 @@ public sealed class DiagnosticWindow : Window, IDisposable
     private const long PluginSummaryRefreshIntervalMs = 500;
     private const long MetricsRefreshIntervalMs = 250;
 
-    private static readonly Vector4 HealthyColor = new(0.24f, 0.84f, 0.48f, 1.0f);
-    private static readonly Vector4 WarningColor = new(0.96f, 0.68f, 0.22f, 1.0f);
-    private static readonly Vector4 ErrorColor = new(0.92f, 0.32f, 0.28f, 1.0f);
-    private static readonly Vector4 MutedColor = new(0.65f, 0.68f, 0.72f, 1.0f);
-
     private sealed class HookRowCache
     {
         public long InterceptCallCount = -1;
@@ -35,6 +30,9 @@ public sealed class DiagnosticWindow : Window, IDisposable
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
+
+    private UiThemeScope activeThemeScope;
+    private UiThemeStyle activeFrameStyle = UiThemeStyle.Dalamud;
 
     private long lastPluginSummaryRefreshTickMs;
     private int cachedLoadedPluginCount = -1;
@@ -92,8 +90,22 @@ public sealed class DiagnosticWindow : Window, IDisposable
         this.SizeCondition = ImGuiCond.FirstUseEver;
     }
 
+    public override void PreDraw()
+    {
+        this.activeFrameStyle = this.configuration.ThemeStyle.Normalize();
+        this.activeThemeScope = UiThemeScope.Push(this.activeFrameStyle);
+        base.PreDraw();
+    }
+
+    public override void PostDraw()
+    {
+        base.PostDraw();
+        this.activeThemeScope.Pop();
+    }
+
     public override void Draw()
     {
+        var theme = UiTheme.Resolve(this.activeFrameStyle);
         var nowMs = Environment.TickCount64;
         var statuses = this.hookManager.GetHookStatuses();
         this.RefreshPluginSummaryIfNeeded(nowMs);
@@ -105,7 +117,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
         ImGui.SameLine(0f, 4f);
         if (this.contextTracker.IsHealthy)
         {
-            ImGui.TextColored(HealthyColor, "正常");
+            ImGui.TextColored(theme.AccentText, "正常");
         }
         else
         {
@@ -116,11 +128,11 @@ public sealed class DiagnosticWindow : Window, IDisposable
                 this.cachedContextErrorText = $"熔断降级 ({statusMessage})";
             }
 
-            ImGui.TextColored(ErrorColor, this.cachedContextErrorText);
+            ImGui.TextColored(theme.DangerText, this.cachedContextErrorText);
         }
 
         ImGui.SameLine(0f, 10f);
-        ImGui.TextColored(MutedColor, "(已排除 MogDub 自身窗口)");
+        ImGui.TextColored(theme.TextSecondary, "(已排除 MogDub 自身窗口)");
 
         const float resetBtnWidth = 86f;
         var resetTargetX = ImGui.GetWindowContentRegionMax().X - resetBtnWidth;
@@ -148,11 +160,11 @@ public sealed class DiagnosticWindow : Window, IDisposable
         // Line 3: Aggregate hook counters split + 1-second rolling rate (throttled)
         ImGui.TextUnformatted(this.cachedTotalInterceptText);
         ImGui.SameLine(0f, 16f);
-        ImGui.TextColored(HealthyColor, this.cachedTotalHitsText);
+        ImGui.TextColored(theme.AccentText, this.cachedTotalHitsText);
         ImGui.SameLine(0f, 16f);
-        ImGui.TextColored(MutedColor, this.cachedTotalPassthroughText);
+        ImGui.TextColored(theme.TextSecondary, this.cachedTotalPassthroughText);
 
-        var rateColor = this.hitsPerSecond > 0.01 ? HealthyColor : MutedColor;
+        var rateColor = this.hitsPerSecond > 0.01 ? theme.AccentText : theme.TextSecondary;
         ImGui.TextColored(rateColor, this.cachedRateText);
 
         // DTR native bar translation status & fine-grained global toggles
@@ -162,11 +174,11 @@ public sealed class DiagnosticWindow : Window, IDisposable
         ImGui.SameLine(0f, 4f);
         if (this.dtrBarTranslator.IsHealthy)
         {
-            ImGui.TextColored(HealthyColor, "正常");
+            ImGui.TextColored(theme.AccentText, "正常");
         }
         else
         {
-            ImGui.TextColored(ErrorColor, $"熔断降级 ({this.dtrBarTranslator.StatusMessage})");
+            ImGui.TextColored(theme.DangerText, $"熔断降级 ({this.dtrBarTranslator.StatusMessage})");
         }
 
         ImGui.SameLine(0f, 12f);
@@ -192,25 +204,25 @@ public sealed class DiagnosticWindow : Window, IDisposable
         ImGui.Separator();
         ImGui.TextUnformatted("在线词库目录：");
         ImGui.SameLine(0f, 4f);
-        ImGui.TextColored(MutedColor, this.repository.OfficialDirectory);
+        ImGui.TextColored(theme.TextSecondary, this.repository.OfficialDirectory);
 
         ImGui.TextUnformatted("用户覆盖词库目录：");
         ImGui.SameLine(0f, 4f);
-        ImGui.TextColored(MutedColor, this.repository.UserOverrideDirectory);
+        ImGui.TextColored(theme.TextSecondary, this.repository.UserOverrideDirectory);
 
         var indexSnap = this.onlineService.GetIndexSnapshot();
         ImGui.AlignTextToFramePadding();
         ImGui.TextUnformatted("在线词库索引状态：");
         ImGui.SameLine(0f, 4f);
 
-        var (indexStatusText, indexStatusColor) = FormatIndexStatus(indexSnap);
+        var (indexStatusText, indexStatusColor) = FormatIndexStatus(indexSnap, theme);
         ImGui.TextColored(indexStatusColor, indexStatusText);
 
         if (indexSnap.LastRefreshedUtc.HasValue)
         {
             ImGui.SameLine(0f, 10f);
             ImGui.TextColored(
-                MutedColor,
+                theme.TextSecondary,
                 $"上次刷新：{indexSnap.LastRefreshedUtc.Value.ToLocalTime():yyyy-MM-dd HH:mm:ss}");
         }
 
@@ -236,7 +248,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
 
         if (!string.IsNullOrWhiteSpace(indexSnap.LastError))
         {
-            ImGui.TextColored(ErrorColor, $"最近索引错误：{indexSnap.LastError}");
+            ImGui.TextColored(theme.DangerText, $"最近索引错误：{indexSnap.LastError}");
         }
 
         ImGui.Separator();
@@ -274,16 +286,16 @@ public sealed class DiagnosticWindow : Window, IDisposable
                 {
                     if (status.IsEnabled)
                     {
-                        ImGui.TextColored(HealthyColor, "运行中");
+                        ImGui.TextColored(theme.AccentText, "运行中");
                     }
                     else
                     {
-                        ImGui.TextColored(MutedColor, "已停用");
+                        ImGui.TextColored(theme.TextSecondary, "已停用");
                     }
                 }
                 else
                 {
-                    ImGui.TextColored(WarningColor, rowCache.ErrorText);
+                    ImGui.TextColored(theme.WarningText, rowCache.ErrorText);
                 }
 
                 ImGui.TableSetColumnIndex(3);
@@ -292,15 +304,15 @@ public sealed class DiagnosticWindow : Window, IDisposable
                 ImGui.TableSetColumnIndex(4);
                 if (rowCache.TranslationHitCount > 0)
                 {
-                    ImGui.TextColored(HealthyColor, rowCache.TranslationHitText);
+                    ImGui.TextColored(theme.AccentText, rowCache.TranslationHitText);
                 }
                 else
                 {
-                    ImGui.TextColored(MutedColor, "0");
+                    ImGui.TextColored(theme.TextSecondary, "0");
                 }
 
                 ImGui.TableSetColumnIndex(5);
-                ImGui.TextColored(MutedColor, rowCache.PassthroughText);
+                ImGui.TextColored(theme.TextSecondary, rowCache.PassthroughText);
 
                 ImGui.TableSetColumnIndex(6);
                 var groupEnabled = this.hookManager.IsGroupEnabled(status.GroupName);
@@ -501,19 +513,19 @@ public sealed class DiagnosticWindow : Window, IDisposable
         }
     }
 
-    private static (string Text, Vector4 Color) FormatIndexStatus(OnlineIndexSnapshot snap)
+    private static (string Text, Vector4 Color) FormatIndexStatus(OnlineIndexSnapshot snap, UiTheme theme)
     {
         if (snap.IsRefreshing)
         {
-            return ($"刷新中...（当前缓存 {snap.PackCount} 个词库）", WarningColor);
+            return ($"刷新中...（当前缓存 {snap.PackCount} 个词库）", theme.WarningText);
         }
 
         return snap.Status switch
         {
-            OnlineIndexStatus.Ready => ($"就绪（{snap.PackCount} 个词库，来源：{snap.LastSourceLabel}）", HealthyColor),
-            OnlineIndexStatus.OfflineCache => ($"离线缓存（{snap.PackCount} 个词库）", WarningColor),
-            OnlineIndexStatus.Error => ("拉取失败（无可用缓存）", ErrorColor),
-            _ => ("未加载", MutedColor),
+            OnlineIndexStatus.Ready => ($"就绪（{snap.PackCount} 个词库，来源：{snap.LastSourceLabel}）", theme.AccentText),
+            OnlineIndexStatus.OfflineCache => ($"离线缓存（{snap.PackCount} 个词库）", theme.WarningText),
+            OnlineIndexStatus.Error => ("拉取失败（无可用缓存）", theme.DangerText),
+            _ => ("未加载", theme.TextSecondary),
         };
     }
 

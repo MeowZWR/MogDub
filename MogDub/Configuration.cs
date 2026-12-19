@@ -5,6 +5,7 @@ using System.Threading;
 using Dalamud.Configuration;
 using Dalamud.Plugin;
 using MogDub.Models;
+using MogDub.UI;
 
 namespace MogDub;
 
@@ -16,6 +17,8 @@ public sealed class Configuration : IPluginConfiguration
     public bool GlobalEnabled { get; set; } = true;
 
     public bool IsAuthorMode { get; set; } = false;
+
+    public UiThemeStyle ThemeStyle { get; set; } = UiThemeStyle.Dalamud;
 
     public bool RecordingEnabled { get; set; } = false;
 
@@ -120,6 +123,7 @@ public sealed class Configuration : IPluginConfiguration
 
             this.AcknowledgedBundledHashes = normalizedHashes;
             this.CustomTranslationBaseUrl = this.CustomTranslationBaseUrl?.Trim() ?? string.Empty;
+            this.ThemeStyle = this.ThemeStyle.Normalize();
         }
     }
 
