@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "ReMakePlacePlugin",
-  "pluginVersion": "7.5.1.0",
+  "pluginVersion": "7.5.2.0",
   "entries": {
     "Apply": {
       "kind": "Button",
@@ -79,6 +79,10 @@
       "kind": "Text",
       "translation": "设施"
     },
+    "Facility ": {
+      "kind": "Text",
+      "translation": "设施 "
+    },
     "Facility I": {
       "kind": "Text",
       "translation": "设施 I"
@@ -142,6 +146,10 @@
     "Landmark": {
       "kind": "Text",
       "translation": "地标"
+    },
+    "Landmark ": {
+      "kind": "Text",
+      "translation": "地标 "
     },
     "Landmark I": {
       "kind": "Text",
@@ -227,6 +235,14 @@
       "kind": "Text",
       "translation": "坐标 (X,Y,Z)"
     },
+    "Preview": {
+      "kind": "Button",
+      "translation": "预览"
+    },
+    "Preview the layout!": {
+      "kind": "Tooltip",
+      "translation": "预览布局！"
+    },
     "Refresh": {
       "kind": "Button",
       "translation": "刷新"
@@ -299,6 +315,14 @@
       "kind": "Button",
       "translation": "停止染色"
     },
+    "Stop Previewing": {
+      "kind": "Button",
+      "translation": "停止预览"
+    },
+    "Stop previewing the layout.": {
+      "kind": "Tooltip",
+      "translation": "停止预览布局。"
+    },
     "Teamcraft Export": {
       "kind": "Button",
       "translation": "导出至 Teamcraft"
@@ -342,6 +366,14 @@
     "Window": {
       "kind": "Text",
       "translation": "窗户"
+    },
+    "You must be within a plot to preview!": {
+      "kind": "Tooltip",
+      "translation": "你必须位于地块内才能预览！"
+    },
+    "load config window.": {
+      "kind": "CommandHelp",
+      "translation": "打开设置窗口。"
     },
     "ms": {
       "kind": "Text",
