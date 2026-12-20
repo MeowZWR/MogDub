@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.6.2.0",
+  "pluginVersion": "1.6.4.0",
   "entries": {
     "\n\nNot there now: . It goes back when it can.": {
       "kind": "Text",
@@ -2019,6 +2019,10 @@
       "kind": "Text",
       "translation": "用于在较长时间内对比两种读取方式。"
     },
+    "For someone who doesn't use Entwine, or a Brio actor. You set them up with Edit, and only you see it.": {
+      "kind": "Text",
+      "translation": "适用于未使用 Entwine 的玩家，或 Brio 演员。你可以通过“编辑”对其进行设置，且仅你自己可见。"
+    },
     "For testing and finding faults.": {
       "kind": "Text",
       "translation": "用于测试和排查故障。"
@@ -2730,6 +2734,10 @@
     "It goes into others": {
       "kind": "Text",
       "translation": "它进入他人"
+    },
+    "It has your own name, so Entwine takes it for you. Give it another name first.": {
+      "kind": "Text",
+      "translation": "它的名称与你自己的角色重名，因此 Entwine 会将其识别为你本人。请先为它改用其他名称。"
     },
     "It is off now. Switch it on to go on, or press Done.": {
       "kind": "Text",
@@ -8292,8 +8300,33 @@
     },
     {
       "kind": "Text",
+      "template": "It already has {0:num} added parts like this, the most it can have. Remove one first.",
+      "translation": "它已额外添加 {0:num} 个此类部位，已达上限。请先移除一个。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} added plugs, the most it can have. Remove one first.",
+      "translation": "它已额外添加 {0:num} 个插入端，已达上限。请先移除一个。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} arms, the most it can have. Remove one first.",
+      "translation": "它已有 {0:num} 条手臂，已达上限。请先移除一条。"
+    },
+    {
+      "kind": "Text",
       "template": "It already has {0:num} hands, the most it can have.",
       "translation": "它已有 {0:num} 只手，已达上限。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} hands, the most it can have. Remove one first.",
+      "translation": "它已有 {0:num} 只手，已达上限。请先移除一只。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} parts like this, the most it can have. Remove one first.",
+      "translation": "它已有 {0:num} 个此类部位，已达上限。请先移除一个。"
     },
     {
       "kind": "Text",
@@ -8304,6 +8337,11 @@
       "kind": "Text",
       "template": "It already has {0:num} sockets, the most it can have.",
       "translation": "它已有 {0:num} 个受入端，已达上限。"
+    },
+    {
+      "kind": "Text",
+      "template": "It already has {0:num} sockets, the most it can have. Remove one first.",
+      "translation": "它已有 {0:num} 个受入端，已达上限。请先移除一个。"
     },
     {
       "kind": "Text",
