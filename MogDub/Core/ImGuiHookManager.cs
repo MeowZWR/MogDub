@@ -4103,6 +4103,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         var original = this.calcWordWrapHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
             !this.configuration.GlobalEnabled ||
+            !this.configuration.EnableCjkWordWrap ||
             self == null ||
             text == null ||
             scale <= 0f ||

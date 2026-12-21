@@ -26,6 +26,8 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool EnableDtrTextTranslation { get; set; } = true;
 
+    public bool EnableCjkWordWrap { get; set; } = false;
+
     public HashSet<string> DisabledDtrPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public HashSet<string> DisabledPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);

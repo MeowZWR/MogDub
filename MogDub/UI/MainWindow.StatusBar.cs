@@ -86,7 +86,7 @@ public sealed partial class MainWindow
         var groupDividerPad = 5f * scale;
         var groupDividerSlot = (groupDividerPad * 2f) + 1f;
 
-        // Right cluster: [Refresh] [Reload] [Diag]  |  [Theme]
+        // Right cluster: [Refresh] [Reload] [Settings]  |  [Theme]
         var rightActionsWidth = (iconBtnWidth * 3f) + (iconGap * 2f) + groupDividerSlot + iconBtnWidth;
         var actionsStartX = rowRightScreenX - rightActionsWidth;
         var availLeftWidth = MathF.Max(48f * scale, actionsStartX - rowStart.X - (8f * scale));
@@ -100,19 +100,7 @@ public sealed partial class MainWindow
         var drawList = ImGui.GetWindowDrawList();
         var alpha = ImGui.GetStyle().Alpha;
 
-        var leftClicked = ImGui.InvisibleButton("###BottomStatusInfoHit", new Vector2(availLeftWidth, frameHeight));
-        var leftHovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
-        if (isPinnedError && leftHovered)
-        {
-            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
-        }
-
-        if (leftClicked && isPinnedError)
-        {
-            this.noticeManager.DismissActive();
-            hasActiveNotice = false;
-            isPinnedError = false;
-        }
+        var renderedRightX = leftRegionMin.X;
 
         var dotRadius = 3.2f * scale;
         var dotDiameter = dotRadius * 2f;
@@ -161,6 +149,7 @@ public sealed partial class MainWindow
                 new Vector2(cursorX, textY),
                 ImGui.ColorConvertFloat4ToU32(messageTextColor with { W = messageTextColor.W * alpha }),
                 displayNotice);
+            renderedRightX = cursorX + ImGui.CalcTextSize(displayNotice).X;
         }
         else
         {
@@ -201,10 +190,34 @@ public sealed partial class MainWindow
                     new Vector2(cursorX, textY),
                     ImGui.ColorConvertFloat4ToU32(indexColor with { W = indexColor.W * alpha }),
                     indexLabel);
+                cursorX += indexSize.X;
             }
+
+            renderedRightX = cursorX;
         }
 
         drawList.PopClipRect();
+
+        var hitWidth = Math.Clamp(renderedRightX - leftRegionMin.X, 1f, availLeftWidth);
+        ImGui.SetCursorScreenPos(leftRegionMin);
+        var leftClicked = ImGui.InvisibleButton("###BottomStatusInfoHit", new Vector2(hitWidth, frameHeight));
+        var leftHovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
+        if (leftHovered)
+        {
+            ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
+        }
+
+        if (leftClicked)
+        {
+            if (hasActiveNotice && isPinnedError)
+            {
+                this.noticeManager.DismissActive();
+            }
+            else
+            {
+                this.diagnosticWindow.Toggle();
+            }
+        }
 
         if (leftHovered)
         {
@@ -262,9 +275,10 @@ public sealed partial class MainWindow
 
         ImGui.SameLine(0f, iconGap);
         ImGui.SetCursorScreenPos(new Vector2(ImGui.GetCursorScreenPos().X, rowStart.Y + iconBtnOffsetY));
+        const string quickSettingsPopupId = "##bottom_quick_settings";
         if (UiControls.DrawThemedIconButton(
-            "###OpenDiagnosticWindow",
-            FontAwesomeIcon.Stethoscope,
+            "###OpenQuickSettingsPopup",
+            FontAwesomeIcon.Cog,
             theme,
             this.hoveredIconIds,
             fixedWidth: iconBtnWidth,
@@ -272,13 +286,29 @@ public sealed partial class MainWindow
             ghost: true,
             iconSizeScale: 0.78f))
         {
-            this.diagnosticWindow.Toggle();
+            ImGui.OpenPopup(quickSettingsPopupId);
         }
 
-        UiControls.SetItemTooltip("打开 / 关闭 Hook 与诊断独立窗口 (/mogdub diag)");
+        UiControls.SetItemTooltip("偏好设置");
 
         // 1px vertical visual grouping divider before theme button
         var prevBtnRight = ImGui.GetItemRectMax().X;
+
+        if (ImGui.BeginPopup(quickSettingsPopupId))
+        {
+            var enableCjkWordWrap = this.configuration.EnableCjkWordWrap;
+            if (UiControls.DrawStyledCheckbox("优化中文自动换行###ToggleCjkWordWrap", ref enableCjkWordWrap, theme))
+            {
+                this.configuration.EnableCjkWordWrap = enableCjkWordWrap;
+                this.configuration.Save();
+                this.PostNotice(
+                    enableCjkWordWrap ? "已开启中文自动换行优化。" : "已关闭中文自动换行优化。",
+                    StatusNoticeLevel.Info);
+            }
+
+            UiControls.SetItemTooltip("修正 ImGui 原生仅按空格换行导致的中文提前断行与英文命令被截断问题（全局字体生效，默认关闭）");
+            ImGui.EndPopup();
+        }
         var dividerX = prevBtnRight + groupDividerPad;
         var dividerH = MathF.Max(10f * scale, iconBtnHeight * 0.62f);
         var dividerTopY = rowStart.Y + ((frameHeight - dividerH) * 0.5f);
@@ -333,10 +363,14 @@ public sealed partial class MainWindow
         ImGui.Spacing();
         ImGui.TextColored(theme.TextSecondary, indexTooltip);
 
+        ImGui.Spacing();
         if (isPinnedError)
         {
-            ImGui.Spacing();
-            ImGui.TextColored(theme.DangerText, "点击底栏信息区可消除当前驻留的错误提示。");
+            ImGui.TextColored(theme.DangerText, "点击此处可消除当前驻留的错误提示。");
+        }
+        else
+        {
+            ImGui.TextColored(theme.TextMuted, "点击此处打开 / 关闭 Hook 与诊断独立窗口 (/mogdub diag)");
         }
 
         ImGui.Spacing();
@@ -350,7 +384,8 @@ public sealed partial class MainWindow
         }
         else
         {
-            for (var i = 0; i < history.Count; i++)
+            var displayCount = Math.Min(history.Count, 5);
+            for (var i = 0; i < displayCount; i++)
             {
                 var item = history[i];
                 ImGui.TextColored(theme.TextMuted, $"[{item.FormattedTime}]");
