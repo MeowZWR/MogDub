@@ -20,6 +20,8 @@ public sealed class TextRecorder
     private const int MaxDynamicTemplateSlots = 6;
     private const int MinRepeatedIdListItems = 3;
     private const int MaxCompactIdItemLength = 64;
+    private const int MaxObservedTextsPerPlugin = 16384;
+    private const int MaxObservedPatternSamplesPerPlugin = 4096;
 
     private static readonly char[] CommaSeparators = new[] { ',', '，' };
 
@@ -90,6 +92,12 @@ public sealed class TextRecorder
         new(StringComparer.OrdinalIgnoreCase);
 
     private readonly ConcurrentDictionary<string, string> pluginVersions =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    private readonly ConcurrentDictionary<string, ConcurrentDictionary<string, byte>> observedTextsByPlugin =
+        new(StringComparer.OrdinalIgnoreCase);
+
+    private readonly ConcurrentDictionary<string, ConcurrentDictionary<string, byte>> observedPatternSamplesByPlugin =
         new(StringComparer.OrdinalIgnoreCase);
 
     private readonly IObjectTable? objectTable;
@@ -463,6 +471,37 @@ public sealed class TextRecorder
 
         AddNonOverlappingMatches(spans, StandaloneNumberRegex, visibleText, DynamicSpanKind.Number);
 
+        spans.Sort(static (a, b) => a.Start.CompareTo(b.Start));
+        return TryBuildRuleFromSpans(visibleText, spans, preferTemplate: true, out ruleKey, out isTemplate);
+    }
+
+    private static bool TryGeneralizeSemVerText(
+        string visibleText,
+        out bool matchedSemVer,
+        out string ruleKey,
+        out bool isTemplate)
+    {
+        matchedSemVer = false;
+        ruleKey = string.Empty;
+        isTemplate = false;
+
+        if (string.IsNullOrWhiteSpace(visibleText) ||
+            visibleText.IndexOf('.') < 0 ||
+            !ContainsDigit(visibleText) ||
+            IsHighEntropyRepeatedIdList(visibleText))
+        {
+            return false;
+        }
+
+        var spans = new List<DynamicSpan>(4);
+        AddNonOverlappingMatches(spans, SemVerRegex, visibleText, DynamicSpanKind.SemVer);
+        if (spans.Count == 0)
+        {
+            return false;
+        }
+
+        matchedSemVer = true;
+        AddNonOverlappingMatches(spans, StandaloneNumberRegex, visibleText, DynamicSpanKind.Number);
         spans.Sort(static (a, b) => a.Start.CompareTo(b.Start));
         return TryBuildRuleFromSpans(visibleText, spans, preferTemplate: true, out ruleKey, out isTemplate);
     }
@@ -931,10 +970,19 @@ public sealed class TextRecorder
             return;
         }
 
-        if (snapshot != null &&
-            (snapshot.MatchesAnyPattern(visibleText) || snapshot.IsKnownTranslationValue(visibleText)))
+        if (snapshot != null)
         {
-            return;
+            if (snapshot.IsKnownTranslationValue(visibleText))
+            {
+                return;
+            }
+
+            this.TrackObservedActiveText(internalName, pluginVersion, visibleText, snapshot);
+
+            if (snapshot.MatchesAnyPattern(visibleText))
+            {
+                return;
+            }
         }
 
         if (IsHighEntropyRepeatedIdList(visibleText))
@@ -983,6 +1031,18 @@ public sealed class TextRecorder
         }
 
         if (matchedTimestamp)
+        {
+            return;
+        }
+
+        // Immediate templating for texts containing semantic version numbers (e.g. "Copy version 0.1.1660")
+        if (TryGeneralizeSemVerText(visibleText, out var matchedSemVer, out var semVerRuleKey, out var semVerIsTemplate))
+        {
+            this.RecordCapturedPattern(internalName, pluginVersion, semVerRuleKey, kind ?? string.Empty, semVerIsTemplate);
+            return;
+        }
+
+        if (matchedSemVer)
         {
             return;
         }
@@ -1719,5 +1779,127 @@ public sealed class TextRecorder
         var patterns = this.GetCapturedPatterns(internalName);
         var version = this.pluginVersions.TryGetValue(internalName, out var ver) ? ver : string.Empty;
         return repository.ExportIncrementalToUserOverride(internalName, version, entries, patterns);
+    }
+
+    private void TrackObservedActiveText(
+        string internalName,
+        string pluginVersion,
+        string visibleText,
+        TranslationSnapshot snapshot)
+    {
+        if (!string.IsNullOrWhiteSpace(pluginVersion))
+        {
+            this.pluginVersions[internalName] = pluginVersion;
+        }
+
+        this.TrackObservedCandidate(internalName, visibleText, snapshot);
+
+        if (visibleText.IndexOf('\n') >= 0)
+        {
+            var lines = visibleText.Split('\n');
+            var limit = Math.Min(lines.Length, 64);
+            for (var i = 0; i < limit; i++)
+            {
+                var line = lines[i].TrimEnd('\r');
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    this.TrackObservedCandidate(internalName, line, snapshot);
+                }
+            }
+        }
+    }
+
+    private void TrackObservedCandidate(string internalName, string candidate, TranslationSnapshot snapshot)
+    {
+        if (snapshot.ContainsKey(candidate))
+        {
+            AddObservedItem(this.observedTextsByPlugin, internalName, candidate, MaxObservedTextsPerPlugin);
+        }
+
+        if (snapshot.MatchesAnyPattern(candidate))
+        {
+            AddObservedItem(this.observedPatternSamplesByPlugin, internalName, candidate, MaxObservedPatternSamplesPerPlugin);
+        }
+    }
+
+    private static void AddObservedItem(
+        ConcurrentDictionary<string, ConcurrentDictionary<string, byte>> map,
+        string internalName,
+        string item,
+        int maxCount)
+    {
+        var set = map.GetOrAdd(
+            internalName,
+            static _ => new ConcurrentDictionary<string, byte>(StringComparer.Ordinal));
+        if (set.Count < maxCount)
+        {
+            set.TryAdd(item, 0);
+        }
+    }
+
+    public IReadOnlyCollection<string> GetObservedTexts(string internalName)
+    {
+        var result = new HashSet<string>(StringComparer.Ordinal);
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return result;
+        }
+
+        if (this.observedTextsByPlugin.TryGetValue(internalName, out var observed))
+        {
+            foreach (var key in observed.Keys)
+            {
+                result.Add(key);
+            }
+        }
+
+        if (this.capturedByPlugin.TryGetValue(internalName, out var captured))
+        {
+            foreach (var key in captured.Keys)
+            {
+                result.Add(key);
+            }
+        }
+
+        return result;
+    }
+
+    public IReadOnlyCollection<string> GetObservedPatternSamples(string internalName)
+    {
+        if (string.IsNullOrWhiteSpace(internalName) ||
+            !this.observedPatternSamplesByPlugin.TryGetValue(internalName, out var samples))
+        {
+            return Array.Empty<string>();
+        }
+
+        return samples.Keys.ToList();
+    }
+
+    public IReadOnlyList<(string InternalName, string PluginVersion, IReadOnlyCollection<string> ObservedTexts, IReadOnlyCollection<string> PatternSamples)> GetAllObservedSnapshots()
+    {
+        var pluginNames = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        foreach (var k in this.observedTextsByPlugin.Keys)
+        {
+            pluginNames.Add(k);
+        }
+
+        foreach (var k in this.observedPatternSamplesByPlugin.Keys)
+        {
+            pluginNames.Add(k);
+        }
+
+        var list = new List<(string, string, IReadOnlyCollection<string>, IReadOnlyCollection<string>)>(pluginNames.Count);
+        foreach (var name in pluginNames)
+        {
+            var version = this.pluginVersions.TryGetValue(name, out var v) ? v : string.Empty;
+            var texts = this.GetObservedTexts(name);
+            var samples = this.GetObservedPatternSamples(name);
+            if (texts.Count > 0 || samples.Count > 0)
+            {
+                list.Add((name, version, texts, samples));
+            }
+        }
+
+        return list;
     }
 }

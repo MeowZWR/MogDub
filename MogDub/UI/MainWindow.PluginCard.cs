@@ -940,6 +940,7 @@ public sealed partial class MainWindow
             {
                 this.configuration.RecordingEnabled = false;
                 this.configuration.RecordingTargetPlugin = null;
+                this.FlushObservedCaptureForPlugin(canonicalName, effectiveVersion);
                 this.configuration.Save();
                 this.PostNotice($"已停止捕获 {canonicalName}。", StatusNoticeLevel.Info);
             }
@@ -1028,6 +1029,23 @@ public sealed partial class MainWindow
             }
 
             UiControls.SetItemTooltip("清理无效空词条、含中文污染键，以及已被动态规则覆盖的重复静态词条与冗余正则（自动备份至 _backup）");
+
+            var isStaleAuditRunning = this.activeStaleAudits.ContainsKey(canonicalName);
+            ImGui.BeginDisabled(!isPluginLoaded || isStaleAuditRunning);
+            if (UiControls.DrawPopupIconMenuItem(
+                $"###MenuStaleArchive_{canonicalName}",
+                FontAwesomeIcon.History,
+                isStaleAuditRunning ? "正在扫描过期词条..." : "扫描并归档过期词条...",
+                theme))
+            {
+                this.StartStaleAuditForPlugin(canonicalName, effectiveVersion, ImGui.GetMousePos());
+                ImGui.CloseCurrentPopup();
+            }
+
+            ImGui.EndDisabled();
+            UiControls.SetItemTooltip(!isPluginLoaded
+                ? "目标插件当前未在 Dalamud 中加载，无法对比当前版本 DLL 进行过期词条扫描"
+                : "对比当前 DLL（静态扫描 + 字符串池）与本版本捕获模式命中记录，预览并将已废弃词条归档至 Translations/_archive（再次出现可自动恢复译文）");
 
             var backupCount = this.cachedBackupCounts.GetValueOrDefault(canonicalName, 0);
             ImGui.BeginDisabled(backupCount <= 0);

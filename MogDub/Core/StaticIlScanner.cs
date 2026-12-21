@@ -17,7 +17,8 @@ public sealed record StaticScanResult(
     IReadOnlyDictionary<string, string> Entries,
     IReadOnlyList<PatternTranslationEntry> Patterns,
     int ScannedMethodCount,
-    int ScannedAssemblyCount);
+    int ScannedAssemblyCount,
+    IReadOnlySet<string>? LiteralPool = null);
 
 public static partial class StaticIlScanner
 {
@@ -436,7 +437,8 @@ public static partial class StaticIlScanner
     public static StaticScanResult ScanPlugin(
         string internalName,
         string mainAssemblyPath,
-        Action<string>? logWarning = null)
+        Action<string>? logWarning = null,
+        bool collectLiteralPool = false)
     {
         if (string.IsNullOrWhiteSpace(mainAssemblyPath) || !File.Exists(mainAssemblyPath))
         {
@@ -665,6 +667,12 @@ public static partial class StaticIlScanner
                 }
             }
 
+            HashSet<string>? literalPool = null;
+            if (collectLiteralPool)
+            {
+                literalPool = CollectAssemblyLiteralPool(loadedAssemblies, allMethods);
+            }
+
             var sortedPatterns = context.Patterns.Values
                 .OrderBy(static p => p.EffectiveKey, StringComparer.Ordinal)
                 .ToList();
@@ -677,7 +685,8 @@ public static partial class StaticIlScanner
                 context.Entries,
                 sortedPatterns,
                 context.ScannedMethodCount,
-                loadedAssemblies.Count);
+                loadedAssemblies.Count,
+                literalPool);
         }
         catch (BadImageFormatException ex)
         {
@@ -6683,5 +6692,102 @@ public static partial class StaticIlScanner
         }
 
         return NonDecimalNumericFormatSpecRegex().IsMatch(format.Trim());
+    }
+
+    private static HashSet<string> CollectAssemblyLiteralPool(
+        List<AssemblyDefinition> assemblies,
+        List<MethodDefinition> allMethods)
+    {
+        var pool = new HashSet<string>(StringComparer.Ordinal);
+
+        for (var i = 0; i < assemblies.Count; i++)
+        {
+            try
+            {
+                CollectTypeConstants(assemblies[i].MainModule.Types, pool);
+            }
+            catch
+            {
+                // Ignore malformed types
+            }
+        }
+
+        for (var i = 0; i < allMethods.Count; i++)
+        {
+            var m = allMethods[i];
+            if (!m.HasBody)
+            {
+                continue;
+            }
+
+            try
+            {
+                var instructions = m.Body.Instructions;
+                for (var j = 0; j < instructions.Count; j++)
+                {
+                    if (instructions[j].OpCode == OpCodes.Ldstr &&
+                        instructions[j].Operand is string str &&
+                        !string.IsNullOrWhiteSpace(str))
+                    {
+                        AddLiteralVariantsToPool(pool, str);
+                    }
+                }
+            }
+            catch
+            {
+                // Ignore malformed method bodies
+            }
+        }
+
+        return pool;
+    }
+
+    private static void CollectTypeConstants(Mono.Collections.Generic.Collection<TypeDefinition> types, HashSet<string> pool)
+    {
+        for (var i = 0; i < types.Count; i++)
+        {
+            var type = types[i];
+            if (type.HasFields)
+            {
+                for (var f = 0; f < type.Fields.Count; f++)
+                {
+                    var field = type.Fields[f];
+                    if (field.HasConstant && field.Constant is string str && !string.IsNullOrWhiteSpace(str))
+                    {
+                        AddLiteralVariantsToPool(pool, str);
+                    }
+                }
+            }
+
+            if (type.HasNestedTypes)
+            {
+                CollectTypeConstants(type.NestedTypes, pool);
+            }
+        }
+    }
+
+    private static void AddLiteralVariantsToPool(HashSet<string> pool, string raw)
+    {
+        pool.Add(raw);
+
+        if (ImGuiIdHelper.SplitVisibleAndId(raw, out var visible, out _) &&
+            !string.Equals(visible, raw, StringComparison.Ordinal))
+        {
+            pool.Add(visible);
+        }
+
+        var source = !string.IsNullOrEmpty(visible) ? visible : raw;
+        if (source.IndexOf('\n') >= 0)
+        {
+            var lines = source.Split('\n');
+            for (var i = 0; i < lines.Length; i++)
+            {
+                var line = lines[i].TrimEnd('\r');
+                if (!string.IsNullOrWhiteSpace(line))
+                {
+                    pool.Add(line);
+                }
+            }
+        }
     }
 }

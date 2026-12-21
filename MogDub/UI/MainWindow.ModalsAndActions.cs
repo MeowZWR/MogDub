@@ -721,4 +721,289 @@ public sealed partial class MainWindow
             _ => "尚未加载词库文件",
         };
     }
+
+    private void FlushObservedCaptureForPlugin(string internalName, string pluginVersion)
+    {
+        try
+        {
+            var observedTexts = this.recorder.GetObservedTexts(internalName);
+            var observedSamples = this.recorder.GetObservedPatternSamples(internalName);
+            if (observedTexts.Count > 0 || observedSamples.Count > 0)
+            {
+                this.repository.MergeObservedCaptureCache(
+                    internalName,
+                    pluginVersion,
+                    observedTexts,
+                    observedSamples);
+            }
+        }
+        catch (Exception ex)
+        {
+            this.log.Warning($"[MogDub] 保存 {internalName} 捕获打卡记录失败: {ex.Message}");
+        }
+    }
+
+    private void StartStaleAuditForPlugin(string internalName, string effectiveVersion, Vector2 anchorPos)
+    {
+        if (!this.activeStaleAudits.TryAdd(internalName, 0))
+        {
+            return;
+        }
+
+        this.PostNotice($"正在扫描 {internalName} 的过期词条（静态分析 + 字符串池 + 捕获打卡）...", StatusNoticeLevel.Info);
+
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                if (!this.contextTracker.TryGetPluginAssemblyPath(internalName, out var dllPath) ||
+                    string.IsNullOrWhiteSpace(dllPath))
+                {
+                    this.PostNotice($"过期词条扫描失败：未能定位 {internalName} 的已加载 DLL（请确认目标插件已启用加载）。", StatusNoticeLevel.Error);
+                    return;
+                }
+
+                var scanResult = StaticIlScanner.ScanPlugin(
+                    internalName,
+                    dllPath,
+                    msg => this.log.Warning(msg),
+                    collectLiteralPool: true);
+
+                if (!scanResult.Success)
+                {
+                    this.PostNotice(scanResult.Message, StatusNoticeLevel.Error);
+                    return;
+                }
+
+                var commandHelpMessages = this.commandService.GetCommandHelpMessagesForScan(internalName);
+                var liveObservedTexts = this.recorder.GetObservedTexts(internalName);
+                var liveObservedSamples = this.recorder.GetObservedPatternSamples(internalName);
+
+                var report = this.repository.AuditStaleEntries(
+                    internalName,
+                    effectiveVersion,
+                    scanResult,
+                    commandHelpMessages,
+                    liveObservedTexts,
+                    liveObservedSamples);
+
+                if (!report.Success)
+                {
+                    this.PostNotice(report.Message, StatusNoticeLevel.Error);
+                    return;
+                }
+
+                this.stalePruneAnchorPos = anchorPos;
+                this.stalePruneUserOverride = report.HasAnyUserStale;
+                this.stalePruneOfficial = report.HasAnyOfficialStale && this.configuration.IsAuthorMode;
+                this.stalePruneIncludePatterns = true;
+                this.positionStalePruneWindow = true;
+                this.focusStalePruneWindow = true;
+                Volatile.Write(ref this.pendingStaleAuditReport, report);
+
+                this.PostNotice(report.Message, report.HasAnyStale ? StatusNoticeLevel.Info : StatusNoticeLevel.Success);
+            }
+            catch (Exception ex)
+            {
+                this.log.Warning($"[MogDub] 过期词条扫描 {internalName} 异常: {ex.Message}");
+                this.PostNotice($"过期词条扫描异常：{ex.Message}", StatusNoticeLevel.Error);
+            }
+            finally
+            {
+                this.activeStaleAudits.TryRemove(internalName, out _);
+            }
+        });
+    }
+
+    private void DrawStalePruneModal(UiTheme theme)
+    {
+        var report = Volatile.Read(ref this.pendingStaleAuditReport);
+        if (report is null)
+        {
+            return;
+        }
+
+        var scale = ImGuiHelpers.GlobalScale;
+        var modalWidth = 490f * scale;
+        ImGui.SetNextWindowSizeConstraints(new Vector2(modalWidth, 0f), new Vector2(modalWidth, 620f * scale));
+
+        if (this.positionStalePruneWindow)
+        {
+            var viewport = ImGui.GetMainViewport();
+            var margin = 16f * scale;
+            var pos = new Vector2(
+                Math.Clamp(this.stalePruneAnchorPos.X, viewport.WorkPos.X + margin, viewport.WorkPos.X + viewport.WorkSize.X - margin),
+                Math.Clamp(this.stalePruneAnchorPos.Y, viewport.WorkPos.Y + margin, viewport.WorkPos.Y + viewport.WorkSize.Y - margin));
+            ImGui.SetNextWindowPos(pos, ImGuiCond.Always, new Vector2(0.5f, 0.25f));
+            this.positionStalePruneWindow = false;
+        }
+
+        if (this.focusStalePruneWindow)
+        {
+            ImGui.SetNextWindowFocus();
+            this.focusStalePruneWindow = false;
+        }
+
+        var open = true;
+        var versionLabel = string.IsNullOrWhiteSpace(report.PluginVersion) ? string.Empty : $" v{report.PluginVersion}";
+        ImGui.PushStyleVar(ImGuiStyleVar.WindowBorderSize, 1f);
+        var windowVisible = ImGui.Begin(
+            $"过期词条扫描与归档 - {report.InternalName}{versionLabel}###StalePruneModalWindow",
+            ref open,
+            ImGuiWindowFlags.AlwaysAutoResize |
+            ImGuiWindowFlags.NoCollapse |
+            ImGuiWindowFlags.NoDocking |
+            ImGuiWindowFlags.NoSavedSettings);
+        ImGui.PopStyleVar();
+
+        if (windowVisible)
+        {
+            ImGui.TextColored(
+                theme.TextPrimary,
+                $"保活统计：静态扫描 {report.KeptByStaticScanCount} 条 / 字符串池 {report.KeptByLiteralPoolCount} 条 / 捕获打卡 {report.KeptByCaptureCount} 条 / 动态规则 {report.KeptPatternsCount} 条");
+
+            ImGui.TextColored(
+                theme.TextSecondary,
+                $"扫描程序集 {report.ScannedAssemblyCount} 个、方法 {report.ScannedMethodCount} 个、字面量池 {report.LiteralPoolCount} 条、本版本捕获打卡 {report.CaptureObservedCount} 条。");
+
+            if (report.CaptureObservedCount == 0 && report.HasAnyStale)
+            {
+                ImGui.Spacing();
+                ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + modalWidth - (24f * scale));
+                ImGui.TextColored(
+                    theme.WarningText,
+                    "提示：当前版本暂无捕获模式打卡记录。如需更稳妥地保留运行时动态拼接词条，可先开启捕获模式浏览插件各页面后再扫描。");
+                ImGui.PopTextWrapPos();
+            }
+
+            ImGui.Spacing();
+            ImGui.Separator();
+            ImGui.Spacing();
+
+            if (!report.HasAnyStale)
+            {
+                ImGui.TextColored(theme.AccentText, "当前词典与新版 DLL 完全对齐，未发现需要归档的过期词条。");
+                ImGui.Spacing();
+                if (UiControls.DrawCompactActionButton("关闭###CloseStalePruneNoOp", theme))
+                {
+                    Volatile.Write(ref this.pendingStaleAuditReport, null);
+                }
+            }
+            else
+            {
+                if (report.HasAnyUserStale)
+                {
+                    UiControls.DrawStyledCheckbox(
+                        $"清理本地覆盖词典 (Translations)：{report.StaleUserEntryKeys.Count} 条词条（{report.StaleUserTranslatedEntryCount} 已译）、{report.StaleUserPatternKeys.Count} 条规则###StalePruneUserCheck",
+                        ref this.stalePruneUserOverride,
+                        theme);
+                }
+                else
+                {
+                    ImGui.TextColored(theme.TextSecondary, "本地覆盖词典 (Translations)：无过期词条");
+                }
+
+                if (report.HasAnyOfficialStale)
+                {
+                    ImGui.Spacing();
+                    UiControls.DrawStyledCheckbox(
+                        $"同时清理在线词库副本 (OfficialTranslations)：{report.StaleOfficialEntryKeys.Count} 条词条（{report.StaleOfficialTranslatedEntryCount} 已译）、{report.StaleOfficialPatternKeys.Count} 条规则###StalePruneOfficialCheck",
+                        ref this.stalePruneOfficial,
+                        theme);
+                    UiControls.SetItemTooltip("维护者发版瘦身用：清理后再导出发版 JSON 或发布到仓库即可去除历史废弃词条；普通用户建议取消勾选。");
+                }
+
+                var hasAnyStalePatterns = report.StaleUserPatternKeys.Count > 0 || report.StaleOfficialPatternKeys.Count > 0;
+                if (hasAnyStalePatterns)
+                {
+                    ImGui.Spacing();
+                    UiControls.DrawStyledCheckbox(
+                        "同时归档未命中的动态规则 (patterns)###StalePrunePatternsCheck",
+                        ref this.stalePruneIncludePatterns,
+                        theme);
+                }
+
+                if (report.PreviewItems.Count > 0)
+                {
+                    ImGui.Spacing();
+                    ImGui.TextColored(theme.TextSecondary, $"待归档词条抽样预览（前 {report.PreviewItems.Count} 条，优先展示已译词条）：");
+
+                    var childHeight = Math.Min(210f * scale, (report.PreviewItems.Count * 22f * scale) + (16f * scale));
+                    if (ImGui.BeginChild("###StalePreviewList", new Vector2(-1f, childHeight), true))
+                    {
+                        for (var i = 0; i < report.PreviewItems.Count; i++)
+                        {
+                            var item = report.PreviewItems[i];
+                            var tag = item.IsPattern ? "[规则]" : "[词条]";
+                            var sourceTag = item.FromUserOverride && item.FromOfficial
+                                ? "[双端]"
+                                : item.FromOfficial
+                                    ? "[在线]"
+                                    : "[本地]";
+                            var keyDisplay = FormatSingleLinePreview(item.Key);
+                            ImGui.TextColored(theme.TextPrimary, $"{tag}{sourceTag} {keyDisplay}");
+                            if (!string.IsNullOrWhiteSpace(item.Translation))
+                            {
+                                ImGui.TextColored(theme.TextSecondary, $"    → {FormatSingleLinePreview(item.Translation)}");
+                            }
+                        }
+                    }
+
+                    ImGui.EndChild();
+                }
+
+                ImGui.Spacing();
+                ImGui.PushTextWrapPos(ImGui.GetCursorPosX() + modalWidth - (24f * scale));
+                ImGui.TextColored(
+                    theme.TextSecondary,
+                    $"归档前将自动备份至 Translations/_backup，移出的词条会保存在 Translations/_archive/{report.InternalName}.stale.json；日后再次扫描到相同词条会自动恢复译文。");
+                ImGui.PopTextWrapPos();
+                ImGui.Spacing();
+
+                var canConfirm = (report.HasAnyUserStale && this.stalePruneUserOverride) ||
+                                 (report.HasAnyOfficialStale && this.stalePruneOfficial);
+
+                ImGui.BeginDisabled(!canConfirm);
+                var confirmClicked = UiControls.DrawCompactActionButton("确认归档清理###ConfirmStalePruneBtn", theme, accent: true);
+                ImGui.EndDisabled();
+
+                if (confirmClicked)
+                {
+                    var pruneResult = this.repository.ApplyStalePrune(
+                        report,
+                        pruneUserOverride: report.HasAnyUserStale && this.stalePruneUserOverride,
+                        pruneOfficial: report.HasAnyOfficialStale && this.stalePruneOfficial,
+                        includePatterns: this.stalePruneIncludePatterns);
+
+                    if (pruneResult.Success)
+                    {
+                        this.contextTracker.SyncPlugins();
+                        this.cachedBackupCounts[report.InternalName] = this.repository.GetUserOverrideBackupCount(report.InternalName);
+                    }
+
+                    this.PostNotice(pruneResult.Message, pruneResult.Success ? StatusNoticeLevel.Success : StatusNoticeLevel.Error);
+                    Volatile.Write(ref this.pendingStaleAuditReport, null);
+                }
+
+                ImGui.SameLine(0f, 8f * scale);
+                if (UiControls.DrawCompactActionButton("取消###CancelStalePruneBtn", theme))
+                {
+                    Volatile.Write(ref this.pendingStaleAuditReport, null);
+                }
+            }
+        }
+
+        ImGui.End();
+
+        if (!open)
+        {
+            Volatile.Write(ref this.pendingStaleAuditReport, null);
+        }
+    }
+
+    private static string FormatSingleLinePreview(string text, int maxLength = 72)
+    {
+        var singleLine = text.Replace("\r", string.Empty).Replace("\n", "\\n");
+        return singleLine.Length > maxLength ? singleLine[..maxLength] + "..." : singleLine;
+    }
 }

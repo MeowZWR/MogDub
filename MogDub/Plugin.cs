@@ -275,6 +275,22 @@ public sealed class Plugin : IDalamudPlugin
         this.onlineService.Dispose();
         this.dtrBarTranslator.Dispose();
         this.hookManager.Dispose();
+        try
+        {
+            foreach (var item in this.recorder.GetAllObservedSnapshots())
+            {
+                this.repository.MergeObservedCaptureCache(
+                    item.InternalName,
+                    item.PluginVersion,
+                    item.ObservedTexts,
+                    item.PatternSamples);
+            }
+        }
+        catch
+        {
+            // Ignore best-effort flush errors during plugin teardown
+        }
+
         this.contextTracker.Dispose();
         this.repository.Dispose();
         this.windowSystem.RemoveAllWindows();

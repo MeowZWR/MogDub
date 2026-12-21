@@ -62,7 +62,7 @@ public readonly record struct ResidentMetrics(
     int ResidentEntryCount,
     long EstimatedMemoryBytes);
 
-public sealed class TranslationRepository : IDisposable
+public sealed partial class TranslationRepository : IDisposable
 {
     private const int DeferredDisposeFrames = 4;
     private const int DeferredNativeFreeFrames = 3;
@@ -109,6 +109,7 @@ public sealed class TranslationRepository : IDisposable
     private readonly string bundledDir;
     private readonly string userOverrideDir;
     private readonly string backupDir;
+    private readonly string archiveDir;
     private readonly string releaseExportDir;
     private readonly Configuration? configuration;
     private readonly Action<string>? logWarning;
@@ -136,6 +137,8 @@ public sealed class TranslationRepository : IDisposable
 
     public string BackupDirectory => this.backupDir;
 
+    public string ArchiveDirectory => this.archiveDir;
+
     public string ReleaseExportDirectory => this.releaseExportDir;
 
     public TranslationRepository(
@@ -146,6 +149,7 @@ public sealed class TranslationRepository : IDisposable
         this.bundledDir = Path.Combine(configDir, "OfficialTranslations");
         this.userOverrideDir = Path.Combine(configDir, "Translations");
         this.backupDir = Path.Combine(this.userOverrideDir, "_backup");
+        this.archiveDir = Path.Combine(this.userOverrideDir, "_archive");
         this.releaseExportDir = Path.Combine(configDir, "ReleaseExport");
         this.configuration = configuration;
         this.logWarning = logWarning;
@@ -1311,6 +1315,9 @@ public sealed class TranslationRepository : IDisposable
 
         var bundledPatternMap = BuildPatternMap(bundledFile?.Patterns);
         var userPatternMap = BuildPatternMap(existingUserFile?.Patterns);
+        var staleArchive = this.TryLoadStaleArchive(canonicalName);
+        var staleArchivePatternMap = BuildStaleArchivePatternMap(staleArchive);
+        var revivedCount = 0;
 
         var addedPatterns = 0;
         for (var i = 0; i < scannedPatterns.Count; i++)
@@ -1344,7 +1351,20 @@ public sealed class TranslationRepository : IDisposable
             }
 
             var cloned = scanned.Clone();
-            if (cloned.IsTemplate)
+            if (staleArchivePatternMap.TryGetValue(key, out var archivedPattern) && archivedPattern.HasTranslation)
+            {
+                if (cloned.IsTemplate)
+                {
+                    cloned.Translation = archivedPattern.EffectiveTranslation;
+                }
+                else
+                {
+                    cloned.Replace = archivedPattern.EffectiveTranslation;
+                }
+
+                revivedCount++;
+            }
+            else if (cloned.IsTemplate)
             {
                 cloned.Translation = string.Empty;
             }
@@ -1415,10 +1435,20 @@ public sealed class TranslationRepository : IDisposable
                 continue;
             }
 
+            var revivedTranslation = string.Empty;
+            if (staleArchive?.Entries != null &&
+                staleArchive.Entries.TryGetValue(visibleText, out var archivedEntry) &&
+                archivedEntry != null &&
+                !string.IsNullOrWhiteSpace(archivedEntry.Translation))
+            {
+                revivedTranslation = archivedEntry.Translation;
+                revivedCount++;
+            }
+
             userEntries[visibleText] = new TranslationEntry
             {
                 Kind = kind ?? string.Empty,
-                Translation = string.Empty,
+                Translation = revivedTranslation,
             };
             addedEntries++;
         }
@@ -1486,7 +1516,9 @@ public sealed class TranslationRepository : IDisposable
 
         this.ReloadPlugin(canonicalName);
 
-        var msg = $"静态扫描完成：新增 {addedEntries} 条静态词条、{addedPatterns} 条动态模板";
+        var msg = revivedCount > 0
+            ? $"静态扫描完成：新增 {addedEntries} 条静态词条、{addedPatterns} 条动态模板（已从历史归档自动恢复 {revivedCount} 条译文）"
+            : $"静态扫描完成：新增 {addedEntries} 条静态词条、{addedPatterns} 条动态模板";
         return new StaticScanMergeResult(
             true,
             targetPath,

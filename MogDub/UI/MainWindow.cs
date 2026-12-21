@@ -41,6 +41,7 @@ public sealed partial class MainWindow : Window, IDisposable
     private readonly IPluginLog log;
     private readonly HashSet<uint> hoveredIconIds = new();
     private readonly ConcurrentDictionary<string, byte> activeStaticScans = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ConcurrentDictionary<string, byte> activeStaleAudits = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, int> cachedBackupCounts = new(StringComparer.OrdinalIgnoreCase);
     private readonly LightlessAtmosphere lightlessAtmosphere = new();
     private readonly StatusNoticeManager noticeManager = new();
@@ -63,6 +64,13 @@ public sealed partial class MainWindow : Window, IDisposable
     private bool removeAlsoArchiveUserOverride = true;
     private int importDialogActive;
     private int isPublishingTranslation;
+    private StaleAuditReport? pendingStaleAuditReport;
+    private bool focusStalePruneWindow;
+    private bool positionStalePruneWindow;
+    private Vector2 stalePruneAnchorPos;
+    private bool stalePruneUserOverride = true;
+    private bool stalePruneOfficial;
+    private bool stalePruneIncludePatterns = true;
 
     public MainWindow(
         Configuration configuration,
@@ -182,6 +190,7 @@ public sealed partial class MainWindow : Window, IDisposable
 
         this.DrawBottomStatusBar(loadedPlugins.Count, infos, loadedByName, theme);
         this.DrawRemoveConfirmModal(theme);
+        this.DrawStalePruneModal(theme);
 
         if (!ImGui.IsMouseDown(ImGuiMouseButton.Left))
         {

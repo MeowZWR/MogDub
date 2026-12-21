@@ -1715,13 +1715,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private bool TryGetDynamicRawTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
     {
-        var canPattern = this.translatedPatternIndex.Count > 0 &&
-                         this.translatedPatternIndex.CanPossiblyMatchUtf8(originalUtf8);
-        var canMultiline = (this.EntryCount > 0 || this.translatedPatternIndex.Count > 0) &&
-                           originalUtf8.Length <= MaxMultilineFallbackBytes &&
-                           originalUtf8.IndexOf((byte)'\n') >= 0;
-
-        if (!canPattern && !canMultiline)
+        if (!this.CanAttemptDynamicTranslation(originalUtf8, out var canPattern, out var canMultiline))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -1729,51 +1723,21 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         }
 
         var hash = ComputeFnv1a(originalUtf8);
-
-        lock (this.dynamicCacheLock)
+        if (this.TryLookupDynamicCache(
+                this.rawPositiveLru,
+                this.rawPositiveIndex,
+                hash,
+                originalUtf8,
+                hash,
+                originalUtf8,
+                out var cacheHit,
+                out translatedPtr,
+                out translatedByteLen))
         {
-            if (Volatile.Read(ref this.disposed) != 0)
-            {
-                translatedPtr = null;
-                translatedByteLen = 0;
-                return false;
-            }
-
-            if (this.TryLookupPositiveLruLocked(
-                    this.rawPositiveLru,
-                    this.rawPositiveIndex,
-                    hash,
-                    originalUtf8,
-                    out translatedPtr,
-                    out translatedByteLen))
-            {
-                return true;
-            }
-
-            if (this.IsInNegativeLruLocked(hash, originalUtf8))
-            {
-                translatedPtr = null;
-                translatedByteLen = 0;
-                return false;
-            }
+            return cacheHit;
         }
 
-        byte[]? translatedUtf8 = null;
-        if (canPattern)
-        {
-            var visibleText = Encoding.UTF8.GetString(originalUtf8);
-            if (this.TryApplyPatterns(visibleText, out var translatedVisible))
-            {
-                translatedUtf8 = Encoding.UTF8.GetBytes(translatedVisible);
-            }
-        }
-
-        if (translatedUtf8 is null && canMultiline)
-        {
-            this.TryTranslateMultilineUtf8(originalUtf8, out translatedUtf8);
-        }
-
-        if (translatedUtf8 is null)
+        if (!this.TryResolveDynamicVisibleUtf8(originalUtf8, canPattern, canMultiline, out var translatedUtf8))
         {
             this.RecordNegativeLru(hash, originalUtf8);
             translatedPtr = null;
@@ -1786,7 +1750,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             this.rawPositiveIndex,
             hash,
             originalUtf8,
-            translatedUtf8,
+            translatedUtf8!,
             out translatedPtr,
             out translatedByteLen);
     }
@@ -1798,20 +1762,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         out int translatedByteLen)
     {
         var visibleUtf8 = doubleHashIdx > 0 ? originalUtf8[..doubleHashIdx] : originalUtf8;
-        if (visibleUtf8.IsEmpty)
-        {
-            translatedPtr = null;
-            translatedByteLen = 0;
-            return false;
-        }
-
-        var canPattern = this.translatedPatternIndex.Count > 0 &&
-                         this.translatedPatternIndex.CanPossiblyMatchUtf8(visibleUtf8);
-        var canMultiline = (this.EntryCount > 0 || this.translatedPatternIndex.Count > 0) &&
-                           visibleUtf8.Length <= MaxMultilineFallbackBytes &&
-                           visibleUtf8.IndexOf((byte)'\n') >= 0;
-
-        if (!canPattern && !canMultiline)
+        if (visibleUtf8.IsEmpty || !this.CanAttemptDynamicTranslation(visibleUtf8, out var canPattern, out var canMultiline))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -1820,51 +1771,21 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
         var fullHash = ComputeFnv1a(originalUtf8);
         var visibleHash = doubleHashIdx > 0 ? ComputeFnv1a(visibleUtf8) : fullHash;
-
-        lock (this.dynamicCacheLock)
+        if (this.TryLookupDynamicCache(
+                this.idSafePositiveLru,
+                this.idSafePositiveIndex,
+                fullHash,
+                originalUtf8,
+                visibleHash,
+                visibleUtf8,
+                out var cacheHit,
+                out translatedPtr,
+                out translatedByteLen))
         {
-            if (Volatile.Read(ref this.disposed) != 0)
-            {
-                translatedPtr = null;
-                translatedByteLen = 0;
-                return false;
-            }
-
-            if (this.TryLookupPositiveLruLocked(
-                    this.idSafePositiveLru,
-                    this.idSafePositiveIndex,
-                    fullHash,
-                    originalUtf8,
-                    out translatedPtr,
-                    out translatedByteLen))
-            {
-                return true;
-            }
-
-            if (this.IsInNegativeLruLocked(visibleHash, visibleUtf8))
-            {
-                translatedPtr = null;
-                translatedByteLen = 0;
-                return false;
-            }
+            return cacheHit;
         }
 
-        byte[]? translatedVisibleUtf8 = null;
-        if (canPattern)
-        {
-            var visibleText = Encoding.UTF8.GetString(visibleUtf8);
-            if (this.TryApplyPatterns(visibleText, out var translatedVisible))
-            {
-                translatedVisibleUtf8 = Encoding.UTF8.GetBytes(translatedVisible);
-            }
-        }
-
-        if (translatedVisibleUtf8 is null && canMultiline)
-        {
-            this.TryTranslateMultilineUtf8(visibleUtf8, out translatedVisibleUtf8);
-        }
-
-        if (translatedVisibleUtf8 is null)
+        if (!this.TryResolveDynamicVisibleUtf8(visibleUtf8, canPattern, canMultiline, out var translatedVisibleUtf8))
         {
             this.RecordNegativeLru(visibleHash, visibleUtf8);
             translatedPtr = null;
@@ -1872,7 +1793,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return false;
         }
 
-        var renderedUtf8 = BuildIdSafeUtf8(originalUtf8, doubleHashIdx, translatedVisibleUtf8);
+        var renderedUtf8 = BuildIdSafeUtf8(originalUtf8, doubleHashIdx, translatedVisibleUtf8!);
         return this.StorePositiveLru(
             this.idSafePositiveLru,
             this.idSafePositiveIndex,
@@ -1881,6 +1802,97 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             renderedUtf8,
             out translatedPtr,
             out translatedByteLen);
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool CanAttemptDynamicTranslation(ReadOnlySpan<byte> visibleUtf8, out bool canPattern, out bool canMultiline)
+    {
+        canPattern = this.translatedPatternIndex.Count > 0 &&
+                     this.translatedPatternIndex.CanPossiblyMatchUtf8(visibleUtf8);
+        canMultiline = (this.EntryCount > 0 || this.translatedPatternIndex.Count > 0) &&
+                       visibleUtf8.Length <= MaxMultilineFallbackBytes &&
+                       visibleUtf8.IndexOf((byte)'\n') >= 0;
+        return canPattern || canMultiline;
+    }
+
+    private bool TryLookupDynamicCache(
+        LinkedList<DynamicPositiveCacheEntry> positiveLru,
+        Dictionary<ulong, List<LinkedListNode<DynamicPositiveCacheEntry>>> positiveIndex,
+        ulong positiveHash,
+        ReadOnlySpan<byte> positiveKeyUtf8,
+        ulong negativeHash,
+        ReadOnlySpan<byte> negativeKeyUtf8,
+        out bool positiveHit,
+        out byte* translatedPtr,
+        out int translatedByteLen)
+    {
+        lock (this.dynamicCacheLock)
+        {
+            if (Volatile.Read(ref this.disposed) != 0)
+            {
+                positiveHit = false;
+                translatedPtr = null;
+                translatedByteLen = 0;
+                return true;
+            }
+
+            if (this.TryLookupPositiveLruLocked(
+                    positiveLru,
+                    positiveIndex,
+                    positiveHash,
+                    positiveKeyUtf8,
+                    out translatedPtr,
+                    out translatedByteLen))
+            {
+                positiveHit = true;
+                return true;
+            }
+
+            if (this.IsInNegativeLruLocked(negativeHash, negativeKeyUtf8))
+            {
+                positiveHit = false;
+                translatedPtr = null;
+                translatedByteLen = 0;
+                return true;
+            }
+        }
+
+        positiveHit = false;
+        translatedPtr = null;
+        translatedByteLen = 0;
+        return false;
+    }
+
+    private bool TryResolveDynamicVisibleUtf8(
+        ReadOnlySpan<byte> visibleUtf8,
+        bool canPattern,
+        bool canMultiline,
+        out byte[]? translatedUtf8)
+    {
+        translatedUtf8 = null;
+        if (canPattern)
+        {
+            var visibleText = Encoding.UTF8.GetString(visibleUtf8);
+            if (this.TryApplyPatterns(visibleText, out var translatedVisible))
+            {
+                translatedUtf8 = Encoding.UTF8.GetBytes(translatedVisible);
+            }
+        }
+
+        if (translatedUtf8 != null &&
+            translatedUtf8.Length <= MaxMultilineFallbackBytes &&
+            translatedUtf8.AsSpan().IndexOf((byte)'\n') >= 0 &&
+            this.TryTranslateMultilineUtf8(translatedUtf8, out var refinedUtf8) &&
+            refinedUtf8 != null)
+        {
+            translatedUtf8 = refinedUtf8;
+        }
+        else if (translatedUtf8 is null && canMultiline)
+        {
+            this.TryTranslateMultilineUtf8(visibleUtf8, out translatedUtf8);
+        }
+
+        return translatedUtf8 != null;
     }
 
     private bool TryTranslateMultilineUtf8(ReadOnlySpan<byte> visibleUtf8, out byte[]? translatedUtf8)
