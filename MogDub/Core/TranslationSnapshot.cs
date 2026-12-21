@@ -13,10 +13,12 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 {
     private const ulong FnvOffsetBasis = 14695981039346656037UL;
     private const ulong FnvPrime = 1099511628211UL;
-    private const int DynamicPositiveCacheCapacity = 128;
+    private const int DynamicPositiveCacheCapacity = 256;
     private const int DynamicNegativeCacheCapacity = 2048;
     private const int DynamicNegativeCacheMaxEntryBytes = 2048;
     private const int DynamicNegativeCacheMaxTotalBytes = 512 * 1024;
+    private const int MaxMultilineFallbackBytes = 8192;
+    private const int MaxMultilineFallbackLines = 64;
     private static readonly TimeSpan PatternMatchTimeout = TimeSpan.FromMilliseconds(25);
 
     private struct Slot
@@ -1624,14 +1626,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return true;
         }
 
-        if (this.translatedPatternIndex.Count > 0)
-        {
-            return this.TryGetPatternRawTranslation(originalUtf8, out translatedPtr, out translatedByteLen);
-        }
-
-        translatedPtr = null;
-        translatedByteLen = 0;
-        return false;
+        return this.TryGetDynamicRawTranslation(originalUtf8, out translatedPtr, out translatedByteLen);
     }
 
     public bool TryTranslatePlainText(string originalText, out string translatedText)
@@ -1695,14 +1690,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                 return true;
             }
 
-            if (this.translatedPatternIndex.Count > 0)
-            {
-                return this.TryGetPatternIdSafeTranslation(originalUtf8, doubleHashIdx: -1, out translatedPtr, out translatedByteLen);
-            }
-
-            translatedPtr = null;
-            translatedByteLen = 0;
-            return false;
+            return this.TryGetDynamicIdSafeTranslation(originalUtf8, doubleHashIdx: -1, out translatedPtr, out translatedByteLen);
         }
 
         if (doubleHashIdx == 0)
@@ -1722,19 +1710,18 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return this.GetOrCreateComboTranslation(originalUtf8, rawTransPtr, rawTransLen, suffixUtf8, out translatedPtr, out translatedByteLen);
         }
 
-        if (this.translatedPatternIndex.Count > 0)
-        {
-            return this.TryGetPatternIdSafeTranslation(originalUtf8, doubleHashIdx, out translatedPtr, out translatedByteLen);
-        }
-
-        translatedPtr = null;
-        translatedByteLen = 0;
-        return false;
+        return this.TryGetDynamicIdSafeTranslation(originalUtf8, doubleHashIdx, out translatedPtr, out translatedByteLen);
     }
 
-    private bool TryGetPatternRawTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
+    private bool TryGetDynamicRawTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
     {
-        if (!this.translatedPatternIndex.CanPossiblyMatchUtf8(originalUtf8))
+        var canPattern = this.translatedPatternIndex.Count > 0 &&
+                         this.translatedPatternIndex.CanPossiblyMatchUtf8(originalUtf8);
+        var canMultiline = (this.EntryCount > 0 || this.translatedPatternIndex.Count > 0) &&
+                           originalUtf8.Length <= MaxMultilineFallbackBytes &&
+                           originalUtf8.IndexOf((byte)'\n') >= 0;
+
+        if (!canPattern && !canMultiline)
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -1771,8 +1758,22 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             }
         }
 
-        var visibleText = Encoding.UTF8.GetString(originalUtf8);
-        if (!this.TryApplyPatterns(visibleText, out var translatedVisible))
+        byte[]? translatedUtf8 = null;
+        if (canPattern)
+        {
+            var visibleText = Encoding.UTF8.GetString(originalUtf8);
+            if (this.TryApplyPatterns(visibleText, out var translatedVisible))
+            {
+                translatedUtf8 = Encoding.UTF8.GetBytes(translatedVisible);
+            }
+        }
+
+        if (translatedUtf8 is null && canMultiline)
+        {
+            this.TryTranslateMultilineUtf8(originalUtf8, out translatedUtf8);
+        }
+
+        if (translatedUtf8 is null)
         {
             this.RecordNegativeLru(hash, originalUtf8);
             translatedPtr = null;
@@ -1780,7 +1781,6 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return false;
         }
 
-        var translatedUtf8 = Encoding.UTF8.GetBytes(translatedVisible);
         return this.StorePositiveLru(
             this.rawPositiveLru,
             this.rawPositiveIndex,
@@ -1791,14 +1791,27 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             out translatedByteLen);
     }
 
-    private bool TryGetPatternIdSafeTranslation(
+    private bool TryGetDynamicIdSafeTranslation(
         ReadOnlySpan<byte> originalUtf8,
         int doubleHashIdx,
         out byte* translatedPtr,
         out int translatedByteLen)
     {
         var visibleUtf8 = doubleHashIdx > 0 ? originalUtf8[..doubleHashIdx] : originalUtf8;
-        if (visibleUtf8.IsEmpty || !this.translatedPatternIndex.CanPossiblyMatchUtf8(visibleUtf8))
+        if (visibleUtf8.IsEmpty)
+        {
+            translatedPtr = null;
+            translatedByteLen = 0;
+            return false;
+        }
+
+        var canPattern = this.translatedPatternIndex.Count > 0 &&
+                         this.translatedPatternIndex.CanPossiblyMatchUtf8(visibleUtf8);
+        var canMultiline = (this.EntryCount > 0 || this.translatedPatternIndex.Count > 0) &&
+                           visibleUtf8.Length <= MaxMultilineFallbackBytes &&
+                           visibleUtf8.IndexOf((byte)'\n') >= 0;
+
+        if (!canPattern && !canMultiline)
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -1836,8 +1849,22 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             }
         }
 
-        var visibleText = Encoding.UTF8.GetString(visibleUtf8);
-        if (!this.TryApplyPatterns(visibleText, out var translatedVisible))
+        byte[]? translatedVisibleUtf8 = null;
+        if (canPattern)
+        {
+            var visibleText = Encoding.UTF8.GetString(visibleUtf8);
+            if (this.TryApplyPatterns(visibleText, out var translatedVisible))
+            {
+                translatedVisibleUtf8 = Encoding.UTF8.GetBytes(translatedVisible);
+            }
+        }
+
+        if (translatedVisibleUtf8 is null && canMultiline)
+        {
+            this.TryTranslateMultilineUtf8(visibleUtf8, out translatedVisibleUtf8);
+        }
+
+        if (translatedVisibleUtf8 is null)
         {
             this.RecordNegativeLru(visibleHash, visibleUtf8);
             translatedPtr = null;
@@ -1845,12 +1872,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return false;
         }
 
-        var originalRawText = doubleHashIdx > 0
-            ? Encoding.UTF8.GetString(originalUtf8)
-            : visibleText;
-        var renderedText = ImGuiIdHelper.BuildRenderedTranslation(originalRawText, translatedVisible, preserveImGuiId: true);
-        var renderedUtf8 = Encoding.UTF8.GetBytes(renderedText);
-
+        var renderedUtf8 = BuildIdSafeUtf8(originalUtf8, doubleHashIdx, translatedVisibleUtf8);
         return this.StorePositiveLru(
             this.idSafePositiveLru,
             this.idSafePositiveIndex,
@@ -1859,6 +1881,135 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             renderedUtf8,
             out translatedPtr,
             out translatedByteLen);
+    }
+
+    private bool TryTranslateMultilineUtf8(ReadOnlySpan<byte> visibleUtf8, out byte[]? translatedUtf8)
+    {
+        translatedUtf8 = null;
+        if (visibleUtf8.IsEmpty || visibleUtf8.Length > MaxMultilineFallbackBytes)
+        {
+            return false;
+        }
+
+        var lineCount = 0;
+        var anyLineTranslated = false;
+        using var buffer = new System.IO.MemoryStream(visibleUtf8.Length + 64);
+
+        var pos = 0;
+        while (pos <= visibleUtf8.Length)
+        {
+            if (++lineCount > MaxMultilineFallbackLines)
+            {
+                return false;
+            }
+
+            var remaining = visibleUtf8[pos..];
+            var nlRelIdx = remaining.IndexOf((byte)'\n');
+            var hasNewline = nlRelIdx >= 0;
+            var rawLine = hasNewline ? remaining[..nlRelIdx] : remaining;
+            var hasCr = rawLine.Length > 0 && rawLine[^1] == (byte)'\r';
+            var lineUtf8 = hasCr ? rawLine[..^1] : rawLine;
+
+            if (lineUtf8.IsEmpty || IsAsciiWhitespaceOnly(lineUtf8))
+            {
+                buffer.Write(lineUtf8);
+            }
+            else if (this.EntryCount > 0 && this.TryFindSlot(lineUtf8, out var lineSlot))
+            {
+                var rawTransSpan = new ReadOnlySpan<byte>(this.slots[lineSlot].RawTranslatedPtr, this.slots[lineSlot].RawTranslatedLen);
+                if (!rawTransSpan.SequenceEqual(lineUtf8))
+                {
+                    anyLineTranslated = true;
+                }
+
+                buffer.Write(rawTransSpan);
+            }
+            else if (this.translatedPatternIndex.Count > 0 &&
+                     this.translatedPatternIndex.CanPossiblyMatchUtf8(lineUtf8))
+            {
+                var lineText = Encoding.UTF8.GetString(lineUtf8);
+                if (this.TryApplyPatterns(lineText, out var translatedLine) &&
+                    !string.Equals(translatedLine, lineText, StringComparison.Ordinal))
+                {
+                    var lineTransUtf8 = Encoding.UTF8.GetBytes(translatedLine);
+                    buffer.Write(lineTransUtf8);
+                    anyLineTranslated = true;
+                }
+                else
+                {
+                    buffer.Write(lineUtf8);
+                }
+            }
+            else
+            {
+                buffer.Write(lineUtf8);
+            }
+
+            if (hasCr)
+            {
+                buffer.WriteByte((byte)'\r');
+            }
+
+            if (hasNewline)
+            {
+                buffer.WriteByte((byte)'\n');
+                pos += nlRelIdx + 1;
+            }
+            else
+            {
+                break;
+            }
+        }
+
+        if (!anyLineTranslated)
+        {
+            return false;
+        }
+
+        var result = buffer.ToArray();
+        if (result.AsSpan().SequenceEqual(visibleUtf8))
+        {
+            return false;
+        }
+
+        translatedUtf8 = result;
+        return true;
+    }
+
+    private static byte[] BuildIdSafeUtf8(ReadOnlySpan<byte> originalUtf8, int doubleHashIdx, byte[] translatedVisibleUtf8)
+    {
+        if (doubleHashIdx < 0)
+        {
+            var result = new byte[translatedVisibleUtf8.Length + 3 + originalUtf8.Length];
+            Buffer.BlockCopy(translatedVisibleUtf8, 0, result, 0, translatedVisibleUtf8.Length);
+            var offset = translatedVisibleUtf8.Length;
+            result[offset] = (byte)'#';
+            result[offset + 1] = (byte)'#';
+            result[offset + 2] = (byte)'#';
+            originalUtf8.CopyTo(result.AsSpan(offset + 3));
+            return result;
+        }
+
+        var suffix = originalUtf8[doubleHashIdx..];
+        var combined = new byte[translatedVisibleUtf8.Length + suffix.Length];
+        Buffer.BlockCopy(translatedVisibleUtf8, 0, combined, 0, translatedVisibleUtf8.Length);
+        suffix.CopyTo(combined.AsSpan(translatedVisibleUtf8.Length));
+        return combined;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool IsAsciiWhitespaceOnly(ReadOnlySpan<byte> utf8)
+    {
+        for (var i = 0; i < utf8.Length; i++)
+        {
+            var b = utf8[i];
+            if (b != (byte)' ' && b != (byte)'\t' && b != (byte)'\r' && b != (byte)'\v' && b != (byte)'\f')
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private bool TryApplyPatterns(string visibleText, out string translatedVisible)
