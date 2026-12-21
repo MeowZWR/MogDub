@@ -329,6 +329,9 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate void IgProgressBarDelegate(float fraction, Vector2 sizeArg, byte* overlay);
 
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte* ImFontCalcWordWrapPositionADelegate(ImFont* self, float scale, byte* text, byte* textEnd, float wrapWidth);
+
     private sealed class ManagedHookEntry : IDisposable
     {
         public readonly HookEntryStatus Status;
@@ -452,6 +455,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private Hook<IgBeginMenuDelegate>? beginMenuHook;
     private Hook<IgBeginPopupModalDelegate>? beginPopupModalHook;
     private Hook<IgProgressBarDelegate>? progressBarHook;
+    private Hook<ImFontCalcWordWrapPositionADelegate>? calcWordWrapHook;
 
     private readonly HookEntryStatus textUnformattedStatus;
     private readonly HookEntryStatus buttonStatus;
@@ -500,6 +504,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private readonly HookEntryStatus beginMenuStatus;
     private readonly HookEntryStatus beginPopupModalStatus;
     private readonly HookEntryStatus progressBarStatus;
+    private readonly HookEntryStatus calcWordWrapStatus;
 
     private int disposed;
 
@@ -561,6 +566,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
         this.beginMenuStatus = this.CreateStatus("MenuItem", "igBeginMenu");
         this.beginPopupModalStatus = this.CreateStatus("Begin", "igBeginPopupModal");
         this.progressBarStatus = this.CreateStatus("ProgressBar", "igProgressBar");
+        this.calcWordWrapStatus = this.CreateStatus("WordWrap", "ImFont_CalcWordWrapPositionA");
 
         var moduleHandle = GetModuleHandleW("cimgui.dll");
         if (moduleHandle == 0)
@@ -614,6 +620,7 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             this.RegisterFailed(this.beginMenuStatus, missingModuleMsg);
             this.RegisterFailed(this.beginPopupModalStatus, missingModuleMsg);
             this.RegisterFailed(this.progressBarStatus, missingModuleMsg);
+            this.RegisterFailed(this.calcWordWrapStatus, missingModuleMsg);
             this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
             return;
         }
@@ -853,6 +860,12 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             this.progressBarStatus,
             this.DetourProgressBar);
 
+        this.calcWordWrapHook = this.InstallHook<ImFontCalcWordWrapPositionADelegate>(
+            moduleHandle,
+            this.calcWordWrapStatus,
+            this.DetourCalcWordWrapPositionA,
+            followTailCallJump: true);
+
         this.EnableInstalledHooks();
         this.hookStatuses = this.entries.Select(static e => e.Status).ToArray();
     }
@@ -994,7 +1007,8 @@ public sealed unsafe class ImGuiHookManager : IDisposable
     private Hook<TDelegate>? InstallHook<TDelegate>(
         nint moduleHandle,
         HookEntryStatus status,
-        TDelegate detour) where TDelegate : Delegate
+        TDelegate detour,
+        bool followTailCallJump = false) where TDelegate : Delegate
     {
         if (!NativeLibrary.TryGetExport(moduleHandle, status.ExportName, out var exportAddress) || exportAddress == 0)
         {
@@ -1004,9 +1018,16 @@ public sealed unsafe class ImGuiHookManager : IDisposable
             return null;
         }
 
+        var hookAddress = exportAddress;
+        if (followTailCallJump && *(byte*)exportAddress == 0xE9)
+        {
+            var rel32 = *(int*)(exportAddress + 1);
+            hookAddress = exportAddress + 5 + rel32;
+        }
+
         try
         {
-            var hook = this.interopProvider.HookFromAddress(exportAddress, detour);
+            var hook = this.interopProvider.HookFromAddress(hookAddress, detour);
             status.IsHealthy = true;
             status.ErrorMessage = string.Empty;
 
@@ -4075,5 +4096,39 @@ public sealed unsafe class ImGuiHookManager : IDisposable
 
         translatedUtf8 = Array.Empty<byte>();
         return false;
+    }
+
+    private byte* DetourCalcWordWrapPositionA(ImFont* self, float scale, byte* text, byte* textEnd, float wrapWidth)
+    {
+        var original = this.calcWordWrapHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 ||
+            !this.configuration.GlobalEnabled ||
+            self == null ||
+            text == null ||
+            scale <= 0f ||
+            wrapWidth <= 0f)
+        {
+            return original(self, scale, text, textEnd, wrapWidth);
+        }
+
+        this.calcWordWrapStatus.IncrementIntercept();
+
+        try
+        {
+            if (!CjkWordWrapHelper.ContainsCjkOrFullwidthInLine(text, textEnd))
+            {
+                this.calcWordWrapStatus.IncrementPassthrough();
+                return original(self, scale, text, textEnd, wrapWidth);
+            }
+
+            var wrapPos = CjkWordWrapHelper.CalcWordWrapPosition(self, scale, text, textEnd, wrapWidth);
+            this.calcWordWrapStatus.IncrementTranslationHit();
+            return wrapPos;
+        }
+        catch
+        {
+            this.calcWordWrapStatus.IncrementPassthrough();
+            return original(self, scale, text, textEnd, wrapWidth);
+        }
     }
 }
