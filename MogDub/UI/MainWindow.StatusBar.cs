@@ -202,7 +202,8 @@ public sealed partial class MainWindow
         ImGui.SetCursorScreenPos(leftRegionMin);
         var leftClicked = ImGui.InvisibleButton("###BottomStatusInfoHit", new Vector2(hitWidth, frameHeight));
         var leftHovered = ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled);
-        if (leftHovered)
+        var isCtrlHeld = ImGui.GetIO().KeyCtrl;
+        if (leftHovered && ((hasActiveNotice && isPinnedError) || isCtrlHeld))
         {
             ImGui.SetMouseCursor(ImGuiMouseCursor.Hand);
         }
@@ -213,7 +214,7 @@ public sealed partial class MainWindow
             {
                 this.noticeManager.DismissActive();
             }
-            else
+            else if (isCtrlHeld)
             {
                 this.diagnosticWindow.Toggle();
             }
@@ -306,7 +307,7 @@ public sealed partial class MainWindow
                     StatusNoticeLevel.Info);
             }
 
-            UiControls.SetItemTooltip("修正 ImGui 原生仅按空格换行导致的中文提前断行与英文命令被截断问题（全局字体生效，默认关闭）");
+            UiControls.SetItemTooltip("修正 ImGui 原生仅按空格换行导致的中文提前断行与英文命令被截断问题（全局字体生效）");
             ImGui.EndPopup();
         }
         var dividerX = prevBtnRight + groupDividerPad;
@@ -370,7 +371,7 @@ public sealed partial class MainWindow
         }
         else
         {
-            ImGui.TextColored(theme.TextMuted, "点击此处打开 / 关闭 Hook 与诊断独立窗口 (/mogdub diag)");
+            ImGui.TextColored(theme.TextMuted, "按住 Ctrl + 点击可打开 / 关闭 Hook 与诊断独立窗口 (/mogdub diag)");
         }
 
         ImGui.Spacing();
