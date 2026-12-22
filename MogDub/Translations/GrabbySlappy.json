@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1660",
+  "pluginVersion": "0.1.1740",
   "entries": {
     "  (worn now)": {
       "kind": "Selectable",
@@ -11,10 +11,6 @@
       "kind": "Text",
       "translation": "  距离过远"
     },
-    "\"Me\" before any selfie: how you hold it, and how pairs see you (Back too).": {
-      "kind": "Text",
-      "translation": "自拍前的“我”视角：你的握持方式，以及配对好友看到你的样子（含后置镜头）。"
-    },
     "(1 motor)": {
       "kind": "Text",
       "translation": "（1 个马达）"
@@ -22,6 +18,10 @@
     "(Experimental)": {
       "kind": "Text",
       "translation": "（实验性）"
+    },
+    "(L)": {
+      "kind": "Text",
+      "translation": "(左)"
     },
     "(Not set)": {
       "kind": "Text",
@@ -147,6 +147,10 @@
       "kind": "Text",
       "translation": "一款同时包含 SFW 与 NSFW 内容的插件，可实时移动角色骨骼——带来各种有趣的效果。"
     },
+    "A brief tongue peek with each smile.": {
+      "kind": "Text",
+      "translation": "每次微笑时短暂探出舌尖。"
+    },
     "A buzz on each slap.": {
       "kind": "Tooltip",
       "translation": "每次拍打触发一次震动。"
@@ -179,10 +183,6 @@
       "kind": "Tooltip",
       "translation": "用手撸动肉棒时的音效——每次来回抽动都会触发。"
     },
-    "A handle on your sign hand: left drag moves it, hold right and drag to turn it (Shift: roll), the wheel brings it nearer or further. Kept for each sign and hand.": {
-      "kind": "Text",
-      "translation": "手势控制手柄：左键拖动移动，按住右键拖动旋转（按住 Shift 翻滚），滚轮拉近或拉远。每个手势与左右手独立保存。"
-    },
     "A leash from the leasher's hand to the leashed one. Between the same two again: that one changed to this.": {
       "kind": "Tooltip",
       "translation": "从牵引者手中连接到被牵引者的牵引绳。对同一对角色再次添加时，会直接修改原有牵引绳。"
@@ -207,9 +207,9 @@
       "kind": "Tooltip",
       "translation": "配对对象遥控你的玩具（/slappy remote）：对方控制你的玩具时，你的实体玩具也会同步震动。"
     },
-    "A phone in your hand - selfies, the back camera, or watch yourself hold it. Very unfinished!  (/slappy phone)": {
+    "A phone in your hand - selfies, the back camera, or watch yourself hold it.  (/slappy phone)": {
       "kind": "Text",
-      "translation": "手持手机——自拍、后置摄像头或观看自己拿手机的样子。目前还非常未完成！（/slappy phone）"
+      "translation": "手持手机——支持自拍、后置镜头，或观看自己手持手机的样子。（/slappy phone）"
     },
     "A pink dot where the shots come out - with a line the way they go. Only while this is open.": {
       "kind": "Tooltip",
@@ -247,9 +247,9 @@
       "kind": "Text",
       "translation": "演员"
     },
-    "Above 100% exaggerates the expression and may cause clipping.": {
+    "Above 100% exaggerates the pose and may cause clipping.": {
       "kind": "Text",
-      "translation": "超过 100% 会夸张化表情，可能导致穿模。"
+      "translation": "超过 100% 会夸大姿势幅度，可能会导致穿模。"
     },
     "Above your chest the fingers point up, below it down; leaning the way the arm reaches (as on a partner).": {
       "kind": "Text",
@@ -307,6 +307,10 @@
       "kind": "Button",
       "translation": "添加配对"
     },
+    "Add text to the shot": {
+      "kind": "Text",
+      "translation": "为照片添加文字"
+    },
     "Add to favorites": {
       "kind": "DrawListText",
       "translation": "添加到收藏"
@@ -335,6 +339,10 @@
       "kind": "Text",
       "translation": "调整速度"
     },
+    "Adjust value": {
+      "kind": "Text",
+      "translation": "调整数值"
+    },
     "Adjust your height to reach a kiss.": {
       "kind": "Text",
       "translation": "调整身高以便够到亲吻位置。"
@@ -350,6 +358,10 @@
     "Again": {
       "kind": "Button",
       "translation": "再次记录"
+    },
+    "Ahead": {
+      "kind": "RadioButton",
+      "translation": "正前方"
     },
     "Ahegao": {
       "kind": "Combo",
@@ -367,6 +379,10 @@
       "kind": "Text",
       "translation": "向左 / 向右瞄准"
     },
+    "Aim selfie": {
+      "kind": "Text",
+      "translation": "调整自拍朝向"
+    },
     "Aim selfie camera": {
       "kind": "Text",
       "translation": "对准自拍镜头"
@@ -374,6 +390,10 @@
     "Aimed cum": {
       "kind": "Text",
       "translation": "定向射精"
+    },
+    "Aiming at the picked spot.": {
+      "kind": "Text",
+      "translation": "正在瞄准所选位置。"
     },
     "Alert": {
       "kind": "Combo",
@@ -431,6 +451,10 @@
       "kind": "Text",
       "translation": "允许在副本中使用"
     },
+    "Allow joins automatically when your hands are free. Ask shows a request. Deny declines silently. Individual permissions take priority.": {
+      "kind": "Text",
+      "translation": "“允许”会在双手空闲时自动加入；“询问”会弹出请求提示；“拒绝”会静默婉拒。单独设置的玩家权限优先。"
+    },
     "Allow skips the prompt. Ask shows a request. Deny declines requests automatically. Existing pair permissions still apply.": {
       "kind": "Text",
       "translation": "“允许”会跳过提示；“询问”会显示请求；“拒绝”会自动拒绝请求。现有配对权限仍然生效。"
@@ -455,6 +479,14 @@
       "kind": "Text",
       "translation": "已添加。"
     },
+    "Already at default": {
+      "kind": "DrawListText",
+      "translation": "已是默认值"
+    },
+    "Already at defaults.": {
+      "kind": "Text",
+      "translation": "已全部恢复默认。"
+    },
     "Already the default.": {
       "kind": "Tooltip",
       "translation": "已经是默认值。"
@@ -467,6 +499,10 @@
       "kind": "Text",
       "translation": "Alt + 拖动"
     },
+    "Alt + Q": {
+      "kind": "DrawListText",
+      "translation": "Alt + Q"
+    },
     "Always Accept": {
       "kind": "Button",
       "translation": "总是接受"
@@ -478,6 +514,10 @@
     "Always counted as having one, even if it isn't found on the body.\nOff: found on the body as usual.": {
       "kind": "Tooltip",
       "translation": "即使身体上未检测到，也始终视为拥有。\n关闭：按常规方式在身体上检测。"
+    },
+    "Always on while the phone is out.": {
+      "kind": "Text",
+      "translation": "拿出手机时始终开启。"
     },
     "Amazed": {
       "kind": "Combo",
@@ -531,6 +571,10 @@
       "kind": "Combo",
       "translation": "抱歉"
     },
+    "Apply": {
+      "kind": "Text",
+      "translation": "应用"
+    },
     "Apply and reconnect": {
       "kind": "Button",
       "translation": "应用并重新连接"
@@ -558,10 +602,6 @@
     "Arms keep hanging": {
       "kind": "Text",
       "translation": "双臂保持下垂"
-    },
-    "As it comes": {
-      "kind": "Tooltip",
-      "translation": "已为默认"
     },
     "As it starts you go down so your chest is at the shaft.\nHold the crouch key and scroll to adjust.": {
       "kind": "Tooltip",
@@ -687,10 +727,6 @@
       "kind": "Text",
       "translation": "相对髋关节向后偏移"
     },
-    "Back to as it comes": {
-      "kind": "Tooltip",
-      "translation": "恢复默认"
-    },
     "Back to defaults": {
       "kind": "Button",
       "translation": "恢复默认设置"
@@ -711,9 +747,9 @@
       "kind": "Text",
       "translation": "恢复为内置形状。"
     },
-    "Back: only where the camera is.": {
+    "Back uses its own grip and looks out through the rear lens.": {
       "kind": "Text",
-      "translation": "后置：仅显示摄像头所在位置。"
+      "translation": "“后置”模式使用独立的握持姿势，并通过后置镜头向外取景。"
     },
     "Ball physics": {
       "kind": "Checkbox",
@@ -746,6 +782,10 @@
     "Beam": {
       "kind": "Combo",
       "translation": "满足"
+    },
+    "Beckon": {
+      "kind": "Combo",
+      "translation": "招手"
     },
     "Behavior": {
       "kind": "Text",
@@ -807,6 +847,10 @@
       "kind": "Text",
       "translation": "格挡 [F] - 按住\n大幅降低所受伤害且不会陷入硬直。格挡期间无法攻击。"
     },
+    "Blow Kiss": {
+      "kind": "Combo",
+      "translation": "飞吻"
+    },
     "Blowjob": {
       "kind": "CollapsingHeader",
       "translation": "口交"
@@ -831,13 +875,13 @@
       "kind": "Combo",
       "translation": "身体部位"
     },
+    "Bored": {
+      "kind": "Combo",
+      "translation": "无聊"
+    },
     "Bot": {
       "kind": "Text",
       "translation": "受方"
-    },
-    "Both": {
-      "kind": "RadioButton",
-      "translation": "两者"
     },
     "Both hands": {
       "kind": "Text",
@@ -854,6 +898,10 @@
     "Both players must enable Auto-Pair and share a supported sync plugin. Direct pairs are unchanged.": {
       "kind": "Text",
       "translation": "双方玩家都必须启用自动配对，并使用同一个受支持的同步插件。直接配对不受影响。"
+    },
+    "Both players must enable Auto-Pair and share a supported sync plugin. Direct pairs are unchanged.\nDetected plugins: Lightless": {
+      "kind": "Text",
+      "translation": "双方玩家均需启用自动配对，并使用同一款受支持的同步插件。已直接配对的对象不受影响。\n检测到的插件：Lightless"
     },
     "Both players must enable Auto-Pair and share a supported sync plugin. Direct pairs are unchanged.\nDetected plugins: None detected": {
       "kind": "Text",
@@ -947,6 +995,10 @@
       "kind": "Text",
       "translation": "凸起 (%)"
     },
+    "Bunny Ears": {
+      "kind": "Combo",
+      "translation": "兔耳朵"
+    },
     "Butt": {
       "kind": "Checkbox",
       "translation": "臀部"
@@ -971,6 +1023,10 @@
       "kind": "Text",
       "translation": "用手机遥控配对对象的玩具震动。选中目标（配对对象或测试分身）；未选中任何目标时可控制自己的玩具进行试用。操作前会先询问对方，与发起 DPS 相同。"
     },
+    "CHARACTER": {
+      "kind": "Text",
+      "translation": "角色"
+    },
     "CONTROL": {
       "kind": "Text",
       "translation": "控制"
@@ -982,6 +1038,10 @@
     "Cage Setup": {
       "kind": "CollapsingHeader",
       "translation": "贞操锁设置"
+    },
+    "Call Me": {
+      "kind": "Combo",
+      "translation": "打电话"
     },
     "Camera off the phone: right in the shot": {
       "kind": "Text",
@@ -1006,6 +1066,18 @@
     "Cancel": {
       "kind": "Button",
       "translation": "取消"
+    },
+    "Cancel pick": {
+      "kind": "Button",
+      "translation": "取消选取"
+    },
+    "Cancel picking": {
+      "kind": "Text",
+      "translation": "取消选取"
+    },
+    "Capture": {
+      "kind": "Text",
+      "translation": "拍摄"
     },
     "Capture my face": {
       "kind": "Button",
@@ -1034,6 +1106,10 @@
     "Carrying a free leash (the pose)": {
       "kind": "CollapsingHeader",
       "translation": "手持空牵引绳（姿势）"
+    },
+    "Cat Paws": {
+      "kind": "Combo",
+      "translation": "猫爪"
     },
     "Catch up start": {
       "kind": "Text",
@@ -1071,6 +1147,10 @@
       "kind": "Text",
       "translation": "链条粗细"
     },
+    "Chain: one strength for the whole face.": {
+      "kind": "Text",
+      "translation": "联动：整张脸共用一个强度值。"
+    },
     "Changes apply from the next grab or slap. They are not saved: use Copy values and send them over.": {
       "kind": "Text",
       "translation": "修改将在下次抓取或拍打时生效。这些设置不会被保存：请点击“复制数值”并发送给开发者。"
@@ -1087,9 +1167,37 @@
       "kind": "Text",
       "translation": "聊天栏"
     },
+    "Cheek Hook": {
+      "kind": "Combo",
+      "translation": "勾拉脸颊"
+    },
+    "Cheek Puff": {
+      "kind": "Combo",
+      "translation": "鼓腮帮"
+    },
+    "Cheeks": {
+      "kind": "Text",
+      "translation": "脸颊"
+    },
+    "Chef's Kiss": {
+      "kind": "Combo",
+      "translation": "主厨之吻"
+    },
     "Chest's share": {
       "kind": "Text",
       "translation": "胸部占比"
+    },
+    "Chewing": {
+      "kind": "Combo",
+      "translation": "咀嚼"
+    },
+    "Choose a point": {
+      "kind": "Text",
+      "translation": "选择一个点位"
+    },
+    "Choose pair or actor": {
+      "kind": "Combo",
+      "translation": "选择配对对象或角色"
     },
     "Choose pose": {
       "kind": "Text",
@@ -1139,13 +1247,13 @@
       "kind": "DrawListText",
       "translation": "清空搜索"
     },
-    "Click a point on the posed surface. The strand will follow the skin as it moves.": {
-      "kind": "Tooltip",
-      "translation": "在摆好姿势的表面上点击一点。拉丝会随皮肤移动而跟随。"
-    },
     "Click it on you... (Esc)": {
       "kind": "Button",
       "translation": "在自己身上点击定位... (Esc)"
+    },
+    "Click on your face to set the spot.": {
+      "kind": "Text",
+      "translation": "点击你的面部以设定位置。"
     },
     "Click the L or M icon to toggle that mode.": {
       "kind": "Text",
@@ -1162,6 +1270,10 @@
     "Click the entry to open or close the main window.": {
       "kind": "Text",
       "translation": "点击该条目打开或关闭主窗口。"
+    },
+    "Click the ground to aim. Right-click cancels.": {
+      "kind": "Text",
+      "translation": "点击地面进行瞄准，右键取消。"
     },
     "Click the left hand on - (Esc: cancel)": {
       "kind": "Text",
@@ -1206,6 +1318,10 @@
     "Click the very tip of your penis (Esc: cancel)": {
       "kind": "Text",
       "translation": "点击阴茎最前端（Esc：取消）"
+    },
+    "Click to set the key.": {
+      "kind": "Text",
+      "translation": "点击设置快捷键。"
     },
     "Click where it is": {
       "kind": "Button",
@@ -1263,17 +1379,13 @@
       "kind": "Text",
       "translation": "扣在裆部（贞操锁）"
     },
-    "Close": {
-      "kind": "Button",
-      "translation": "关闭"
-    },
-    "Closed lips unless Tongue out is enabled.": {
+    "Closed lips unless Tongue is on.": {
       "kind": "Text",
-      "translation": "除非启用“伸舌”，否则嘴唇闭合。"
+      "translation": "除非开启舌头，否则保持闭唇。"
     },
-    "Closed lips unless Tongue out is enabled.\nBased on a female Miqo'te pose.": {
+    "Closed lips unless Tongue is on.\nBased on a female Miqo'te pose.": {
       "kind": "Text",
-      "translation": "除非启用“伸舌”，否则嘴唇闭合。\n基于女性猫魅族姿势。"
+      "translation": "除非开启舌头，否则保持闭唇。\n基于女性猫魅族姿势制作。"
     },
     "Closer (-) or further (+) than the example grip.": {
       "kind": "Tooltip",
@@ -1291,6 +1403,10 @@
       "kind": "Text",
       "translation": "衣物层级"
     },
+    "Cocky": {
+      "kind": "Combo",
+      "translation": "得意洋洋"
+    },
     "Code": {
       "kind": "Text",
       "translation": "配对码"
@@ -1298,6 +1414,14 @@
     "Colour": {
       "kind": "Text",
       "translation": "颜色"
+    },
+    "Combine": {
+      "kind": "Text",
+      "translation": "组合"
+    },
+    "Combined face active": {
+      "kind": "Text",
+      "translation": "组合表情已生效"
     },
     "Coming in a cage: it squirts out of the cage's hole instead of cum.": {
       "kind": "Text",
@@ -1483,9 +1607,17 @@
       "kind": "Text",
       "translation": "崩溃测试"
     },
+    "Crazy": {
+      "kind": "Combo",
+      "translation": "疯狂"
+    },
     "Crossed": {
       "kind": "Button",
       "translation": "抱臂"
+    },
+    "Crossed Arms": {
+      "kind": "Combo",
+      "translation": "双臂抱胸"
     },
     "Crouch": {
       "kind": "Text",
@@ -1530,6 +1662,10 @@
     "Ctrl + click / drag on the leashed one: where it's clipped on.\nCtrl + the mouse wheel: the clip out of their skin / in closer.": {
       "kind": "Text",
       "translation": "Ctrl + 点击 / 拖拽被牵引者：调整扣环扣住的位置。\nCtrl + 鼠标滚轮：让扣环远离或贴近其皮肤。"
+    },
+    "Ctrl + drag": {
+      "kind": "Text",
+      "translation": "Ctrl + 拖动"
     },
     "Ctrl / Alt + LMB": {
       "kind": "Text",
@@ -1631,6 +1767,10 @@
       "kind": "CollapsingHeader",
       "translation": "四肢垂落"
     },
+    "Dead Inside": {
+      "kind": "Combo",
+      "translation": "生无可恋"
+    },
     "Debug: the biggest 16:9 frame that fits, centred (with thirds) - what a 16:9 crop keeps.": {
       "kind": "Tooltip",
       "translation": "调试：居中显示可容纳的最大 16:9 画框（带三分线）——即 16:9 裁剪保留的区域。"
@@ -1727,6 +1867,10 @@
       "kind": "Text",
       "translation": "已禁用"
     },
+    "Disappointed": {
+      "kind": "Combo",
+      "translation": "失望"
+    },
     "Disconnect": {
       "kind": "Button",
       "translation": "断开连接"
@@ -1738,6 +1882,10 @@
     "Discord": {
       "kind": "DrawListText",
       "translation": "Discord"
+    },
+    "Disgusted": {
+      "kind": "Combo",
+      "translation": "嫌弃"
     },
     "Distance": {
       "kind": "Text",
@@ -1758,10 +1906,6 @@
     "Distance, pussy": {
       "kind": "Text",
       "translation": "距离（小穴）"
-    },
-    "Don't show this again": {
-      "kind": "Checkbox",
-      "translation": "不再显示此提示"
     },
     "Don't show this mode's status note": {
       "kind": "Text",
@@ -1823,9 +1967,29 @@
       "kind": "Text",
       "translation": "拖动分栏以重新排序"
     },
+    "Drag the hand up or down to raise or lower the shoulder.": {
+      "kind": "Text",
+      "translation": "上下拖动手部以抬高或放低肩膀。"
+    },
     "Drag the preview to move the notes": {
       "kind": "Text",
       "translation": "拖动预览框以移动提示位置"
+    },
+    "Drag to orbit. Scroll to bring the phone closer or further - on the stick, to change its length.": {
+      "kind": "Text",
+      "translation": "拖动可环绕旋转。滚轮可拉近或拉远手机距离——使用自拍杆时则调整杆长。"
+    },
+    "Drag to orbit. Scroll to bring the phone closer or further - on the stick, to change its length. Hold Alt + Q to aim or tap to center.": {
+      "kind": "Text",
+      "translation": "拖动可环绕旋转。滚轮可拉近或拉远手机距离——使用自拍杆时则调整杆长。按住 Alt + Q 可瞄准，轻按则居中。"
+    },
+    "Drag to orbit. Scroll to bring the phone closer or further - on the stick, to change its length. Hold Not set to aim or tap to center.": {
+      "kind": "Text",
+      "translation": "拖动可环绕旋转。滚轮可拉近或拉远手机距离——使用自拍杆时则调整杆长。按住「未设置」可瞄准，轻按则居中。"
+    },
+    "Drag to orbit. Scroll to bring the phone closer or further - on the stick, to change its length. Hold Shift to aim or tap to center.": {
+      "kind": "Text",
+      "translation": "拖动可环绕旋转。滚轮可拉近或拉远手机距离——使用自拍杆时则调整杆长。按住 Shift 可瞄准，轻按则居中。"
     },
     "Drag: move round the shaft  -  wheel: thicker / thinner  -  Ctrl: the other hand mirrored": {
       "kind": "Text",
@@ -1835,13 +1999,13 @@
       "kind": "Text",
       "translation": "拖动：移动手指  -  滚轮：拉近 / 拉远  -  Ctrl：镜像同步另一只手"
     },
-    "Drag: swing the elbow  -  Ctrl: the other arm mirrored": {
-      "kind": "Text",
-      "translation": "拖动：摆动手肘  -  Ctrl：镜像同步另一条手臂"
-    },
     "Drag: swing the elbow round  -  Ctrl: the other arm mirrored": {
       "kind": "Text",
       "translation": "拖动：绕轴摆动手肘  -  Ctrl：镜像同步另一条手臂"
+    },
+    "Dramatic Gasp": {
+      "kind": "Combo",
+      "translation": "夸张惊呼"
     },
     "Draw in after cumming": {
       "kind": "Checkbox",
@@ -1871,13 +2035,21 @@
       "kind": "Text",
       "translation": "滴落点（相对锁孔偏移）"
     },
-    "Drips off your lips - off the tongue's tip with the tongue out.": {
+    "Drips from the lips or the tip of the extended tongue.": {
       "kind": "Text",
-      "translation": "从嘴唇滴落——伸舌时从舌尖滴落。"
+      "translation": "从嘴唇或伸出的舌尖处滴落。"
     },
     "Drool": {
       "kind": "Checkbox",
       "translation": "口水拉丝"
+    },
+    "Drool: off": {
+      "kind": "Text",
+      "translation": "口水：关"
+    },
+    "Drool: on": {
+      "kind": "Text",
+      "translation": "口水：开"
     },
     "Droop": {
       "kind": "Text",
@@ -1923,9 +2095,9 @@
       "kind": "Button",
       "translation": "耳部"
     },
-    "Edit": {
-      "kind": "Checkbox",
-      "translation": "编辑"
+    "Edit Pose": {
+      "kind": "Text",
+      "translation": "编辑姿势"
     },
     "Edit here": {
       "kind": "DrawListText",
@@ -1954,6 +2126,10 @@
     "Effects": {
       "kind": "Text",
       "translation": "效果"
+    },
+    "Elbow": {
+      "kind": "Text",
+      "translation": "手肘"
     },
     "Elbow (deg)": {
       "kind": "Text",
@@ -1986,6 +2162,14 @@
     "Elbow speed": {
       "kind": "Text",
       "translation": "手肘移动速度"
+    },
+    "Elevation": {
+      "kind": "Text",
+      "translation": "高度角"
+    },
+    "Embarrassed": {
+      "kind": "Combo",
+      "translation": "害羞"
     },
     "Enable": {
       "kind": "Text",
@@ -2071,17 +2255,13 @@
       "kind": "Text",
       "translation": "日常"
     },
+    "Everyone around looks at the camera. Only you see it.": {
+      "kind": "Text",
+      "translation": "周围所有人都会看向镜头。仅对你自己可见。"
+    },
     "Everyone is welcome": {
       "kind": "Text",
       "translation": "欢迎大家加入"
-    },
-    "Everything in here back to as it comes": {
-      "kind": "Tooltip",
-      "translation": "将此处全部恢复默认"
-    },
-    "Everything in here is as it comes": {
-      "kind": "Tooltip",
-      "translation": "此处已全部为默认"
     },
     "Everything lets go: your hands, your leashes (back in your hands), walking with anyone -\nand you slip off a pair's leash. Also: /slappy stop": {
       "kind": "Text",
@@ -2115,6 +2295,18 @@
       "kind": "Text",
       "translation": "表情"
     },
+    "Expression blend": {
+      "kind": "Text",
+      "translation": "表情混合"
+    },
+    "Expressions": {
+      "kind": "RadioButton",
+      "translation": "表情"
+    },
+    "Expressive": {
+      "kind": "Text",
+      "translation": "丰富表情"
+    },
     "Extra turn on every part's finger direction (set each part's own one above).": {
       "kind": "Tooltip",
       "translation": "对所有部位的手指朝向施加额外旋转（可在上方单独设置各部位）。"
@@ -2122,6 +2314,18 @@
     "Extreme flood": {
       "kind": "Text",
       "translation": "大量涌出"
+    },
+    "Eye Pop": {
+      "kind": "Combo",
+      "translation": "瞪大双眼"
+    },
+    "Eyebrow Raise": {
+      "kind": "Combo",
+      "translation": "挑眉"
+    },
+    "Eyes": {
+      "kind": "Checkbox",
+      "translation": "眼部"
     },
     "Eyes look at it too": {
       "kind": "Checkbox",
@@ -2151,6 +2355,10 @@
       "kind": "WindowTitle",
       "translation": "表情捕获"
     },
+    "Face each other within arm's reach.": {
+      "kind": "Text",
+      "translation": "在触手可及的距离内面对彼此。"
+    },
     "Face poses": {
       "kind": "Text",
       "translation": "面部表情"
@@ -2158,6 +2366,14 @@
     "Face the point you are grabbing.": {
       "kind": "Text",
       "translation": "面向你正在抓摸的位置。"
+    },
+    "Facepalm": {
+      "kind": "Combo",
+      "translation": "捂脸"
+    },
+    "Faces": {
+      "kind": "Text",
+      "translation": "面部表情"
     },
     "Facewear": {
       "kind": "Button",
@@ -2231,6 +2447,18 @@
       "kind": "Text",
       "translation": "微调"
     },
+    "Finger Frame": {
+      "kind": "Combo",
+      "translation": "手指取景框"
+    },
+    "Finger Guns": {
+      "kind": "Combo",
+      "translation": "手指枪"
+    },
+    "Finger Heart": {
+      "kind": "Combo",
+      "translation": "手指比心"
+    },
     "Finger curl (deg)": {
       "kind": "Text",
       "translation": "手指弯曲 (度)"
@@ -2250,6 +2478,10 @@
     "Fingers": {
       "kind": "Checkbox",
       "translation": "手指"
+    },
+    "Fingers Crossed": {
+      "kind": "Combo",
+      "translation": "交叉手指"
     },
     "Fingers bent": {
       "kind": "Text",
@@ -2274,6 +2506,10 @@
     "First person": {
       "kind": "Text",
       "translation": "第一人称"
+    },
+    "Fist Bump": {
+      "kind": "Text",
+      "translation": "碰拳"
     },
     "Fist pump": {
       "kind": "Text",
@@ -2314,6 +2550,10 @@
     "Floor watch": {
       "kind": "Button",
       "translation": "地面监测"
+    },
+    "Flustered": {
+      "kind": "Combo",
+      "translation": "慌乱脸红"
     },
     "Follow a pair who leads me by the hand": {
       "kind": "Checkbox",
@@ -2363,6 +2603,10 @@
       "kind": "Text",
       "translation": "前臂抬起"
     },
+    "Forehead Touch": {
+      "kind": "Text",
+      "translation": "额头相抵"
+    },
     "Forget Settings": {
       "kind": "Text",
       "translation": "重置设置"
@@ -2387,6 +2631,10 @@
       "kind": "Text",
       "translation": "前 / 后"
     },
+    "Frame": {
+      "kind": "Button",
+      "translation": "取景"
+    },
     "Frame the lips with two fingers.": {
       "kind": "Text",
       "translation": "用两根手指框住嘴唇。"
@@ -2399,9 +2647,17 @@
       "kind": "RadioButton",
       "translation": "自由模式"
     },
-    "Free hands only. Nearby pairs can see it.": {
+    "Free the actor's hands first.": {
       "kind": "Text",
-      "translation": "仅限空手时使用，附近配对可见。"
+      "translation": "请先空出该角色的双手。"
+    },
+    "Free your hands first.": {
+      "kind": "Text",
+      "translation": "请先空出你的双手。"
+    },
+    "Free your hands to respond to the invitation.": {
+      "kind": "Text",
+      "translation": "请先空出你的双手以回应邀请。"
     },
     "Freeze its animation": {
       "kind": "Checkbox",
@@ -2418,6 +2674,10 @@
     "From the base": {
       "kind": "Text",
       "translation": "距根部位置"
+    },
+    "Full": {
+      "kind": "Text",
+      "translation": "完整"
     },
     "Full-size puddle under me": {
       "kind": "Button",
@@ -2462,6 +2722,10 @@
     "General": {
       "kind": "TabItem",
       "translation": "常规"
+    },
+    "Gestures": {
+      "kind": "Text",
+      "translation": "手势动作"
     },
     "Get dressed again": {
       "kind": "Button",
@@ -2518,10 +2782,6 @@
     "Gold": {
       "kind": "Selectable",
       "translation": "金色"
-    },
-    "Got it": {
-      "kind": "Button",
-      "translation": "知道了"
     },
     "Grab": {
       "kind": "TabItem",
@@ -2615,6 +2875,10 @@
       "kind": "Checkbox",
       "translation": "头发"
     },
+    "Half Heart": {
+      "kind": "Text",
+      "translation": "双人比心"
+    },
     "Half a minute into any DPS using your mouth, anus, pussy or penis, your nipples start dripping milk - till it's over.": {
       "kind": "Tooltip",
       "translation": "使用口部、后庭、小穴或阴茎进行任何 DPS 互动半分钟后，乳头会开始滴乳，直到互动结束。"
@@ -2623,9 +2887,17 @@
       "kind": "Text",
       "translation": "以最大强度运行半秒——飞机杯抽动一次。"
     },
+    "Hand": {
+      "kind": "Text",
+      "translation": "手部"
+    },
     "Hand Demo": {
       "kind": "WindowTitle",
       "translation": "手部演示"
+    },
+    "Hand Kiss": {
+      "kind": "Text",
+      "translation": "吻手礼"
     },
     "Hand L": {
       "kind": "Combo",
@@ -2727,6 +2999,10 @@
       "kind": "DrawListText",
       "translation": "牵手"
     },
+    "Handshake": {
+      "kind": "Text",
+      "translation": "握手"
+    },
     "Hang lower when soft": {
       "kind": "Text",
       "translation": "疲软时下垂幅度"
@@ -2803,14 +3079,6 @@
       "kind": "Tooltip",
       "translation": "沉重而松垮——摆动幅度大且明显下垂。"
     },
-    "Held in your left hand. Switching mirrors the controls.": {
-      "kind": "Text",
-      "translation": "握在左手。切换后会镜像反转操控方向。"
-    },
-    "Held in your right hand. Switching mirrors the controls.": {
-      "kind": "Text",
-      "translation": "握在右手。切换后会镜像反转操控方向。"
-    },
     "Held while selected.": {
       "kind": "Text",
       "translation": "选中时持续保持。"
@@ -2851,10 +3119,6 @@
       "kind": "Text",
       "translation": "隐藏除指令帮助以外的插件消息。"
     },
-    "Hide the phone hand in Selfie / Back (your screen only)": {
-      "kind": "Checkbox",
-      "translation": "在自拍 / 后置模式下隐藏拿手机的手（仅本地画面）"
-    },
     "Hide with UI": {
       "kind": "Checkbox",
       "translation": "随 UI 隐藏"
@@ -2862,6 +3126,14 @@
     "Hide your own head, hair and hat locally.": {
       "kind": "Text",
       "translation": "仅在本地隐藏自己的头部、头发和帽子。"
+    },
+    "High": {
+      "kind": "Button",
+      "translation": "高位"
+    },
+    "High Five": {
+      "kind": "Text",
+      "translation": "击掌"
     },
     "High five": {
       "kind": "Text",
@@ -2878,6 +3150,10 @@
     "Hold LMB": {
       "kind": "Text",
       "translation": "按住左键"
+    },
+    "Hold Space to capture. The photo is saved and copied.\nRight-click for the folder.": {
+      "kind": "Text",
+      "translation": "按住空格键拍照，照片会自动保存并复制到剪贴板。\n右键点击打开保存文件夹。"
     },
     "Hold and click to slap. Keep holding to grab.": {
       "kind": "Text",
@@ -2927,6 +3203,10 @@
       "kind": "Checkbox",
       "translation": "同时固定伴侣"
     },
+    "Hold to aim. Drag while holding to turn the camera.": {
+      "kind": "Text",
+      "translation": "按住以瞄准，按住期间拖动可转动镜头。"
+    },
     "Hold to aim. Tap to face yourself.": {
       "kind": "Text",
       "translation": "长按以对准镜头，轻按面向自己。"
@@ -2950,6 +3230,10 @@
     "Hold: the kiss ends as you let go of the mouse. Toggle: it stays - press the key again to end it. Click to switch.": {
       "kind": "Tooltip",
       "translation": "按住：松开鼠标即结束亲吻。切换：亲吻会保持，再按一次该键结束。点击切换模式。"
+    },
+    "Holding Back Laughter": {
+      "kind": "Combo",
+      "translation": "憋笑"
     },
     "Holding a part makes your character grab it with a hand (both with the group key).\nToo far for your arm: the normal grab instead.": {
       "kind": "Tooltip",
@@ -2975,6 +3259,10 @@
       "kind": "Combo",
       "translation": "孔位预设"
     },
+    "Horizontal": {
+      "kind": "Text",
+      "translation": "水平"
+    },
     "Horns": {
       "kind": "Button",
       "translation": "头角"
@@ -2990,6 +3278,10 @@
     "How bright its highlights are.": {
       "kind": "Tooltip",
       "translation": "高光的明亮程度。"
+    },
+    "How close people have to be to look at the camera.": {
+      "kind": "Text",
+      "translation": "周围角色需要多近才会看向镜头。"
     },
     "How close the mouse has to be to a skin dot to grab it (pixels, default 48).": {
       "kind": "Tooltip",
@@ -3023,6 +3315,10 @@
       "kind": "Tooltip",
       "translation": "相对勃起时的朝向，向下朝腿部可偏移的最大幅度。"
     },
+    "How far forward the hand reaches.": {
+      "kind": "Text",
+      "translation": "手部向前伸出的距离。"
+    },
     "How far from you": {
       "kind": "Text",
       "translation": "距你多远"
@@ -3042,10 +3338,6 @@
     "How far out from your face toward the phone (its camera) the hand is.": {
       "kind": "Tooltip",
       "translation": "手部从你面部朝手机（镜头）方向伸出的距离。"
-    },
-    "How far out in front of your face the back camera is.": {
-      "kind": "Tooltip",
-      "translation": "后置镜头位于你面部正前方的距离。"
     },
     "How far past your arm's length (shoulder to wrist) the held spot can get before the hand lets go - for 0.3 s\n(grabbing reaches about as far: 5 points less) (50: the default). It takes hold again once back 13 points inside that.\nBigger: the arm stretches out further (it can look over-straight) before letting go.": {
       "kind": "Tooltip",
@@ -3327,6 +3619,10 @@
       "kind": "Tooltip",
       "translation": "防止穿模时手臂的判定粗细（1 约等于上臂 8 厘米、前臂 6.5 厘米）。"
     },
+    "How you and your pairs see the phone in Me before a selfie.": {
+      "kind": "Text",
+      "translation": "在自拍前，你和配对对象在“本人”视角下看到的手机状态。"
+    },
     "Hug": {
       "kind": "DrawListText",
       "translation": "拥抱"
@@ -3346,10 +3642,6 @@
     "I have a pussy": {
       "kind": "Checkbox",
       "translation": "我有阴道"
-    },
-    "Idle face": {
-      "kind": "Text",
-      "translation": "待机表情"
     },
     "If kisses miss, select the center of your lips on your character.": {
       "kind": "Text",
@@ -3415,6 +3707,10 @@
       "kind": "Text",
       "translation": "拳中位置：朝向拇指"
     },
+    "Include tongue movement with Matching Face.": {
+      "kind": "Text",
+      "translation": "启用配套表情时包含舌头动作。"
+    },
     "Individual mutes only. Group mutes are excluded.": {
       "kind": "Text",
       "translation": "仅限个人静音，不包含群组静音。"
@@ -3443,6 +3739,10 @@
       "kind": "Text",
       "translation": "界面"
     },
+    "Interface  /  Game interface": {
+      "kind": "DrawListText",
+      "translation": "界面  /  游戏界面"
+    },
     "Intiface Central address": {
       "kind": "Text",
       "translation": "Intiface Central 地址"
@@ -3462,6 +3762,18 @@
     "Invalid sync server. Use a wss:// address without credentials, query or fragment.": {
       "kind": "Text",
       "translation": "同步服务器无效。请使用不含认证信息、查询参数或锚点的 wss:// 地址。"
+    },
+    "Invitation declined.": {
+      "kind": "Text",
+      "translation": "邀请已被拒绝。"
+    },
+    "Invitation expired.": {
+      "kind": "Text",
+      "translation": "邀请已过期。"
+    },
+    "Invitations": {
+      "kind": "Text",
+      "translation": "邀请"
     },
     "It does what you're doing now, and stays in it": {
       "kind": "Tooltip",
@@ -3531,13 +3843,29 @@
       "kind": "Text",
       "translation": "欢迎加入 Discord 反馈问题、提交 Bug 和提出建议！"
     },
+    "Judging": {
+      "kind": "Combo",
+      "translation": "审视"
+    },
     "Just you come.": {
       "kind": "Tooltip",
       "translation": "仅你自己高潮/射精。"
     },
+    "Keep Expression": {
+      "kind": "Text",
+      "translation": "保持表情"
+    },
     "Keep NPCs with you out of range": {
       "kind": "Checkbox",
       "translation": "超出范围时保持 NPC 跟随"
+    },
+    "Keep Sign": {
+      "kind": "Text",
+      "translation": "保持手势"
+    },
+    "Keep Watching": {
+      "kind": "Combo",
+      "translation": "盯着你"
     },
     "Keep apart": {
       "kind": "Text",
@@ -3550,6 +3878,10 @@
     "Keep counts locally on this computer.": {
       "kind": "Text",
       "translation": "在此电脑本地保存计数。"
+    },
+    "Keep distance while orbiting": {
+      "kind": "Checkbox",
+      "translation": "环绕旋转时保持距离"
     },
     "Keep dripping": {
       "kind": "Checkbox",
@@ -3570,6 +3902,10 @@
     "Keep notes in place.": {
       "kind": "Text",
       "translation": "固定屏幕提示位置。"
+    },
+    "Keep phone hand out of shot (your screen only)": {
+      "kind": "Text",
+      "translation": "让持机手避开画面（仅自己的画面可见）"
     },
     "Keep the arm out of the body": {
       "kind": "Checkbox",
@@ -3598,6 +3934,18 @@
     "Keybinds": {
       "kind": "TabItem",
       "translation": "按键绑定"
+    },
+    "Keybinds  /  Availability": {
+      "kind": "DrawListText",
+      "translation": "快捷键  /  可用性"
+    },
+    "Keybinds  /  Hands": {
+      "kind": "DrawListText",
+      "translation": "快捷键  /  手部"
+    },
+    "Keybinds  /  Together": {
+      "kind": "DrawListText",
+      "translation": "快捷键  /  双人互动"
     },
     "Kick": {
       "kind": "DrawListText",
@@ -3698,6 +4046,10 @@
     "LMB": {
       "kind": "Text",
       "translation": "鼠标左键"
+    },
+    "LMB + drag": {
+      "kind": "Text",
+      "translation": "左键 + 拖动"
     },
     "Lactate": {
       "kind": "Text",
@@ -3847,6 +4199,10 @@
       "kind": "Combo",
       "translation": "左脸颊"
     },
+    "Left click: select eyes\nRight click: select mouth.": {
+      "kind": "Text",
+      "translation": "左键点击：选择眼部表情\n右键点击：选择嘴部表情。"
+    },
     "Left drag: move  -  right drag: turn (Shift: roll)  -  wheel: nearer / further  -  Ctrl: the other hand mirrored": {
       "kind": "Text",
       "translation": "左键拖动：移动  -  右键拖动：旋转（Shift：翻滚）  -  滚轮：拉近 / 拉远  -  Ctrl：镜像同步另一只手"
@@ -3923,6 +4279,10 @@
       "kind": "Text",
       "translation": "松开所有交互"
     },
+    "Level": {
+      "kind": "Button",
+      "translation": "平视"
+    },
     "Lick sounds": {
       "kind": "Text",
       "translation": "舔舐音效"
@@ -3955,9 +4315,17 @@
       "kind": "Tooltip",
       "translation": "开始前与伴侣对齐位置——由 SimpleHeels 移动你的位置，并与对方同步动画。"
     },
+    "Lip Bite": {
+      "kind": "Combo",
+      "translation": "咬唇"
+    },
     "Lip V": {
       "kind": "Text",
       "translation": "嘴唇 V 字"
+    },
+    "Lip drip": {
+      "kind": "Text",
+      "translation": "嘴唇滴落"
     },
     "Lip tease": {
       "kind": "Text",
@@ -3970,6 +4338,10 @@
     "Load": {
       "kind": "Button",
       "translation": "加载"
+    },
+    "Local preview • no invite": {
+      "kind": "Text",
+      "translation": "本地预览 • 不发送邀请"
     },
     "Lock into my animation": {
       "kind": "Button",
@@ -3987,9 +4359,17 @@
       "kind": "Combo",
       "translation": "外观"
     },
+    "Look at lens": {
+      "kind": "Checkbox",
+      "translation": "看向镜头"
+    },
     "Look for toys again - turn yours on first.": {
       "kind": "Tooltip",
       "translation": "重新扫描玩具——请先打开你的玩具。"
+    },
+    "Look through the rear lens. Scroll to zoom.": {
+      "kind": "Text",
+      "translation": "通过后置镜头观察，滚动滚轮可缩放。"
     },
     "Loop length": {
       "kind": "Text",
@@ -4003,6 +4383,14 @@
       "kind": "WindowTitle",
       "translation": "四肢垂落"
     },
+    "Lost in Thought": {
+      "kind": "Combo",
+      "translation": "陷入沉思"
+    },
+    "Low": {
+      "kind": "Button",
+      "translation": "低位"
+    },
     "Low: a sharp mirror shine; high: soft, brushed.": {
       "kind": "Tooltip",
       "translation": "低：锐利的镜面反光；高：柔和的拉丝质感。"
@@ -4010,6 +4398,10 @@
     "Lower hands": {
       "kind": "Button",
       "translation": "放下双手"
+    },
+    "Lowering hands keeps your idle face.\nChoose None in Face to clear it.": {
+      "kind": "Text",
+      "translation": "放下双手后会保留你的待机表情。\n在“面部表情”中选择“无”即可清除。"
     },
     "Lying": {
       "kind": "Combo",
@@ -4027,13 +4419,21 @@
       "kind": "Button",
       "translation": "生成我的替身"
     },
-    "Match the expression to the sign. Lower your hands to return to your idle face.": {
-      "kind": "Text",
-      "translation": "使表情与手势相匹配。放下双手后恢复为待机表情。"
-    },
     "Match the stroke": {
       "kind": "ComboPreview",
       "translation": "随抽插节奏"
+    },
+    "Matching Face": {
+      "kind": "Text",
+      "translation": "配套表情"
+    },
+    "Matching Face is off for this emote.\nResetting Face keeps the emote active.": {
+      "kind": "Text",
+      "translation": "此情感动作未启用配套表情。\n重置面部表情不会中断该动作。"
+    },
+    "Matching face on. Click to use your own expression.": {
+      "kind": "Text",
+      "translation": "配套表情已开启。点击以使用自定义表情。"
     },
     "Max angle (deg)": {
       "kind": "Text",
@@ -4099,6 +4499,14 @@
       "kind": "Text",
       "translation": "乳汁浓稠度"
     },
+    "Mirror": {
+      "kind": "Text",
+      "translation": "镜像模仿"
+    },
+    "Mirror copies the inviter's solo signs.": {
+      "kind": "Text",
+      "translation": "镜像模仿会同步复制邀请者的单人手势。"
+    },
     "Mirror hands": {
       "kind": "Text",
       "translation": "镜像双手"
@@ -4107,9 +4515,21 @@
       "kind": "Text",
       "translation": "镜像双手已开启"
     },
+    "Mirror other arm": {
+      "kind": "Text",
+      "translation": "镜像另一只手臂"
+    },
+    "Mirror other hand": {
+      "kind": "Text",
+      "translation": "镜像另一只手"
+    },
     "Mirror tits": {
       "kind": "Checkbox",
       "translation": "双乳交替"
+    },
+    "Mischievous": {
+      "kind": "Combo",
+      "translation": "狡黠"
     },
     "Mixed": {
       "kind": "Combo",
@@ -4135,6 +4555,10 @@
       "kind": "Text",
       "translation": "已修改设置"
     },
+    "Money": {
+      "kind": "Combo",
+      "translation": "数钱"
+    },
     "More elbow examples": {
       "kind": "Checkbox",
       "translation": "更多手肘参考姿势"
@@ -4150,6 +4574,10 @@
     "Most (zoomed out all the way)": {
       "kind": "Text",
       "translation": "最大（拉到最远）"
+    },
+    "Mouth": {
+      "kind": "Text",
+      "translation": "口腔"
     },
     "Mouth on": {
       "kind": "Text",
@@ -4183,9 +4611,17 @@
       "kind": "Text",
       "translation": "移动玩家"
     },
+    "Move the actor within 2 m.": {
+      "kind": "Text",
+      "translation": "请将该角色移动至 2 米范围内。"
+    },
     "Move the head down in first person.": {
       "kind": "Text",
       "translation": "在第一人称视角下将头部下移。"
+    },
+    "Move the wrist clear of the lens in Selfie and Back. Other people see the normal grip.": {
+      "kind": "Text",
+      "translation": "在“自拍”和“后置”模式下将手腕移出镜头遮挡范围。其他玩家仍会看到正常的握持姿势。"
     },
     "Move your hand or mouth along the skin.": {
       "kind": "Text",
@@ -4303,6 +4739,10 @@
       "kind": "Button",
       "translation": "颈部"
     },
+    "Neck follow": {
+      "kind": "Text",
+      "translation": "颈部跟随"
+    },
     "Neck's share": {
       "kind": "Text",
       "translation": "颈部占比"
@@ -4318,6 +4758,14 @@
     "Next": {
       "kind": "Text",
       "translation": "下一步"
+    },
+    "Next expression": {
+      "kind": "Text",
+      "translation": "下一个表情"
+    },
+    "Next hand sign": {
+      "kind": "Text",
+      "translation": "下一个手势"
     },
     "Next pose": {
       "kind": "Text",
@@ -4363,13 +4811,13 @@
       "kind": "Text",
       "translation": "暂无直接配对"
     },
-    "No drool on Lalafell.": {
-      "kind": "Text",
-      "translation": "不对拉拉菲尔族显示口水。"
-    },
     "No dye": {
       "kind": "Selectable",
       "translation": "无染色"
+    },
+    "No expression": {
+      "kind": "Text",
+      "translation": "无表情"
     },
     "No face poses found.": {
       "kind": "Text",
@@ -4387,6 +4835,14 @@
       "kind": "Text",
       "translation": "没有匹配的 DPS 设置。"
     },
+    "No matching gestures.": {
+      "kind": "Text",
+      "translation": "没有匹配的手势动作。"
+    },
+    "No matching pair emotes.": {
+      "kind": "Text",
+      "translation": "没有匹配的双人情感动作。"
+    },
     "No matching pairs": {
       "kind": "Text",
       "translation": "没有匹配的配对"
@@ -4394,6 +4850,10 @@
     "No matching settings.": {
       "kind": "Text",
       "translation": "没有匹配的设置。"
+    },
+    "No modified DPS settings match.": {
+      "kind": "Text",
+      "translation": "没有匹配的已修改 DPS 设置。"
     },
     "No penis on - taking it, you won't shoot.": {
       "kind": "Text",
@@ -4410,6 +4870,10 @@
     "No selection allows every layout.": {
       "kind": "Text",
       "translation": "不勾选则允许所有布局。"
+    },
+    "No sign": {
+      "kind": "Selectable",
+      "translation": "无手势"
     },
     "No sound": {
       "kind": "RadioButton",
@@ -4555,6 +5019,10 @@
       "kind": "Text",
       "translation": "上下偏移"
     },
+    "Okay": {
+      "kind": "Combo",
+      "translation": "OK手势"
+    },
     "On": {
       "kind": "Checkbox",
       "translation": "开启"
@@ -4627,9 +5095,17 @@
       "kind": "Tooltip",
       "translation": "开启：当手部伸向没有现成参考姿势的角度时（如胯部、大腿、从侧面碰肩膀等），\n由算法推算的手肘参考会提供支持。关闭：仅使用原有参考姿势（便于对比）。"
     },
+    "On: your expression stays on through emotes and animations.\nOff: an animation that has its own expression shows that instead, and yours comes back after.": {
+      "kind": "Text",
+      "translation": "开启：在播放情感动作和动画期间持续保持当前表情。\n关闭：当动画自带表情时优先显示动画表情，结束后恢复你的表情。"
+    },
     "One goes up as the other goes down.": {
       "kind": "Tooltip",
       "translation": "一侧向上移动时，另一侧向下移动。"
+    },
+    "One hand": {
+      "kind": "Text",
+      "translation": "单手"
     },
     "Online": {
       "kind": "Text",
@@ -4638,6 +5114,10 @@
     "Only affects what you hear.": {
       "kind": "Text",
       "translation": "仅影响你听到的声音。"
+    },
+    "Only applies to invitations from this player.": {
+      "kind": "Text",
+      "translation": "仅对来自此玩家的邀请生效。"
     },
     "Only in GPose.": {
       "kind": "Text",
@@ -4695,6 +5175,10 @@
       "kind": "DrawListText",
       "translation": "打开配对设置"
     },
+    "Open statistics in a separate window": {
+      "kind": "DrawListText",
+      "translation": "在独立窗口中打开统计信息"
+    },
     "Open the leash menu.": {
       "kind": "Text",
       "translation": "打开牵引绳菜单。"
@@ -4734,6 +5218,10 @@
     "Oral": {
       "kind": "CollapsingHeader",
       "translation": "口交"
+    },
+    "Orbit": {
+      "kind": "Text",
+      "translation": "环绕"
     },
     "Other": {
       "kind": "Text",
@@ -4827,9 +5315,21 @@
       "kind": "CollapsingHeader",
       "translation": "手机镜头缩放（共用）"
     },
+    "Pair Emotes": {
+      "kind": "Text",
+      "translation": "双人情感动作"
+    },
+    "Pair Emotes (default)": {
+      "kind": "Text",
+      "translation": "双人情感动作（默认）"
+    },
     "Pair Sounds": {
       "kind": "Text",
       "translation": "配对音效"
+    },
+    "Pair emotes": {
+      "kind": "Text",
+      "translation": "双人情感动作"
     },
     "Pair permissions": {
       "kind": "Text",
@@ -4838,6 +5338,10 @@
     "Pair sounds on": {
       "kind": "DrawListText",
       "translation": "配对音效已开启"
+    },
+    "Pair unavailable, out of range or busy.": {
+      "kind": "Text",
+      "translation": "配对对象不可用、超出距离或正忙。"
     },
     "Pairs walking with me: their real character (held and placed - no copy)": {
       "kind": "Checkbox",
@@ -4871,6 +5375,10 @@
       "kind": "Text",
       "translation": "使用 POV+ 时，头部的部分区域可能仍然可见。"
     },
+    "Pat-a-Cake": {
+      "kind": "Text",
+      "translation": "拍手游戏"
+    },
     "Pattern": {
       "kind": "Combo",
       "translation": "模式"
@@ -4898,10 +5406,6 @@
     "Paused in GPose": {
       "kind": "Text",
       "translation": "集体动作中已暂停"
-    },
-    "Paused while the phone is up.": {
-      "kind": "Text",
-      "translation": "举起手机时暂停。"
     },
     "Pausing stops sync in both directions and keeps the pair.": {
       "kind": "Text",
@@ -5007,14 +5511,6 @@
       "kind": "Text",
       "translation": "手机"
     },
-    "Phone - heads up": {
-      "kind": "WindowTitle",
-      "translation": "手机功能 - 提示"
-    },
-    "Phone bars": {
-      "kind": "Text",
-      "translation": "手机界面控制条"
-    },
     "Phone in front": {
       "kind": "Text",
       "translation": "手机前移"
@@ -5038,6 +5534,14 @@
     "Pick a leash and take it in your hands, then hold Ctrl or Alt and click someone close to clip it on.  (/slappy leash)": {
       "kind": "Text",
       "translation": "选择一条牵引绳拿在手中，然后按住 Ctrl 或 Alt 点击附近的玩家即可扣上。（/slappy leash）"
+    },
+    "Pick an expression first.": {
+      "kind": "Text",
+      "translation": "请先选择一个表情。"
+    },
+    "Pick an idle face - worn out of a DPS. Pairs near you see it too.  (/slappy faces - or /slappy face <name>)": {
+      "kind": "Text",
+      "translation": "选择一个待机表情——脱离 DPS 状态时生效，附近的配对对象也能看到。（/slappy faces 或 /slappy face <名称>）"
     },
     "Pick gear pieces that are chastity cages - and where each one's hole and drip point are.": {
       "kind": "Text",
@@ -5079,6 +5583,10 @@
       "kind": "Combo",
       "translation": "选择装备..."
     },
+    "Pick the spot": {
+      "kind": "Text",
+      "translation": "选取点位"
+    },
     "Pick the tip": {
       "kind": "Button",
       "translation": "拾取前端"
@@ -5099,6 +5607,10 @@
       "kind": "Text",
       "translation": "抱起或放下你的目标。"
     },
+    "Pick up target": {
+      "kind": "Button",
+      "translation": "抱起目标"
+    },
     "Pick up your target (stand right by them) - a pair, who's asked first, or an NPC. Up to four at once.\nOn someone you carry: puts them down. Nobody targeted: the list of who you carry.  (/slappy carry)": {
       "kind": "Text",
       "translation": "抱起你的目标（需紧贴站立）——可以是配对玩家（会先询问同意）或 NPC，最多同时抱起四人。\n对已抱起的目标使用：放下对方。未选中任何目标：查看当前抱起列表。（/slappy carry）"
@@ -5115,6 +5627,14 @@
       "kind": "Tooltip",
       "translation": "粉色"
     },
+    "Pinky Promise": {
+      "kind": "Text",
+      "translation": "拉钩"
+    },
+    "Pitch": {
+      "kind": "Text",
+      "translation": "俯仰角"
+    },
     "Plap impact sounds": {
       "kind": "CollapsingHeader",
       "translation": "啪啪撞击声"
@@ -5130,6 +5650,10 @@
     "Play each named expression once for six seconds.": {
       "kind": "Tooltip",
       "translation": "依次播放每个已命名的表情，每个持续 6 秒。"
+    },
+    "Play in emotes": {
+      "kind": "Text",
+      "translation": "在情感动作中保持"
     },
     "Play interaction sounds.": {
       "kind": "Text",
@@ -5171,6 +5695,10 @@
       "kind": "Text",
       "translation": "插件音效设置"
     },
+    "Point": {
+      "kind": "Combo",
+      "translation": "指向"
+    },
     "Ponder": {
       "kind": "Combo",
       "translation": "空想"
@@ -5183,9 +5711,25 @@
       "kind": "Text",
       "translation": "以该角色摆姿"
     },
+    "Poses": {
+      "kind": "Text",
+      "translation": "姿势"
+    },
     "Position": {
       "kind": "Text",
       "translation": "位置"
+    },
+    "Position and rotation": {
+      "kind": "Text",
+      "translation": "位置与旋转"
+    },
+    "Position · Custom": {
+      "kind": "Text",
+      "translation": "位置 · 自定义"
+    },
+    "Position · Default": {
+      "kind": "Text",
+      "translation": "位置 · 默认"
     },
     "Power": {
       "kind": "Text",
@@ -5231,6 +5775,10 @@
       "kind": "Text",
       "translation": "防止拉扯头发"
     },
+    "Preview stopped.": {
+      "kind": "Text",
+      "translation": "预览已停止。"
+    },
     "Preview this style on yourself for 30 seconds.": {
       "kind": "Tooltip",
       "translation": "在自己身上预览此样式 30 秒。"
@@ -5238,6 +5786,14 @@
     "Previous": {
       "kind": "Text",
       "translation": "上一步"
+    },
+    "Previous expression": {
+      "kind": "Text",
+      "translation": "上一个表情"
+    },
+    "Previous hand sign": {
+      "kind": "Text",
+      "translation": "上一个手势"
     },
     "Pucker Up": {
       "kind": "Combo",
@@ -5270,6 +5826,10 @@
     "Punch": {
       "kind": "DrawListText",
       "translation": "出拳"
+    },
+    "Puppy Eyes": {
+      "kind": "Combo",
+      "translation": "无辜大眼"
     },
     "Purple": {
       "kind": "Text",
@@ -5359,9 +5919,17 @@
       "kind": "Text",
       "translation": "鼠标右键"
     },
+    "RMB + drag": {
+      "kind": "Text",
+      "translation": "右键 + 拖动"
+    },
     "Ragdoll": {
       "kind": "Combo",
       "translation": "布娃娃"
+    },
+    "Raise either hand or both and make a sign.  (/slappy signs - or /slappy sign <name>)": {
+      "kind": "Text",
+      "translation": "举起单手或双手做出手势。（/slappy signs 或 /slappy sign <名称>）"
     },
     "Reach": {
       "kind": "Text",
@@ -5390,6 +5958,10 @@
     "Ready": {
       "kind": "Text",
       "translation": "就绪"
+    },
+    "Rear camera": {
+      "kind": "Text",
+      "translation": "后置镜头"
     },
     "Receive": {
       "kind": "DrawListText",
@@ -5483,6 +6055,22 @@
       "kind": "Button",
       "translation": "移除替身"
     },
+    "Remove the text": {
+      "kind": "Text",
+      "translation": "移除文字"
+    },
+    "Replace": {
+      "kind": "Button",
+      "translation": "替换"
+    },
+    "Replaces the favorite of that name.": {
+      "kind": "Text",
+      "translation": "替换同名的收藏项。"
+    },
+    "Replay": {
+      "kind": "Button",
+      "translation": "重播"
+    },
     "Replay this": {
       "kind": "Button",
       "translation": "重播当前"
@@ -5539,6 +6127,10 @@
       "kind": "Button",
       "translation": "恢复默认设置"
     },
+    "Respond to incoming pair emote invitations.": {
+      "kind": "Text",
+      "translation": "回应收到的双人情感动作邀请。"
+    },
     "Responded, with no characters to sync.": {
       "kind": "Text",
       "translation": "已响应，但没有需要同步的角色。"
@@ -5563,6 +6155,14 @@
       "kind": "Text",
       "translation": "恢复此处默认"
     },
+    "Restore defaults": {
+      "kind": "Text",
+      "translation": "恢复默认"
+    },
+    "Restore defaults for this section.": {
+      "kind": "Text",
+      "translation": "恢复本部分的默认设置。"
+    },
     "Restore pair sounds": {
       "kind": "Text",
       "translation": "恢复配对音效"
@@ -5579,9 +6179,17 @@
       "kind": "Text",
       "translation": "确定要恢复统计偏好设置吗？已保存的统计数据将被保留。"
     },
+    "Restore this expression after switching Slappy back on, logging in or reloading. Applies across characters.": {
+      "kind": "Text",
+      "translation": "在重新开启 Slappy、登录或重载后自动恢复此表情。对所有角色生效。"
+    },
     "Resume": {
       "kind": "Text",
       "translation": "继续"
+    },
+    "Resume this sign when switching Slappy back on, and keep it through Stop All. Logging out or unloading always lowers your hands.": {
+      "kind": "Text",
+      "translation": "重新开启 Slappy 时恢复此手势，并在执行“全部停止”时保持生效。退出登录或卸载插件总会放下双手。"
     },
     "Retractable": {
       "kind": "Button",
@@ -5667,6 +6275,10 @@
       "kind": "Text",
       "translation": "摇滚"
     },
+    "Rock Paper Scissors": {
+      "kind": "Text",
+      "translation": "石头剪刀布"
+    },
     "Roll": {
       "kind": "Text",
       "translation": "翻滚"
@@ -5702,6 +6314,10 @@
     "Rope thickness": {
       "kind": "Text",
       "translation": "精液粗细"
+    },
+    "Ropes+Droplets": {
+      "kind": "ComboPreview",
+      "translation": "拉丝+水滴"
     },
     "Rose gold": {
       "kind": "Selectable",
@@ -5751,6 +6367,10 @@
       "kind": "Tooltip",
       "translation": "快速下垂且几乎不回弹。"
     },
+    "Salute": {
+      "kind": "Combo",
+      "translation": "敬礼"
+    },
     "Same as /slappy dress target: your target (a pair) is asked to put back on what they wore before it came off.\nIt's their game that does it - they're asked first, unless they've ticked Undress for you.": {
       "kind": "Text",
       "translation": "与 /slappy dress target 相同：请求你的目标（配对对象）穿回脱衣前的装扮。\n该操作在对方游戏端执行——会先询问对方，除非对方已对你勾选“脱衣”。"
@@ -5771,6 +6391,10 @@
       "kind": "Button",
       "translation": "保存"
     },
+    "Save as:": {
+      "kind": "Text",
+      "translation": "另存为："
+    },
     "Save over it": {
       "kind": "Button",
       "translation": "覆盖保存"
@@ -5786,6 +6410,10 @@
     "Save these spots as:": {
       "kind": "Text",
       "translation": "将这些点位保存为："
+    },
+    "Save this expression as a favorite.": {
+      "kind": "Text",
+      "translation": "将此表情保存为收藏。"
     },
     "Scale": {
       "kind": "Text",
@@ -5823,9 +6451,17 @@
       "kind": "Text",
       "translation": "搜索设置..."
     },
+    "See yourself holding the phone.": {
+      "kind": "Text",
+      "translation": "以第三人称查看自己手持手机的样子。"
+    },
     "See-through": {
       "kind": "Text",
       "translation": "半透明显示"
+    },
+    "Select a game target to aim.": {
+      "kind": "Text",
+      "translation": "请选中一个游戏目标以进行瞄准。"
     },
     "Select a nipple": {
       "kind": "Text",
@@ -5847,6 +6483,14 @@
       "kind": "Text",
       "translation": "选择并设为目标"
     },
+    "Select expression": {
+      "kind": "Text",
+      "translation": "选择表情"
+    },
+    "Select gesture": {
+      "kind": "Text",
+      "translation": "选择手势动作"
+    },
     "Select origin on body": {
       "kind": "Text",
       "translation": "在身体上选择起点"
@@ -5855,13 +6499,17 @@
       "kind": "Text",
       "translation": "点选末端以设置滴落起点（蓝点）。"
     },
+    "Select yourself in GPose first.": {
+      "kind": "Text",
+      "translation": "请先在集体动作（GPose）中选中自己。"
+    },
     "Selfie": {
       "kind": "Button",
       "translation": "自拍"
     },
-    "Selfie / Back: the shot's grid (thirds), black outside it.": {
-      "kind": "Tooltip",
-      "translation": "自拍 / 后置模式：显示画面的九宫格（三分线），画框外涂黑。"
+    "Selfie framing": {
+      "kind": "Text",
+      "translation": "自拍构图"
     },
     "Selfie: hold it and turn the camera - the phone stays where it's held and only its view turns\n(tip it down to look over your body). Let go: the view stays turned. A quick tap: back on your face.": {
       "kind": "Tooltip",
@@ -5886,6 +6534,10 @@
     "Set my lips": {
       "kind": "Button",
       "translation": "设置嘴唇位置"
+    },
+    "Set permission": {
+      "kind": "Text",
+      "translation": "设置权限"
     },
     "Set the starting position of breasts.": {
       "kind": "Text",
@@ -5959,6 +6611,10 @@
       "kind": "Text",
       "translation": "Shift + 拖动"
     },
+    "Shift + RMB": {
+      "kind": "Text",
+      "translation": "Shift + 右键"
+    },
     "Shine": {
       "kind": "Text",
       "translation": "光泽度"
@@ -5998,6 +6654,10 @@
     "Show active modes in notifications.": {
       "kind": "Text",
       "translation": "在通知中显示当前激活的模式。"
+    },
+    "Show all settings": {
+      "kind": "DrawListText",
+      "translation": "显示全部设置"
     },
     "Show circles": {
       "kind": "Checkbox",
@@ -6063,6 +6723,14 @@
       "kind": "Text",
       "translation": "仅在你的画面中缩小并下移头部。"
     },
+    "Shrug": {
+      "kind": "Combo",
+      "translation": "耸肩"
+    },
+    "Shush": {
+      "kind": "Combo",
+      "translation": "嘘"
+    },
     "Shut Eyes": {
       "kind": "Combo",
       "translation": "闭眼"
@@ -6074,6 +6742,102 @@
     "Sides": {
       "kind": "Text",
       "translation": "左右侧"
+    },
+    "Sign active: Diamond": {
+      "kind": "Text",
+      "translation": "当前手势：菱形手势"
+    },
+    "Sign active: Erm Actually": {
+      "kind": "Text",
+      "translation": "当前手势：其实呢"
+    },
+    "Sign active: Finger Guns": {
+      "kind": "Text",
+      "translation": "当前手势：手指枪"
+    },
+    "Sign active: Finger Heart": {
+      "kind": "Text",
+      "translation": "当前手势：手指比心"
+    },
+    "Sign active: Fingers Crossed": {
+      "kind": "Text",
+      "translation": "当前手势：交叉手指"
+    },
+    "Sign active: Fist pump": {
+      "kind": "Text",
+      "translation": "当前手势：握拳振臂"
+    },
+    "Sign active: Heart": {
+      "kind": "Text",
+      "translation": "当前手势：双手比心"
+    },
+    "Sign active: High five": {
+      "kind": "Text",
+      "translation": "当前手势：击掌"
+    },
+    "Sign active: Horns": {
+      "kind": "Text",
+      "translation": "当前手势：恶魔角"
+    },
+    "Sign active: In & out": {
+      "kind": "Text",
+      "translation": "当前手势：抽插手势"
+    },
+    "Sign active: Lip V": {
+      "kind": "Text",
+      "translation": "当前手势：嘴边比V"
+    },
+    "Sign active: Lip tease": {
+      "kind": "Text",
+      "translation": "当前手势：撩唇"
+    },
+    "Sign active: Middle finger": {
+      "kind": "Text",
+      "translation": "当前手势：竖中指"
+    },
+    "Sign active: Mouth stroke": {
+      "kind": "Text",
+      "translation": "当前手势：嘴边套弄"
+    },
+    "Sign active: None": {
+      "kind": "Text",
+      "translation": "当前手势：无"
+    },
+    "Sign active: Okay": {
+      "kind": "Text",
+      "translation": "当前手势：OK手势"
+    },
+    "Sign active: Peace": {
+      "kind": "Text",
+      "translation": "当前手势：剪刀手"
+    },
+    "Sign active: Point": {
+      "kind": "Text",
+      "translation": "当前手势：指向"
+    },
+    "Sign active: Prayer": {
+      "kind": "Text",
+      "translation": "当前手势：合十祈祷"
+    },
+    "Sign active: Rock": {
+      "kind": "Text",
+      "translation": "当前手势：摇滚手势"
+    },
+    "Sign active: Salute": {
+      "kind": "Text",
+      "translation": "当前手势：敬礼"
+    },
+    "Sign active: Thumbs Down": {
+      "kind": "Text",
+      "translation": "当前手势：倒竖拇指"
+    },
+    "Sign active: Thumbs up": {
+      "kind": "Text",
+      "translation": "当前手势：竖大拇指"
+    },
+    "Sign active: Wave": {
+      "kind": "Text",
+      "translation": "当前手势：挥手"
     },
     "Signing in.": {
       "kind": "Text",
@@ -6239,6 +7003,10 @@
       "kind": "Combo",
       "translation": "坏笑"
     },
+    "Smitten": {
+      "kind": "Combo",
+      "translation": "着迷"
+    },
     "Snap hands to the skin": {
       "kind": "Checkbox",
       "translation": "手部吸附到皮肤表面"
@@ -6326,6 +7094,10 @@
     "Speed": {
       "kind": "Text",
       "translation": "速度"
+    },
+    "Splats": {
+      "kind": "ComboPreview",
+      "translation": "溅射"
     },
     "Spot": {
       "kind": "Text",
@@ -6555,6 +7327,10 @@
       "kind": "Text",
       "translation": "挑逗"
     },
+    "Sulking": {
+      "kind": "Combo",
+      "translation": "赌气"
+    },
     "Super eepy": {
       "kind": "Combo",
       "translation": "超困"
@@ -6563,6 +7339,10 @@
       "kind": "Combo",
       "translation": "惊讶"
     },
+    "Suspicious": {
+      "kind": "Combo",
+      "translation": "怀疑"
+    },
     "Swells with each climax inside. Push out to empty.": {
       "kind": "Tooltip",
       "translation": "每次体内高潮都会使其膨胀。点击“排出”即可清空。"
@@ -6570,6 +7350,14 @@
     "Swing (deg)": {
       "kind": "Text",
       "translation": "摆动 (度)"
+    },
+    "Swing elbow": {
+      "kind": "Text",
+      "translation": "摆动手肘"
+    },
+    "Swing the extended tongue left or right.": {
+      "kind": "Text",
+      "translation": "左右摆动伸出的舌头。"
     },
     "Swings and bounces as you move - a little when hard, more when soft.": {
       "kind": "Tooltip",
@@ -6591,13 +7379,13 @@
       "kind": "Tooltip",
       "translation": "绕肩至手连线摆动手肘。"
     },
-    "Switch anywhere in Selfie": {
-      "kind": "Text",
-      "translation": "在自拍模式下任意位置切换"
-    },
     "Switch hands": {
       "kind": "Text",
       "translation": "切换左右手"
+    },
+    "Switch the hand holding the phone.": {
+      "kind": "Text",
+      "translation": "切换持机手。"
     },
     "Switch to another spot - right away, as you are now": {
       "kind": "Tooltip",
@@ -6659,6 +7447,10 @@
       "kind": "Text",
       "translation": "自动获取你当前在该部位穿戴的装备。"
     },
+    "Talking": {
+      "kind": "Combo",
+      "translation": "说话"
+    },
     "Tall ones bend down to the leash": {
       "kind": "Checkbox",
       "translation": "高个子会弯腰配合扣牵引绳"
@@ -6714,6 +7506,10 @@
     "Tease": {
       "kind": "Text",
       "translation": "挑逗"
+    },
+    "Teasing": {
+      "kind": "Combo",
+      "translation": "逗弄"
     },
     "Test": {
       "kind": "Button",
@@ -6778,18 +7574,6 @@
     "The bone update failed and was switched off - reload the plugin to try again. See /xllog.": {
       "kind": "Text",
       "translation": "骨骼更新失败并已自动关闭——请重新加载插件以重试。详情请查看 /xllog。"
-    },
-    "The camera back to normal - see yourself holding the phone.": {
-      "kind": "Tooltip",
-      "translation": "镜头恢复正常视角——看到你自己拿着手机。"
-    },
-    "The camera on the phone, looking at you - turn the camera to move the phone round your face.": {
-      "kind": "Tooltip",
-      "translation": "手机镜头对准着你——旋转镜头可让手机绕着你的脸移动。"
-    },
-    "The camera on the phone, looking at you - turn the camera to move the phone round your face.\nHold Not set and turn: the phone stays put, only its view turns (down over your body). Tap it: back on your face.": {
-      "kind": "Tooltip",
-      "translation": "手机镜头对准着你——旋转镜头可让手机绕着你的脸移动。\n按住「未设置」并旋转：手机位置不动，仅转动取景视角（向下查看全身）。轻按恢复对准脸部。"
     },
     "The case's colour": {
       "kind": "Tooltip",
@@ -6899,10 +7683,6 @@
       "kind": "Tooltip",
       "translation": "手部在手腕处向侧面弯曲（朝向拇指或小指方向）。手臂不动。"
     },
-    "The hand holding the phone is shrunk away on your own screen in Selfie / Back - it's right at the camera. Pairs still see it.": {
-      "kind": "Tooltip",
-      "translation": "在自拍 / 后置模式下，你本地画面中握手机的手会被缩小隐藏，以免挡住镜头。配对对象仍能看到。"
-    },
     "The hand loop's strap made thicker across (the model's is a thin flat band).": {
       "kind": "Tooltip",
       "translation": "加厚手环提带（原模型是一条扁平细带）。"
@@ -6983,10 +7763,6 @@
       "kind": "Checkbox",
       "translation": "开启时手中持有手机"
     },
-    "The phone is in here early so you can mess around with it. Expect bugs, a weird camera and things changing a lot.": {
-      "kind": "Text",
-      "translation": "手机功能目前处于早期预览阶段，提前放出供大家体验。可能会遇到 Bug、奇怪的镜头表现以及频繁改动。"
-    },
     "The phone moved out in front (+) or back toward you (-).": {
       "kind": "Tooltip",
       "translation": "手机向前移出 (+) 或向你拉近 (-)。"
@@ -7039,9 +7815,17 @@
       "kind": "Text",
       "translation": "本插件完全免费，但开发耗时且服务器维护需要成本，如有余力还请考虑支持作者"
     },
+    "The point follows the skin as it moves.": {
+      "kind": "Text",
+      "translation": "该点位会随皮肤移动而跟随。"
+    },
     "The point the phone circles round when you drag, and that the camera looks at - about your eyes.": {
       "kind": "Tooltip",
       "translation": "拖动时手机环绕旋转的中心点，也是镜头对准的位置——大约在眼睛处。"
+    },
+    "The rear lens follows the held phone. Use Frame on the phone bar to aim and zoom.": {
+      "kind": "Text",
+      "translation": "后置镜头会跟随手持的手机移动。使用手机工具栏上的“取景”即可瞄准和缩放。"
     },
     "The right hand's spots made the mirror of the left's.": {
       "kind": "Tooltip",
@@ -7074,6 +7858,10 @@
     "The selfie camera moved up (+) or down (-) from the phone. The arm doesn't move.": {
       "kind": "Tooltip",
       "translation": "自拍镜头相对手机向上 (+) 或向下 (-) 移动。手臂不动。"
+    },
+    "The shot's shape": {
+      "kind": "Text",
+      "translation": "画面比例"
     },
     "The six spots drawn on the ground round you: blue the left hand's, orange the right's,\nbright where someone's on that leash (a white line to where they really are).": {
       "kind": "Tooltip",
@@ -7179,9 +7967,17 @@
       "kind": "Button",
       "translation": "细链条"
     },
+    "Thinking": {
+      "kind": "Combo",
+      "translation": "思考"
+    },
     "This actor's - only on your screen.": {
       "kind": "Text",
       "translation": "仅限当前角色，且仅在你的画面中可见。"
+    },
+    "This emote can change your expression.\nStop it in Signs to restore your idle face.": {
+      "kind": "Text",
+      "translation": "此情感动作可能会改变你的表情。\n在“手势”中停止该动作即可恢复待机表情。"
     },
     "This expression parts the lips.": {
       "kind": "Text",
@@ -7190,10 +7986,6 @@
     "This expression parts the lips.\nBased on a female Miqo'te pose.": {
       "kind": "Text",
       "translation": "此表情会微张嘴唇。\n基于女性猫魅族姿势。"
-    },
-    "This is VERY unfinished!": {
-      "kind": "Text",
-      "translation": "此功能还非常不完善！"
     },
     "This loop, at other speeds: slow, building, hard, bursts, flat out - held deep to come, rest, back at it.": {
       "kind": "Tooltip",
@@ -7206,6 +7998,14 @@
     "This permanently clears all counts. Continue?": {
       "kind": "Text",
       "translation": "此操作将永久清空所有计数，是否继续？"
+    },
+    "This sign can override your expression.\nLower hands or disable Matching Face.": {
+      "kind": "Text",
+      "translation": "此手势可能会覆盖你的表情。\n放下双手或关闭“配套表情”即可恢复。"
+    },
+    "This sign leaves your expression alone.\nResetting Face keeps the sign active.": {
+      "kind": "Text",
+      "translation": "此手势不会影响你的表情。\n重置面部表情不会中断该手势。"
     },
     "This toy buzzes with a pair's toy remote on yours (the Remote row below).": {
       "kind": "Tooltip",
@@ -7227,9 +8027,17 @@
       "kind": "Checkbox",
       "translation": "喉咙顶起"
     },
+    "Throw": {
+      "kind": "Combo",
+      "translation": "投掷"
+    },
     "Thumb": {
       "kind": "CollapsingHeader",
       "translation": "拇指"
+    },
+    "Thumb War": {
+      "kind": "Text",
+      "translation": "拇指摔跤"
     },
     "Thumb across": {
       "kind": "Text",
@@ -7259,6 +8067,10 @@
       "kind": "Combo",
       "translation": "拇指朝向"
     },
+    "Thumbs Down": {
+      "kind": "Combo",
+      "translation": "倒竖拇指"
+    },
     "Thumbs up": {
       "kind": "Text",
       "translation": "竖大拇指"
@@ -7279,6 +8091,10 @@
       "kind": "Text",
       "translation": "倾斜占比"
     },
+    "Tilt the extended tongue up or down.": {
+      "kind": "Text",
+      "translation": "上下倾斜伸出的舌头。"
+    },
     "Tilts which way it bends when it curls.": {
       "kind": "Tooltip",
       "translation": "调整弯曲时的倾斜方向。"
@@ -7286,6 +8102,10 @@
     "Timeline": {
       "kind": "WindowTitle",
       "translation": "时间轴"
+    },
+    "Tiny": {
+      "kind": "Combo",
+      "translation": "一点点"
     },
     "Tip fwd / back": {
       "kind": "Text",
@@ -7379,13 +8199,45 @@
       "kind": "Checkbox",
       "translation": "舌头"
     },
+    "Tongue Out": {
+      "kind": "Combo",
+      "translation": "吐舌"
+    },
+    "Tongue and drool": {
+      "kind": "Text",
+      "translation": "舌头与口水"
+    },
+    "Tongue drip": {
+      "kind": "Text",
+      "translation": "舌尖滴落"
+    },
+    "Tongue left / right": {
+      "kind": "Text",
+      "translation": "舌头左 / 右偏转"
+    },
     "Tongue out": {
       "kind": "Checkbox",
       "translation": "伸出舌头"
     },
+    "Tongue side": {
+      "kind": "Text",
+      "translation": "舌头侧偏"
+    },
+    "Tongue tilt": {
+      "kind": "Text",
+      "translation": "舌头倾角"
+    },
     "Tongue up / down": {
       "kind": "Text",
       "translation": "舌头上翘 / 下垂"
+    },
+    "Tongue: off": {
+      "kind": "Text",
+      "translation": "舌头：关"
+    },
+    "Tongue: on": {
+      "kind": "Text",
+      "translation": "舌头：开"
     },
     "Toolbar": {
       "kind": "Text",
@@ -7543,6 +8395,10 @@
       "kind": "Text",
       "translation": "输入数值"
     },
+    "Unchain: the upper face, mouth and cheeks each their own.": {
+      "kind": "Text",
+      "translation": "取消联动：上半脸、嘴部和脸颊各自独立调节。"
+    },
     "Unclip": {
       "kind": "Selectable",
       "translation": "解开牵引绳"
@@ -7574,6 +8430,10 @@
     "Unfreeze target": {
       "kind": "Button",
       "translation": "解冻目标"
+    },
+    "Unimpressed": {
+      "kind": "Combo",
+      "translation": "不以为然"
     },
     "Unmute": {
       "kind": "Text",
@@ -7643,9 +8503,25 @@
       "kind": "Text",
       "translation": "上臂外展"
     },
+    "Upper face": {
+      "kind": "Text",
+      "translation": "上半脸"
+    },
     "Use": {
       "kind": "Button",
       "translation": "应用"
+    },
+    "Use default": {
+      "kind": "Text",
+      "translation": "使用默认"
+    },
+    "Use the expression that comes with each sign.": {
+      "kind": "Text",
+      "translation": "使用每个手势自带的配套表情。"
+    },
+    "Use the gesture's expression until the hands lower. Pair emotes use your choice when you join.": {
+      "kind": "Text",
+      "translation": "在放下双手前使用该手势自带的表情。双人情感动作在加入时将采用你当前的设置。"
     },
     "Use the star beside a setting to pin it here.": {
       "kind": "Text",
@@ -7683,6 +8559,10 @@
       "kind": "Text",
       "translation": "使用 SimpleHeels 并同步重新开始动画。"
     },
+    "Vanilla": {
+      "kind": "RadioButton",
+      "translation": "原版"
+    },
     "Vanilla Belly": {
       "kind": "Checkbox",
       "translation": "原版腹部"
@@ -7690,6 +8570,10 @@
     "Vanilla Thighs": {
       "kind": "Checkbox",
       "translation": "原版大腿"
+    },
+    "Vertical": {
+      "kind": "Text",
+      "translation": "垂直"
     },
     "Very wobbly, the short parts most of all.": {
       "kind": "Tooltip",
@@ -7699,6 +8583,10 @@
       "kind": "Checkbox",
       "translation": "震动器"
     },
+    "View angle": {
+      "kind": "Text",
+      "translation": "视角"
+    },
     "Visible": {
       "kind": "Text",
       "translation": "可见"
@@ -7706,10 +8594,6 @@
     "Visible pairs": {
       "kind": "Text",
       "translation": "可见配对"
-    },
-    "Visible to nearby pairs outside DPS.": {
-      "kind": "Text",
-      "translation": "在非 DPS 状态下对附近配对可见。"
     },
     "Voice": {
       "kind": "ComboLabel",
@@ -7727,9 +8611,17 @@
       "kind": "Text",
       "translation": "正在等待对方回应"
     },
+    "Waiting for both poses to load.": {
+      "kind": "Text",
+      "translation": "正在等待双方姿势加载。"
+    },
     "Waiting for check": {
       "kind": "Text",
       "translation": "等待检查"
+    },
+    "Waiting for the actor to load.": {
+      "kind": "Text",
+      "translation": "正在等待角色加载。"
     },
     "Waiting for your character": {
       "kind": "Text",
@@ -7754,6 +8646,10 @@
     "Walking": {
       "kind": "TabItem",
       "translation": "同行"
+    },
+    "Walking shake": {
+      "kind": "Text",
+      "translation": "行走晃动"
     },
     "Walking them in front: the arms holding leashes swung forward at the shoulder.": {
       "kind": "Tooltip",
@@ -7827,13 +8723,13 @@
       "kind": "Tooltip",
       "translation": "Intiface Central 的服务器地址——与软件“Server”标签页显示一致。通常为 ws://127.0.0.1:12345"
     },
+    "Where it drips from - the tongue's while it's out, else the lip's.": {
+      "kind": "Text",
+      "translation": "滴落位置——伸舌时从舌尖滴落，否则从嘴唇滴落。"
+    },
     "Where on your head the eyes are (from the head bone) - what's aimed at the phone / camera.": {
       "kind": "Tooltip",
       "translation": "眼睛在头部的位置（相对头部骨骼）——即看向手机 / 镜头时的视线起点。"
-    },
-    "Where the arm aims the wrist, behind the phone (the hand's then corrected onto the spot).": {
-      "kind": "Tooltip",
-      "translation": "手臂将手腕对准手机后方的目标点（随后手部会修正到准确位置）。"
     },
     "Where the fingers point when a hand grabs this part: 0 = up the body, 90 = toward the middle, 180 = down.": {
       "kind": "Tooltip",
@@ -7906,6 +8802,10 @@
     "While the phone's out for the toy remote (/slappy remote): held as you'd use it - pairs see it so too.": {
       "kind": "Text",
       "translation": "使用玩具遥控器（/slappy remote）拿出手机时：保持正常使用姿势手持——配对对象也会看到同样姿势。"
+    },
+    "Whistling": {
+      "kind": "Combo",
+      "translation": "吹口哨"
     },
     "White": {
       "kind": "Tooltip",
@@ -8051,10 +8951,6 @@
       "kind": "Text",
       "translation": "你将需要重新交换同步码。"
     },
-    "You're held as in \"Me\" (you don't see yourself - pairs see \"Me\" too). The camera's out in front of your face, tipped the way you look, looking away from you:": {
-      "kind": "Text",
-      "translation": "你的姿势与“自己视角”相同（你看不到自己——配对对象看到的也是“自己视角”）。镜头位于你面部正前方，随你的视线倾斜并朝外拍摄："
-    },
     "You've one out already - clip it on someone.": {
       "kind": "Tooltip",
       "translation": "你手里已经有一条空闲牵引绳了——先扣在某人身上吧。"
@@ -8134,6 +9030,10 @@
     "Your nipples drip milk while your breasts are round a shaft.": {
       "kind": "Tooltip",
       "translation": "当胸部夹住肉棒时，乳头会滴出乳汁。"
+    },
+    "Your other hand is holding someone. Let go to switch hands.": {
+      "kind": "Text",
+      "translation": "你的另一只手正牵着人，松开后才能切换手部。"
     },
     "Your own character: what each slot becomes as underwear (through Glamourer).": {
       "kind": "Text",
@@ -8215,6 +9115,14 @@
       "kind": "Checkbox",
       "translation": "自己"
     },
+    "Zero uses the rig's measured palm and pivots around the case.": {
+      "kind": "Text",
+      "translation": "归零时将使用骨骼测量的手掌位置，并以手机壳为中心旋转。"
+    },
+    "Zoom. Right-click for 1x.": {
+      "kind": "Text",
+      "translation": "缩放。右键点击重置为 1x。"
+    },
     "alignturn": {
       "kind": "Text",
       "translation": "对齐转向"
@@ -8246,10 +9154,6 @@
     "arms round the neck, held close": {
       "kind": "Text",
       "translation": "搂着脖子、紧贴怀中"
-    },
-    "as it comes": {
-      "kind": "Text",
-      "translation": "原样"
     },
     "balloon)": {
       "kind": "Button",
@@ -8327,10 +9231,6 @@
       "kind": "Combo",
       "translation": "依次切换各部位"
     },
-    "edited": {
-      "kind": "Text",
-      "translation": "已编辑"
-    },
     "end": {
       "kind": "DrawListText",
       "translation": "终点"
@@ -8382,6 +9282,58 @@
     "invalid server": {
       "kind": "Text",
       "translation": "服务器无效"
+    },
+    "invites you to Double High Five.": {
+      "kind": "Text",
+      "translation": "邀请你进行「双手击掌」。"
+    },
+    "invites you to Fist Bump.": {
+      "kind": "Text",
+      "translation": "邀请你进行「碰拳」。"
+    },
+    "invites you to Forehead Touch.": {
+      "kind": "Text",
+      "translation": "邀请你进行「额头相抵」。"
+    },
+    "invites you to Half Heart.": {
+      "kind": "Text",
+      "translation": "邀请你进行「双人比心」。"
+    },
+    "invites you to Hand Kiss.": {
+      "kind": "Text",
+      "translation": "邀请你进行「吻手礼」。"
+    },
+    "invites you to Handshake.": {
+      "kind": "Text",
+      "translation": "邀请你进行「握手」。"
+    },
+    "invites you to High Five.": {
+      "kind": "Text",
+      "translation": "邀请你进行「击掌」。"
+    },
+    "invites you to Mirror.": {
+      "kind": "Text",
+      "translation": "邀请你进行「镜像模仿」。"
+    },
+    "invites you to Pat-a-Cake.": {
+      "kind": "Text",
+      "translation": "邀请你进行「拍手游戏」。"
+    },
+    "invites you to Pinky Promise.": {
+      "kind": "Text",
+      "translation": "邀请你进行「拉钩」。"
+    },
+    "invites you to Rock Paper Scissors.": {
+      "kind": "Text",
+      "translation": "邀请你进行「石头剪刀布」。"
+    },
+    "invites you to Secret Handshake.": {
+      "kind": "Text",
+      "translation": "邀请你进行「秘密握手」。"
+    },
+    "invites you to Thumb War.": {
+      "kind": "Text",
+      "translation": "邀请你进行「拇指摔跤」。"
     },
     "its dot": {
       "kind": "Text",
@@ -8908,6 +9860,11 @@
       "translation": "演员 {0:num}"
     },
     {
+      "kind": "Combo",
+      "template": "Actor • {0}",
+      "translation": "角色 • {0}"
+    },
+    {
       "kind": "Text",
       "template": "Auto  {0:num}",
       "translation": "自动  {0:num}"
@@ -8993,6 +9950,11 @@
       "translation": "确定要删除预设“{0}”吗？此操作无法撤销。"
     },
     {
+      "kind": "Selectable",
+      "template": "Delete {0}",
+      "translation": "删除 {0}"
+    },
+    {
       "kind": "Text",
       "template": "Direct  {0:num}",
       "translation": "直接  {0:num}"
@@ -9043,9 +10005,39 @@
       "translation": "将所有 {0} 设置恢复默认（其他模式保持不变）。"
     },
     {
+      "kind": "Text",
+      "template": "Eyes: {0}",
+      "translation": "眼部：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Eyes: {0}\nMouth: {1}",
+      "translation": "眼部：{0}\n嘴部：{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Eyes: {0}\nMouth: {1}\nWith {2}.",
+      "translation": "眼部：{0}\n嘴部：{1}\n附带：{2}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Eyes: {0}\nWith {1}.",
+      "translation": "眼部：{0}\n附带：{1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Face active: {0}",
+      "translation": "当前表情：{0}"
+    },
+    {
       "kind": "Button",
       "template": "Faces ({0:num})",
       "translation": "表情 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Faces: {0}",
+      "translation": "面部表情：{0}"
     },
     {
       "kind": "Tooltip",
@@ -9254,8 +10246,23 @@
     },
     {
       "kind": "Text",
+      "template": "Mouth: {0}",
+      "translation": "嘴部：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Mouth: {0}\nWith {1}.",
+      "translation": "嘴部：{0}\n附带：{1}。"
+    },
+    {
+      "kind": "Text",
       "template": "NPC copies: {0:num} live, {1:num} made, {2:num} travelling | last: {3}",
       "translation": "NPC 替身：活跃 {0:num}，已生成 {1:num}，跟随中 {2:num} | 最近：{3}"
+    },
+    {
+      "kind": "Text",
+      "template": "No expression\nWith {0}.",
+      "translation": "无表情\n附带：{0}。"
     },
     {
       "kind": "Text",
@@ -9718,9 +10725,14 @@
       "translation": "{0}\n正在测量..."
     },
     {
-      "kind": "DtrTooltip",
-      "template": "{0} (3BHBU-HFY3T)",
-      "translation": "{0} (3BHBU-HFY3T)"
+      "kind": "Text",
+      "template": "{0} (eyes)",
+      "translation": "{0} (眼部)"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} (mouth)",
+      "translation": "{0} (嘴部)"
     },
     {
       "kind": "Selectable",
@@ -10011,6 +11023,101 @@
       "kind": "CollapsingHeader",
       "template": "{0}: wrist and twists (the arm stays)",
       "translation": "{0}：手腕与扭转（手臂不动）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Double High Five",
+      "translation": "{0}双手击掌"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Draw",
+      "translation": "{0}平局"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Fist Bump",
+      "translation": "{0}碰拳"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Forehead Touch",
+      "translation": "{0}额头相抵"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Half Heart",
+      "translation": "{0}双人比心"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Hand Kiss",
+      "translation": "{0}吻手礼"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Handshake",
+      "translation": "{0}握手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}High Five",
+      "translation": "{0}击掌"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Mirror",
+      "translation": "{0}镜像模仿"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Pat-a-Cake",
+      "translation": "{0}拍手游戏"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Pinky Promise",
+      "translation": "{0}拉钩"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Pinned! You lose",
+      "translation": "{0}被压住了！你输了"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Pinned! You win!",
+      "translation": "{0}压制成功！你赢了！"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Rock Paper Scissors",
+      "translation": "{0}石头剪刀布"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Secret Handshake",
+      "translation": "{0}秘密握手"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Throw in {1:num}",
+      "translation": "{0}出拳倒计时：{1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}Thumb War",
+      "translation": "{0}拇指摔跤"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}You lose",
+      "translation": "{0}你输了"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}You win!",
+      "translation": "{0}你赢了！"
     }
   ]
 }
