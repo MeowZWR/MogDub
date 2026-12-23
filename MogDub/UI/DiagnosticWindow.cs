@@ -30,6 +30,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
     private readonly PluginContextTracker contextTracker;
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
+    private readonly ContextMenuTranslator contextMenuTranslator;
 
     private UiThemeScope activeThemeScope;
     private UiThemeStyle activeFrameStyle = UiThemeStyle.Dalamud;
@@ -71,7 +72,8 @@ public sealed class DiagnosticWindow : Window, IDisposable
         OnlineTranslationService onlineService,
         PluginContextTracker contextTracker,
         ImGuiHookManager hookManager,
-        DtrBarTranslator dtrBarTranslator)
+        DtrBarTranslator dtrBarTranslator,
+        ContextMenuTranslator contextMenuTranslator)
         : base("MogDub 莫古同传 - Hook 与诊断###MogDubDiagnosticWindow")
     {
         this.configuration = configuration;
@@ -80,6 +82,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
         this.contextTracker = contextTracker;
         this.hookManager = hookManager;
         this.dtrBarTranslator = dtrBarTranslator;
+        this.contextMenuTranslator = contextMenuTranslator;
 
         this.SizeConstraints = new WindowSizeConstraints
         {
@@ -150,6 +153,7 @@ public sealed class DiagnosticWindow : Window, IDisposable
         {
             this.hookManager.ResetCounters();
             this.dtrBarTranslator.ResetCounters();
+            this.contextMenuTranslator.ResetCounters();
             this.ResetRateSampling(nowMs);
             this.RefreshMetricsIfNeeded(nowMs, statuses, force: true);
         }
@@ -198,6 +202,32 @@ public sealed class DiagnosticWindow : Window, IDisposable
         {
             this.configuration.EnableDtrTextTranslation = enableDtrText;
             this.configuration.Save();
+        }
+
+        // ContextMenu native right-click menu translation status & global toggle
+        ImGui.Separator();
+        ImGui.AlignTextToFramePadding();
+        ImGui.TextUnformatted("右键菜单汉化：");
+        ImGui.SameLine(0f, 4f);
+        if (this.contextMenuTranslator.IsHealthy)
+        {
+            ImGui.TextColored(theme.AccentText, "正常");
+        }
+        else
+        {
+            ImGui.TextColored(theme.DangerText, $"熔断降级 ({this.contextMenuTranslator.StatusMessage})");
+        }
+
+        ImGui.SameLine(0f, 12f);
+        ImGui.TextUnformatted(
+            $"已检测插件：{this.contextMenuTranslator.DetectedPluginCount}  |  常驻菜单项：{this.contextMenuTranslator.PersistentItemCount}  |  汉化命中：{this.contextMenuTranslator.TranslationHitCount}");
+
+        var enableContextMenu = this.configuration.EnableContextMenuTranslation;
+        if (ImGui.Checkbox("启用游戏原生右键菜单汉化 (ContextMenu)###EnableContextMenuTranslation", ref enableContextMenu))
+        {
+            this.configuration.EnableContextMenuTranslation = enableContextMenu;
+            this.configuration.Save();
+            this.contextMenuTranslator.Sync();
         }
 
         // Line 4: Official online translations directory + user override directory + online index status

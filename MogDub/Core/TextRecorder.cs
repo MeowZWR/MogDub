@@ -57,6 +57,10 @@ public sealed class TextRecorder
         @"(?<![A-Za-z0-9_])[A-F]{4,}(?![A-Za-z0-9_])",
         RegexOptions.Compiled | RegexOptions.CultureInvariant);
 
+    private static readonly Regex OpaqueUidTokenRegex = new(
+        @"(?<![A-Za-z0-9_])(?=[A-Z0-9-]*\d)(?=[A-Z0-9-]*[A-Z])(?:[A-Z0-9]{3,}(?:-[A-Z0-9]{3,})+|[A-Z0-9]{6,})(?![A-Za-z0-9_])",
+        RegexOptions.Compiled | RegexOptions.CultureInvariant);
+
     private enum DynamicSpanKind
     {
         Generic,
@@ -388,7 +392,7 @@ public sealed class TextRecorder
             }
         }
 
-        // Also mask explicit date-time, leading/standalone clock time, semantic versions, and standalone numbers
+        // Also mask explicit date-time, leading/standalone clock time, semantic versions, opaque UIDs, and standalone numbers
         if (ContainsDigit(visibleText))
         {
             if (visibleText.IndexOf('-') >= 0)
@@ -407,6 +411,7 @@ public sealed class TextRecorder
                 AddNonOverlappingMatches(spans, SemVerRegex, visibleText, DynamicSpanKind.SemVer);
             }
 
+            AddNonOverlappingMatches(spans, OpaqueUidTokenRegex, visibleText, DynamicSpanKind.Generic);
             AddNonOverlappingMatches(spans, StandaloneNumberRegex, visibleText, DynamicSpanKind.Number);
         }
 

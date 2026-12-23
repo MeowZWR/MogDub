@@ -226,6 +226,11 @@ public sealed partial class MainWindow
         var showDtrPill = this.dtrBarTranslator.HasDtrEntry(canonicalName);
         var dtrEnabled = showDtrPill && this.configuration.IsDtrTranslationEnabled(canonicalName);
         var dtrPillWidth = showDtrPill ? UiControls.MeasurePillBadge(dtrPillText).X : 0f;
+
+        const string contextMenuPillText = "右键";
+        var showContextMenuPill = this.contextMenuTranslator.HasContextMenu(canonicalName);
+        var contextMenuEnabled = showContextMenuPill && this.configuration.IsContextMenuTranslationEnabled(canonicalName);
+        var contextMenuPillWidth = showContextMenuPill ? UiControls.MeasurePillBadge(contextMenuPillText).X : 0f;
         var (_, _, versionTooltip, hasVersionMismatch) = GetVersionBadgeInfo(jsonVersion, loadedVersion, theme);
 
         var hasDifferentInternalName = !string.Equals(displayName, canonicalName, StringComparison.OrdinalIgnoreCase);
@@ -234,7 +239,8 @@ public sealed partial class MainWindow
         var nameStartX = contentOrigin.X + chevronSlotWidth + chevronGap;
         var trailingMetaWidth = sourcePillWidth + itemGap
             + (showStandbyPill ? standbyPillWidth + itemGap : 0f)
-            + (showDtrPill ? dtrPillWidth + itemGap : 0f);
+            + (showDtrPill ? dtrPillWidth + itemGap : 0f)
+            + (showContextMenuPill ? contextMenuPillWidth + itemGap : 0f);
         var fullNameWidth = ImGui.CalcTextSize(displayName).X;
         var availableForNames = MathF.Max(52f * scale, (leftMaxScreenX - nameStartX) - trailingMetaWidth);
 
@@ -361,6 +367,23 @@ public sealed partial class MainWindow
                 dtrEnabled
                     ? "已检测到 DTR 信息栏条目 · DTR 汉化已开启（展开卡片可单独开关）"
                     : "已检测到 DTR 信息栏条目 · DTR 汉化已关闭（展开卡片可重新开启）");
+        }
+
+        if (showContextMenuPill)
+        {
+            var useTintedContextMenu = !useMutedTags && contextMenuEnabled;
+            TryDrawHeaderPill(
+                contextMenuPillText,
+                contextMenuPillWidth,
+                itemGap,
+                row1Y,
+                pillMaxX,
+                useTintedContextMenu ? theme.TagBg : theme.StandbyBg,
+                useTintedContextMenu ? theme.TagText : theme.StandbyText,
+                useTintedContextMenu ? theme.TagBorder : theme.StandbyBorder,
+                contextMenuEnabled
+                    ? "已检测到右键菜单注入 · 右键菜单汉化已开启（展开卡片可单独开关）"
+                    : "已检测到右键菜单注入 · 右键菜单汉化已关闭（展开卡片可重新开启）");
         }
 
         string? liveBadgeTooltip = null;
@@ -676,6 +699,7 @@ public sealed partial class MainWindow
         var showDownloadBtn = onlineState.HasOnlinePack && !onlineState.IsOfficialDownloaded;
         var showAutoUpdate = onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded;
         var showDtrCheckbox = this.dtrBarTranslator.HasDtrEntry(canonicalName);
+        var showContextMenuCheckbox = this.contextMenuTranslator.HasContextMenu(canonicalName);
         var showSwitchToBundled = !this.configuration.IsAuthorMode &&
                                   localInfo?.BundledPath != null &&
                                   localInfo?.UserOverridePath != null &&
@@ -687,6 +711,7 @@ public sealed partial class MainWindow
         if (!showDownloadBtn &&
             !showAutoUpdate &&
             !showDtrCheckbox &&
+            !showContextMenuCheckbox &&
             !showSwitchToBundled &&
             !showPriorityDropdown &&
             !showUserRemoveBtn &&
@@ -766,27 +791,20 @@ public sealed partial class MainWindow
 
         if (showDtrCheckbox)
         {
-            var sepHalfGap = 6.5f * scale;
-            var dtrWidth = UiControls.MeasureStyledCheckboxWidth("DTR 汉化");
-            var dtrFitsSameLine = leftEndX == contentStartX || (leftEndX + (sepHalfGap * 2f) + dtrWidth <= contentRightScreenX);
-            if (!dtrFitsSameLine)
-            {
-                rowY += rowHeight + wrapRowGap;
-                leftEndX = contentStartX;
-            }
-
-            if (dtrFitsSameLine && leftEndX > contentStartX)
-            {
-                var sepX = leftEndX + sepHalfGap;
-                var sepHeight = ImGui.GetFontSize() * 0.80f;
-                var sepTopY = rowY + ((rowHeight - sepHeight) * 0.5f);
-                UiControls.DrawVerticalDividerLine(sepX, sepTopY, sepHeight, theme.VerticalGroupDivider);
-            }
-
-            var dtrStartX = (dtrFitsSameLine && leftEndX > contentStartX) ? leftEndX + (sepHalfGap * 2f) : contentStartX;
-            ImGui.SetCursorScreenPos(new Vector2(dtrStartX, rowY));
             var dtrEnabled = this.configuration.IsDtrTranslationEnabled(canonicalName);
-            if (UiControls.DrawStyledCheckbox($"DTR 汉化###DtrEnable_{canonicalName}", ref dtrEnabled, theme, slotHeight: rowHeight))
+            if (DrawGroupedToggleCheckbox(
+                    "DTR",
+                    $"DTR###DtrEnable_{canonicalName}",
+                    ref dtrEnabled,
+                    "控制是否汉化该插件注入到游戏原生服务器信息栏 DTR 的文本与悬浮提示；若此插件 DTR 出现异常可单独关闭",
+                    contentStartX,
+                    contentRightScreenX,
+                    rowHeight,
+                    wrapRowGap,
+                    scale,
+                    theme,
+                    ref rowY,
+                    ref leftEndX))
             {
                 this.configuration.SetDtrTranslationEnabled(canonicalName, dtrEnabled);
                 this.configuration.Save();
@@ -796,9 +814,34 @@ public sealed partial class MainWindow
                         : $"已关闭 {canonicalName} 的 DTR 信息栏汉化。",
                     dtrEnabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
             }
+        }
 
-            leftEndX = ImGui.GetItemRectMax().X;
-            UiControls.SetItemTooltip("控制是否汉化该插件注入到游戏原生服务器信息栏 DTR 的文本与悬浮提示；若此插件 DTR 出现异常可单独关闭");
+        if (showContextMenuCheckbox)
+        {
+            var cmEnabled = this.configuration.IsContextMenuTranslationEnabled(canonicalName);
+            if (DrawGroupedToggleCheckbox(
+                    "右键",
+                    $"右键###ContextMenuEnable_{canonicalName}",
+                    ref cmEnabled,
+                    "控制是否汉化该插件注入到游戏原生右键菜单（及子菜单）的选项文本；若此插件右键菜单出现异常可单独关闭",
+                    contentStartX,
+                    contentRightScreenX,
+                    rowHeight,
+                    wrapRowGap,
+                    scale,
+                    theme,
+                    ref rowY,
+                    ref leftEndX))
+            {
+                this.configuration.SetContextMenuTranslationEnabled(canonicalName, cmEnabled);
+                this.configuration.Save();
+                this.contextMenuTranslator.Sync();
+                this.PostNotice(
+                    cmEnabled
+                        ? $"已开启 {canonicalName} 的游戏右键菜单汉化。"
+                        : $"已关闭 {canonicalName} 的游戏右键菜单汉化。",
+                    cmEnabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
+            }
         }
 
         if (showSwitchToBundled)
@@ -1830,6 +1873,45 @@ public sealed partial class MainWindow
         {
             current = 0f;
         }
+    }
+
+    private static bool DrawGroupedToggleCheckbox(
+        string visibleLabel,
+        string imguiLabel,
+        ref bool value,
+        string tooltip,
+        float contentStartX,
+        float contentRightScreenX,
+        float rowHeight,
+        float wrapRowGap,
+        float scale,
+        UiTheme theme,
+        ref float rowY,
+        ref float leftEndX)
+    {
+        var sepHalfGap = 6.5f * scale;
+        var width = UiControls.MeasureStyledCheckboxWidth(visibleLabel);
+        var fitsSameLine = leftEndX == contentStartX || (leftEndX + (sepHalfGap * 2f) + width <= contentRightScreenX);
+        if (!fitsSameLine)
+        {
+            rowY += rowHeight + wrapRowGap;
+            leftEndX = contentStartX;
+        }
+
+        if (fitsSameLine && leftEndX > contentStartX)
+        {
+            var sepX = leftEndX + sepHalfGap;
+            var sepHeight = ImGui.GetFontSize() * 0.80f;
+            var sepTopY = rowY + ((rowHeight - sepHeight) * 0.5f);
+            UiControls.DrawVerticalDividerLine(sepX, sepTopY, sepHeight, theme.VerticalGroupDivider);
+        }
+
+        var startX = (fitsSameLine && leftEndX > contentStartX) ? leftEndX + (sepHalfGap * 2f) : contentStartX;
+        ImGui.SetCursorScreenPos(new Vector2(startX, rowY));
+        var toggled = UiControls.DrawStyledCheckbox(imguiLabel, ref value, theme, slotHeight: rowHeight);
+        leftEndX = ImGui.GetItemRectMax().X;
+        UiControls.SetItemTooltip(tooltip);
+        return toggled;
     }
 
     private static void TryDrawHeaderPill(

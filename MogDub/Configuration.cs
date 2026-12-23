@@ -26,9 +26,13 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool EnableDtrTextTranslation { get; set; } = true;
 
+    public bool EnableContextMenuTranslation { get; set; } = true;
+
     public bool EnableCjkWordWrap { get; set; } = false;
 
     public HashSet<string> DisabledDtrPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public HashSet<string> DisabledContextMenuPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public HashSet<string> DisabledPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -69,33 +73,9 @@ public sealed class Configuration : IPluginConfiguration
                 ? new HashSet<string>(StringComparer.OrdinalIgnoreCase)
                 : new HashSet<string>(this.ManagedPlugins, StringComparer.OrdinalIgnoreCase);
 
-            var normalizedAutoUpdate = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (this.AutoUpdatePlugins is not null)
-            {
-                foreach (var name in this.AutoUpdatePlugins)
-                {
-                    if (!string.IsNullOrWhiteSpace(name))
-                    {
-                        normalizedAutoUpdate.Add(name.Trim());
-                    }
-                }
-            }
-
-            this.AutoUpdatePlugins = normalizedAutoUpdate;
-
-            var normalizedDisabledDtr = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (this.DisabledDtrPlugins is not null)
-            {
-                foreach (var name in this.DisabledDtrPlugins)
-                {
-                    if (!string.IsNullOrWhiteSpace(name))
-                    {
-                        normalizedDisabledDtr.Add(name.Trim());
-                    }
-                }
-            }
-
-            this.DisabledDtrPlugins = normalizedDisabledDtr;
+            this.AutoUpdatePlugins = NormalizeTrimmedSet(this.AutoUpdatePlugins);
+            this.DisabledDtrPlugins = NormalizeTrimmedSet(this.DisabledDtrPlugins);
+            this.DisabledContextMenuPlugins = NormalizeTrimmedSet(this.DisabledContextMenuPlugins);
 
             var normalizedModes = new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
             if (this.PluginPriorityModes is not null)
@@ -177,6 +157,28 @@ public sealed class Configuration : IPluginConfiguration
     }
 
     public bool IsDtrTranslationEnabled(string internalName)
+        => this.IsEnabledInDisabledSet(this.DisabledDtrPlugins, internalName);
+
+    public void SetDtrTranslationEnabled(string internalName, bool enabled)
+    {
+        lock (this.stateLock)
+        {
+            this.DisabledDtrPlugins = UpdateDisabledSet(this.DisabledDtrPlugins, internalName, enabled);
+        }
+    }
+
+    public bool IsContextMenuTranslationEnabled(string internalName)
+        => this.IsEnabledInDisabledSet(this.DisabledContextMenuPlugins, internalName);
+
+    public void SetContextMenuTranslationEnabled(string internalName, bool enabled)
+    {
+        lock (this.stateLock)
+        {
+            this.DisabledContextMenuPlugins = UpdateDisabledSet(this.DisabledContextMenuPlugins, internalName, enabled);
+        }
+    }
+
+    private bool IsEnabledInDisabledSet(HashSet<string>? disabledSet, string internalName)
     {
         if (string.IsNullOrWhiteSpace(internalName))
         {
@@ -186,30 +188,48 @@ public sealed class Configuration : IPluginConfiguration
         var normalized = internalName.Trim();
         lock (this.stateLock)
         {
-            return this.DisabledDtrPlugins is null || !this.DisabledDtrPlugins.Contains(normalized);
+            return disabledSet is null || !disabledSet.Contains(normalized);
         }
     }
 
-    public void SetDtrTranslationEnabled(string internalName, bool enabled)
+    private static HashSet<string> UpdateDisabledSet(HashSet<string>? disabledSet, string internalName, bool enabled)
     {
+        disabledSet ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         if (string.IsNullOrWhiteSpace(internalName))
         {
-            return;
+            return disabledSet;
         }
 
         var normalized = internalName.Trim();
-        lock (this.stateLock)
+        if (enabled)
         {
-            this.DisabledDtrPlugins ??= new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-            if (enabled)
+            disabledSet.Remove(normalized);
+        }
+        else
+        {
+            disabledSet.Add(normalized);
+        }
+
+        return disabledSet;
+    }
+
+    private static HashSet<string> NormalizeTrimmedSet(HashSet<string>? source)
+    {
+        var normalized = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        if (source is null)
+        {
+            return normalized;
+        }
+
+        foreach (var name in source)
+        {
+            if (!string.IsNullOrWhiteSpace(name))
             {
-                this.DisabledDtrPlugins.Remove(normalized);
-            }
-            else
-            {
-                this.DisabledDtrPlugins.Add(normalized);
+                normalized.Add(name.Trim());
             }
         }
+
+        return normalized;
     }
 
     public TranslationPriorityMode GetPriorityMode(string internalName)

@@ -37,6 +37,7 @@ public sealed partial class MainWindow : Window, IDisposable
     private readonly PluginCommandService commandService;
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
+    private readonly ContextMenuTranslator contextMenuTranslator;
     private readonly DiagnosticWindow diagnosticWindow;
     private readonly IPluginLog log;
     private readonly HashSet<uint> hoveredIconIds = new();
@@ -81,6 +82,7 @@ public sealed partial class MainWindow : Window, IDisposable
         PluginCommandService commandService,
         ImGuiHookManager hookManager,
         DtrBarTranslator dtrBarTranslator,
+        ContextMenuTranslator contextMenuTranslator,
         DiagnosticWindow diagnosticWindow,
         IPluginLog log)
         : base("MogDub - 莫古同传###MogDubMainWindow")
@@ -93,6 +95,7 @@ public sealed partial class MainWindow : Window, IDisposable
         this.commandService = commandService;
         this.hookManager = hookManager;
         this.dtrBarTranslator = dtrBarTranslator;
+        this.contextMenuTranslator = contextMenuTranslator;
         this.diagnosticWindow = diagnosticWindow;
         this.log = log;
 

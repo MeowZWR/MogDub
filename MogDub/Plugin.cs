@@ -28,6 +28,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly PluginCommandService commandService;
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
+    private readonly ContextMenuTranslator contextMenuTranslator;
     private readonly WindowSystem windowSystem;
     private readonly DiagnosticWindow diagnosticWindow;
     private readonly MainWindow mainWindow;
@@ -44,7 +45,8 @@ public sealed class Plugin : IDalamudPlugin
         IFramework framework,
         IChatGui chatGui,
         IObjectTable objectTable,
-        IDtrBar dtrBar)
+        IDtrBar dtrBar,
+        IContextMenu contextMenu)
     {
         this.pluginInterface = pluginInterface;
         this.log = log;
@@ -83,6 +85,14 @@ public sealed class Plugin : IDalamudPlugin
             this.repository,
             this.recorder,
             this.log);
+        this.contextMenuTranslator = new ContextMenuTranslator(
+            contextMenu,
+            this.pluginInterface,
+            this.contextTracker,
+            this.configuration,
+            this.repository,
+            this.recorder,
+            this.log);
 
         this.windowSystem = new WindowSystem("MogDub");
         this.diagnosticWindow = new DiagnosticWindow(
@@ -91,7 +101,8 @@ public sealed class Plugin : IDalamudPlugin
             this.onlineService,
             this.contextTracker,
             this.hookManager,
-            this.dtrBarTranslator);
+            this.dtrBarTranslator,
+            this.contextMenuTranslator);
         this.mainWindow = new MainWindow(
             this.configuration,
             this.repository,
@@ -101,6 +112,7 @@ public sealed class Plugin : IDalamudPlugin
             this.commandService,
             this.hookManager,
             this.dtrBarTranslator,
+            this.contextMenuTranslator,
             this.diagnosticWindow,
             this.log);
         this.windowSystem.AddWindow(this.mainWindow);
@@ -133,6 +145,7 @@ public sealed class Plugin : IDalamudPlugin
         this.log.Information(
             $"[MogDub] 初始化完成: ContextTracker={(this.contextTracker.IsHealthy ? "Healthy" : this.contextTracker.StatusMessage)}, " +
             $"Dtr={(this.dtrBarTranslator.IsHealthy ? "Healthy" : this.dtrBarTranslator.StatusMessage)}, " +
+            $"ContextMenu={(this.contextMenuTranslator.IsHealthy ? "Healthy" : this.contextMenuTranslator.StatusMessage)}, " +
             $"DiscoveredPlugins={this.contextTracker.GetDiscoveredPlugins().Count}, " +
             $"Hooks={healthyHooks}/{hookStatuses.Count}, " +
             $"Translations={this.repository.GetAllPluginInfos().Count}");
@@ -153,6 +166,7 @@ public sealed class Plugin : IDalamudPlugin
             this.configuration.Save();
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+            this.contextMenuTranslator.Sync();
             this.chatGui.Print("[MogDub 莫古同传] 全局汉化已开启。");
             return;
         }
@@ -163,6 +177,7 @@ public sealed class Plugin : IDalamudPlugin
             this.configuration.Save();
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+            this.contextMenuTranslator.Sync();
             this.chatGui.Print("[MogDub 莫古同传] 全局汉化已紧急关闭。");
             return;
         }
@@ -197,6 +212,7 @@ public sealed class Plugin : IDalamudPlugin
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.repository.ReloadAll();
+            this.contextMenuTranslator.Sync();
             this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
             this.chatGui.Print("[MogDub 莫古同传] 已重载全部插件翻译词典，并触发后台刷新在线索引。");
             return;
@@ -243,6 +259,7 @@ public sealed class Plugin : IDalamudPlugin
             this.frameCounter = 0;
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+            this.contextMenuTranslator.Sync();
             return;
         }
 
@@ -252,6 +269,7 @@ public sealed class Plugin : IDalamudPlugin
             this.frameCounter = 0;
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+            this.contextMenuTranslator.Sync();
         }
     }
 
@@ -271,8 +289,9 @@ public sealed class Plugin : IDalamudPlugin
         this.pluginInterface.UiBuilder.OpenConfigUi -= this.OpenMainUi;
         this.pluginInterface.UiBuilder.DefaultFontChanged -= this.OnDefaultFontChanged;
 
-        // Strictly ordered teardown: onlineService -> hooks -> contextTracker -> repository -> UI
+        // Strictly ordered teardown: onlineService -> native translators -> hooks -> contextTracker -> repository -> UI
         this.onlineService.Dispose();
+        this.contextMenuTranslator.Dispose();
         this.dtrBarTranslator.Dispose();
         this.hookManager.Dispose();
         try
@@ -298,4 +317,3 @@ public sealed class Plugin : IDalamudPlugin
         this.diagnosticWindow.Dispose();
     }
 }
-

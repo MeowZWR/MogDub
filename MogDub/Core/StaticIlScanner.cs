@@ -54,6 +54,10 @@ public static partial class StaticIlScanner
     private const string DtrBarEntryFullName = "Dalamud.Game.Gui.Dtr.DtrBarEntry";
     private const string IDtrBarFullName = "Dalamud.Plugin.Services.IDtrBar";
     private const string DtrBarFullName = "Dalamud.Game.Gui.Dtr.DtrBar";
+    private const string IMenuItemFullName = "Dalamud.Game.Gui.ContextMenu.IMenuItem";
+    private const string MenuItemFullName = "Dalamud.Game.Gui.ContextMenu.MenuItem";
+    private const string IMenuItemClickedArgsFullName = "Dalamud.Game.Gui.ContextMenu.IMenuItemClickedArgs";
+    private const string MenuItemClickedArgsFullName = "Dalamud.Game.Gui.ContextMenu.MenuItemClickedArgs";
 
     private static readonly HashSet<string> StringTransformMethodNames = new(StringComparer.Ordinal)
     {
@@ -3796,6 +3800,35 @@ public static partial class StaticIlScanner
                 IsSeStringType(callee.Parameters[1].ParameterType))
             {
                 return [new UiParamTarget(1, "DtrText")];
+            }
+
+            return null;
+        }
+
+        // 1c. Dalamud native ContextMenu (IMenuItem / MenuItem / IMenuItemClickedArgs)
+        if (typeFullName.Equals(IMenuItemFullName, StringComparison.Ordinal) ||
+            typeFullName.Equals(MenuItemFullName, StringComparison.Ordinal) ||
+            typeName.Equals("IMenuItem", StringComparison.Ordinal) ||
+            typeName.Equals("MenuItem", StringComparison.Ordinal))
+        {
+            if (methodName.Equals("set_Name", StringComparison.Ordinal))
+            {
+                return SingleStringTarget(callee, "ContextMenu");
+            }
+
+            return null;
+        }
+
+        if (typeFullName.Equals(IMenuItemClickedArgsFullName, StringComparison.Ordinal) ||
+            typeFullName.Equals(MenuItemClickedArgsFullName, StringComparison.Ordinal) ||
+            typeName.Equals("IMenuItemClickedArgs", StringComparison.Ordinal) ||
+            typeName.Equals("MenuItemClickedArgs", StringComparison.Ordinal))
+        {
+            if (methodName.Equals("OpenSubmenu", StringComparison.Ordinal) &&
+                callee.Parameters.Count >= 1 &&
+                IsSeStringType(callee.Parameters[0].ParameterType))
+            {
+                return [new UiParamTarget(0, "ContextMenu")];
             }
 
             return null;
