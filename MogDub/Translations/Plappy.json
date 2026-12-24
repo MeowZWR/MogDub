@@ -35,6 +35,10 @@
       "kind": "MenuItem",
       "translation": "添加到收藏"
     },
+    "Ahead %.3f s": {
+      "kind": "Text",
+      "translation": "提前 %.3f 秒"
+    },
     "Already taking pictures.": {
       "kind": "Text",
       "translation": "正在拍摄预览图。"
@@ -67,6 +71,11 @@
       "kind": "Text",
       "translation": "战斗状态下无法播放动画。"
     },
+    "As authored": {
+      "kind": "Combo",
+      "translation": "原样",
+      "pinned": true
+    },
     "As the mod has it, they would face away from each other. Change it with Edit roles.": {
       "kind": "Text",
       "translation": "按照模组原本的设定，双方会背对彼此。可通过“编辑角色位”进行修改。"
@@ -78,6 +87,11 @@
     "Automatic, Plappy turns this role around when the bodies only meet that way. The other two keep it as the mod has it, or turned, and let you set the turn below.": {
       "kind": "Text",
       "translation": "设为“自动”时，若仅在转身状态下角色才能正确贴合，Plappy 会自动翻转此角色位的朝向。另外两项则会保持模组原始朝向或固定翻转，并允许你在下方手动设置旋转角度。"
+    },
+    "Automatically": {
+      "kind": "Combo",
+      "translation": "自动",
+      "pinned": true
     },
     "Automatically, Plappy sees in the animation who gives, who receives and where. By hand with none added, no DPS starts.": {
       "kind": "Text",
@@ -104,6 +118,11 @@
     "Butthole": {
       "kind": "Text",
       "translation": "肛门"
+    },
+    "By hand": {
+      "kind": "Combo",
+      "translation": "手动",
+      "pinned": true
     },
     "Cancel": {
       "kind": "Button",
@@ -708,6 +727,11 @@
       "kind": "Text",
       "translation": "优化了角色位识别：支持分布在两个不同模组中的配对动画，以及绑定在同一情感动作上的男女版本。如果模组将同一角色位绑定到了多个情感动作上，你可以自行选择要播放哪一个。"
     },
+    "Rotation Toggle": {
+      "kind": "Combo",
+      "translation": "旋转切换",
+      "pinned": true
+    },
     "Save": {
       "kind": "Text",
       "translation": "保存"
@@ -859,6 +883,15 @@
     "Top": {
       "kind": "Text",
       "translation": "上",
+      "pinned": true
+    },
+    "Turn %.1f": {
+      "kind": "Text",
+      "translation": "旋转 %.1f"
+    },
+    "Turned": {
+      "kind": "Combo",
+      "translation": "转向",
       "pinned": true
     },
     "Use a picture file": {
