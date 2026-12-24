@@ -7103,6 +7103,10 @@
       "kind": "Text",
       "translation": "倒入其中"
     },
+    "Pour it in  (hold)": {
+      "kind": "DrawListText",
+      "translation": "倒入（按住）"
+    },
     "Pour slowly, in layers": {
       "kind": "Text",
       "translation": "缓缓分层倒入"
