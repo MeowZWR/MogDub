@@ -217,12 +217,9 @@ public sealed class OnlineTranslationService : IDisposable
         }
 
         var hasOnlinePack = this.packsByName.TryGetValue(internalName, out var remotePack);
-        var isDownloaded = localInfo?.BundledPath != null || this.repository.GetOfficialFilePath(internalName) != null;
-        var localHash = localInfo?.BundledContentHash;
-        if (isDownloaded && string.IsNullOrWhiteSpace(localHash))
-        {
-            localHash = this.repository.GetOfficialFileSha256(internalName);
-        }
+        var effectiveInfo = localInfo ?? this.repository.GetPluginInfo(internalName);
+        var isDownloaded = effectiveInfo?.BundledPath != null;
+        var localHash = effectiveInfo?.BundledContentHash;
 
         var hasRemoteUpdate = hasOnlinePack &&
                               isDownloaded &&

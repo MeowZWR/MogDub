@@ -2,26 +2,41 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using System.Text.Json;
-using System.Text.RegularExpressions;
 using MogDub.Models;
 
 namespace MogDub.Core;
 
-public sealed partial class TranslationRepository
+internal sealed class StaleArchiveService
 {
     private const int MaxStalePreviewItems = 30;
 
+    private readonly TranslationFileStore store;
+    private readonly Action<string, string?> suppressWatcher;
+    private readonly Action<string> reloadPlugin;
+    private readonly Action<string>? logWarning;
+
+    public StaleArchiveService(
+        TranslationFileStore store,
+        Action<string, string?> suppressWatcher,
+        Action<string> reloadPlugin,
+        Action<string>? logWarning = null)
+    {
+        this.store = store;
+        this.suppressWatcher = suppressWatcher;
+        this.reloadPlugin = reloadPlugin;
+        this.logWarning = logWarning;
+    }
+
     public string GetStaleArchiveFilePath(string internalName)
-        => Path.Combine(this.archiveDir, $"{internalName}.stale.json");
+        => this.store.GetStaleArchiveFilePath(internalName);
 
     public string GetObservedCaptureCacheFilePath(string internalName)
-        => Path.Combine(this.archiveDir, $"{internalName}.seen.json");
+        => this.store.GetObservedCaptureCacheFilePath(internalName);
 
     public StaleArchiveFile? TryLoadStaleArchive(string internalName)
         => string.IsNullOrWhiteSpace(internalName)
             ? null
-            : TryDeserializeJsonFile<StaleArchiveFile>(this.GetStaleArchiveFilePath(internalName));
+            : TranslationFileStore.TryLoadJsonWithRetry<StaleArchiveFile>(this.store.GetStaleArchiveFilePath(internalName));
 
     public ObservedCaptureCacheFile? LoadObservedCaptureCache(string internalName, string expectedPluginVersion)
     {
@@ -30,14 +45,13 @@ public sealed partial class TranslationRepository
             return null;
         }
 
-        var cache = TryDeserializeJsonFile<ObservedCaptureCacheFile>(this.GetObservedCaptureCacheFilePath(internalName));
+        var cache = TranslationFileStore.TryLoadJsonWithRetry<ObservedCaptureCacheFile>(
+            this.store.GetObservedCaptureCacheFilePath(internalName));
         if (cache is null)
         {
             return null;
         }
 
-        // Strictly scope persisted capture hits to the matching plugin version so stale hits
-        // from older plugin versions never keep newly removed entries alive.
         if (!string.IsNullOrWhiteSpace(expectedPluginVersion) &&
             !string.IsNullOrWhiteSpace(cache.PluginVersion) &&
             !string.Equals(cache.PluginVersion, expectedPluginVersion, StringComparison.OrdinalIgnoreCase))
@@ -48,23 +62,27 @@ public sealed partial class TranslationRepository
         return cache;
     }
 
-    public void MergeObservedCaptureCache(
+    public ObservedCaptureCacheFile? MergeObservedCaptureCache(
         string internalName,
         string pluginVersion,
         IReadOnlyCollection<string>? observedTexts,
         IReadOnlyCollection<string>? observedPatternSamples)
     {
-        if (string.IsNullOrWhiteSpace(internalName) ||
-            ((observedTexts is null || observedTexts.Count == 0) &&
-             (observedPatternSamples is null || observedPatternSamples.Count == 0)))
+        if (string.IsNullOrWhiteSpace(internalName))
         {
-            return;
+            return null;
+        }
+
+        var existing = this.LoadObservedCaptureCache(internalName, pluginVersion);
+        if ((observedTexts is null || observedTexts.Count == 0) &&
+            (observedPatternSamples is null || observedPatternSamples.Count == 0))
+        {
+            return existing;
         }
 
         try
         {
-            Directory.CreateDirectory(this.archiveDir);
-            var existing = this.LoadObservedCaptureCache(internalName, pluginVersion);
+            Directory.CreateDirectory(this.store.ArchiveDirectory);
 
             var textSet = new HashSet<string>(StringComparer.Ordinal);
             AddNonEmptyRange(textSet, existing?.ObservedTexts);
@@ -86,12 +104,14 @@ public sealed partial class TranslationRepository
                 ObservedPatternSamples = sampleSet.OrderBy(static s => s, StringComparer.Ordinal).ToList(),
             };
 
-            var path = this.GetObservedCaptureCacheFilePath(internalName);
-            File.WriteAllText(path, JsonSerializer.Serialize(updated, JsonOptions), Utf8NoBom);
+            var path = this.store.GetObservedCaptureCacheFilePath(internalName);
+            TranslationFileStore.WriteJsonAtomic(path, TranslationFileStore.SerializeJson(updated));
+            return updated;
         }
         catch (Exception ex)
         {
             this.logWarning?.Invoke($"[MogDub] 保存 {internalName} 捕获活跃记录失败：{ex.Message}");
+            return existing;
         }
     }
 
@@ -113,10 +133,10 @@ public sealed partial class TranslationRepository
             return CreateFailedAuditReport(internalName, pluginVersion, scanResult.Message);
         }
 
-        var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, internalName);
-        var bundledPath = this.FindJsonFileCaseInsensitive(this.bundledDir, internalName);
-        var userFile = userPath != null ? TryLoadJsonWithRetry(userPath) : null;
-        var bundledFile = bundledPath != null ? TryLoadJsonWithRetry(bundledPath) : null;
+        var userPath = this.store.GetUserOverrideFilePath(internalName);
+        var bundledPath = this.store.GetOfficialFilePath(internalName);
+        var userFile = userPath != null ? TranslationFileStore.TryLoadTranslationFile(userPath) : null;
+        var bundledFile = bundledPath != null ? TranslationFileStore.TryLoadTranslationFile(bundledPath) : null;
 
         if (userFile is null && bundledFile is null)
         {
@@ -129,9 +149,8 @@ public sealed partial class TranslationRepository
                 ? bundledFile.InternalName
                 : internalName;
 
-        // 1. Persist and merge live capture observations with same-version disk cache
-        this.MergeObservedCaptureCache(canonicalName, pluginVersion, liveObservedTexts, liveObservedPatternSamples);
-        var persistedCache = this.LoadObservedCaptureCache(canonicalName, pluginVersion);
+        // 1. Persist and merge live capture observations with same-version disk cache (single disk round-trip)
+        var persistedCache = this.MergeObservedCaptureCache(canonicalName, pluginVersion, liveObservedTexts, liveObservedPatternSamples);
 
         var captureTexts = new HashSet<string>(StringComparer.Ordinal);
         AddNonEmptyRange(captureTexts, persistedCache?.ObservedTexts);
@@ -211,7 +230,7 @@ public sealed partial class TranslationRepository
                 return cached;
             }
 
-            var alive = staticPatternKeys.Contains(pk) || PatternMatchesAnySample(pattern, sampleList);
+            var alive = staticPatternKeys.Contains(pk) || PatternRuleEngine.PatternMatchesAnySample(pattern, sampleList);
             patternStatusCache[pk] = alive;
             if (alive)
             {
@@ -224,7 +243,7 @@ public sealed partial class TranslationRepository
         CollectStalePatterns(userFile, IsPatternAlive, out var staleUserPatternKeys, out var staleUserTranslatedPatterns);
         CollectStalePatterns(bundledFile, IsPatternAlive, out var staleOfficialPatternKeys, out var staleOfficialTranslatedPatterns);
 
-        // 5. Build preview list (prioritize translated stale items for easy human inspection)
+        // 5. Build preview list
         var previewItems = BuildStalePreviewItems(
             userFile,
             bundledFile,
@@ -335,7 +354,7 @@ public sealed partial class TranslationRepository
         {
             if (userStaleEntries.Count > 0 || userStalePatterns.Count > 0)
             {
-                var userPath = this.FindJsonFileCaseInsensitive(this.userOverrideDir, canonicalName);
+                var userPath = this.store.GetUserOverrideFilePath(canonicalName);
                 lastBackupPath = this.PruneSingleTranslationFile(
                     canonicalName,
                     userPath,
@@ -351,7 +370,7 @@ public sealed partial class TranslationRepository
 
             if (officialStaleEntries.Count > 0 || officialStalePatterns.Count > 0)
             {
-                var officialPath = this.FindJsonFileCaseInsensitive(this.bundledDir, canonicalName);
+                var officialPath = this.store.GetOfficialFilePath(canonicalName);
                 var officialBackup = this.PruneSingleTranslationFile(
                     canonicalName,
                     officialPath,
@@ -366,7 +385,7 @@ public sealed partial class TranslationRepository
                 lastBackupPath ??= officialBackup;
             }
 
-            Directory.CreateDirectory(this.archiveDir);
+            Directory.CreateDirectory(this.store.ArchiveDirectory);
             archiveFile.InternalName = canonicalName;
             archiveFile.LastArchivedPluginVersion = report.PluginVersion;
             archiveFile.LastArchivedUtc = nowUtc;
@@ -377,10 +396,10 @@ public sealed partial class TranslationRepository
                 ? archivePatternMap.Values.OrderBy(static p => p.EffectiveKey, StringComparer.Ordinal).ToList()
                 : null;
 
-            var archivePath = this.GetStaleArchiveFilePath(canonicalName);
-            File.WriteAllText(archivePath, JsonSerializer.Serialize(archiveFile, JsonOptions), Utf8NoBom);
+            var archivePath = this.store.GetStaleArchiveFilePath(canonicalName);
+            TranslationFileStore.WriteJsonAtomic(archivePath, TranslationFileStore.SerializeJson(archiveFile));
 
-            this.ReloadPlugin(canonicalName);
+            this.reloadPlugin(canonicalName);
 
             var totalRemovedEntries = removedUserEntries + removedOfficialEntries;
             var totalRemovedPatterns = removedUserPatterns + removedOfficialPatterns;
@@ -414,6 +433,26 @@ public sealed partial class TranslationRepository
         }
     }
 
+    public static Dictionary<string, StaleArchivePattern> BuildStaleArchivePatternMap(StaleArchiveFile? archiveFile)
+    {
+        var map = new Dictionary<string, StaleArchivePattern>(StringComparer.Ordinal);
+        if (archiveFile?.Patterns is null)
+        {
+            return map;
+        }
+
+        for (var i = 0; i < archiveFile.Patterns.Count; i++)
+        {
+            var p = archiveFile.Patterns[i];
+            if (p != null && !string.IsNullOrWhiteSpace(p.EffectiveKey))
+            {
+                map[p.EffectiveKey] = p;
+            }
+        }
+
+        return map;
+    }
+
     private string? PruneSingleTranslationFile(
         string canonicalName,
         string? filePath,
@@ -433,7 +472,7 @@ public sealed partial class TranslationRepository
             return null;
         }
 
-        var file = TryLoadJsonWithRetry(filePath);
+        var file = TranslationFileStore.TryLoadTranslationFile(filePath);
         if (file is null)
         {
             return null;
@@ -442,13 +481,13 @@ public sealed partial class TranslationRepository
         string backupPath;
         if (isOfficial)
         {
-            Directory.CreateDirectory(this.backupDir);
-            backupPath = Path.Combine(this.backupDir, $"{canonicalName}_official_{DateTime.Now:yyyyMMdd_HHmmss}.json");
+            Directory.CreateDirectory(this.store.BackupDirectory);
+            backupPath = Path.Combine(this.store.BackupDirectory, $"{canonicalName}_official_{DateTime.Now:yyyyMMdd_HHmmss}.json");
             File.Copy(filePath, backupPath, overwrite: true);
         }
         else
         {
-            backupPath = this.BackupUserOverrideToArchive(canonicalName, filePath);
+            backupPath = this.store.BackupUserOverrideToArchive(canonicalName, filePath);
         }
 
         var keptEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
@@ -501,30 +540,17 @@ public sealed partial class TranslationRepository
             SchemaVersion = 1,
             InternalName = !string.IsNullOrWhiteSpace(file.InternalName) ? file.InternalName : canonicalName,
             PluginVersion = !string.IsNullOrWhiteSpace(pluginVersion) ? pluginVersion : file.PluginVersion,
-            Entries = SortEntriesByKey(keptEntries),
-            Patterns = keptPatterns.Count > 0 ? SortPatternsByKey(keptPatterns) : null,
+            Entries = TranslationMergeEngine.SortEntriesByKey(keptEntries),
+            Patterns = keptPatterns.Count > 0 ? TranslationMergeEngine.SortPatternsByKey(keptPatterns) : null,
         };
 
-        File.WriteAllText(filePath, JsonSerializer.Serialize(updatedFile, JsonOptions), Utf8NoBom);
+        if (!isOfficial)
+        {
+            this.suppressWatcher(canonicalName, filePath);
+        }
+
+        TranslationFileStore.WriteJsonAtomic(filePath, TranslationFileStore.SerializeJson(updatedFile));
         return backupPath;
-    }
-
-    private static T? TryDeserializeJsonFile<T>(string path) where T : class
-    {
-        if (!File.Exists(path))
-        {
-            return null;
-        }
-
-        try
-        {
-            using var stream = new FileStream(path, FileMode.Open, FileAccess.Read, FileShare.ReadWrite | FileShare.Delete);
-            return JsonSerializer.Deserialize<T>(stream, JsonOptions);
-        }
-        catch
-        {
-            return null;
-        }
     }
 
     private static void AddNonEmptyRange(HashSet<string> target, IEnumerable<string>? items)
@@ -635,8 +661,8 @@ public sealed partial class TranslationRepository
             candidates.Add(new StalePreviewItem(key, trans, IsPattern: false, FromOfficial: inOfficial, FromUserOverride: inUser));
         }
 
-        var userPatternMap = BuildPatternMap(userFile?.Patterns);
-        var officialPatternMap = BuildPatternMap(bundledFile?.Patterns);
+        var userPatternMap = TranslationMergeEngine.BuildPatternMap(userFile?.Patterns);
+        var officialPatternMap = TranslationMergeEngine.BuildPatternMap(bundledFile?.Patterns);
         var allStalePatternKeys = new HashSet<string>(staleUserPatternKeys, StringComparer.Ordinal);
         allStalePatternKeys.UnionWith(staleOfficialPatternKeys);
 
@@ -733,79 +759,6 @@ public sealed partial class TranslationRepository
 
         archivePatterns[pk] = StaleArchivePattern.FromPatternEntry(pattern, pluginVersion, nowUtc);
         return true;
-    }
-
-    private static bool PatternMatchesAnySample(PatternTranslationEntry pattern, List<string> samples)
-    {
-        var regex = TryCompilePatternForAudit(pattern);
-        if (regex is null)
-        {
-            return false;
-        }
-
-        for (var i = 0; i < samples.Count; i++)
-        {
-            try
-            {
-                if (regex.IsMatch(samples[i]))
-                {
-                    return true;
-                }
-            }
-            catch (RegexMatchTimeoutException)
-            {
-                // Keep pattern conservatively on timeout
-                return true;
-            }
-        }
-
-        return false;
-    }
-
-    private static Dictionary<string, StaleArchivePattern> BuildStaleArchivePatternMap(StaleArchiveFile? archiveFile)
-    {
-        var map = new Dictionary<string, StaleArchivePattern>(StringComparer.Ordinal);
-        if (archiveFile?.Patterns is null)
-        {
-            return map;
-        }
-
-        for (var i = 0; i < archiveFile.Patterns.Count; i++)
-        {
-            var p = archiveFile.Patterns[i];
-            if (p != null && !string.IsNullOrWhiteSpace(p.EffectiveKey))
-            {
-                map[p.EffectiveKey] = p;
-            }
-        }
-
-        return map;
-    }
-
-    private static Regex? TryCompilePatternForAudit(PatternTranslationEntry entry)
-    {
-        try
-        {
-            if (entry.IsTemplate)
-            {
-                return TranslationSnapshot.TryCompileTemplate(
-                    entry.Template!,
-                    entry.Translation ?? string.Empty,
-                    out var compiledRegex,
-                    out _,
-                    out _)
-                    ? compiledRegex
-                    : null;
-            }
-
-            return !string.IsNullOrWhiteSpace(entry.Pattern)
-                ? new Regex(entry.Pattern, RegexOptions.CultureInvariant, PatternValidationTimeout)
-                : null;
-        }
-        catch
-        {
-            return null;
-        }
     }
 
     private static StaleAuditReport CreateFailedAuditReport(string internalName, string pluginVersion, string message)
