@@ -83,9 +83,19 @@
       "kind": "Text",
       "translation": "设为自动时，Plappy 会从动画中识别主动方、被动方及作用位置。设为手动且未添加任何项时，不会启动 DPS。"
     },
+    "Back Facing Target": {
+      "kind": "Text",
+      "translation": "背对目标",
+      "pinned": true
+    },
     "Back to the wireframe": {
       "kind": "MenuItem",
       "translation": "恢复为线框预览"
+    },
+    "Bottom": {
+      "kind": "Text",
+      "translation": "下",
+      "pinned": true
     },
     "Breasts": {
       "kind": "Text",
@@ -230,6 +240,11 @@
     "Forget saved": {
       "kind": "Text",
       "translation": "清除已保存位置"
+    },
+    "Front Facing Target": {
+      "kind": "Text",
+      "translation": "面对目标",
+      "pinned": true
     },
     "GPose ended. ": {
       "kind": "Text",
@@ -458,6 +473,16 @@
     "Off, a wireframe moves while the mouse is on it.": {
       "kind": "Text",
       "translation": "关闭后，线框动画仅在鼠标悬停时播放。"
+    },
+    "On Bottom": {
+      "kind": "Text",
+      "translation": "在下",
+      "pinned": true
+    },
+    "On Top": {
+      "kind": "Text",
+      "translation": "在上",
+      "pinned": true
     },
     "Only adult player characters can take part.": {
       "kind": "Text",
@@ -831,6 +856,11 @@
       "kind": "Text",
       "translation": "恢复到手动移动前的位置。已保存的位置仍会保留。"
     },
+    "Top": {
+      "kind": "Text",
+      "translation": "上",
+      "pinned": true
+    },
     "Use a picture file": {
       "kind": "MenuItem",
       "translation": "使用本地图片"
@@ -1071,6 +1101,18 @@
     },
     {
       "kind": "Text",
+      "template": "Doze {0}",
+      "translation": "打盹 {0}",
+      "pinned": true
+    },
+    {
+      "kind": "Text",
+      "template": "Doze {0} + Doze {1}",
+      "translation": "打盹 {0} + 打盹 {1}",
+      "pinned": true
+    },
+    {
+      "kind": "Text",
       "template": "Facing: Role {0:num} is turned around, automatic",
       "translation": "朝向：角色位 {0:num} 已翻转（自动）"
     },
@@ -1078,6 +1120,18 @@
       "kind": "Text",
       "template": "Facing: {0} is turned around, automatic",
       "translation": "朝向：{0} 已翻转（自动）"
+    },
+    {
+      "kind": "Text",
+      "template": "Ground sit {0}",
+      "translation": "坐下到地上 {0}",
+      "pinned": true
+    },
+    {
+      "kind": "Text",
+      "template": "Ground sit {0} + Ground sit {1}",
+      "translation": "坐下到地上 {0} + 坐下到地上 {1}",
+      "pinned": true
     },
     {
       "kind": "Text",
@@ -1093,6 +1147,24 @@
       "kind": "Text",
       "template": "Search {0:num} animations",
       "translation": "搜索 {0:num} 个动画"
+    },
+    {
+      "kind": "Text",
+      "template": "Sit {0}",
+      "translation": "坐下 {0}",
+      "pinned": true
+    },
+    {
+      "kind": "Text",
+      "template": "Sit {0} + Sit {1}",
+      "translation": "坐下 {0} + 坐下 {1}",
+      "pinned": true
+    },
+    {
+      "kind": "Text",
+      "template": "Sit {0} + Sit {1} + Sit {2}",
+      "translation": "坐下 {0} + 坐下 {1} + 坐下 {2}",
+      "pinned": true
     },
     {
       "kind": "Text",
