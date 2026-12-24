@@ -278,6 +278,12 @@ public static partial class StaticIlScanner
             return RecordTupleReturnSummary(key, retVal, context, depth: 0);
         }
 
+        if (!IsExhaustiveReturnSummaryValue(retVal, depth: 0) &&
+            context.NonExhaustiveReturnSummaryMethods.Count < MaxReturnSummaryMethods)
+        {
+            context.NonExhaustiveReturnSummaryMethods.Add(key);
+        }
+
         if (!context.MethodReturnSummaries.TryGetValue(key, out var list))
         {
             if (context.MethodReturnSummaries.Count >= MaxReturnSummaryMethods)
@@ -411,6 +417,53 @@ public static partial class StaticIlScanner
             default:
                 return false;
         }
+    }
+
+    private static bool IsExhaustiveReturnSummaryValue(EvalValue val, int depth)
+    {
+        if (depth >= MaxEvalDepth)
+        {
+            return false;
+        }
+
+        switch (val)
+        {
+            case ConstStringValue:
+            case TemplateValue:
+                return true;
+
+            case ChoiceValue cv:
+                if (cv.Branches.Count == 0)
+                {
+                    return false;
+                }
+
+                for (var i = 0; i < cv.Branches.Count; i++)
+                {
+                    if (!IsExhaustiveReturnSummaryValue(cv.Branches[i], depth + 1))
+                    {
+                        return false;
+                    }
+                }
+
+                return true;
+
+            default:
+                return false;
+        }
+    }
+
+    private static EvalValue BuildReturnSummaryEvalValue(string methodKey, List<EvalValue> summaryValues, ScanContext context)
+    {
+        if (context.NonExhaustiveReturnSummaryMethods.Contains(methodKey))
+        {
+            var withUnknown = new List<EvalValue>(summaryValues.Count + 1);
+            withUnknown.AddRange(summaryValues);
+            withUnknown.Add(EvalValue.Unknown);
+            return new ChoiceValue(withUnknown);
+        }
+
+        return summaryValues.Count == 1 ? summaryValues[0] : new ChoiceValue(summaryValues);
     }
 
     private static bool AreEquivalentTemplates(TemplateValue a, TemplateValue b)

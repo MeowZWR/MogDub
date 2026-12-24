@@ -229,4 +229,270 @@ internal static class StaticIlScannerTests
             Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
         }
     }
+
+    [TestFact]
+    public static void ScanPlugin_PropagatesWrapperSinkThroughStringSplit()
+    {
+        var dllPath = BuildFixtureDll((module, rootType) =>
+        {
+            var strType = module.TypeSystem.String;
+            var intType = module.TypeSystem.Int32;
+            var voidType = module.TypeSystem.Void;
+            var strArrType = new ArrayType(strType);
+
+            var imGuiText = MakeExternalStaticMethod(module, "Dalamud.Bindings.ImGui", "ImGui", "Text", voidType, strType);
+            var strSplit = new MethodReference("Split", strArrType, strType) { HasThis = true };
+            strSplit.Parameters.Add(new ParameterDefinition(strType));
+            strSplit.Parameters.Add(new ParameterDefinition(intType));
+
+            // Wrapper: void DrawEntry(string label) => ImGui.Text(label.Split("##", 0)[0]);
+            var entry = new MethodDefinition("DrawEntry", MethodAttributes.Public | MethodAttributes.Static, voidType);
+            entry.Parameters.Add(new ParameterDefinition("label", ParameterAttributes.None, strType));
+            var eIl = entry.Body.GetILProcessor();
+            eIl.Append(eIl.Create(OpCodes.Ldarg_0));
+            eIl.Append(eIl.Create(OpCodes.Ldstr, "##"));
+            eIl.Append(eIl.Create(OpCodes.Ldc_I4_0));
+            eIl.Append(eIl.Create(OpCodes.Callvirt, strSplit));
+            eIl.Append(eIl.Create(OpCodes.Ldc_I4_0));
+            eIl.Append(eIl.Create(OpCodes.Ldelem_Ref));
+            eIl.Append(eIl.Create(OpCodes.Call, imGuiText));
+            eIl.Append(eIl.Create(OpCodes.Ret));
+            rootType.Methods.Add(entry);
+
+            var draw = new MethodDefinition("DrawSidebar", MethodAttributes.Public | MethodAttributes.Static, voidType);
+            var il = draw.Body.GetILProcessor();
+            il.Append(il.Create(OpCodes.Ldstr, "Partner animations"));
+            il.Append(il.Create(OpCodes.Call, entry));
+            il.Append(il.Create(OpCodes.Ldstr, "Favorites##fav_id"));
+            il.Append(il.Create(OpCodes.Call, entry));
+            il.Append(il.Create(OpCodes.Ret));
+            rootType.Methods.Add(draw);
+        });
+
+        try
+        {
+            var result = StaticIlScanner.ScanPlugin("SampleFixturePlugin", dllPath);
+            Assert.True(result.Success, result.Message);
+            Assert.True(result.Entries.ContainsKey("Partner animations"), "Missing 'Partner animations' through string.Split wrapper");
+            Assert.True(result.Entries.ContainsKey("Favorites"), "Missing 'Favorites' through string.Split wrapper");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
+        }
+    }
+
+    [TestFact]
+    public static void ScanPlugin_PreservesInterpolatedHandlerPartsAcrossTernaryBranch()
+    {
+        var dllPath = BuildFixtureDll((module, rootType) =>
+        {
+            var strType = module.TypeSystem.String;
+            var intType = module.TypeSystem.Int32;
+            var boolType = module.TypeSystem.Boolean;
+            var voidType = module.TypeSystem.Void;
+
+            var imU8StringType = new TypeReference("Dalamud.Bindings.ImGui", "ImU8String", module, module.TypeSystem.CoreLibrary)
+            {
+                IsValueType = true,
+            };
+            var imU8Ctor = new MethodReference(".ctor", voidType, imU8StringType) { HasThis = true };
+            imU8Ctor.Parameters.Add(new ParameterDefinition(intType));
+            imU8Ctor.Parameters.Add(new ParameterDefinition(intType));
+
+            var appendLiteral = new MethodReference("AppendLiteral", voidType, imU8StringType) { HasThis = true };
+            appendLiteral.Parameters.Add(new ParameterDefinition(strType));
+
+            var appendFormattedDef = new MethodReference("AppendFormatted", voidType, imU8StringType) { HasThis = true };
+            var gp = new GenericParameter(appendFormattedDef);
+            appendFormattedDef.GenericParameters.Add(gp);
+            appendFormattedDef.Parameters.Add(new ParameterDefinition(gp));
+            var appendFormattedStr = new GenericInstanceMethod(appendFormattedDef);
+            appendFormattedStr.GenericArguments.Add(strType);
+
+            var strEmptyField = new FieldReference("Empty", strType, strType);
+            var imGuiTextWrapped = MakeExternalStaticMethod(module, "Dalamud.Bindings.ImGui", "ImGui", "TextWrapped", voidType, imU8StringType);
+
+            // void DrawDps(string giver, string receiver, bool guessed)
+            // {
+            //     ImGui.TextWrapped($"DPS: {giver} gives, {receiver} receives{(guessed ? ", automatic" : string.Empty)}");
+            // }
+            var draw = new MethodDefinition("DrawDps", MethodAttributes.Public | MethodAttributes.Static, voidType);
+            draw.Parameters.Add(new ParameterDefinition("giver", ParameterAttributes.None, strType));
+            draw.Parameters.Add(new ParameterDefinition("receiver", ParameterAttributes.None, strType));
+            draw.Parameters.Add(new ParameterDefinition("guessed", ParameterAttributes.None, boolType));
+            var handlerLocal = new VariableDefinition(imU8StringType);
+            draw.Body.Variables.Add(handlerLocal);
+
+            var il = draw.Body.GetILProcessor();
+            var labelTrue = il.Create(OpCodes.Ldstr, ", automatic");
+            var labelJoin = il.Create(OpCodes.Call, appendFormattedStr);
+
+            il.Append(il.Create(OpCodes.Ldc_I4, 25));
+            il.Append(il.Create(OpCodes.Ldc_I4_3));
+            il.Append(il.Create(OpCodes.Newobj, imU8Ctor));
+            il.Append(il.Create(OpCodes.Stloc_0));
+
+            il.Append(il.Create(OpCodes.Ldloca_S, handlerLocal));
+            il.Append(il.Create(OpCodes.Ldstr, "DPS: "));
+            il.Append(il.Create(OpCodes.Call, appendLiteral));
+
+            il.Append(il.Create(OpCodes.Ldloca_S, handlerLocal));
+            il.Append(il.Create(OpCodes.Ldarg_0));
+            il.Append(il.Create(OpCodes.Call, appendFormattedStr));
+
+            il.Append(il.Create(OpCodes.Ldloca_S, handlerLocal));
+            il.Append(il.Create(OpCodes.Ldstr, " gives, "));
+            il.Append(il.Create(OpCodes.Call, appendLiteral));
+
+            il.Append(il.Create(OpCodes.Ldloca_S, handlerLocal));
+            il.Append(il.Create(OpCodes.Ldarg_1));
+            il.Append(il.Create(OpCodes.Call, appendFormattedStr));
+
+            il.Append(il.Create(OpCodes.Ldloca_S, handlerLocal));
+            il.Append(il.Create(OpCodes.Ldstr, " receives"));
+            il.Append(il.Create(OpCodes.Call, appendLiteral));
+
+            // Ternary inside interpolated handler: guessed ? ", automatic" : string.Empty
+            il.Append(il.Create(OpCodes.Ldloca_S, handlerLocal));
+            il.Append(il.Create(OpCodes.Ldarg_2));
+            il.Append(il.Create(OpCodes.Brtrue_S, labelTrue));
+            il.Append(il.Create(OpCodes.Ldsfld, strEmptyField));
+            il.Append(il.Create(OpCodes.Br_S, labelJoin));
+            il.Append(labelTrue);
+            il.Append(labelJoin);
+
+            il.Append(il.Create(OpCodes.Ldloc_0));
+            il.Append(il.Create(OpCodes.Call, imGuiTextWrapped));
+            il.Append(il.Create(OpCodes.Ret));
+            rootType.Methods.Add(draw);
+        });
+
+        try
+        {
+            var result = StaticIlScanner.ScanPlugin("SampleFixturePlugin", dllPath);
+            Assert.True(result.Success, result.Message);
+            Assert.True(
+                result.Patterns.Any(p => p.IsTemplate && p.Template == "DPS: {0} gives, {1} receives, automatic"),
+                "Missing interpolated template 'DPS: {0} gives, {1} receives, automatic'");
+            Assert.True(
+                result.Patterns.Any(p => p.IsTemplate && p.Template == "DPS: {0} gives, {1} receives"),
+                "Missing interpolated template 'DPS: {0} gives, {1} receives'");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
+        }
+    }
+
+    [TestFact]
+    public static void ScanPlugin_NonExhaustiveReturnSummaryKeepsGeneralTemplateSlot()
+    {
+        var dllPath = BuildFixtureDll((module, rootType) =>
+        {
+            var strType = module.TypeSystem.String;
+            var intType = module.TypeSystem.Int32;
+            var voidType = module.TypeSystem.Void;
+            var objType = module.TypeSystem.Object;
+
+            var imGuiText = MakeExternalStaticMethod(module, "Dalamud.Bindings.ImGui", "ImGui", "Text", voidType, strType);
+            var strFormat1 = MakeExternalStaticMethod(module, "System", "String", "Format", strType, strType, objType);
+            var strFormat2 = MakeExternalStaticMethod(module, "System", "String", "Format", strType, strType, objType, objType);
+            var objToString = new MethodReference("ToString", strType, objType) { HasThis = true };
+
+            // string RoleName(object role, int index)
+            // {
+            //     if (role == null) return string.Format("Role {0}", index);
+            //     return role.ToString(); // dynamic / unknown return branch
+            // }
+            var roleName = new MethodDefinition("RoleName", MethodAttributes.Public | MethodAttributes.Static, strType);
+            roleName.Parameters.Add(new ParameterDefinition("role", ParameterAttributes.None, objType));
+            roleName.Parameters.Add(new ParameterDefinition("index", ParameterAttributes.None, intType));
+            var rIl = roleName.Body.GetILProcessor();
+            var labelDynamic = rIl.Create(OpCodes.Ldarg_0);
+            rIl.Append(rIl.Create(OpCodes.Ldarg_0));
+            rIl.Append(rIl.Create(OpCodes.Brtrue_S, labelDynamic));
+            rIl.Append(rIl.Create(OpCodes.Ldstr, "Role {0}"));
+            rIl.Append(rIl.Create(OpCodes.Ldarg_1));
+            rIl.Append(rIl.Create(OpCodes.Box, intType));
+            rIl.Append(rIl.Create(OpCodes.Call, strFormat1));
+            rIl.Append(rIl.Create(OpCodes.Ret));
+            rIl.Append(labelDynamic);
+            rIl.Append(rIl.Create(OpCodes.Callvirt, objToString));
+            rIl.Append(rIl.Create(OpCodes.Ret));
+            rootType.Methods.Add(roleName);
+
+            var draw = new MethodDefinition("Draw", MethodAttributes.Public | MethodAttributes.Static, voidType);
+            draw.Parameters.Add(new ParameterDefinition("role", ParameterAttributes.None, objType));
+            draw.Parameters.Add(new ParameterDefinition("index", ParameterAttributes.None, intType));
+            var il = draw.Body.GetILProcessor();
+
+            // Direct sink: ImGui.Text(RoleName(role, index)) -> still extracts "Role {0:num}"
+            il.Append(il.Create(OpCodes.Ldarg_0));
+            il.Append(il.Create(OpCodes.Ldarg_1));
+            il.Append(il.Create(OpCodes.Call, roleName));
+            il.Append(il.Create(OpCodes.Call, imGuiText));
+
+            // Composite template: ImGui.Text(string.Format("DPS: {0} gives, {1} receives", RoleName(role, 0), RoleName(role, 1)))
+            il.Append(il.Create(OpCodes.Ldstr, "DPS: {0} gives, {1} receives"));
+            il.Append(il.Create(OpCodes.Ldarg_0));
+            il.Append(il.Create(OpCodes.Ldc_I4_0));
+            il.Append(il.Create(OpCodes.Call, roleName));
+            il.Append(il.Create(OpCodes.Ldarg_0));
+            il.Append(il.Create(OpCodes.Ldc_I4_1));
+            il.Append(il.Create(OpCodes.Call, roleName));
+            il.Append(il.Create(OpCodes.Call, strFormat2));
+            il.Append(il.Create(OpCodes.Call, imGuiText));
+
+            il.Append(il.Create(OpCodes.Ret));
+            rootType.Methods.Add(draw);
+        });
+
+        try
+        {
+            var result = StaticIlScanner.ScanPlugin("SampleFixturePlugin", dllPath);
+            Assert.True(result.Success, result.Message);
+            Assert.True(
+                result.Patterns.Any(p => p.IsTemplate && p.Template == "Role {0:num}"),
+                "Direct UI sink should still extract 'Role {0:num}' from non-exhaustive return summary");
+            Assert.True(
+                result.Patterns.Any(p => p.IsTemplate && p.Template == "DPS: {0} gives, {1} receives"),
+                "Composite template should keep general slots '{0}'/'{1}' when helper has a dynamic return branch");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
+        }
+    }
+
+    [TestFact]
+    public static void CollectPluginLiteralPool_ExtractsStringLiteralsAndVisibleIdVariants()
+    {
+        var dllPath = BuildFixtureDll((module, rootType) =>
+        {
+            var strType = module.TypeSystem.String;
+            var voidType = module.TypeSystem.Void;
+
+            var helper = new MethodDefinition("Helper", MethodAttributes.Public | MethodAttributes.Static, voidType);
+            var il = helper.Body.GetILProcessor();
+            il.Append(il.Create(OpCodes.Ldstr, "Giver"));
+            il.Append(il.Create(OpCodes.Pop));
+            il.Append(il.Create(OpCodes.Ldstr, "Receiver##role_id"));
+            il.Append(il.Create(OpCodes.Pop));
+            il.Append(il.Create(OpCodes.Ret));
+            rootType.Methods.Add(helper);
+        });
+
+        try
+        {
+            var pool = StaticIlScanner.CollectPluginLiteralPool("SampleFixturePlugin", dllPath);
+            Assert.NotNull(pool);
+            Assert.True(pool!.Contains("Giver"), "Literal pool should contain 'Giver'");
+            Assert.True(pool.Contains("Receiver"), "Literal pool should contain stripped visible variant 'Receiver'");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
+        }
+    }
 }

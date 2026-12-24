@@ -401,13 +401,27 @@ public sealed partial class MainWindow
         }
         else if (isRecordingThis)
         {
-            liveBadgeText = newCapturedCount > 0 ? $"录制 +{newCapturedCount}" : "录制中";
-            liveBadgeTooltip = newCapturedCount > 0
-                ? $"正在实时录制该插件的界面文本，已捕获 {newCapturedCount} 条新未译词条"
-                : "正在实时录制该插件的界面文本";
-            liveBadgeBg = theme.RecordSoftBg;
-            liveBadgeFg = theme.DangerText;
-            liveBadgeBorder = theme.RecordBorder;
+            var isFilteredRecording = this.recorder.HasLiteralPoolFilter(canonicalName);
+            if (isFilteredRecording)
+            {
+                liveBadgeText = newCapturedCount > 0 ? $"过滤录制 +{newCapturedCount}" : "过滤录制";
+                liveBadgeTooltip = newCapturedCount > 0
+                    ? $"正在过滤录制（仅捕获程序集内置字面量），已捕获 {newCapturedCount} 条新未译词条"
+                    : "正在过滤录制（仅捕获程序集内置字面量，自动过滤外部数据）";
+                liveBadgeBg = theme.RecordSoftBg;
+                liveBadgeFg = theme.DangerText;
+                liveBadgeBorder = theme.RecordBorder;
+            }
+            else
+            {
+                liveBadgeText = newCapturedCount > 0 ? $"全量录制 +{newCapturedCount}" : "全量录制";
+                liveBadgeTooltip = newCapturedCount > 0
+                    ? $"正在全量录制该插件界面上的所有文本，已捕获 {newCapturedCount} 条新未译词条"
+                    : "正在全量录制该插件界面上的所有文本（包含外部数据）";
+                liveBadgeBg = theme.WarningSoftBg;
+                liveBadgeFg = theme.WarningText;
+                liveBadgeBorder = theme.WarningColor;
+            }
         }
         else if (this.configuration.IsAuthorMode && newCapturedCount > 0)
         {
@@ -979,32 +993,38 @@ public sealed partial class MainWindow
         ImGui.SameLine(0f, 6f * scale);
         if (isRecordingThis)
         {
-            if (UiControls.DrawCaptureDotButton($"###ActionRecord_{canonicalName}", "停止", isRecording: true, btnHeight, theme, this.hoveredIconIds))
+            var isFullRecording = !this.recorder.HasLiteralPoolFilter(canonicalName);
+            if (UiControls.DrawCaptureDotButton($"###ActionRecord_{canonicalName}", "停止", isRecording: true, btnHeight, theme, this.hoveredIconIds, isFullCaptureMode: isFullRecording))
             {
-                this.configuration.RecordingEnabled = false;
-                this.configuration.RecordingTargetPlugin = null;
-                this.FlushObservedCaptureForPlugin(canonicalName, effectiveVersion);
-                this.configuration.Save();
-                this.PostNotice($"已停止捕获 {canonicalName}。", StatusNoticeLevel.Info);
+                this.StopCaptureForPlugin(canonicalName, effectiveVersion);
             }
 
-            UiControls.SetItemTooltip("停止运行时动态录制");
+            UiControls.SetItemTooltip(isFullRecording
+                ? "停止全量捕获（当前正在录制界面上所有未译文本）"
+                : "停止过滤捕获（当前仅录制程序集字面量池中的内置文本）");
         }
         else
         {
+            var isCtrlHeld = isPluginLoaded && ImGui.GetIO().KeyCtrl;
             ImGui.BeginDisabled(!isPluginLoaded);
-            if (UiControls.DrawCaptureDotButton($"###ActionRecord_{canonicalName}", "捕获", isRecording: false, btnHeight, theme, this.hoveredIconIds))
+            if (UiControls.DrawCaptureDotButton(
+                    $"###ActionRecord_{canonicalName}",
+                    isCtrlHeld ? "全量" : "捕获",
+                    isRecording: false,
+                    btnHeight,
+                    theme,
+                    this.hoveredIconIds,
+                    isFullCaptureMode: isCtrlHeld))
             {
-                this.configuration.RecordingEnabled = true;
-                this.configuration.RecordingTargetPlugin = canonicalName;
-                this.configuration.Save();
-                this.PostNotice($"已开始捕获 {canonicalName}。", StatusNoticeLevel.Info);
+                this.StartCaptureForPlugin(canonicalName, fullCapture: isCtrlHeld);
             }
 
             ImGui.EndDisabled();
             UiControls.SetItemTooltip(!isPluginLoaded
                 ? "目标插件当前未在 Dalamud 中加载，无法执行静态扫描/运行时捕获"
-                : "运行时动态录制（用于补充静态扫描未覆盖的外置文本，需要手动打开对应插件界面）");
+                : isCtrlHeld
+                    ? "全量捕获（已按住 Ctrl）：录制界面上所有未译文本，包含外置文本与外部数据"
+                    : "过滤捕获：仅录制插件程序集字面量池中的内置文本（自动过滤 Mod 名/作者等外部数据）\n按住 Ctrl 点击：切换为全量捕获");
         }
 
         ImGui.SameLine(0f, 6f * scale);

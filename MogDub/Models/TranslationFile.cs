@@ -26,6 +26,10 @@ public sealed class TranslationEntry
 
     [JsonPropertyName("translation")]
     public string Translation { get; set; } = string.Empty;
+
+    [JsonPropertyName("pinned")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Pinned { get; set; }
 }
 
 public sealed class PatternTranslationEntry
@@ -48,6 +52,10 @@ public sealed class PatternTranslationEntry
     [JsonPropertyName("replace")]
     [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
     public string? Replace { get; set; }
+
+    [JsonPropertyName("pinned")]
+    [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+    public bool Pinned { get; set; }
 
     [JsonIgnore]
     public bool IsTemplate => !string.IsNullOrWhiteSpace(this.Template);
@@ -77,6 +85,7 @@ public sealed class PatternTranslationEntry
                 Kind = this.Kind ?? string.Empty,
                 Template = this.Template,
                 Translation = this.Translation ?? string.Empty,
+                Pinned = this.Pinned,
                 PriorityTier = this.PriorityTier,
             };
         }
@@ -86,6 +95,7 @@ public sealed class PatternTranslationEntry
             Kind = this.Kind ?? string.Empty,
             Pattern = this.Pattern,
             Replace = this.Replace ?? string.Empty,
+            Pinned = this.Pinned,
             PriorityTier = this.PriorityTier,
         };
     }

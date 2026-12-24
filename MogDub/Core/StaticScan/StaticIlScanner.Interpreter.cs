@@ -61,7 +61,7 @@ public static partial class StaticIlScanner
                         }
                     }
 
-                    MergeLocalsInPlace(locals, savedState.Locals);
+                    MergeLocalsInPlace(locals, savedState.Locals, handlerParts);
                 }
             }
             else if (flowBroken)

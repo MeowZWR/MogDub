@@ -498,7 +498,7 @@ public static partial class StaticIlScanner
                 {
                     if (context.MethodReturnSummaries.TryGetValue(dtv.TargetMethodFullName, out var summary) && summary.Count > 0)
                     {
-                        stack.Add(summary.Count == 1 ? summary[0] : new ChoiceValue(summary));
+                        stack.Add(BuildReturnSummaryEvalValue(dtv.TargetMethodFullName, summary, context));
                     }
                     else
                     {
@@ -615,6 +615,16 @@ public static partial class StaticIlScanner
             {
                 stack.Add(ResolveArgValue(thisArg, locals, handlerParts));
                 return false;
+            }
+
+            if (!isNewObj && thisArg is not null && methodName.Equals("Split", StringComparison.Ordinal))
+            {
+                var resolvedThis = ResolveArgValue(thisArg, locals, handlerParts);
+                if (ContainsArgOrModelRef(resolvedThis))
+                {
+                    stack.Add(new ArrayValue([resolvedThis], isStringArray: true));
+                    return false;
+                }
             }
 
             if (!isNewObj && thisArg is not null && StringTransformMethodNames.Contains(methodName))
@@ -789,7 +799,7 @@ public static partial class StaticIlScanner
                 if (context.MethodReturnSummaries.TryGetValue(calleeKey, out var summaryValues) &&
                     summaryValues.Count > 0)
                 {
-                    stack.Add(summaryValues.Count == 1 ? summaryValues[0] : new ChoiceValue(summaryValues));
+                    stack.Add(BuildReturnSummaryEvalValue(calleeKey, summaryValues, context));
                     return changed;
                 }
 

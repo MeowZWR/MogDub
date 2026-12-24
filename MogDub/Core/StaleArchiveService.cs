@@ -188,11 +188,18 @@ internal sealed class StaleArchiveService
         var keptByStaticScan = 0;
         var keptByLiteralPool = 0;
         var keptByCapture = 0;
+        var keptByPinned = 0;
         var staleEntryKeySet = new HashSet<string>(StringComparer.Ordinal);
 
         foreach (var key in allEntryKeys)
         {
-            if (staticEntries.Contains(key))
+            var isPinned = (userFile?.Entries != null && userFile.Entries.TryGetValue(key, out var ue) && ue?.Pinned == true) ||
+                           (bundledFile?.Entries != null && bundledFile.Entries.TryGetValue(key, out var be) && be?.Pinned == true);
+            if (isPinned)
+            {
+                keptByPinned++;
+            }
+            else if (staticEntries.Contains(key))
             {
                 keptByStaticScan++;
             }
@@ -223,6 +230,22 @@ internal sealed class StaleArchiveService
             if (string.IsNullOrWhiteSpace(pk))
             {
                 return false;
+            }
+
+            if (pattern.Pinned)
+            {
+                if (!patternStatusCache.ContainsKey(pk))
+                {
+                    patternStatusCache[pk] = true;
+                    keptByPinned++;
+                }
+                else if (!patternStatusCache[pk])
+                {
+                    patternStatusCache[pk] = true;
+                    keptByPinned++;
+                }
+
+                return true;
             }
 
             if (patternStatusCache.TryGetValue(pk, out var cached))
@@ -273,6 +296,7 @@ internal sealed class StaleArchiveService
             KeptByStaticScanCount: keptByStaticScan,
             KeptByLiteralPoolCount: keptByLiteralPool,
             KeptByCaptureCount: keptByCapture,
+            KeptByPinnedCount: keptByPinned,
             KeptPatternsCount: keptPatterns,
             StaleUserEntryKeys: staleUserEntryKeys,
             StaleUserTranslatedEntryCount: staleUserTranslatedEntries,
@@ -775,6 +799,7 @@ internal sealed class StaleArchiveService
             KeptByStaticScanCount: 0,
             KeptByLiteralPoolCount: 0,
             KeptByCaptureCount: 0,
+            KeptByPinnedCount: 0,
             KeptPatternsCount: 0,
             StaleUserEntryKeys: Array.Empty<string>(),
             StaleUserTranslatedEntryCount: 0,

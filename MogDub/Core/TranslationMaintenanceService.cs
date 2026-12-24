@@ -430,6 +430,7 @@ internal sealed class TranslationMaintenanceService
                 {
                     Kind = kind,
                     Translation = translation,
+                    Pinned = entry.Pinned,
                 };
                 continue;
             }
@@ -455,6 +456,7 @@ internal sealed class TranslationMaintenanceService
             {
                 Kind = kind,
                 Translation = translation,
+                Pinned = entry.Pinned,
             };
         }
 
@@ -695,6 +697,7 @@ internal sealed class TranslationMaintenanceService
                 {
                     Kind = entry.Kind ?? string.Empty,
                     Translation = translation,
+                    Pinned = entry.Pinned,
                 };
             }
         }

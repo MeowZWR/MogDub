@@ -342,4 +342,101 @@ public static partial class StaticIlScanner
             }
         }
     }
+
+    public static IReadOnlySet<string>? CollectPluginLiteralPool(
+        string internalName,
+        string mainAssemblyPath,
+        Action<string>? logWarning = null)
+    {
+        if (string.IsNullOrWhiteSpace(mainAssemblyPath) || !File.Exists(mainAssemblyPath))
+        {
+            return null;
+        }
+
+        var mainDir = Path.GetDirectoryName(mainAssemblyPath);
+        using var resolver = new NonLockingAssemblyResolver(mainDir);
+        var loadedAssemblies = new List<AssemblyDefinition>();
+        try
+        {
+            var mainAssembly = ReadAssemblyWithoutLock(mainAssemblyPath, resolver);
+            resolver.RegisterPreloaded(mainAssembly);
+            loadedAssemblies.Add(mainAssembly);
+
+            if (!string.IsNullOrWhiteSpace(mainDir) && Directory.Exists(mainDir))
+            {
+                var visitedPaths = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+                {
+                    Path.GetFullPath(mainAssemblyPath),
+                };
+
+                foreach (var reference in mainAssembly.MainModule.AssemblyReferences)
+                {
+                    var refName = reference.Name;
+                    if (string.IsNullOrWhiteSpace(refName) || IsIgnoredDependency(refName))
+                    {
+                        continue;
+                    }
+
+                    var candidatePath = Path.Combine(mainDir, refName + ".dll");
+                    if (!File.Exists(candidatePath))
+                    {
+                        continue;
+                    }
+
+                    var fullCandidate = Path.GetFullPath(candidatePath);
+                    if (!visitedPaths.Add(fullCandidate))
+                    {
+                        continue;
+                    }
+
+                    try
+                    {
+                        var subAssembly = ReadAssemblyWithoutLock(fullCandidate, resolver);
+                        resolver.RegisterPreloaded(subAssembly);
+                        loadedAssemblies.Add(subAssembly);
+                    }
+                    catch (Exception ex)
+                    {
+                        logWarning?.Invoke($"[MogDub] 字面量池扫描跳过子程序集 {Path.GetFileName(fullCandidate)}：{ex.Message}");
+                    }
+                }
+            }
+
+            var context = new ScanContext();
+            var allMethods = new List<MethodDefinition>();
+            for (var i = 0; i < loadedAssemblies.Count; i++)
+            {
+                var asm = loadedAssemblies[i];
+                try
+                {
+                    CollectTypesAndMethods(asm.MainModule.Types, allMethods, context);
+                }
+                catch (Exception ex)
+                {
+                    logWarning?.Invoke($"[MogDub] 字面量池扫描遍历程序集 {asm.Name.Name} 类型时出现异常：{ex.Message}");
+                }
+            }
+
+            return CollectAssemblyLiteralPool(loadedAssemblies, allMethods);
+        }
+        catch (Exception ex)
+        {
+            logWarning?.Invoke($"[MogDub] 字面量池扫描 {internalName} 失败：{ex.Message}");
+            return null;
+        }
+        finally
+        {
+            for (var i = 0; i < loadedAssemblies.Count; i++)
+            {
+                try
+                {
+                    loadedAssemblies[i].Dispose();
+                }
+                catch
+                {
+                    // Ignore dispose errors
+                }
+            }
+        }
+    }
 }

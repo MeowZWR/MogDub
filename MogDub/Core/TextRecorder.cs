@@ -62,6 +62,9 @@ public sealed class TextRecorder
     private readonly ConcurrentDictionary<string, UntranslatedCountCacheEntry> untranslatedCountCache =
         new(StringComparer.OrdinalIgnoreCase);
 
+    private readonly ConcurrentDictionary<string, IReadOnlySet<string>> literalPoolFiltersByPlugin =
+        new(StringComparer.OrdinalIgnoreCase);
+
     private long captureMutationVersion;
 
     public TextRecorder(IObjectTable? objectTable = null)
@@ -90,6 +93,31 @@ public sealed class TextRecorder
 
     public void UpdatePlayerNameCache(bool isRecordingActive)
         => this.playerNameCache.Update(isRecordingActive);
+
+    public void SetLiteralPoolFilter(string internalName, IReadOnlySet<string>? literalPool)
+    {
+        if (string.IsNullOrWhiteSpace(internalName))
+        {
+            return;
+        }
+
+        if (literalPool is { Count: > 0 })
+        {
+            this.literalPoolFiltersByPlugin[internalName] = literalPool;
+        }
+        else
+        {
+            this.literalPoolFiltersByPlugin.TryRemove(internalName, out _);
+        }
+
+        this.seenUtf8ByPlugin.TryRemove(internalName, out _);
+    }
+
+    public bool HasLiteralPoolFilter(string internalName)
+    {
+        return !string.IsNullOrWhiteSpace(internalName) &&
+            this.literalPoolFiltersByPlugin.ContainsKey(internalName);
+    }
 
     public void RecordUtf8(
         string internalName,
@@ -451,6 +479,14 @@ public sealed class TextRecorder
         }
 
         if (TranslationTextPolicy.IsHighEntropyRepeatedIdList(visibleText))
+        {
+            return;
+        }
+
+        var literalPoolFilter = this.literalPoolFiltersByPlugin.TryGetValue(internalName, out var configuredPool)
+            ? configuredPool
+            : null;
+        if (literalPoolFilter is not null && !literalPoolFilter.Contains(visibleText))
         {
             return;
         }

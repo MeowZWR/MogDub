@@ -183,6 +183,7 @@ public static partial class StaticIlScanner
         public readonly Dictionary<string, List<int>> StringPassThroughParams = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<EvalValue>> ParameterizedTemplateHelpers = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<EvalValue>> MethodReturnSummaries = new(StringComparer.Ordinal);
+        public readonly HashSet<string> NonExhaustiveReturnSummaryMethods = new(StringComparer.Ordinal);
         public readonly Dictionary<(string MethodKey, int ItemIndex), List<EvalValue>> TupleMethodReturnSummaries = new();
         public readonly HashSet<string> TupleReturnSummaryMethodKeys = new(StringComparer.Ordinal);
         public readonly Dictionary<string, List<UiParamTarget>> WrapperSinks = new(StringComparer.Ordinal);
@@ -364,16 +365,33 @@ public static partial class StaticIlScanner
         var copyLen = Math.Min(locals.Length, savedLocals.Length);
         for (var i = 0; i < copyLen; i++)
         {
-            locals[i] = CloneForBranchState(savedLocals[i]);
+            var restored = CloneForBranchState(savedLocals[i]);
+            locals[i] = restored;
+            if (restored is HandlerValue hv)
+            {
+                handlerParts[i] = hv.Parts;
+            }
         }
     }
 
-    private static void MergeLocalsInPlace(EvalValue[] locals, EvalValue[] savedLocals)
+    private static void MergeLocalsInPlace(
+        EvalValue[] locals,
+        EvalValue[] savedLocals,
+        Dictionary<int, List<TemplatePart>> handlerParts)
     {
         var mergeLen = Math.Min(locals.Length, savedLocals.Length);
         for (var i = 0; i < mergeLen; i++)
         {
-            locals[i] = MergeBranchValues(locals[i], savedLocals[i]);
+            var merged = MergeBranchValues(locals[i], savedLocals[i]);
+            locals[i] = merged;
+            if (merged is HandlerValue hv)
+            {
+                handlerParts[i] = hv.Parts;
+            }
+            else
+            {
+                handlerParts.Remove(i);
+            }
         }
     }
 
@@ -385,6 +403,40 @@ public static partial class StaticIlScanner
             ArrayValue av => new ArrayValue(new List<EvalValue>(av.Elements), av.IsStringArray),
             _ => value,
         };
+
+    private static EvalValue MergeHandlers(HandlerValue a, HandlerValue b)
+    {
+        if (AreEquivalentTemplatePartLists(a.Parts, b.Parts))
+        {
+            return new HandlerValue(new List<TemplatePart>(a.Parts));
+        }
+
+        var valA = a.Parts.Count == 0 ? new ConstStringValue(string.Empty) : MaterializeTemplateParts(a.Parts);
+        var valB = b.Parts.Count == 0 ? new ConstStringValue(string.Empty) : MaterializeTemplateParts(b.Parts);
+
+        var choices = new List<EvalValue>();
+        if (CollectExpandableChoicesCore(valA, choices, depth: 0) &&
+            CollectExpandableChoicesCore(valB, choices, depth: 0) &&
+            choices.Count > 0 &&
+            choices.Count <= MaxChoiceBranches)
+        {
+            if (choices.Count == 1)
+            {
+                var singleParts = new List<TemplatePart>();
+                AppendSingleExpandableValue(singleParts, choices[0]);
+                return new HandlerValue(singleParts);
+            }
+
+            return new HandlerValue([new TemplatePart(IsSlot: true, string.Empty, IsNumeric: false, ChoiceBranches: choices)]);
+        }
+
+        if (a.Parts.Count == 0 && b.Parts.Count > 0)
+        {
+            return new HandlerValue(new List<TemplatePart>(b.Parts));
+        }
+
+        return new HandlerValue(new List<TemplatePart>(a.Parts));
+    }
 
     private static EvalValue MergeSeStringBuilders(SeStringBuilderValue a, SeStringBuilderValue b)
     {
@@ -477,6 +529,30 @@ public static partial class StaticIlScanner
         if (ReferenceEquals(a, b))
         {
             return a;
+        }
+
+        if (a is HandlerValue hvA)
+        {
+            if (b is HandlerValue hvB)
+            {
+                return MergeHandlers(hvA, hvB);
+            }
+
+            if (!IsMergeableBranchValue(b))
+            {
+                return CloneForBranchState(hvA);
+            }
+
+            a = hvA.Parts.Count > 0 ? MaterializeTemplateParts(hvA.Parts) : EvalValue.Unknown;
+        }
+        else if (b is HandlerValue hvB)
+        {
+            if (!IsMergeableBranchValue(a))
+            {
+                return CloneForBranchState(hvB);
+            }
+
+            b = hvB.Parts.Count > 0 ? MaterializeTemplateParts(hvB.Parts) : EvalValue.Unknown;
         }
 
         if (a is SeStringBuilderValue sbA)

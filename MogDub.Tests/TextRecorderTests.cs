@@ -92,4 +92,33 @@ internal static class TextRecorderTests
             Directory.Delete(tempDir, recursive: true);
         }
     }
+
+    [TestFact]
+    public static void LiteralPoolFilter_AllowsBuiltInLiteralsAndBlocksExternalData()
+    {
+        var recorder = new TextRecorder();
+        var pool = new HashSet<string>(StringComparer.Ordinal) { "Giver", "Receiver" };
+
+        recorder.SetLiteralPoolFilter("Plappy", pool);
+        Assert.True(recorder.HasLiteralPoolFilter("Plappy"));
+
+        // Built-in literals pass through; external mod names and author lines are blocked
+        recorder.RecordUtf8("Plappy", "1.0.1.0", Encoding.UTF8.GetBytes("Giver"), "Text", stripImGuiId: false);
+        recorder.RecordUtf8("Plappy", "1.0.1.0", Encoding.UTF8.GetBytes("Receiver"), "Text", stripImGuiId: false);
+        recorder.RecordUtf8("Plappy", "1.0.1.0", Encoding.UTF8.GetBytes("[IVCS] External Mod Name"), "Text", stripImGuiId: false);
+        recorder.RecordUtf8("Plappy", "1.0.1.0", Encoding.UTF8.GetBytes("by SomeAuthor"), "Text", stripImGuiId: false);
+
+        var filtered = recorder.GetCapturedEntries("Plappy");
+        Assert.Equal(2, filtered.Count);
+        Assert.True(filtered.ContainsKey("Giver"));
+        Assert.True(filtered.ContainsKey("Receiver"));
+        Assert.False(filtered.ContainsKey("[IVCS] External Mod Name"));
+        Assert.False(filtered.ContainsKey("by SomeAuthor"));
+
+        // Clearing filter switches back to full capture and resets seen-UTF8 dedup so previously blocked text can be captured
+        recorder.SetLiteralPoolFilter("Plappy", null);
+        Assert.False(recorder.HasLiteralPoolFilter("Plappy"));
+        recorder.RecordUtf8("Plappy", "1.0.1.0", Encoding.UTF8.GetBytes("[IVCS] External Mod Name"), "Text", stripImGuiId: false);
+        Assert.True(recorder.GetCapturedEntries("Plappy").ContainsKey("[IVCS] External Mod Name"));
+    }
 }

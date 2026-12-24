@@ -171,6 +171,7 @@ public sealed record StaleAuditReport(
     int KeptByStaticScanCount,
     int KeptByLiteralPoolCount,
     int KeptByCaptureCount,
+    int KeptByPinnedCount,
     int KeptPatternsCount,
     IReadOnlyList<string> StaleUserEntryKeys,
     int StaleUserTranslatedEntryCount,

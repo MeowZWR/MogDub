@@ -668,7 +668,8 @@ internal static class UiControls
         bool isRecording,
         float fixedHeight,
         UiTheme theme,
-        HashSet<uint> hoveredIconIds)
+        HashSet<uint> hoveredIconIds,
+        bool isFullCaptureMode = false)
     {
         var scale = ImGuiHelpers.GlobalScale;
         var itemId = ImGui.GetID(id);
@@ -685,14 +686,26 @@ internal static class UiControls
         var buttonHeight = fixedHeight > 0f ? fixedHeight : ImGui.GetFrameHeight();
         var buttonWidth = padX + dotDiameter + gap + textSize.X + padX;
 
+        var useWarningAccent = isFullCaptureMode;
+        var btnBg = useWarningAccent
+            ? theme.WarningSoftBg
+            : (isRecording ? theme.RecordSoftBg : theme.ControlSurfaceBg);
+        var btnHover = useWarningAccent
+            ? theme.WarningSoftHover
+            : (isRecording ? theme.RecordSoftHover : theme.ControlSurfaceHover);
+        var btnActive = useWarningAccent
+            ? theme.WarningSoftActive
+            : (isRecording ? theme.RecordSoftActive : theme.ControlSurfaceActive);
+        var btnBorder = useWarningAccent
+            ? theme.WarningColor
+            : (isRecording ? theme.RecordBorder : (wasHovered ? theme.ControlBorderHover : theme.ControlBorder));
+
         ImGui.PushStyleVar(ImGuiStyleVar.FrameRounding, 4f * scale);
         ImGui.PushStyleVar(ImGuiStyleVar.FrameBorderSize, 1f);
-        ImGui.PushStyleColor(ImGuiCol.Button, isRecording ? theme.RecordSoftBg : theme.ControlSurfaceBg);
-        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, isRecording ? theme.RecordSoftHover : theme.ControlSurfaceHover);
-        ImGui.PushStyleColor(ImGuiCol.ButtonActive, isRecording ? theme.RecordSoftActive : theme.ControlSurfaceActive);
-        ImGui.PushStyleColor(
-            ImGuiCol.Border,
-            isRecording ? theme.RecordBorder : (wasHovered ? theme.ControlBorderHover : theme.ControlBorder));
+        ImGui.PushStyleColor(ImGuiCol.Button, btnBg);
+        ImGui.PushStyleColor(ImGuiCol.ButtonHovered, btnHover);
+        ImGui.PushStyleColor(ImGuiCol.ButtonActive, btnActive);
+        ImGui.PushStyleColor(ImGuiCol.Border, btnBorder);
 
         var clicked = ImGui.Button(id, new Vector2(buttonWidth, buttonHeight));
         var rectMin = ImGui.GetItemRectMin();
@@ -720,7 +733,12 @@ internal static class UiControls
         if (isRecording)
         {
             var pulse = 0.62f + (0.38f * 0.5f * (1f + MathF.Sin((float)(ImGui.GetTime() * 4.5))));
-            dotColor = theme.RecordColor with { W = pulse * styleAlpha };
+            var baseRecordColor = useWarningAccent ? theme.WarningColor : theme.RecordColor;
+            dotColor = baseRecordColor with { W = pulse * styleAlpha };
+        }
+        else if (useWarningAccent)
+        {
+            dotColor = theme.WarningColor with { W = theme.WarningColor.W * styleAlpha };
         }
         else
         {
@@ -730,11 +748,13 @@ internal static class UiControls
 
         drawList.AddCircleFilled(dotCenter, dotRadius, ImGui.ColorConvertFloat4ToU32(dotColor));
 
-        var textColor = isRecording
-            ? theme.TextPrimary
-            : (wasHovered || hoveredNow)
-                ? theme.IconHover
-                : theme.IconDefault;
+        var textColor = useWarningAccent
+            ? theme.WarningText
+            : isRecording
+                ? theme.TextPrimary
+                : (wasHovered || hoveredNow)
+                    ? theme.IconHover
+                    : theme.IconDefault;
         var textPos = new Vector2(rectMin.X + padX + dotDiameter + gap, rectMin.Y + ((rectHeight - textSize.Y) * 0.5f));
         drawList.AddText(
             textFont,

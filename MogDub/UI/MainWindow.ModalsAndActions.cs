@@ -149,6 +149,8 @@ public sealed partial class MainWindow
                     this.configuration.RecordingTargetPlugin = null;
                 }
 
+                this.recorder.SetLiteralPoolFilter(target, null);
+
                 this.onlineService.ClearPluginError(target);
 
                 var needsSync = false;
@@ -332,6 +334,74 @@ public sealed partial class MainWindow
                 Volatile.Write(ref this.isPublishingTranslation, 0);
             }
         });
+    }
+
+    private void StartCaptureForPlugin(string internalName, bool fullCapture)
+    {
+        if (fullCapture)
+        {
+            this.recorder.SetLiteralPoolFilter(internalName, null);
+            this.configuration.RecordingEnabled = true;
+            this.configuration.RecordingTargetPlugin = internalName;
+            this.configuration.Save();
+            this.PostNotice($"已开始全量捕获 {internalName}（录制界面上所有未译文本）。", StatusNoticeLevel.Warning);
+            return;
+        }
+
+        this.PostNotice($"正在加载 {internalName} 的程序集字面量池以启动过滤捕获...", StatusNoticeLevel.Info);
+
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                IReadOnlySet<string>? literalPool = null;
+                if (this.contextTracker.TryGetPluginAssemblyPath(internalName, out var dllPath) &&
+                    !string.IsNullOrWhiteSpace(dllPath))
+                {
+                    literalPool = StaticIlScanner.CollectPluginLiteralPool(internalName, dllPath, msg => this.log.Warning(msg));
+                }
+
+                if (literalPool is { Count: > 0 })
+                {
+                    this.recorder.SetLiteralPoolFilter(internalName, literalPool);
+                    this.configuration.RecordingEnabled = true;
+                    this.configuration.RecordingTargetPlugin = internalName;
+                    this.configuration.Save();
+                    this.PostNotice(
+                        $"已开始过滤捕获 {internalName}（仅录制程序集字面量池中的 {literalPool.Count} 条内置文本，自动过滤外部数据）。",
+                        StatusNoticeLevel.Success);
+                }
+                else
+                {
+                    this.recorder.SetLiteralPoolFilter(internalName, null);
+                    this.configuration.RecordingEnabled = true;
+                    this.configuration.RecordingTargetPlugin = internalName;
+                    this.configuration.Save();
+                    this.PostNotice(
+                        $"未能读取 {internalName} 的程序集字面量池，已自动降级为全量捕获。",
+                        StatusNoticeLevel.Warning);
+                }
+            }
+            catch (Exception ex)
+            {
+                this.log.Warning($"[MogDub] 启动过滤捕获 {internalName} 异常: {ex.Message}");
+                this.recorder.SetLiteralPoolFilter(internalName, null);
+                this.configuration.RecordingEnabled = true;
+                this.configuration.RecordingTargetPlugin = internalName;
+                this.configuration.Save();
+                this.PostNotice($"加载字面量池异常，已降级为全量捕获 {internalName}。", StatusNoticeLevel.Warning);
+            }
+        });
+    }
+
+    private void StopCaptureForPlugin(string internalName, string effectiveVersion)
+    {
+        this.configuration.RecordingEnabled = false;
+        this.configuration.RecordingTargetPlugin = null;
+        this.recorder.SetLiteralPoolFilter(internalName, null);
+        this.FlushObservedCaptureForPlugin(internalName, effectiveVersion);
+        this.configuration.Save();
+        this.PostNotice($"已停止捕获 {internalName}。", StatusNoticeLevel.Info);
     }
 
     private void StartStaticScanForPlugin(string internalName, string effectiveVersion)
@@ -860,7 +930,9 @@ public sealed partial class MainWindow
         {
             ImGui.TextColored(
                 theme.TextPrimary,
-                $"保活统计：静态扫描 {report.KeptByStaticScanCount} 条 / 字符串池 {report.KeptByLiteralPoolCount} 条 / 捕获打卡 {report.KeptByCaptureCount} 条 / 动态规则 {report.KeptPatternsCount} 条");
+                report.KeptByPinnedCount > 0
+                    ? $"保活统计：静态扫描 {report.KeptByStaticScanCount} 条 / 字符串池 {report.KeptByLiteralPoolCount} 条 / 捕获打卡 {report.KeptByCaptureCount} 条 / 手动锁定 {report.KeptByPinnedCount} 条 / 动态规则 {report.KeptPatternsCount} 条"
+                    : $"保活统计：静态扫描 {report.KeptByStaticScanCount} 条 / 字符串池 {report.KeptByLiteralPoolCount} 条 / 捕获打卡 {report.KeptByCaptureCount} 条 / 动态规则 {report.KeptPatternsCount} 条");
 
             ImGui.TextColored(
                 theme.TextSecondary,

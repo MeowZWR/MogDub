@@ -125,8 +125,9 @@ internal static class TranslationMergeEngine
                 bundledEntry != null &&
                 !string.IsNullOrWhiteSpace(bundledEntry.Translation))
             {
-                if (string.IsNullOrWhiteSpace(entry.Translation) ||
-                    TranslationTextPolicy.AreTranslationsEquivalent(entry.Translation, bundledEntry.Translation))
+                if ((!entry.Pinned || bundledEntry.Pinned) &&
+                    (string.IsNullOrWhiteSpace(entry.Translation) ||
+                     TranslationTextPolicy.AreTranslationsEquivalent(entry.Translation, bundledEntry.Translation)))
                 {
                     continue;
                 }
@@ -154,8 +155,9 @@ internal static class TranslationMergeEngine
 
             if (bundledMap.TryGetValue(key, out var bundledPattern) && bundledPattern.HasTranslation)
             {
-                if (!p.HasTranslation ||
-                    TranslationTextPolicy.AreTranslationsEquivalent(p.EffectiveTranslation, bundledPattern.EffectiveTranslation))
+                if ((!p.Pinned || bundledPattern.Pinned) &&
+                    (!p.HasTranslation ||
+                     TranslationTextPolicy.AreTranslationsEquivalent(p.EffectiveTranslation, bundledPattern.EffectiveTranslation)))
                 {
                     continue;
                 }
@@ -187,6 +189,7 @@ internal static class TranslationMergeEngine
                 {
                     Kind = entry.Kind ?? string.Empty,
                     Translation = entry.Translation ?? string.Empty,
+                    Pinned = entry.Pinned,
                 };
             }
         }
@@ -225,6 +228,11 @@ internal static class TranslationMergeEngine
                 {
                     existing.Kind = entry.Kind;
                 }
+
+                if (entry.Pinned)
+                {
+                    existing.Pinned = true;
+                }
             }
             else
             {
@@ -232,6 +240,7 @@ internal static class TranslationMergeEngine
                 {
                     Kind = entry.Kind ?? string.Empty,
                     Translation = entry.Translation ?? string.Empty,
+                    Pinned = entry.Pinned,
                 };
             }
         }
@@ -324,6 +333,11 @@ internal static class TranslationMergeEngine
                 if (string.IsNullOrWhiteSpace(existing.Kind) && !string.IsNullOrWhiteSpace(entry.Kind))
                 {
                     existing.Kind = entry.Kind;
+                }
+
+                if (entry.Pinned)
+                {
+                    existing.Pinned = true;
                 }
             }
             else

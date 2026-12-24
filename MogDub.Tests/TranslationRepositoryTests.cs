@@ -207,4 +207,81 @@ internal static class TranslationRepositoryTests
             Directory.Delete(tempDir, recursive: true);
         }
     }
+
+    [TestFact]
+    public static void PinnedEntriesAndPatterns_SurviveStaleAuditAndReleaseExport()
+    {
+        var tempDir = Path.Combine(Path.GetTempPath(), "MogDubRepoTests_" + Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(tempDir);
+        try
+        {
+            using var repo = new TranslationRepository(tempDir);
+            WriteTranslationJson(
+                Path.Combine(repo.UserOverrideDirectory, "Plappy.json"),
+                new TranslationFile
+                {
+                    InternalName = "Plappy",
+                    PluginVersion = "1.0.1.0",
+                    Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+                    {
+                        ["Active Label"] = new() { Kind = "Text", Translation = "活跃标签" },
+                        ["Big spoon"] = new() { Kind = "Text", Translation = "外侧环抱", Pinned = true },
+                        ["Unpinned Stale Label"] = new() { Kind = "Text", Translation = "未锁定过期词条" },
+                    },
+                    Patterns =
+                    [
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Custom Role: {0}",
+                            Translation = "自定义角色：{0}",
+                            Pinned = true,
+                        },
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Old Unmatched Pattern: {0}",
+                            Translation = "旧未命中模板：{0}",
+                        },
+                    ],
+                });
+
+            repo.ReloadAll();
+
+            var scanResult = new StaticScanResult(
+                Success: true,
+                Message: "ok",
+                AssemblyPath: null,
+                Entries: new Dictionary<string, string>(StringComparer.Ordinal) { ["Active Label"] = "Text" },
+                Patterns: Array.Empty<PatternTranslationEntry>(),
+                ScannedMethodCount: 1,
+                ScannedAssemblyCount: 1,
+                LiteralPool: new HashSet<string>(StringComparer.Ordinal) { "Active Label" });
+
+            var report = repo.AuditStaleEntries("Plappy", "1.0.2.0", scanResult, null, null, null);
+            Assert.True(report.Success, report.Message);
+            Assert.Equal(2, report.KeptByPinnedCount);
+            Assert.False(report.StaleUserEntryKeys.Contains("Big spoon"), "Pinned entry must not be marked stale");
+            Assert.True(report.StaleUserEntryKeys.Contains("Unpinned Stale Label"), "Unpinned stale entry should be marked stale");
+            Assert.False(report.StaleUserPatternKeys.Contains("Custom Role: {0}"), "Pinned pattern must not be marked stale");
+            Assert.True(report.StaleUserPatternKeys.Contains("Old Unmatched Pattern: {0}"), "Unpinned stale pattern should be marked stale");
+
+            var release = repo.ExportForRelease("Plappy", "1.0.2.0", includeUntranslated: false);
+            Assert.True(release.Success, release.Message);
+            Assert.NotNull(release.OutputPath);
+            Assert.True(TranslationRepository.TryValidateTranslationFile(release.OutputPath!, "Plappy", out var releasedFile, out _));
+            Assert.True(releasedFile!.Entries["Big spoon"].Pinned, "Release export must preserve Pinned=true on entries");
+            Assert.False(releasedFile.Entries["Active Label"].Pinned, "Unpinned entry should remain Pinned=false");
+            Assert.True(releasedFile.Patterns!.Single(p => p.Template == "Custom Role: {0}").Pinned, "Release export must preserve Pinned=true on patterns");
+
+            // Ensure default Pinned=false is omitted from serialized JSON
+            var rawJson = File.ReadAllText(release.OutputPath!);
+            Assert.Contains("\"pinned\": true", rawJson);
+            Assert.False(rawJson.Contains("\"pinned\": false", StringComparison.Ordinal), "Default pinned=false should be omitted from JSON");
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
 }

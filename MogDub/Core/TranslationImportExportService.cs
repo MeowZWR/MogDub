@@ -419,6 +419,11 @@ internal sealed class TranslationImportExportService
                     existingEntry.Kind = entry.Kind;
                 }
 
+                if (entry.Pinned)
+                {
+                    existingEntry.Pinned = true;
+                }
+
                 updatedCount++;
             }
             else
@@ -427,6 +432,7 @@ internal sealed class TranslationImportExportService
                 {
                     Kind = entry.Kind ?? string.Empty,
                     Translation = entry.Translation,
+                    Pinned = entry.Pinned,
                 };
 
                 addedCount++;
@@ -649,6 +655,7 @@ internal sealed class TranslationImportExportService
             {
                 Kind = kind,
                 Translation = translation,
+                Pinned = entry.Pinned,
             };
         }
 
@@ -772,6 +779,7 @@ internal sealed class TranslationImportExportService
             {
                 Kind = entry.Kind ?? string.Empty,
                 Translation = entry.Translation ?? string.Empty,
+                Pinned = entry.Pinned,
             };
         }
 
