@@ -19,6 +19,17 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     private const int DynamicNegativeCacheMaxTotalBytes = 512 * 1024;
     private const int MaxMultilineFallbackBytes = 8192;
     private const int MaxMultilineFallbackLines = 64;
+    private const int MaxDelimitedFallbackBytes = 1024;
+    private const int MaxDelimitedFallbackSegments = 32;
+    private static readonly byte[][] InlineListDelimitersUtf8 =
+    [
+        " | "u8.ToArray(),
+        " · "u8.ToArray(),
+        " • "u8.ToArray(),
+        " / "u8.ToArray(),
+        ", "u8.ToArray(),
+        " + "u8.ToArray(),
+    ];
     private static readonly TimeSpan PatternMatchTimeout = TimeSpan.FromMilliseconds(25);
 
     private struct Slot
@@ -1809,7 +1820,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private bool TryGetDynamicRawTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
     {
-        if (!this.CanAttemptDynamicTranslation(originalUtf8, out var canPattern, out var canMultiline))
+        if (!this.CanAttemptDynamicTranslation(originalUtf8, out var canPattern, out var canMultiline, out var canDelimited))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -1831,7 +1842,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return cacheHit;
         }
 
-        if (!this.TryResolveDynamicVisibleUtf8(originalUtf8, canPattern, canMultiline, out var translatedUtf8))
+        if (!this.TryResolveDynamicVisibleUtf8(originalUtf8, canPattern, canMultiline, canDelimited, out var translatedUtf8))
         {
             this.RecordNegativeLru(hash, originalUtf8);
             translatedPtr = null;
@@ -1856,7 +1867,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         out int translatedByteLen)
     {
         var visibleUtf8 = doubleHashIdx > 0 ? originalUtf8[..doubleHashIdx] : originalUtf8;
-        if (visibleUtf8.IsEmpty || !this.CanAttemptDynamicTranslation(visibleUtf8, out var canPattern, out var canMultiline))
+        if (visibleUtf8.IsEmpty || !this.CanAttemptDynamicTranslation(visibleUtf8, out var canPattern, out var canMultiline, out var canDelimited))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -1879,7 +1890,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return cacheHit;
         }
 
-        if (!this.TryResolveDynamicVisibleUtf8(visibleUtf8, canPattern, canMultiline, out var translatedVisibleUtf8))
+        if (!this.TryResolveDynamicVisibleUtf8(visibleUtf8, canPattern, canMultiline, canDelimited, out var translatedVisibleUtf8))
         {
             this.RecordNegativeLru(visibleHash, visibleUtf8);
             translatedPtr = null;
@@ -1899,14 +1910,22 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     }
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    private bool CanAttemptDynamicTranslation(ReadOnlySpan<byte> visibleUtf8, out bool canPattern, out bool canMultiline)
+    private bool CanAttemptDynamicTranslation(
+        ReadOnlySpan<byte> visibleUtf8,
+        out bool canPattern,
+        out bool canMultiline,
+        out bool canDelimited)
     {
         canPattern = this.translatedPatternIndex.Count > 0 &&
                      this.translatedPatternIndex.CanPossiblyMatchUtf8(visibleUtf8);
-        canMultiline = (this.EntryCount > 0 || this.translatedPatternIndex.Count > 0) &&
+        var hasEntriesOrPatterns = this.EntryCount > 0 || this.translatedPatternIndex.Count > 0;
+        canMultiline = hasEntriesOrPatterns &&
                        visibleUtf8.Length <= MaxMultilineFallbackBytes &&
                        visibleUtf8.IndexOf((byte)'\n') >= 0;
-        return canPattern || canMultiline;
+        canDelimited = hasEntriesOrPatterns &&
+                       visibleUtf8.Length <= MaxDelimitedFallbackBytes &&
+                       ContainsInlineListDelimiterUtf8(visibleUtf8);
+        return canPattern || canMultiline || canDelimited;
     }
 
     private bool TryLookupDynamicCache(
@@ -1961,6 +1980,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         ReadOnlySpan<byte> visibleUtf8,
         bool canPattern,
         bool canMultiline,
+        bool canDelimited,
         out byte[]? translatedUtf8)
     {
         translatedUtf8 = null;
@@ -1984,6 +2004,11 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         else if (translatedUtf8 is null && canMultiline)
         {
             this.TryTranslateMultilineUtf8(visibleUtf8, out translatedUtf8);
+        }
+
+        if (translatedUtf8 is null && canDelimited)
+        {
+            this.TryTranslateDelimitedListUtf8(visibleUtf8, allowPatterns: true, out translatedUtf8);
         }
 
         return translatedUtf8 != null;
@@ -2030,25 +2055,38 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
                 buffer.Write(rawTransSpan);
             }
-            else if (this.translatedPatternIndex.Count > 0 &&
-                     this.translatedPatternIndex.CanPossiblyMatchUtf8(lineUtf8))
+            else
             {
-                var lineText = Encoding.UTF8.GetString(lineUtf8);
-                if (this.TryApplyPatterns(lineText, out var translatedLine) &&
-                    !string.Equals(translatedLine, lineText, StringComparison.Ordinal))
+                var lineHandled = false;
+                if (this.translatedPatternIndex.Count > 0 &&
+                    this.translatedPatternIndex.CanPossiblyMatchUtf8(lineUtf8))
                 {
-                    var lineTransUtf8 = Encoding.UTF8.GetBytes(translatedLine);
-                    buffer.Write(lineTransUtf8);
-                    anyLineTranslated = true;
+                    var lineText = Encoding.UTF8.GetString(lineUtf8);
+                    if (this.TryApplyPatterns(lineText, out var translatedLine) &&
+                        !string.Equals(translatedLine, lineText, StringComparison.Ordinal))
+                    {
+                        var lineTransUtf8 = Encoding.UTF8.GetBytes(translatedLine);
+                        buffer.Write(lineTransUtf8);
+                        anyLineTranslated = true;
+                        lineHandled = true;
+                    }
                 }
-                else
+
+                if (!lineHandled &&
+                    lineUtf8.Length <= MaxDelimitedFallbackBytes &&
+                    ContainsInlineListDelimiterUtf8(lineUtf8) &&
+                    this.TryTranslateDelimitedListUtf8(lineUtf8, allowPatterns: true, out var lineDelimitedUtf8) &&
+                    lineDelimitedUtf8 != null)
+                {
+                    buffer.Write(lineDelimitedUtf8);
+                    anyLineTranslated = true;
+                    lineHandled = true;
+                }
+
+                if (!lineHandled)
                 {
                     buffer.Write(lineUtf8);
                 }
-            }
-            else
-            {
-                buffer.Write(lineUtf8);
             }
 
             if (hasCr)
@@ -2203,7 +2241,165 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         return sb.ToString();
     }
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool ContainsInlineListDelimiterUtf8(ReadOnlySpan<byte> utf8)
+    {
+        if (utf8.Length < 4 || utf8.IndexOf((byte)' ') < 0)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < InlineListDelimitersUtf8.Length; i++)
+        {
+            if (utf8.IndexOf(InlineListDelimitersUtf8[i]) >= 0)
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool TryTranslateDelimitedListUtf8(
+        ReadOnlySpan<byte> visibleUtf8,
+        bool allowPatterns,
+        out byte[]? translatedUtf8)
+    {
+        translatedUtf8 = null;
+        if (visibleUtf8.Length < 4 || visibleUtf8.Length > MaxDelimitedFallbackBytes)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < InlineListDelimitersUtf8.Length; i++)
+        {
+            var delimiter = InlineListDelimitersUtf8[i];
+            if (visibleUtf8.IndexOf(delimiter) >= 0 &&
+                this.TryTranslateWithSingleDelimiterUtf8(visibleUtf8, delimiter, allowPatterns, out translatedUtf8))
+            {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    private bool TryTranslateWithSingleDelimiterUtf8(
+        ReadOnlySpan<byte> visibleUtf8,
+        ReadOnlySpan<byte> delimiter,
+        bool allowPatterns,
+        out byte[]? translatedUtf8)
+    {
+        translatedUtf8 = null;
+        var firstDelimIdx = visibleUtf8.IndexOf(delimiter);
+        if (firstDelimIdx <= 0)
+        {
+            return false;
+        }
+
+        System.IO.MemoryStream? buffer = null;
+        var segmentCount = 0;
+        var anyChanged = false;
+        var pos = 0;
+
+        try
+        {
+            while (pos <= visibleUtf8.Length)
+            {
+                if (++segmentCount > MaxDelimitedFallbackSegments)
+                {
+                    return false;
+                }
+
+                var remaining = visibleUtf8[pos..];
+                var delimRelIdx = remaining.IndexOf(delimiter);
+                var hasMore = delimRelIdx >= 0;
+                var segment = hasMore ? remaining[..delimRelIdx] : remaining;
+                if (segment.IsEmpty)
+                {
+                    return false;
+                }
+
+                if (this.EntryCount > 0 && this.TryFindSlot(segment, out var slotIdx))
+                {
+                    var rawTransSpan = new ReadOnlySpan<byte>(
+                        this.slots[slotIdx].RawTranslatedPtr,
+                        this.slots[slotIdx].RawTranslatedLen);
+                    if (!rawTransSpan.SequenceEqual(segment))
+                    {
+                        anyChanged = true;
+                    }
+
+                    buffer ??= new System.IO.MemoryStream(visibleUtf8.Length + 64);
+                    buffer.Write(rawTransSpan);
+                }
+                else if (allowPatterns &&
+                         this.translatedPatternIndex.Count > 0 &&
+                         this.translatedPatternIndex.CanPossiblyMatchUtf8(segment))
+                {
+                    var segmentText = Encoding.UTF8.GetString(segment);
+                    if (!this.TryApplyPatterns(segmentText, out var translatedSegment, allowSlotDelimitedFallback: false) ||
+                        string.IsNullOrEmpty(translatedSegment))
+                    {
+                        return false;
+                    }
+
+                    if (!string.Equals(translatedSegment, segmentText, StringComparison.Ordinal))
+                    {
+                        anyChanged = true;
+                    }
+
+                    var segTransUtf8 = Encoding.UTF8.GetBytes(translatedSegment);
+                    buffer ??= new System.IO.MemoryStream(visibleUtf8.Length + 64);
+                    buffer.Write(segTransUtf8);
+                }
+                else
+                {
+                    return false;
+                }
+
+                if (hasMore)
+                {
+                    buffer.Write(delimiter);
+                    pos += delimRelIdx + delimiter.Length;
+                }
+                else
+                {
+                    break;
+                }
+            }
+
+            if (segmentCount < 2 || !anyChanged || buffer is null)
+            {
+                return false;
+            }
+
+            var result = buffer.ToArray();
+            if (result.AsSpan().SequenceEqual(visibleUtf8))
+            {
+                return false;
+            }
+
+            translatedUtf8 = result;
+            return true;
+        }
+        finally
+        {
+            buffer?.Dispose();
+        }
+    }
+
     private string? TryFindExactStaticTranslation(string slotText)
+    {
+        return this.TryTranslateTemplateSlot(slotText, allowDelimitedFallback: false);
+    }
+
+    private string? TryFindExactOrDelimitedTemplateSlot(string slotText)
+    {
+        return this.TryTranslateTemplateSlot(slotText, allowDelimitedFallback: true);
+    }
+
+    private string? TryTranslateTemplateSlot(string slotText, bool allowDelimitedFallback)
     {
         if (this.EntryCount == 0 || string.IsNullOrEmpty(slotText))
         {
@@ -2211,37 +2407,53 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         }
 
         var maxBytes = Encoding.UTF8.GetMaxByteCount(slotText.Length);
-        int slotIndex;
-        bool found;
         if (maxBytes <= 512)
         {
             Span<byte> stackBuf = stackalloc byte[maxBytes];
             var len = Encoding.UTF8.GetBytes(slotText, stackBuf);
-            found = this.TryFindSlot(stackBuf[..len], out slotIndex);
-        }
-        else
-        {
-            var heapBuf = Encoding.UTF8.GetBytes(slotText);
-            found = this.TryFindSlot(heapBuf, out slotIndex);
+            return this.TryFindExactOrDelimitedSlotTranslation(stackBuf[..len], allowDelimitedFallback);
         }
 
-        if (!found)
-        {
-            return null;
-        }
-
-        var ptr = this.slots[slotIndex].RawTranslatedPtr;
-        var byteLen = this.slots[slotIndex].RawTranslatedLen;
-        return ptr != null && byteLen > 0
-            ? Encoding.UTF8.GetString(new ReadOnlySpan<byte>(ptr, byteLen))
-            : null;
+        var heapBuf = Encoding.UTF8.GetBytes(slotText);
+        return this.TryFindExactOrDelimitedSlotTranslation(heapBuf, allowDelimitedFallback);
     }
 
-    private bool TryApplyPatterns(string visibleText, out string translatedVisible)
+    private string? TryFindExactOrDelimitedSlotTranslation(ReadOnlySpan<byte> slotUtf8, bool allowDelimitedFallback)
     {
+        if (this.TryFindSlot(slotUtf8, out var slotIndex))
+        {
+            var ptr = this.slots[slotIndex].RawTranslatedPtr;
+            var byteLen = this.slots[slotIndex].RawTranslatedLen;
+            return ptr != null && byteLen > 0
+                ? Encoding.UTF8.GetString(new ReadOnlySpan<byte>(ptr, byteLen))
+                : null;
+        }
+
+        if (allowDelimitedFallback &&
+            slotUtf8.Length <= MaxDelimitedFallbackBytes &&
+            ContainsInlineListDelimiterUtf8(slotUtf8) &&
+            this.TryTranslateDelimitedListUtf8(slotUtf8, allowPatterns: true, out var delimitedUtf8) &&
+            delimitedUtf8 != null)
+        {
+            return Encoding.UTF8.GetString(delimitedUtf8);
+        }
+
+        return null;
+    }
+
+    private bool TryApplyPatterns(string visibleText, out string translatedVisible, bool allowSlotDelimitedFallback = true)
+    {
+        Func<string, string?>? slotLookup = null;
+        if (this.EntryCount > 0)
+        {
+            slotLookup = allowSlotDelimitedFallback
+                ? this.TryFindExactOrDelimitedTemplateSlot
+                : this.TryFindExactStaticTranslation;
+        }
+
         return this.translatedPatternIndex.TryApply(
             visibleText,
-            this.EntryCount > 0 ? this.TryFindExactStaticTranslation : null,
+            slotLookup,
             out translatedVisible);
     }
 
