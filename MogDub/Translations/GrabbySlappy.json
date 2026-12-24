@@ -3739,6 +3739,10 @@
       "kind": "Tooltip",
       "translation": "沉重而松垮——摆动幅度大且明显下垂。"
     },
+    "Held at your mouth until you stop.": {
+      "kind": "Text",
+      "translation": "一直举在嘴边，直到你停止。"
+    },
     "Held while selected.": {
       "kind": "Text",
       "translation": "选中时持续保持。"
@@ -7330,6 +7334,10 @@
     "Put them there now": {
       "kind": "Checkbox",
       "translation": "立即将他们放到站位"
+    },
+    "Put this hand back where it comes for this prop.": {
+      "kind": "DrawListText",
+      "translation": "将这只手放回此道具的默认位置。"
     },
     "Puts a hand on that part of your own character until you let go.": {
       "kind": "Tooltip",
@@ -13368,6 +13376,11 @@
       "kind": "Text",
       "template": "{0:num} sign(s) loaded.",
       "translation": "已加载 {0:num} 个标志。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}% full, no alcohol",
+      "translation": "已装 {0:num}%，无酒精"
     },
     {
       "kind": "RadioButton",
