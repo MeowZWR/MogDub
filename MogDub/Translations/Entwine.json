@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.7.0.0",
+  "pluginVersion": "1.8.0.0",
   "entries": {
     "\nNo sync plugin found: pairs see it without mods.": {
       "kind": "Text",
@@ -343,6 +343,10 @@
       "kind": "Text",
       "translation": "深入顶到最深处时的身体抖动。"
     },
+    "A jiggle with each thrust: more the harder it lands and the nearer the two bodies come.": {
+      "kind": "Text",
+      "translation": "每次抽插都会引发晃动：撞击越用力、双方身体贴得越近，幅度越大。"
+    },
     "A moan now and then, and one with a climax. Pick your own files with the folder button.": {
       "kind": "Text",
       "translation": "偶尔发出呻吟，并在高潮时发出一声。点击文件夹按钮可选择自定义音频文件。"
@@ -379,6 +383,10 @@
       "kind": "Text",
       "translation": "先加速片刻，随后双方同时触发高潮。"
     },
+    "A short while faster, then the climax.": {
+      "kind": "Text",
+      "translation": "短时间加速，随后进入高潮。"
+    },
     "A slide each way of a stroke, and a sound going in and coming out.": {
       "kind": "Text",
       "translation": "每次往返抽插时的滑动声，以及进入与拔出时的声音。"
@@ -395,9 +403,17 @@
       "kind": "Text",
       "translation": "双方节奏同时加快一档。"
     },
+    "A step faster.": {
+      "kind": "Text",
+      "translation": "加快一档。"
+    },
     "A step slower, for both of you.": {
       "kind": "Text",
       "translation": "双方节奏同时放慢一档。"
+    },
+    "A step slower.": {
+      "kind": "Text",
+      "translation": "放慢一档。"
     },
     "A strap-on, a tail or a toy. Click where it starts, shift-click where it ends.": {
       "kind": "Text",
@@ -442,6 +458,10 @@
     "Add a hand": {
       "kind": "Text",
       "translation": "添加手部"
+    },
+    "Add a part's name, as in /entwine part left hand.": {
+      "kind": "Text",
+      "translation": "请加上部位名称，例如 /entwine part left hand。"
     },
     "Add a part's name, as in /entwine part penis.": {
       "kind": "Text",
@@ -519,9 +539,17 @@
       "kind": "Text",
       "translation": "按当前节奏持续这么多分钟后触发（包含上方的前戏阶段）。设为 0 表示永不自动触发。菜单上会显示倒计时。"
     },
+    "After this many minutes at a pace, with the lead-up above. 0: never. The menu counts down; alone, the ring fills.": {
+      "kind": "Text",
+      "translation": "保持当前节奏经过此分钟数后触发，包含上述前奏。0 表示永不自动触发。菜单上会显示倒计时；单人模式下圆环会逐渐填满。"
+    },
     "Again": {
       "kind": "Text",
       "translation": "再来一次"
+    },
+    "Ahead": {
+      "kind": "Text",
+      "translation": "正前方"
     },
     "All bones, A to Z": {
       "kind": "Text",
@@ -530,6 +558,10 @@
     "All but private": {
       "kind": "Text",
       "translation": "除私密部位外全部"
+    },
+    "All places": {
+      "kind": "Text",
+      "translation": "所有部位"
     },
     "All three back to 0.": {
       "kind": "Text",
@@ -634,6 +666,18 @@
     "Ask to pair": {
       "kind": "Text",
       "translation": "请求配对"
+    },
+    "Ass up, back arched.": {
+      "kind": "Text",
+      "translation": "翘臀塌腰。"
+    },
+    "Ass up, back arched: while you stand with a hand or foot on the floor, a wall or furniture.\nOff: you bend as anyone would.\nMiddle click while you hold it there switches this too.": {
+      "kind": "Text",
+      "translation": "翘臀塌腰：当你站立并将手或脚搭在地面、墙壁或家具上时生效。\n关闭：像平常一样正常弯腰。\n按住接触时点击鼠标中键也可切换此选项。"
+    },
+    "Ass up, back arched: while you stand with a hand or foot on the floor, a wall or furniture. Off: you bend as anyone would. Middle click while you hold it there switches this too.": {
+      "kind": "Text",
+      "translation": "翘臀塌腰：当你站立并将手或脚搭在地面、墙壁或家具上时生效。关闭：像平常一样正常弯腰。按住接触时点击鼠标中键也可切换此选项。"
     },
     "At least one tab stays.": {
       "kind": "Text",
@@ -742,6 +786,10 @@
     "Bends against bodies": {
       "kind": "Text",
       "translation": "遇身体弯曲避让"
+    },
+    "Bends as anyone would.": {
+      "kind": "Text",
+      "translation": "正常弯腰。"
     },
     "Bends out of the way when it bumps into a body. Off, it follows its animation.": {
       "kind": "Text",
@@ -967,6 +1015,10 @@
       "kind": "Text",
       "translation": "再次点击以永久删除。"
     },
+    "Click again to end": {
+      "kind": "Text",
+      "translation": "再次点击以结束"
+    },
     "Click again to end for both": {
       "kind": "Text",
       "translation": "再次点击以结束双方本轮互动"
@@ -1055,6 +1107,10 @@
       "kind": "Text",
       "translation": "点击时使用双手。\n轻抚时按鼠标中键，或使用 /entwine feet，可切换下一模式。"
     },
+    "Clicks use your hands. Your feet for the ground and low steps, or where no hand gets there.": {
+      "kind": "Text",
+      "translation": "点击默认使用双手。地面、低矮台阶或双手够不到的位置会使用双脚。"
+    },
     "Climax": {
       "kind": "Text",
       "translation": "高潮"
@@ -1062,6 +1118,10 @@
     "Climax (lead-up, both of you)": {
       "kind": "Text",
       "translation": "高潮（含前戏，双方同步）"
+    },
+    "Climax (with the lead-up)": {
+      "kind": "Text",
+      "translation": "高潮（含前奏）"
     },
     "Climax by itself": {
       "kind": "Text",
@@ -1094,6 +1154,10 @@
     "Come": {
       "kind": "Text",
       "translation": "高潮"
+    },
+    "Comes out just before the climax: cum lands outside.": {
+      "kind": "Text",
+      "translation": "高潮前拔出：精液射在体外。"
     },
     "Coming": {
       "kind": "Text",
@@ -1439,9 +1503,17 @@
       "kind": "Text",
       "translation": "为双方结束本轮互动。会先确认一次。"
     },
+    "End this round. It asks once first.": {
+      "kind": "Text",
+      "translation": "结束本轮。会先确认一次。"
+    },
     "Ended for both of you. It starts again once you pull out.": {
       "kind": "Text",
       "translation": "已为双方结束。拔出后可重新开始。"
+    },
+    "Ends the round, as the cross on the menu and /entwine intimate off.": {
+      "kind": "Text",
+      "translation": "结束本轮，效果等同于菜单上的叉号按钮及 /entwine intimate off。"
     },
     "Ends there. Press Done, or shift-click somewhere else.": {
       "kind": "Text",
@@ -1667,6 +1739,10 @@
       "kind": "Text",
       "translation": "手指合拢"
     },
+    "Finish": {
+      "kind": "Text",
+      "translation": "结束方式"
+    },
     "Firm": {
       "kind": "Combo",
       "translation": "紧实"
@@ -1771,6 +1847,10 @@
       "kind": "Selectable",
       "translation": "来自文件（MCDF）"
     },
+    "From behind": {
+      "kind": "Text",
+      "translation": "从背后"
+    },
     "From the MCDF": {
       "kind": "Combo",
       "translation": "来自 MCDF"
@@ -1778,6 +1858,10 @@
     "From your old setup, we picked Both. Pick another below if it is wrong.": {
       "kind": "Text",
       "translation": "根据你的旧配置，已为你选择“两者”。如有误，请在下方重新选择。"
+    },
+    "Full menu.": {
+      "kind": "Text",
+      "translation": "完整菜单。"
     },
     "Full menu: Into, Sync and Line up.": {
       "kind": "Text",
@@ -1847,6 +1931,14 @@
       "kind": "Text",
       "translation": "进行中"
     },
+    "Going on alone": {
+      "kind": "Text",
+      "translation": "独自进行中"
+    },
+    "Going on alone.": {
+      "kind": "Text",
+      "translation": "独自进行中。"
+    },
     "Going on.": {
       "kind": "Text",
       "translation": "进行中。"
@@ -1886,6 +1978,18 @@
     "Hands": {
       "kind": "Text",
       "translation": "双手"
+    },
+    "Hands and feet go on the ground, walls and furniture too. It needs a touch key: Settings, Keys.\nOff: only people, and what is on a thing lets go.": {
+      "kind": "Text",
+      "translation": "手和脚也可搭在地面、墙壁和家具上。需要设置触摸按键：设置 > 按键。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
+    },
+    "Hands and feet go on the ground, walls and furniture too. It needs a touch key: Settings, Keys.\nOff: only people, and what is on a thing lets go. One switch with yours.": {
+      "kind": "Text",
+      "translation": "手和脚也可搭在地面、墙壁和家具上。需要设置触摸按键：设置 > 按键。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。与你自己的开关同步。"
+    },
+    "Hands and feet on things": {
+      "kind": "Text",
+      "translation": "手脚接触物体"
     },
     "Hands are switched on and off under Body, Fine-tune, or with their key.": {
       "kind": "Text",
@@ -1955,9 +2059,17 @@
       "kind": "Text",
       "translation": "松手时按住此键，手或脚会停留在原地；若已开启“保持停留”，则会改为松开。\n不能与上方两个按键重复。"
     },
+    "Held as you let go, the hand or foot stays; with Holds stay on it lets go instead.\nOn the ground or a thing it always takes it back.\nNot one of the two keys above.": {
+      "kind": "Text",
+      "translation": "松手时按住此键，手或脚会留在原地；若已开启“保持接触”，则会改为松开。\n搭在地面或物体上时，按住松手始终会收回。\n不能与上方两个按键重复。"
+    },
     "Held as you let go, the hand or foot stays; with Holds stay on it lets go instead. Not one of the two keys above.": {
       "kind": "Text",
       "translation": "松手时按住此键，手或脚会停留在原地；若已开启“保持停留”，则会改为松开。不能与上方两个按键重复。"
+    },
+    "Held as you let go, the hand or foot stays; with Holds stay on it lets go instead. On the ground or a thing it always takes it back. Not one of the two keys above.": {
+      "kind": "Text",
+      "translation": "松手时按住此键，手或脚会留在原地；若已开启“保持接触”，则会改为松开。搭在地面或物体上时，按住松手始终会收回。不能与上方两个按键重复。"
     },
     "Help and fixes": {
       "kind": "Text",
@@ -2251,6 +2363,10 @@
       "kind": "Combo",
       "translation": "大腿内侧"
     },
+    "Inside": {
+      "kind": "Text",
+      "translation": "体内"
+    },
     "Install it from /xlplugins to use this.": {
       "kind": "Text",
       "translation": "请先在 /xlplugins 中安装此插件以使用该功能。"
@@ -2386,6 +2502,10 @@
     "It keeps its spot beside you.\nSync plugins send only one collection to others: yours. Use the look \"Me, as I look now\" with your own collection for pairs to see it as you do.": {
       "kind": "Text",
       "translation": "它会保持在你身旁的位置。\n同步插件只会向他人发送一个集合：即你自己的集合。请配合你自己的集合使用“我现在的外观”，这样配对对象才能看到与你一致的样子。"
+    },
+    "It opens by itself once something goes in, or on your own with Start. Slower and Faster set the pace for you both. Climax brings you there together. Into picks where, when there is a choice, or Outside to stay out. Finish, for a penis, is Inside or Pull out. The lock keeps you in place, so a key does not walk you out of it. The arrows make the menu one slim strip. The cross ends the round; it asks once first.": {
+      "kind": "Text",
+      "translation": "有部位进入时会自动打开，或点击“开始”独自启动。“放慢”和“加快”可调节双方节奏。“高潮”可让双方一同达到高潮。有多个选择时，“进入位置”可挑选进入何处，或选“体外”留在外面。对于阴茎，“结束方式”可选“体内”或“拔出”。锁图标可将你原地固定，防止误按移动键走开。箭头图标可将菜单折叠为细长条。叉号用于结束本轮，点击后会先确认一次。"
     },
     "It opens by itself once something goes in. Slower and Faster set the pace for you both. Climax brings you there together. Into picks where, when there is a choice. The lock keeps you in place, so a key does not walk you out of it. The arrows make the menu one slim strip. The cross ends the round; it asks once first.": {
       "kind": "Text",
@@ -2531,6 +2651,10 @@
       "kind": "Text",
       "translation": "保持接受方"
     },
+    "Keep holding...": {
+      "kind": "Text",
+      "translation": "请继续按住..."
+    },
     "Keep mouse on": {
       "kind": "Text",
       "translation": "保持鼠标触碰"
@@ -2659,6 +2783,14 @@
       "kind": "Text",
       "translation": "插入端连接时在游戏画面上叠加参考线，用于查看贴合情况。仅你可见。"
     },
+    "Lips": {
+      "kind": "Selectable",
+      "translation": "嘴唇"
+    },
+    "Lips out and together.": {
+      "kind": "Text",
+      "translation": "嘟嘴并拢。"
+    },
     "Lips pushed out and together, brows a little down.": {
       "kind": "Text",
       "translation": "双唇微嘟合拢，眉头轻皱。"
@@ -2735,9 +2867,25 @@
       "kind": "Text",
       "translation": "模拟同步插件发起的接口调用，并以你当前的目标代替配对对象。"
     },
+    "Marks": {
+      "kind": "Text",
+      "translation": "标记"
+    },
     "Marks while petting": {
       "kind": "Text",
       "translation": "抚摸时的标记"
+    },
+    "Marks: where your hand goes and how it gets there.\nAll places: a dot on every place in reach too.": {
+      "kind": "Text",
+      "translation": "标记：显示手将伸往何处以及如何移动过去。\n所有部位：同时在触手可及的每个部位上显示圆点。"
+    },
+    "Marks: where your hand goes and how it gets there.\nAll places: a dot on every place in reach too.\nOne setting with your own Touch tab.": {
+      "kind": "Text",
+      "translation": "标记：显示手将伸往何处以及如何移动过去。\n所有部位：同时在触手可及的每个部位上显示圆点。\n与你自己的“触摸”标签页共用此设置。"
+    },
+    "Marks: where your hand goes and how it gets there. All places: a dot on every place in reach too.": {
+      "kind": "Text",
+      "translation": "标记：显示手将伸往何处以及如何移动过去。所有部位：同时在触手可及的每个部位上显示圆点。"
     },
     "Me": {
       "kind": "Text",
@@ -2875,6 +3023,10 @@
       "kind": "Text",
       "translation": "我的设计"
     },
+    "My eyes close": {
+      "kind": "Text",
+      "translation": "我的眼睛闭上"
+    },
     "My pairs and party": {
       "kind": "Combo",
       "translation": "我的配对对象与小队"
@@ -2951,6 +3103,10 @@
       "kind": "Text",
       "translation": "你们双方都没有可用于进入的部位。"
     },
+    "Neutral": {
+      "kind": "Text",
+      "translation": "自然"
+    },
     "New": {
       "kind": "Text",
       "translation": "新建"
@@ -2998,6 +3154,10 @@
     "No key": {
       "kind": "Text",
       "translation": "未绑定"
+    },
+    "No key set for touching": {
+      "kind": "Text",
+      "translation": "未设置触摸按键"
     },
     "No key: stays when you let go": {
       "kind": "Text",
@@ -3127,6 +3287,10 @@
       "kind": "Text",
       "translation": "不在附近"
     },
+    "Not now": {
+      "kind": "Text",
+      "translation": "暂时不行"
+    },
     "Not out now. Summon it on Companions to see it on the body.": {
       "kind": "Text",
       "translation": "当前未召唤。请先在“同伴”中召唤它以在身体上查看。"
@@ -3179,6 +3343,10 @@
       "kind": "Text",
       "translation": "拉拉菲尔族不适用成人内容。"
     },
+    "Nothing for adults with this body.": {
+      "kind": "Text",
+      "translation": "此体型不支持成人内容。"
+    },
     "Nothing found": {
       "kind": "Text",
       "translation": "未找到匹配项"
@@ -3190,6 +3358,10 @@
     "Nothing in or out.": {
       "kind": "Text",
       "translation": "无进入或被进入部位。"
+    },
+    "Nothing on a thing yet": {
+      "kind": "Text",
+      "translation": "尚未有手脚搭在物体上"
     },
     "Nothing to give with. Add a part from a mod under Fine-tune.": {
       "kind": "Text",
@@ -3222,6 +3394,10 @@
     "Off": {
       "kind": "Text",
       "translation": "关闭"
+    },
+    "Off after an error": {
+      "kind": "Text",
+      "translation": "因出错已关闭"
     },
     "Off while it is only a Giver.": {
       "kind": "Text",
@@ -3275,6 +3451,10 @@
       "kind": "Text",
       "translation": "已固定在情感动作轮盘上。点击即可移除。"
     },
+    "On thrusts": {
+      "kind": "Text",
+      "translation": "抽插时"
+    },
     "On top of the game's own sound effect volume. Muted where the game is.": {
       "kind": "Text",
       "translation": "在游戏自带的音效音量基础上叠加调节。游戏静音时也会同步静音。"
@@ -3306,6 +3486,10 @@
     "Once paired, stand close: you both show up on Overview by yourselves. Hands that come close take hold. Face each other for a hug. With Kiss on, on the Touch tab, you kiss when you stand closer still.": {
       "kind": "Text",
       "translation": "配对完成后彼此站近：双方会自动显示在“概览”中。双手靠近时会自动牵起；面对面时会拥抱；若在“触碰”标签页开启了“亲吻”，再靠近一些就会接吻。"
+    },
+    "Once paired, stand close: you both show up on Overview by yourselves. Hands that come close take hold. Face each other for a hug. With Kiss on, on the Touch tab, you kiss when you stand closer still. From behind and Side by side are there too.": {
+      "kind": "Text",
+      "translation": "配对后站近一些：双方会自动出现在“概览”中。靠近的手会自动牵起。面对面站近可相拥。若在“触摸”标签页开启了“亲吻”，站得更近时便会亲吻。该标签页中还有“从背后”和“并肩”选项。"
     },
     "One corner of the mouth up, the other brow raised.": {
       "kind": "Text",
@@ -3403,6 +3587,10 @@
       "kind": "CommandHelp",
       "translation": "打开或关闭 Entwine。\n\n命令列表：\n    /entwine settings - 打开设置\n    /entwine guide - 打开指南\n    /entwine changelog - 查看更新日志\n    /entwine on|off|toggle - 开启、关闭或切换 Entwine\n    /entwine hide - 隐藏 Entwine 所有界面元素以便截图（再次执行以显示）\n    /entwine touch - 无需按键即可轻抚和抓握（再次执行以停止）\n    /entwine feet - 点击时用脚轻抚和抓握（再次执行切回手部）\n    /entwine feel gentle|natural|firm - 设置手部轻抚与套弄的手感（轻柔/自然/用力）\n    /entwine stay - 松手后抓握保持停留（再次执行以停止）\n    /entwine lift - 移开所有保持停留的手和脚\n    /entwine keeps - 在阴茎上来回移动的手会自动持续套弄（18+）\n    /entwine part <name> - 开启或关闭你的指定部位\n    /entwine role give|receive|both|touch - 设置你的互动角色（18+）\n    /entwine wheel - 打开伙伴的情感动作轮盘\n    /entwine sync [name] - 将对方的动画与你同步\n    /entwine lineup [name] - 将对方拉到你的位置对齐，或解除对齐\n    /entwine lineup reset [name] - 清除对齐微调偏移\n    /entwine toys stop - 停止所有玩具并关闭玩具连接\n    /entwine intimate - 打开亲密菜单（18+）\n    /entwine intimate off - 为双方结束本轮互动\n    /entwine climax|faster|slower|again - 与亲密菜单中的对应操作相同\n    /entwine cum - 立即触发阴茎射精（18+，需开启射精效果）\n    /entwine cum push - 排出体内的精液\n    /entwine clean - 清理你身上的精液（配对对象的画面也会同步清理）\n    /entwine clean all - 清理你画面中的所有精液\n未指定名称时，sync 和 lineup 将作用于当前互动对象，否则作用于 3 米内最近的角色。"
     },
+    "Opens or closes Entwine.\n\nCommands:\n    /entwine settings - Opens the settings\n    /entwine guide - Opens the guide\n    /entwine changelog - Shows what's new\n    /entwine on|off|toggle - Turns Entwine on or off\n    /entwine hide - Hides everything of Entwine, for pictures (again to show)\n    /entwine touch - Lets you pet and hold without a key (again to stop)\n    /entwine feet - Clicks use your hands, your feet, or whatever reaches, in turn\n    /entwine feel gentle|natural|firm - How your hands pet and stroke\n    /entwine stay - A hold stays when you let go (again to stop)\n    /entwine lift - Takes every hand and foot that stays off\n    /entwine keeps - A hand you moved to and fro on a penis strokes on by itself (18+)\n    /entwine part <name> - Turns one of your parts on or off\n    /entwine role give|receive|both|touch - What you do (18+)\n    /entwine wheel - Opens the companions' emote wheel\n    /entwine sync [name] - Puts their animation in step with yours\n    /entwine lineup [name] - Draws them onto your spot, or lets go\n    /entwine lineup reset [name] - Clears the line-up nudges\n    /entwine toys stop - Stops every toy and turns the toy link off\n    /entwine intimate - Opens the intimate menu, or starts on your own (18+)\n    /entwine intimate off - Ends the round\n    /entwine climax|faster|slower|again - As in the intimate menu\n    /entwine cum - You cum now (18+, cum on)\n    /entwine cum push - Pushes out the cum that fills you\n    /entwine clean - Cleans the cum off you, on your pairs' screens too\n    /entwine clean all - Cleans all cum on your screen\nWithout a name, sync and lineup act on the one you're with, else the nearest within 3 m.": {
+      "kind": "CommandHelp",
+      "translation": "打开或关闭 Entwine。\n\n命令：\n    /entwine settings - 打开设置\n    /entwine guide - 打开指南\n    /entwine changelog - 查看更新日志\n    /entwine on|off|toggle - 开启、关闭或切换 Entwine\n    /entwine hide - 隐藏 Entwine 的所有内容，方便拍照（再次输入以恢复显示）\n    /entwine touch - 无需按键即可抚摸和握持（再次输入以停止）\n    /entwine feet - 轮流切换点击时使用双手、双脚或自动选择够得着的部位\n    /entwine feel gentle|natural|firm - 设置双手抚摸与爱抚的力度\n    /entwine stay - 松手后保持接触（再次输入以停止）\n    /entwine lift - 收回所有保持接触的手和脚\n    /entwine keeps - 在阴茎上来回移动的手会自动继续撸动（18+）\n    /entwine part <部位名> - 开启或关闭你的某个部位\n    /entwine role give|receive|both|touch - 设置你的互动角色（18+）\n    /entwine wheel - 打开同伴的表情动作轮盘\n    /entwine sync [名字] - 使对方的动画节奏与你同步\n    /entwine lineup [名字] - 将对方拉到你的位置对齐，或解除对齐\n    /entwine lineup reset [名字] - 清除对齐微调\n    /entwine toys stop - 停止所有玩具并关闭玩具连接\n    /entwine intimate - 打开亲密菜单，或独自开启亲密模式（18+）\n    /entwine intimate off - 结束本轮\n    /entwine climax|faster|slower|again - 与亲密菜单中的对应操作相同\n    /entwine cum - 立即射精/高潮（18+，需开启精液效果）\n    /entwine cum push - 排出体内的精液\n    /entwine clean - 清理你身上的精液，并同步在配对对象的画面中清理\n    /entwine clean all - 清理你画面中的所有精液\n未指定名字时，sync 和 lineup 将作用于当前互动的对象，否则作用于 3 米内最近的人。"
+    },
     "Opens the companion wheel at the mouse. Let go over a slice to pick it.": {
       "kind": "Text",
       "translation": "在鼠标位置打开伙伴轮盘。将指针移至扇区上松开按键即可选择。"
@@ -3418,6 +3606,10 @@
     "Options": {
       "kind": "Text",
       "translation": "选项"
+    },
+    "Or by itself, once something goes in.": {
+      "kind": "Text",
+      "translation": "或在有部位进入时自动启动。"
     },
     "Other plugins": {
       "kind": "Text",
@@ -3507,6 +3699,10 @@
       "kind": "Text",
       "translation": "附近同样开启此项的玩家会在列表中看到你，你也能看到他们。注意：任何知道你角色名的人都能从任何地方查到你在使用 Entwine 以及你大致的在线时间。"
     },
+    "Out of reach as you are now: it goes straight ahead.": {
+      "kind": "Text",
+      "translation": "按当前位置够不到：将直接朝正前方伸出。"
+    },
     "Out of reach right now.": {
       "kind": "Text",
       "translation": "当前超出够得着的范围。"
@@ -3522,6 +3718,10 @@
     "Outline: a line round the place under the mouse. Rings: a ring on every place others allow.": {
       "kind": "Text",
       "translation": "轮廓：在鼠标悬停部位周围显示轮廓线。圆环：在他人允许的每个部位上显示圆环。"
+    },
+    "Outside and Pull out: only on your screen (1.8).": {
+      "kind": "Text",
+      "translation": "“体外”与“拔出”：仅在你的画面中可见（1.8）。"
     },
     "Over the shoulders": {
       "kind": "Combo",
@@ -3646,6 +3846,10 @@
     "Pairs and companions show up here when they are close.": {
       "kind": "Text",
       "translation": "配对对象和同伴靠近后会显示在这里。"
+    },
+    "Pairs see only the cum": {
+      "kind": "Text",
+      "translation": "配对对象仅能看到精液"
     },
     "Pairs share their setup with each other, so you see the same. Off: Entwine connects to nothing.": {
       "kind": "Text",
@@ -3835,6 +4039,10 @@
       "kind": "Text",
       "translation": "请按下一个按键……"
     },
+    "Press again, or close this card, to have your own hands back.": {
+      "kind": "Text",
+      "translation": "再次按下或关闭此卡片，即可恢复控制自己的双手。"
+    },
     "Press once: clicks on others pet and hold, no key needed. Press again to give the mouse back.": {
       "kind": "Text",
       "translation": "按一次：无需按住快捷键，点击他人即可抚摸和按住。再次按下将鼠标交还游戏。"
@@ -3854,6 +4062,10 @@
     "Profile": {
       "kind": "Text",
       "translation": "配置文件"
+    },
+    "Pull out": {
+      "kind": "Text",
+      "translation": "拔出"
     },
     "Push out": {
       "kind": "Text",
@@ -4127,9 +4339,17 @@
       "kind": "Text",
       "translation": "场景"
     },
+    "Scroll to the end, or hold": {
+      "kind": "Text",
+      "translation": "请滚动到底部，或长按"
+    },
     "Search": {
       "kind": "Text",
       "translation": "搜索"
+    },
+    "See what's new first: scroll down to the end of it. In a hurry? Keep this pressed until it is full.": {
+      "kind": "Text",
+      "translation": "先看看更新了什么：请向下滚动到底部。赶时间？长按此处直到进度条填满。"
     },
     "See-through": {
       "kind": "Text",
@@ -4263,6 +4483,10 @@
       "kind": "Text",
       "translation": "显示微调选项。"
     },
+    "Side by side": {
+      "kind": "Text",
+      "translation": "并肩"
+    },
     "Sideways": {
       "kind": "Text",
       "translation": "横向"
@@ -4319,6 +4543,14 @@
       "kind": "Text",
       "translation": "柔软度"
     },
+    "Solo": {
+      "kind": "Text",
+      "translation": "单人"
+    },
+    "Solo.": {
+      "kind": "Text",
+      "translation": "单人。"
+    },
     "Some of your hands are off.": {
       "kind": "Text",
       "translation": "你的部分手部功能已关闭。"
@@ -4326,6 +4558,10 @@
     "Something looks wrong?": {
       "kind": "Text",
       "translation": "看起来不太对劲？"
+    },
+    "Something moved you, like /follow, so Stay in place is off.": {
+      "kind": "Text",
+      "translation": "有其他操作移动了你（例如 /follow），因此“原地固定”已关闭。"
     },
     "Sounds": {
       "kind": "Text",
@@ -4358,6 +4594,14 @@
     "Stage": {
       "kind": "Text",
       "translation": "阶段"
+    },
+    "Stand close behind someone, facing the same way, to hold them. Both need this on.": {
+      "kind": "Text",
+      "translation": "紧贴站在对方身后并朝向同一方向，即可从背后抱住对方。需双方均开启此选项。"
+    },
+    "Stand close beside someone, facing the same way, for an arm round each other. Both need this on.": {
+      "kind": "Text",
+      "translation": "紧贴站在对方身旁并朝向同一方向，即可互相揽住对方。需双方均开启此选项。"
     },
     "Stand close, face to face, to hug. Both need this on.": {
       "kind": "Text",
@@ -4415,13 +4659,29 @@
       "kind": "Text",
       "translation": "你们双方都会缓慢重新开始。"
     },
+    "Starts again slowly.": {
+      "kind": "Text",
+      "translation": "缓慢重新开始。"
+    },
     "Starts at": {
       "kind": "Text",
       "translation": "起始强度"
     },
+    "Starts by itself once something goes in, or on your own with Start. A small menu sets the pace and the climax.": {
+      "kind": "Text",
+      "translation": "有部位进入时会自动开始，或点击“开始”独自启动。可通过小菜单调节节奏与高潮。"
+    },
     "Starts by itself once something goes in. A small menu sets the pace and the climax.": {
       "kind": "Text",
       "translation": "一旦有部位进入便自动启动。可通过小菜单调节节奏与高潮。"
+    },
+    "Starts intimate mode on your own; while it goes on, shows or hides its menu.": {
+      "kind": "Text",
+      "translation": "独自开启亲密模式；进行期间可用于显示或隐藏亲密菜单。"
+    },
+    "Starts on your own and opens the menu. Whoever joins you is in it.\nWith Touch myself on, touching yourself starts it too. Also /entwine intimate and its key.": {
+      "kind": "Text",
+      "translation": "独自开始并打开菜单，随后加入你的人也会参与其中。\n若开启“触摸自己”，触摸自身时也会启动。也可使用 /entwine intimate 或其快捷键。"
     },
     "Starts the round again now, at the usual pace. /entwine intimate does too.": {
       "kind": "Text",
@@ -4442,6 +4702,10 @@
     "Stays": {
       "kind": "Text",
       "translation": "停留时长"
+    },
+    "Stays out and rubs along the outside.": {
+      "kind": "Text",
+      "translation": "留在体外并沿外部摩擦。"
     },
     "Stop": {
       "kind": "Text",
@@ -4502,6 +4766,10 @@
     "Switch on Holds stay on the Touch tab, then hold someone with the mouse: your hand, or your foot, stays when you let go, until you take it off. Its key, held as you let go, does it for one hold. It works on yourself too.": {
       "kind": "Text",
       "translation": "在“触碰”标签页开启“保持停留”，然后用鼠标按住某人：松手后你的手或脚会停留在原地，直到你将其移开。松手时按住对应的快捷键可对单次抓握生效。对自己同样有效。"
+    },
+    "Switch on Touch things on the Touch tab. Then your hands and feet go on the ground, walls and furniture too.": {
+      "kind": "Text",
+      "translation": "请在“触摸”标签页开启“触摸物体”。开启后，你的手和脚也可搭在地面、墙壁和家具上。"
     },
     "Switch on a vagina, anus or mouth under Body first.": {
       "kind": "Text",
@@ -4623,6 +4891,10 @@
       "kind": "Text",
       "translation": "先选中你的好友，再在“总览”中点击与对方名字对应的“配对”按钮，等待对方点击接受。"
     },
+    "Teasing": {
+      "kind": "Text",
+      "translation": "挑逗"
+    },
     "Test cum stand-in": {
       "kind": "Text",
       "translation": "测试精液替身模型"
@@ -4679,6 +4951,10 @@
       "kind": "Text",
       "translation": "该角色必须位于场景中且出现在画面内。"
     },
+    "The climax ends inside.": {
+      "kind": "Text",
+      "translation": "高潮在体内结束。"
+    },
     "The dots are places on the body. The camera works as usual.": {
       "kind": "Text",
       "translation": "这些圆点代表身体上的部位。镜头操作与平时相同。"
@@ -4690,6 +4966,10 @@
     "The emotes could not be read.": {
       "kind": "Text",
       "translation": "无法读取情感动作列表。"
+    },
+    "The eyes shut as the lips meet, with the game's own face.": {
+      "kind": "Text",
+      "translation": "双唇相贴时闭上双眼（使用游戏自带面部表情）。"
     },
     "The faces you make. Your pairs see them too.": {
       "kind": "Text",
@@ -4774,6 +5054,10 @@
     "The old touching, by guessed shapes instead of real skin. Only if the new one gives you trouble.": {
       "kind": "Text",
       "translation": "旧版触碰机制，使用估算碰撞体而非真实体表。仅在新版出现问题时开启。"
+    },
+    "The old touching, by guessed shapes instead of real skin. Only if the new one gives you trouble.\nOne setting with your own Touch tab.": {
+      "kind": "Text",
+      "translation": "旧版触摸方式，通过估算轮廓而非真实皮肤表面判定。仅在新版出现问题时使用。\n与你自己的“触摸”标签页共用此设置。"
     },
     "The page before.": {
       "kind": "Text",
@@ -4899,6 +5183,10 @@
       "kind": "Text",
       "translation": "触碰"
     },
+    "Touch itself": {
+      "kind": "Text",
+      "translation": "触摸本身"
+    },
     "Touch myself": {
       "kind": "Text",
       "translation": "触碰自己"
@@ -4910,6 +5198,14 @@
     "Touch on": {
       "kind": "Text",
       "translation": "触碰已开启"
+    },
+    "Touch things": {
+      "kind": "Text",
+      "translation": "触摸物体"
+    },
+    "Touch things is off": {
+      "kind": "Text",
+      "translation": "“触摸物体”未开启"
     },
     "Toy": {
       "kind": "Text",
@@ -5054,6 +5350,10 @@
     "Waiting: it starts once something goes in.": {
       "kind": "Text",
       "translation": "等待中：一旦发生进入就会自动开始。"
+    },
+    "Walk away, turn round or leave the zone and it lets go.": {
+      "kind": "Text",
+      "translation": "走开、转身或离开当前区域时会自动松开。"
     },
     "Walk round walls": {
       "kind": "Text",
@@ -5203,6 +5503,10 @@
       "kind": "Text",
       "translation": "此骨骼沿插入深度产生反应的区间位置：0 为入口处，1 为完全进入。"
     },
+    "Where it lands. Click for the next place in reach.": {
+      "kind": "Text",
+      "translation": "当前落点。点击可切换至下一个触手可及的位置。"
+    },
     "Where it meets": {
       "kind": "Text",
       "translation": "接触位置"
@@ -5267,6 +5571,34 @@
       "kind": "Text",
       "translation": "对象"
     },
+    "With Alt held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go.": {
+      "kind": "Text",
+      "translation": "按住 Alt 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
+    },
+    "With Alt held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go. One switch with yours.": {
+      "kind": "Text",
+      "translation": "按住 Alt 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。与你自己的开关同步。"
+    },
+    "With Alt held, hands and feet go on the ground, walls and furniture too, and stay there. Off: only people, and what is on a thing lets go.": {
+      "kind": "Text",
+      "translation": "按住 Alt 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
+    },
+    "With Ctrl held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go.": {
+      "kind": "Text",
+      "translation": "按住 Ctrl 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
+    },
+    "With Ctrl held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go. One switch with yours.": {
+      "kind": "Text",
+      "translation": "按住 Ctrl 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。与你自己的开关同步。"
+    },
+    "With Shift held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go.": {
+      "kind": "Text",
+      "translation": "按住 Shift 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
+    },
+    "With Shift held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go. One switch with yours.": {
+      "kind": "Text",
+      "translation": "按住 Shift 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。与你自己的开关同步。"
+    },
     "With a partner": {
       "kind": "Text",
       "translation": "与搭档一起"
@@ -5275,6 +5607,14 @@
       "kind": "Text",
       "translation": "与我同行"
     },
+    "With no key held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go.": {
+      "kind": "Text",
+      "translation": "无需按键，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
+    },
+    "With no key held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go. One switch with yours.": {
+      "kind": "Text",
+      "translation": "无需按键，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。与你自己的开关同步。"
+    },
     "With no looping animation to slow, the hips move at the pace by themselves.": {
       "kind": "Text",
       "translation": "没有可调速的循环动画时，臀部会按当前节奏自行摆动。"
@@ -5282,6 +5622,10 @@
     "With pair requests, being found or auto-pair on: lookups for players near you. These come from names, so whoever runs the mailbox and has a list of names could tell who is near you.": {
       "kind": "Text",
       "translation": "开启配对请求、允许被发现或自动配对时：会查询你附近的玩家。由于查询基于角色名生成，持有角色名列表的信箱运营者可能借此推知你附近有哪些玩家。"
+    },
+    "With somebody, and no looping animation to slow, the hips move at the pace by themselves.": {
+      "kind": "Text",
+      "translation": "与他人互动且没有需要放慢的循环动画时，腰部会自行按节奏律动。"
     },
     "With someone": {
       "kind": "Text",
@@ -5331,6 +5675,10 @@
       "kind": "Text",
       "translation": "你当前不在场。"
     },
+    "You bend as anyone would.": {
+      "kind": "Text",
+      "translation": "你像平常一样正常弯腰。"
+    },
     "You both accepted. One moment.": {
       "kind": "Text",
       "translation": "双方均已接受，请稍候。"
@@ -5338,6 +5686,10 @@
     "You can change this any time on Body.": {
       "kind": "Text",
       "translation": "你随时可以在“身体”中更改此项。"
+    },
+    "You cum now, with or without intimate mode. Needs cum on in the Intimate tab.": {
+      "kind": "Text",
+      "translation": "立即射精/高潮，无论是否处于亲密模式。需在“亲密”标签页开启精液效果。"
     },
     "You don't play with party members (Settings).": {
       "kind": "Text",
@@ -5374,6 +5726,10 @@
     "You lean over to reach a place further than your arm goes.": {
       "kind": "Text",
       "translation": "你会探身前倾，以触碰超出臂长范围的位置。"
+    },
+    "You lean over to reach a place further than your arm goes. For the floor, walls and furniture you always do.": {
+      "kind": "Text",
+      "translation": "你会俯身去够超出臂长范围的位置。触摸地面、墙壁和家具时始终会俯身。"
     },
     "You need a looping emote or pose.": {
       "kind": "Text",
@@ -5442,6 +5798,10 @@
     "Your hands take hold of hands that come close.": {
       "kind": "Text",
       "translation": "你的手会自动牵住靠近的手。"
+    },
+    "Your hands. Your feet for the ground and low steps, or where no hand gets there.\nMiddle click while petting, or /entwine feet, picks the next.": {
+      "kind": "Text",
+      "translation": "默认使用双手。地面、低矮台阶或双手够不到的位置会使用双脚。\n抚摸时点击鼠标中键或输入 /entwine feet 可切换下一项。"
     },
     "Your last change is not sent yet.": {
       "kind": "Text",
@@ -5515,6 +5875,10 @@
       "kind": "Text",
       "translation": "切换松手后抓握是否保持停留；/entwine lift 可移开所有保持停留的手和脚"
     },
+    "a mouth is busy": {
+      "kind": "Text",
+      "translation": "嘴正忙着"
+    },
     "address": {
       "kind": "Text",
       "translation": "地址"
@@ -5522,6 +5886,10 @@
     "after pose edits, before drawing (render hook)": {
       "kind": "RadioButton",
       "translation": "在姿势修改之后、画面绘制之前（渲染钩子）"
+    },
+    "an arm round": {
+      "kind": "Text",
+      "translation": "单臂揽住"
     },
     "answers": {
       "kind": "Text",
@@ -5535,6 +5903,10 @@
       "kind": "Text",
       "translation": "仅限臂长范围"
     },
+    "arms round them": {
+      "kind": "Text",
+      "translation": "双臂环抱"
+    },
     "as the button; also faster, slower, again": {
       "kind": "Text",
       "translation": "与按钮效果相同；也支持 faster、slower、again"
@@ -5546,6 +5918,10 @@
     "automatic": {
       "kind": "Combo",
       "translation": "自动"
+    },
+    "behind": {
+      "kind": "Text",
+      "translation": "在身后"
     },
     "bone +X": {
       "kind": "Combo",
@@ -5586,6 +5962,14 @@
     "brings the intimate menu back": {
       "kind": "Text",
       "translation": "重新打开亲密模式菜单"
+    },
+    "busy": {
+      "kind": "Text",
+      "translation": "忙碌中"
+    },
+    "can't reach": {
+      "kind": "Text",
+      "translation": "够不到"
     },
     "character has no model loaded": {
       "kind": "Text",
@@ -5695,6 +6079,10 @@
       "kind": "Text",
       "translation": "舒缓节奏"
     },
+    "ends the round": {
+      "kind": "Text",
+      "translation": "结束本轮"
+    },
     "ends the round for both of you": {
       "kind": "Text",
       "translation": "为双方结束本轮互动"
@@ -5711,13 +6099,45 @@
       "kind": "Text",
       "translation": "所有部位均已关闭"
     },
+    "eyes stay open": {
+      "kind": "Text",
+      "translation": "眼睛保持睁开"
+    },
+    "face each other": {
+      "kind": "Text",
+      "translation": "请面对面"
+    },
     "face to face": {
       "kind": "Text",
       "translation": "面对面"
     },
+    "floor and walls": {
+      "kind": "Text",
+      "translation": "地面与墙壁"
+    },
     "following": {
       "kind": "Text",
       "translation": "跟随中"
+    },
+    "foot on the floor": {
+      "kind": "Text",
+      "translation": "脚踩在地面上"
+    },
+    "foot on the slope": {
+      "kind": "Text",
+      "translation": "脚踩在斜面上"
+    },
+    "foot on the surface": {
+      "kind": "Text",
+      "translation": "脚踩在表面上"
+    },
+    "foot on the underside": {
+      "kind": "Text",
+      "translation": "脚抵在底面上"
+    },
+    "foot on the wall": {
+      "kind": "Text",
+      "translation": "脚抵在墙面上"
     },
     "foot. Alt: both.": {
       "kind": "Text",
@@ -5750,6 +6170,26 @@
     "hand": {
       "kind": "Text",
       "translation": "手部"
+    },
+    "hand on the floor": {
+      "kind": "Text",
+      "translation": "手撑在地面上"
+    },
+    "hand on the slope": {
+      "kind": "Text",
+      "translation": "手撑在斜面上"
+    },
+    "hand on the surface": {
+      "kind": "Text",
+      "translation": "手撑在表面上"
+    },
+    "hand on the underside": {
+      "kind": "Text",
+      "translation": "手托在底面上"
+    },
+    "hand on the wall": {
+      "kind": "Text",
+      "translation": "手撑在墙面上"
     },
     "hand strokes on": {
       "kind": "Text",
@@ -5787,6 +6227,10 @@
       "kind": "Combo",
       "translation": "按深度计算"
     },
+    "held right now": {
+      "kind": "Text",
+      "translation": "当前正被握持"
+    },
     "hidden": {
       "kind": "Text",
       "translation": "已隐藏"
@@ -5798,6 +6242,10 @@
     "how your hands pet and stroke: gentle, natural or firm": {
       "kind": "Text",
       "translation": "设置手部轻抚和套弄的手感：轻柔（gentle）、自然（natural）或用力（firm）"
+    },
+    "in the way": {
+      "kind": "Text",
+      "translation": "有东西挡住"
     },
     "in their place": {
       "kind": "Text",
@@ -5915,6 +6363,10 @@
       "kind": "Text",
       "translation": "对齐"
     },
+    "lips don't reach": {
+      "kind": "Text",
+      "translation": "嘴唇够不到"
+    },
     "lips meet": {
       "kind": "Text",
       "translation": "双唇相接"
@@ -5950,6 +6402,10 @@
     "mouth sounds": {
       "kind": "Text",
       "translation": "口腔音效"
+    },
+    "moved off": {
+      "kind": "Text",
+      "translation": "已移开"
     },
     "moves": {
       "kind": "Combo",
@@ -5990,6 +6446,10 @@
     "no bone matches": {
       "kind": "Text",
       "translation": "没有匹配的骨骼"
+    },
+    "no camera": {
+      "kind": "Text",
+      "translation": "无镜头信息"
     },
     "no character picked": {
       "kind": "Text",
@@ -6050,6 +6510,10 @@
     "not asked yet": {
       "kind": "Text",
       "translation": "尚未请求"
+    },
+    "not for this body": {
+      "kind": "Text",
+      "translation": "不适用于此体型"
     },
     "not here": {
       "kind": "Text",
@@ -6119,6 +6583,10 @@
       "kind": "DtrTooltip",
       "translation": "开启。"
     },
+    "one at a time": {
+      "kind": "Text",
+      "translation": "一次只能一个"
+    },
     "onto someone": {
       "kind": "Text",
       "translation": "拖至他人身上"
@@ -6130,6 +6598,10 @@
     "opens the companion emote wheel": {
       "kind": "Text",
       "translation": "打开同伴情感动作轮盘"
+    },
+    "opens the intimate menu, or starts on your own": {
+      "kind": "Text",
+      "translation": "打开亲密菜单，或独自开始"
     },
     "opens this window": {
       "kind": "Text",
@@ -6174,6 +6646,10 @@
     "path to a .mcdf file": {
       "kind": "Text",
       "translation": ".mcdf 文件路径"
+    },
+    "people only": {
+      "kind": "Text",
+      "translation": "仅限角色"
     },
     "pet and hold without a key, or stop": {
       "kind": "Text",
@@ -6315,6 +6791,10 @@
       "kind": "Text",
       "translation": "近距离面对面站立"
     },
+    "stand or sit up": {
+      "kind": "Text",
+      "translation": "请站立或坐直"
+    },
     "starts the guide": {
       "kind": "Text",
       "translation": "启动新手指南"
@@ -6342,6 +6822,10 @@
     "stays when you let go (Shift: lets go)": {
       "kind": "Text",
       "translation": "松手后保持停留（Shift：放开）"
+    },
+    "step closer": {
+      "kind": "Text",
+      "translation": "再走近一点"
     },
     "stops every toy and the toy link": {
       "kind": "Text",
@@ -6399,6 +6883,10 @@
       "kind": "Text",
       "translation": "这三根骨骼必须依次从属：上臂、前臂、手部"
     },
+    "the world": {
+      "kind": "Selectable",
+      "translation": "周围场景"
+    },
     "them is drawn on your spot, as you stand. Only on your screen.": {
       "kind": "Text",
       "translation": "对方会被移至你的位置并保持你的站姿朝向。仅在你的屏幕上生效。"
@@ -6411,9 +6899,25 @@
       "kind": "Text",
       "translation": "对方会被移至你的位置并保持你的站姿朝向。若对方使用 Entwine 1.0 或更高版本，其屏幕也会同步显示。"
     },
+    "this foot off.": {
+      "kind": "Text",
+      "translation": "收回这只脚。"
+    },
+    "this hand off.": {
+      "kind": "Text",
+      "translation": "收回这只手。"
+    },
     "to reach further": {
       "kind": "Text",
       "translation": "以触及更远处"
+    },
+    "too close": {
+      "kind": "Text",
+      "translation": "太近了"
+    },
+    "too far": {
+      "kind": "Text",
+      "translation": "太远了"
     },
     "toy": {
       "kind": "Text",
@@ -6438,6 +6942,10 @@
     "types a number into a slider": {
       "kind": "Text",
       "translation": "在滑块中直接输入数值"
+    },
+    "under you": {
+      "kind": "Text",
+      "translation": "在你身下"
     },
     "updated": {
       "kind": "Text",
@@ -6495,6 +7003,10 @@
       "kind": "Text",
       "translation": "允许的部位"
     },
+    "where it reaches": {
+      "kind": "Text",
+      "translation": "自动选择够得着的部位"
+    },
     "where you let go": {
       "kind": "Text",
       "translation": "停在松手位置"
@@ -6533,6 +7045,36 @@
     }
   },
   "patterns": [
+    {
+      "kind": "Text",
+      "template": "\nthe ray lands {0:num} px from the pointer\n{1}\nfurniture: none read here",
+      "translation": "\n射线落点距指针 {0:num} 像素\n{1}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "\nthe ray lands {0:num} px from the pointer\n{1}\nfurniture: {2:num} items, {3:num} parts, {4:num} boxes",
+      "translation": "\n射线落点距指针 {0:num} 像素\n{1}\n家具：{2:num} 件物品，{3:num} 个部件，{4:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": "\nthe spot is not on screen\n{0}\nfurniture: none read here",
+      "translation": "\n该位置不在屏幕内\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "\nthe spot is not on screen\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "\n该位置不在屏幕内\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": "\n{0}\nfurniture: none read here",
+      "translation": "\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
     {
       "kind": "Text",
       "template": "    model  {0:num}, {1:num}, {2:num}",
@@ -6650,6 +7192,36 @@
     },
     {
       "kind": "Text",
+      "template": ", facing from its corners\nthe ray lands {0:num} px from the pointer\n{1}\nfurniture: none read here",
+      "translation": "，按边角推算朝向\n射线落点距指针 {0:num} 像素\n{1}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": ", facing from its corners\nthe ray lands {0:num} px from the pointer\n{1}\nfurniture: {2:num} items, {3:num} parts, {4:num} boxes",
+      "translation": "，按边角推算朝向\n射线落点距指针 {0:num} 像素\n{1}\n家具：{2:num} 件物品，{3:num} 个部件，{4:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": ", facing from its corners\nthe spot is not on screen\n{0}\nfurniture: none read here",
+      "translation": "，按边角推算朝向\n该位置不在屏幕内\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": ", facing from its corners\nthe spot is not on screen\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "，按边角推算朝向\n该位置不在屏幕内\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": ", facing from its corners\n{0}\nfurniture: none read here",
+      "translation": "，按边角推算朝向\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": ", facing from its corners\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "，按边角推算朝向\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
       "template": "1 plug, 1 socket, {0:num} hands",
       "translation": "1 个插入端、1 个受入端、{0:num} 只手"
     },
@@ -6735,6 +7307,11 @@
     },
     {
       "kind": "Text",
+      "template": "Ass up, back arched: while {0} stands with a hand or foot on the floor, a wall or furniture.\nOff: bends as anyone would.",
+      "translation": "翘臀塌腰：当 {0} 站立并将手或脚搭在地面、墙壁或家具上时生效。\n关闭：像平常一样正常弯腰。"
+    },
+    {
+      "kind": "Text",
       "template": "Auto-paired ({0:num})",
       "translation": "自动配对（{0:num}）"
     },
@@ -6752,6 +7329,21 @@
       "kind": "Text",
       "template": "Can't pick a collection while it wears an MCDF.\nThe file's mods are in a temporary one: Entwine_{0}.",
       "translation": "使用 MCDF 时无法选择集合。\n该文件的 Mod 位于临时集合中：Entwine_{0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Clicks pet and hold with {0}'s hands while this card is open. You can be touched too.",
+      "translation": "此卡片打开时，点击将使用 {0} 的双手进行抚摸和握持。你也可以被触摸。"
+    },
+    {
+      "kind": "Text",
+      "template": "Clicks use {0}'s feet. A foot only goes as far as its leg: sit or lie close.\nMiddle click while petting, or /entwine feet, picks the next.",
+      "translation": "点击使用 {0} 的双脚。脚只能伸到腿长所及的范围：请坐近或躺近一些。\n抚摸时点击鼠标中键或输入 /entwine feet 可切换下一项。"
+    },
+    {
+      "kind": "Text",
+      "template": "Clicks use {0}'s hands.\nMiddle click while petting, or /entwine feet, picks the next.",
+      "translation": "点击使用 {0} 的双手。\n抚摸时点击鼠标中键或输入 /entwine feet 可切换下一项。"
     },
     {
       "kind": "Text",
@@ -7025,6 +7617,56 @@
     },
     {
       "kind": "Text",
+      "template": "L foot · own {0}",
+      "translation": "左脚 · 自己的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "L foot · your {0}",
+      "translation": "左脚 · 你的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "L foot · {0}",
+      "translation": "左脚 · {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "L foot · {0}'s {1}",
+      "translation": "左脚 · {0}的{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "L hand · own {0}",
+      "translation": "左手 · 自己的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "L hand · your {0}",
+      "translation": "左手 · 你的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "L hand · {0}",
+      "translation": "左手 · {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "L hand · {0}'s {1}",
+      "translation": "左手 · {0}的{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "Left foot on {0}",
+      "translation": "左脚搭在{0}上"
+    },
+    {
+      "kind": "Text",
+      "template": "Left hand on {0}",
+      "translation": "左手搭在{0}上"
+    },
+    {
+      "kind": "Text",
       "template": "Left out because you took them out: {0}",
       "translation": "因被你移出而已排除：{0}"
     },
@@ -7112,6 +7754,11 @@
       "kind": "Text",
       "template": "Not there now: {0}. It goes back when it can.",
       "translation": "当前不在该位置：{0}。条件满足时会重新放回。"
+    },
+    {
+      "kind": "Text",
+      "template": "Not {0}.",
+      "translation": "不是{0}。"
     },
     {
       "kind": "Text",
@@ -7290,6 +7937,46 @@
     },
     {
       "kind": "Text",
+      "template": "R foot · own {0}",
+      "translation": "右脚 · 自己的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "R foot · your {0}",
+      "translation": "右脚 · 你的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "R foot · {0}",
+      "translation": "右脚 · {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "R foot · {0}'s {1}",
+      "translation": "右脚 · {0}的{1}"
+    },
+    {
+      "kind": "Text",
+      "template": "R hand · own {0}",
+      "translation": "右手 · 自己的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "R hand · your {0}",
+      "translation": "右手 · 你的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "R hand · {0}",
+      "translation": "右手 · {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "R hand · {0}'s {1}",
+      "translation": "右手 · {0}的{1}"
+    },
+    {
+      "kind": "Text",
       "template": "Render hook: ffxiv_dx11.exe+{0}, called {1:num} times",
       "translation": "渲染钩子：ffxiv_dx11.exe+{0}，已调用 {1:num} 次"
     },
@@ -7297,6 +7984,16 @@
       "kind": "Text",
       "template": "Right click: back to {0}, as it comes.",
       "translation": "右键点击：恢复为默认（{0}）。"
+    },
+    {
+      "kind": "Text",
+      "template": "Right foot on {0}",
+      "translation": "右脚搭在{0}上"
+    },
+    {
+      "kind": "Text",
+      "template": "Right hand on {0}",
+      "translation": "右手搭在{0}上"
     },
     {
       "kind": "Text",
@@ -7540,8 +8237,18 @@
     },
     {
       "kind": "Text",
+      "template": "holding their own {0}",
+      "translation": "正握着自己的{0}"
+    },
+    {
+      "kind": "Text",
       "template": "holding your own {0}",
       "translation": "正在握住自己的{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "holding your {0}",
+      "translation": "正握着你的{0}"
     },
     {
       "kind": "Text",
@@ -7557,6 +8264,46 @@
       "kind": "Text",
       "template": "the render hook signature matched {0:num} places instead of 1. The game was probably patched; Entwine needs an update.",
       "translation": "渲染钩子特征码匹配到了 {0:num} 处而非 1 处。游戏可能已更新，Entwine 需要更新。"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: edge on\n{0}\nfurniture: none read here",
+      "translation": "触摸：贴近边缘\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: edge on\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "触摸：贴近边缘\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: no facing\n{0}\nfurniture: none read here",
+      "translation": "触摸：无朝向\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: no facing\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "触摸：无朝向\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: no ray\n{0}\nfurniture: none read here",
+      "translation": "触摸：无射线\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: no ray\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "触摸：无射线\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: nothing there\n{0}\nfurniture: none read here",
+      "translation": "触摸：此处无目标\n{0}\n家具：此处未读取到"
+    },
+    {
+      "kind": "Text",
+      "template": "touch: nothing there\n{0}\nfurniture: {1:num} items, {2:num} parts, {3:num} boxes",
+      "translation": "触摸：此处无目标\n{0}\n家具：{1:num} 件物品，{2:num} 个部件，{3:num} 个碰撞盒"
     },
     {
       "kind": "Text",
@@ -7845,8 +8592,18 @@
     },
     {
       "kind": "Text",
+      "template": "{0} is not here",
+      "translation": "{0}不在这里"
+    },
+    {
+      "kind": "Text",
       "template": "{0} is not here.",
       "translation": "{0} 不在此处。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} leans over to reach a place further than an arm goes. For the floor, walls and furniture always.",
+      "translation": "{0}会俯身去够超出臂长范围的位置。触摸地面、墙壁和家具时始终会俯身。"
     },
     {
       "kind": "Text",
@@ -7940,6 +8697,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0}'s eyes close",
+      "translation": "{0}的眼睛闭上"
+    },
+    {
+      "kind": "Text",
       "template": "{0}'s free hands rest on places others allow, when close.",
       "translation": "靠近时，{0} 空闲的手会自动搭在对方允许触碰的部位上。"
     },
@@ -7955,8 +8717,43 @@
     },
     {
       "kind": "Text",
+      "template": "{0}'s hands may be on {1}'s own body. One switch with yours.",
+      "translation": "{0}的双手可触摸{1}自己的身体。与你自己的开关同步。"
+    },
+    {
+      "kind": "Text",
       "template": "{0}'s hands take hold of hands that come close.",
       "translation": "{0} 的手会自动牵起靠近的手。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s hands. Feet for the ground and low steps, or where no hand gets there.\nMiddle click while petting, or /entwine feet, picks the next.",
+      "translation": "{0}的双手。地面、低矮台阶或双手够不到的位置会使用双脚。\n抚摸时点击鼠标中键或输入 /entwine feet 可切换下一项。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s left foot on {1}",
+      "translation": "{0}的左脚搭在{1}上"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s left hand on {1}",
+      "translation": "{0}的左手搭在{1}上"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s places are the ones under \"How close others may get\".",
+      "translation": "{0}的部位设置位于“他人可靠近的程度”下方。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s right foot on {1}",
+      "translation": "{0}的右脚搭在{1}上"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s right hand on {1}",
+      "translation": "{0}的右手搭在{1}上"
     },
     {
       "kind": "Text",
@@ -7972,6 +8769,11 @@
       "kind": "Tooltip",
       "template": "{0}'s {1}: drag onto another blue ring to move it, or into empty space to lift it.",
       "translation": "{0} 的{1}：拖到另一个蓝色圆环上以移动位置，或拖到空白处以移开。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}. Everything else goes on. Reload the plugin to try again.",
+      "translation": "{0}。其余功能正常运行。请重新加载插件以重试。"
     },
     {
       "kind": "Text",
