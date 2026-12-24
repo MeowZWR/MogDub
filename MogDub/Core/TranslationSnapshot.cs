@@ -90,11 +90,26 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         }
     }
 
+    private readonly struct TemplateReplaceSegment
+    {
+        public readonly string LiteralOrGroupName;
+        public readonly bool IsSlot;
+        public readonly bool IsNumeric;
+
+        public TemplateReplaceSegment(string literalOrGroupName, bool isSlot, bool isNumeric)
+        {
+            this.LiteralOrGroupName = literalOrGroupName;
+            this.IsSlot = isSlot;
+            this.IsNumeric = isNumeric;
+        }
+    }
+
     private sealed class CompiledPatternRule
     {
         public readonly string PatternText;
         public readonly Regex Regex;
         public readonly string Replace;
+        public readonly TemplateReplaceSegment[]? TemplateSegments;
         public readonly int MinLength;
         public readonly string RequiredPrefix;
         public readonly string RequiredSuffix;
@@ -103,11 +118,17 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         public readonly bool EndsWithNumber;
         public readonly bool IsSingleMatchAtStart;
 
-        public CompiledPatternRule(string patternText, Regex regex, string replace, in PatternFeatures features)
+        public CompiledPatternRule(
+            string patternText,
+            Regex regex,
+            string replace,
+            in PatternFeatures features,
+            TemplateReplaceSegment[]? templateSegments = null)
         {
             this.PatternText = patternText;
             this.Regex = regex;
             this.Replace = replace;
+            this.TemplateSegments = templateSegments;
             this.MinLength = features.MinLength;
             this.RequiredPrefix = features.RequiredPrefix;
             this.RequiredSuffix = features.RequiredSuffix;
@@ -395,7 +416,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return false;
         }
 
-        public bool TryApply(string visibleText, out string translatedVisible)
+        public bool TryApply(string visibleText, Func<string, string?>? tryTranslateSlot, out string translatedVisible)
         {
             if (this.rules.Length == 0 || string.IsNullOrEmpty(visibleText))
             {
@@ -479,7 +500,14 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                     }
 
                     string replaced;
-                    if (rule.IsSingleMatchAtStart)
+                    if (rule.TemplateSegments is not null && tryTranslateSlot is not null)
+                    {
+                        var coreReplaced = FormatTemplateWithSlotLookup(match, rule.TemplateSegments, tryTranslateSlot);
+                        replaced = match.Length == visibleText.Length
+                            ? coreReplaced
+                            : string.Concat(coreReplaced.AsSpan(), visibleText.AsSpan(match.Length));
+                    }
+                    else if (rule.IsSingleMatchAtStart)
                     {
                         replaced = match.Length == visibleText.Length
                             ? match.Result(rule.Replace)
@@ -816,6 +844,55 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         return (backslashCount & 1) == 1;
     }
 
+    internal static bool IsNumericOnlyTemplate(string? template)
+    {
+        if (string.IsNullOrWhiteSpace(template))
+        {
+            return false;
+        }
+
+        var matches = TemplatePlaceholderRegex.Matches(template);
+        if (matches.Count == 0)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < matches.Count; i++)
+        {
+            if (!matches[i].Groups[2].Success)
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    internal static string[] GetNonNumericTemplateGroupNames(string? template)
+    {
+        if (string.IsNullOrWhiteSpace(template))
+        {
+            return Array.Empty<string>();
+        }
+
+        var matches = TemplatePlaceholderRegex.Matches(template);
+        if (matches.Count == 0)
+        {
+            return Array.Empty<string>();
+        }
+
+        List<string>? names = null;
+        for (var i = 0; i < matches.Count; i++)
+        {
+            if (!matches[i].Groups[2].Success)
+            {
+                (names ??= new List<string>(matches.Count)).Add("p" + matches[i].Groups[1].Value);
+            }
+        }
+
+        return names is { Count: > 0 } ? names.ToArray() : Array.Empty<string>();
+    }
+
     public static bool TryCompileTemplate(
         string template,
         string translation,
@@ -829,6 +906,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             out regex,
             out compiledReplace,
             out _,
+            out _,
             out error);
     }
 
@@ -838,11 +916,13 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         out Regex? regex,
         out string compiledReplace,
         out PatternFeatures features,
+        out TemplateReplaceSegment[]? templateSegments,
         out string? error)
     {
         regex = null;
         compiledReplace = string.Empty;
         features = PatternFeatures.Empty;
+        templateSegments = null;
         error = null;
 
         if (string.IsNullOrWhiteSpace(template))
@@ -861,6 +941,8 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         var requiredSuffix = string.Empty;
         var startsWithNumber = false;
         var endsWithNumber = false;
+        var hasNonNumericSlot = false;
+        Dictionary<string, bool>? slotIsNumericMap = null;
         List<string>? internalLiterals = null;
 
         var matches = TemplatePlaceholderRegex.Matches(template);
@@ -889,6 +971,11 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
             var slotIndex = match.Groups[1].Value;
             var isNumeric = match.Groups[2].Success;
+            (slotIsNumericMap ??= new Dictionary<string, bool>(matches.Count, StringComparer.Ordinal))[slotIndex] = isNumeric;
+            if (!isNumeric)
+            {
+                hasNonNumericSlot = true;
+            }
             if (isNumeric)
             {
                 patternSb.Append("(?<p");
@@ -939,10 +1026,16 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         }
 
         // Escape literal '$' before converting {i} / {i:num} placeholders to named replacement ${p{i}}
-        var escapedTranslation = (translation ?? string.Empty).Replace("$", "$$", StringComparison.Ordinal);
+        var rawTranslation = translation ?? string.Empty;
+        var escapedTranslation = rawTranslation.Replace("$", "$$", StringComparison.Ordinal);
         compiledReplace = TemplatePlaceholderRegex.Replace(
             escapedTranslation,
             static m => "${p" + m.Groups[1].Value + "}");
+
+        if (hasNonNumericSlot && !string.IsNullOrEmpty(rawTranslation))
+        {
+            templateSegments = BuildTemplateReplaceSegments(rawTranslation, slotIsNumericMap);
+        }
 
         var requiredLiterals = internalLiterals is not null
             ? BuildRequiredLiterals(internalLiterals, requiredPrefix, requiredSuffix)
@@ -1513,10 +1606,11 @@ public sealed unsafe class TranslationSnapshot : IDisposable
                         out var templateRegex,
                         out var templateReplace,
                         out var templateFeatures,
+                        out var templateSegments,
                         out var error) &&
                     templateRegex is not null)
                 {
-                    var rule = new CompiledPatternRule(entry.Template!, templateRegex, templateReplace, in templateFeatures);
+                    var rule = new CompiledPatternRule(entry.Template!, templateRegex, templateReplace, in templateFeatures, templateSegments);
                     allValid.Add(rule);
                     if (!string.IsNullOrWhiteSpace(entry.Translation))
                     {
@@ -2024,9 +2118,131 @@ public sealed unsafe class TranslationSnapshot : IDisposable
         return true;
     }
 
+    private static TemplateReplaceSegment[]? BuildTemplateReplaceSegments(
+        string translation,
+        Dictionary<string, bool>? slotIsNumericMap)
+    {
+        var matches = TemplatePlaceholderRegex.Matches(translation);
+        if (matches.Count == 0)
+        {
+            return null;
+        }
+
+        var segments = new List<TemplateReplaceSegment>(matches.Count * 2 + 1);
+        var lastIndex = 0;
+        var hasNonNumericRef = false;
+
+        for (var i = 0; i < matches.Count; i++)
+        {
+            var match = matches[i];
+            if (match.Index > lastIndex)
+            {
+                segments.Add(new TemplateReplaceSegment(translation[lastIndex..match.Index], isSlot: false, isNumeric: false));
+            }
+
+            var slotIndex = match.Groups[1].Value;
+            var isNumeric = match.Groups[2].Success ||
+                            (slotIsNumericMap is not null && slotIsNumericMap.TryGetValue(slotIndex, out var mapNum) && mapNum);
+            if (!isNumeric)
+            {
+                hasNonNumericRef = true;
+            }
+
+            segments.Add(new TemplateReplaceSegment("p" + slotIndex, isSlot: true, isNumeric: isNumeric));
+            lastIndex = match.Index + match.Length;
+        }
+
+        if (!hasNonNumericRef)
+        {
+            return null;
+        }
+
+        if (lastIndex < translation.Length)
+        {
+            segments.Add(new TemplateReplaceSegment(translation[lastIndex..], isSlot: false, isNumeric: false));
+        }
+
+        return segments.ToArray();
+    }
+
+    private static string FormatTemplateWithSlotLookup(
+        Match match,
+        TemplateReplaceSegment[] segments,
+        Func<string, string?> tryTranslateSlot)
+    {
+        var sb = new StringBuilder(match.Length + 16);
+        for (var i = 0; i < segments.Length; i++)
+        {
+            var seg = segments[i];
+            if (!seg.IsSlot)
+            {
+                sb.Append(seg.LiteralOrGroupName);
+                continue;
+            }
+
+            var group = match.Groups[seg.LiteralOrGroupName];
+            if (!group.Success || group.Length == 0)
+            {
+                continue;
+            }
+
+            var captured = group.Value;
+            if (!seg.IsNumeric)
+            {
+                var translated = tryTranslateSlot(captured);
+                if (!string.IsNullOrEmpty(translated))
+                {
+                    sb.Append(translated);
+                    continue;
+                }
+            }
+
+            sb.Append(captured);
+        }
+
+        return sb.ToString();
+    }
+
+    private string? TryFindExactStaticTranslation(string slotText)
+    {
+        if (this.EntryCount == 0 || string.IsNullOrEmpty(slotText))
+        {
+            return null;
+        }
+
+        var maxBytes = Encoding.UTF8.GetMaxByteCount(slotText.Length);
+        int slotIndex;
+        bool found;
+        if (maxBytes <= 512)
+        {
+            Span<byte> stackBuf = stackalloc byte[maxBytes];
+            var len = Encoding.UTF8.GetBytes(slotText, stackBuf);
+            found = this.TryFindSlot(stackBuf[..len], out slotIndex);
+        }
+        else
+        {
+            var heapBuf = Encoding.UTF8.GetBytes(slotText);
+            found = this.TryFindSlot(heapBuf, out slotIndex);
+        }
+
+        if (!found)
+        {
+            return null;
+        }
+
+        var ptr = this.slots[slotIndex].RawTranslatedPtr;
+        var byteLen = this.slots[slotIndex].RawTranslatedLen;
+        return ptr != null && byteLen > 0
+            ? Encoding.UTF8.GetString(new ReadOnlySpan<byte>(ptr, byteLen))
+            : null;
+    }
+
     private bool TryApplyPatterns(string visibleText, out string translatedVisible)
     {
-        return this.translatedPatternIndex.TryApply(visibleText, out translatedVisible);
+        return this.translatedPatternIndex.TryApply(
+            visibleText,
+            this.EntryCount > 0 ? this.TryFindExactStaticTranslation : null,
+            out translatedVisible);
     }
 
     private bool TryLookupPositiveLruLocked(

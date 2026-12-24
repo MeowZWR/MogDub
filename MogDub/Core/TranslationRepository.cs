@@ -1384,7 +1384,7 @@ public sealed partial class TranslationRepository : IDisposable
             effectivePatterns.Add(p);
         }
 
-        var finalPatternRegexes = CompilePatternRegexes(effectivePatterns, translatedOnly: false);
+        var finalCoverageRules = CompileStaticCoverageRules(effectivePatterns);
 
         var userEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
         if (existingUserFile?.Entries != null)
@@ -1401,6 +1401,26 @@ public sealed partial class TranslationRepository : IDisposable
                     Kind = entry.Kind ?? string.Empty,
                     Translation = entry.Translation ?? string.Empty,
                 };
+            }
+        }
+
+        var translatedEntryKeys = new HashSet<string>(StringComparer.Ordinal);
+        if (bundledFile?.Entries != null)
+        {
+            foreach (var (k, e) in bundledFile.Entries)
+            {
+                if (!string.IsNullOrEmpty(k) && e != null && !string.IsNullOrWhiteSpace(e.Translation))
+                {
+                    translatedEntryKeys.Add(k);
+                }
+            }
+        }
+
+        foreach (var (k, e) in userEntries)
+        {
+            if (!string.IsNullOrEmpty(k) && !string.IsNullOrWhiteSpace(e.Translation))
+            {
+                translatedEntryKeys.Add(k);
             }
         }
 
@@ -1430,7 +1450,7 @@ public sealed partial class TranslationRepository : IDisposable
                 continue;
             }
 
-            if (MatchesAnyRegex(visibleText, finalPatternRegexes))
+            if (IsCoveredByStaticCoverageRules(visibleText, finalCoverageRules, translatedEntryKeys))
             {
                 continue;
             }
@@ -2063,9 +2083,117 @@ public sealed partial class TranslationRepository : IDisposable
         return sb.ToString();
     }
 
+    private readonly struct StaticCoverageRule
+    {
+        public readonly Regex Regex;
+        public readonly string[] NonNumericGroupNames;
+
+        public StaticCoverageRule(Regex regex, string[] nonNumericGroupNames)
+        {
+            this.Regex = regex;
+            this.NonNumericGroupNames = nonNumericGroupNames;
+        }
+    }
+
+    private static StaticCoverageRule[] CompileStaticCoverageRules(IReadOnlyList<PatternTranslationEntry>? patterns)
+    {
+        if (patterns is null || patterns.Count == 0)
+        {
+            return Array.Empty<StaticCoverageRule>();
+        }
+
+        var list = new List<StaticCoverageRule>(patterns.Count);
+        for (var i = 0; i < patterns.Count; i++)
+        {
+            var entry = patterns[i];
+            if (entry is null || !entry.IsTemplate || string.IsNullOrWhiteSpace(entry.Template))
+            {
+                continue;
+            }
+
+            var isNumericOnly = TranslationSnapshot.IsNumericOnlyTemplate(entry.Template);
+            if (!isNumericOnly && !entry.HasTranslation)
+            {
+                continue;
+            }
+
+            if (TranslationSnapshot.TryCompileTemplate(
+                    entry.Template,
+                    entry.Translation ?? string.Empty,
+                    out var regex,
+                    out _,
+                    out _) &&
+                regex is not null)
+            {
+                var nonNumericGroups = isNumericOnly
+                    ? Array.Empty<string>()
+                    : TranslationSnapshot.GetNonNumericTemplateGroupNames(entry.Template);
+                list.Add(new StaticCoverageRule(regex, nonNumericGroups));
+            }
+        }
+
+        return list.Count > 0 ? list.ToArray() : Array.Empty<StaticCoverageRule>();
+    }
+
+    private static bool IsCoveredByStaticCoverageRules(
+        string visibleText,
+        StaticCoverageRule[] rules,
+        IReadOnlySet<string> translatedEntryKeys)
+    {
+        if (string.IsNullOrEmpty(visibleText) || rules.Length == 0)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < rules.Length; i++)
+        {
+            var rule = rules[i];
+            try
+            {
+                var match = rule.Regex.Match(visibleText);
+                if (!match.Success)
+                {
+                    continue;
+                }
+
+                if (rule.NonNumericGroupNames.Length == 0)
+                {
+                    return true;
+                }
+
+                var allSlotsTranslated = true;
+                for (var g = 0; g < rule.NonNumericGroupNames.Length; g++)
+                {
+                    var group = match.Groups[rule.NonNumericGroupNames[g]];
+                    if (!group.Success || group.Length == 0 || !translatedEntryKeys.Contains(group.Value))
+                    {
+                        allSlotsTranslated = false;
+                        break;
+                    }
+                }
+
+                if (allSlotsTranslated)
+                {
+                    return true;
+                }
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                // Skip timed-out regex safely
+            }
+            catch
+            {
+                // Ignore matching errors safely
+            }
+        }
+
+        return false;
+    }
+
     internal static Regex[] CompilePatternRegexes(
         IReadOnlyList<PatternTranslationEntry>? patterns,
-        bool translatedOnly)
+        bool translatedOnly,
+        bool numericTemplatesOnly = false)
     {
         if (patterns is null || patterns.Count == 0)
         {
@@ -2088,6 +2216,11 @@ public sealed partial class TranslationRepository : IDisposable
 
             if (entry.IsTemplate)
             {
+                if (numericTemplatesOnly && !TranslationSnapshot.IsNumericOnlyTemplate(entry.Template))
+                {
+                    continue;
+                }
+
                 if (TranslationSnapshot.TryCompileTemplate(
                         entry.Template!,
                         entry.Translation ?? string.Empty,
@@ -2102,7 +2235,7 @@ public sealed partial class TranslationRepository : IDisposable
                 continue;
             }
 
-            if (string.IsNullOrWhiteSpace(entry.Pattern))
+            if (numericTemplatesOnly || string.IsNullOrWhiteSpace(entry.Pattern))
             {
                 continue;
             }
@@ -2247,6 +2380,15 @@ public sealed partial class TranslationRepository : IDisposable
         var mergedEntries = MergeEntries(bundledFile, userFile, priorityMode);
         var mergedPatterns = MergePatterns(bundledFile, userFile, priorityMode);
         var allPatternRegexes = CompilePatternRegexes(mergedPatterns, translatedOnly: false);
+        var staticCoverageRules = CompileStaticCoverageRules(mergedPatterns);
+        var translatedEntryKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (k, e) in mergedEntries)
+        {
+            if (!string.IsNullOrEmpty(k) && e != null && !string.IsNullOrWhiteSpace(e.Translation))
+            {
+                translatedEntryKeys.Add(k);
+            }
+        }
 
         var untranslatedEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal);
         var untranslatedPatterns = new Dictionary<string, PatternTranslationEntry>(StringComparer.Ordinal);
@@ -2259,7 +2401,7 @@ public sealed partial class TranslationRepository : IDisposable
                 continue;
             }
 
-            if (string.IsNullOrWhiteSpace(entry.Translation) && !MatchesAnyRegex(key, allPatternRegexes))
+            if (string.IsNullOrWhiteSpace(entry.Translation) && !IsCoveredByStaticCoverageRules(key, staticCoverageRules, translatedEntryKeys))
             {
                 untranslatedEntries[key] = new TranslationEntry
                 {
