@@ -1,0 +1,1178 @@
+{
+  "schemaVersion": 1,
+  "internalName": "Plappy",
+  "pluginVersion": "1.0.1.0",
+  "entries": {
+    ", automatic": {
+      "kind": "Text",
+      "translation": "，自动"
+    },
+    "A design that is gone": {
+      "kind": "Combo",
+      "translation": "已失效的预设"
+    },
+    "A design the added partner wears over that.": {
+      "kind": "Text",
+      "translation": "额外添加的搭档在此基础上穿戴的外观预设。"
+    },
+    "A partner couldn't be spawned: there is no room for another actor.": {
+      "kind": "Text",
+      "translation": "无法生成搭档：场景中已没有容纳更多角色的空间。"
+    },
+    "A role has no animation yet. Set it with Edit roles.": {
+      "kind": "Text",
+      "translation": "有角色位尚未设置动画。请通过“编辑角色位”进行设置。"
+    },
+    "Add a DPS": {
+      "kind": "Text",
+      "translation": "添加 DPS"
+    },
+    "Add a role": {
+      "kind": "Text",
+      "translation": "添加角色位"
+    },
+    "Add to favorites": {
+      "kind": "MenuItem",
+      "translation": "添加到收藏"
+    },
+    "Already taking pictures.": {
+      "kind": "Text",
+      "translation": "正在拍摄预览图。"
+    },
+    "Always move the wireframes": {
+      "kind": "Checkbox",
+      "translation": "始终播放线框动画"
+    },
+    "An animation can start Slappy & Grabby's DPS and end it when it ends. Plappy picks who gives and who receives, or you set it under Edit roles.": {
+      "kind": "Text",
+      "translation": "动画可以自动启动 Slappy & Grabby 的 DPS，并在动画结束时将其关闭。Plappy 会自动识别主动方与被动方，你也可以在“编辑角色位”中手动设置。"
+    },
+    "An animation file couldn't be read.": {
+      "kind": "Text",
+      "translation": "无法读取动画文件。"
+    },
+    "An animation on an emote that doesn't loop ends with it. On, it starts over until somebody stops it. Whoever starts an animation decides for everyone. In GPose it always starts over.": {
+      "kind": "Text",
+      "translation": "绑定在非循环情感动作上的动画会随动作结束而停止。开启后，动画会循环播放直到有人停止。由发起动画的玩家为所有人决定是否循环。在 GPose 中始终循环播放。"
+    },
+    "Animation Sync is set to Deny for them in Slappy & Grabby.": {
+      "kind": "Text",
+      "translation": "在 Slappy & Grabby 中，对方的“动画同步”权限被设为拒绝。"
+    },
+    "Animations don't play in PvP.": {
+      "kind": "Text",
+      "translation": "PvP 区域内无法播放动画。"
+    },
+    "Animations don't play in combat.": {
+      "kind": "Text",
+      "translation": "战斗状态下无法播放动画。"
+    },
+    "As the mod has it, they would face away from each other. Change it with Edit roles.": {
+      "kind": "Text",
+      "translation": "按照模组原本的设定，双方会背对彼此。可通过“编辑角色位”进行修改。"
+    },
+    "Automatic": {
+      "kind": "Combo",
+      "translation": "自动"
+    },
+    "Automatic, Plappy turns this role around when the bodies only meet that way. The other two keep it as the mod has it, or turned, and let you set the turn below.": {
+      "kind": "Text",
+      "translation": "设为“自动”时，若仅在转身状态下角色才能正确贴合，Plappy 会自动翻转此角色位的朝向。另外两项则会保持模组原始朝向或固定翻转，并允许你在下方手动设置旋转角度。"
+    },
+    "Automatically, Plappy sees in the animation who gives, who receives and where. By hand with none added, no DPS starts.": {
+      "kind": "Text",
+      "translation": "设为自动时，Plappy 会从动画中识别主动方、被动方及作用位置。设为手动且未添加任何项时，不会启动 DPS。"
+    },
+    "Back to the wireframe": {
+      "kind": "MenuItem",
+      "translation": "恢复为线框预览"
+    },
+    "Breasts": {
+      "kind": "Text",
+      "translation": "胸部"
+    },
+    "Butthole": {
+      "kind": "Text",
+      "translation": "肛门"
+    },
+    "Cancel": {
+      "kind": "Button",
+      "translation": "取消"
+    },
+    "Categories": {
+      "kind": "Text",
+      "translation": "分类"
+    },
+    "Clear the search": {
+      "kind": "Text",
+      "translation": "清除搜索"
+    },
+    "Click the star on a tile.": {
+      "kind": "Text",
+      "translation": "点击预览卡片上的星标即可收藏。"
+    },
+    "Click to copy.": {
+      "kind": "Text",
+      "translation": "点击复制。"
+    },
+    "Click-through on, click to turn off": {
+      "kind": "Text",
+      "translation": "鼠标穿透已开启，点击关闭"
+    },
+    "Close": {
+      "kind": "Text",
+      "translation": "关闭"
+    },
+    "Collapse window": {
+      "kind": "Text",
+      "translation": "折叠窗口"
+    },
+    "Copied from": {
+      "kind": "Text",
+      "translation": "复制自"
+    },
+    "DPS": {
+      "kind": "Text",
+      "translation": "DPS"
+    },
+    "DPS: Slappy & Grabby didn't take it.": {
+      "kind": "Text",
+      "translation": "DPS：Slappy & Grabby 未接受该请求。"
+    },
+    "DPS: it's switched off in Slappy & Grabby.": {
+      "kind": "Text",
+      "translation": "DPS：Slappy & Grabby 中已关闭此功能。"
+    },
+    "DPS: one of them ended another. In GPose, Slappy & Grabby has whoever gives in one place at a time.": {
+      "kind": "Text",
+      "translation": "DPS：其中一项终止了另一项。在 GPose 中，Slappy & Grabby 同一时间仅允许主动方处于一个位置。"
+    },
+    "Default": {
+      "kind": "Selectable",
+      "translation": "默认"
+    },
+    "Delete": {
+      "kind": "MenuItem",
+      "translation": "删除"
+    },
+    "Drag the arrows on your character to move, the ring to turn. Everyone sees it through Simple Heels.": {
+      "kind": "Text",
+      "translation": "拖动角色身上的箭头进行移动，拖动圆环进行旋转。其他人会通过 Simple Heels 看到你的位置变化。"
+    },
+    "Edit": {
+      "kind": "Text",
+      "translation": "编辑"
+    },
+    "Edit roles": {
+      "kind": "Text",
+      "translation": "编辑角色位"
+    },
+    "Enter GPose first, and point the camera at your character.": {
+      "kind": "Text",
+      "translation": "请先进入 GPose，并将镜头对准你的角色。"
+    },
+    "Enter GPose first.": {
+      "kind": "Text",
+      "translation": "请先进入 GPose。"
+    },
+    "Every time you play this role, you are put there again.": {
+      "kind": "Text",
+      "translation": "每次播放此角色位时，都会自动移动到该位置。"
+    },
+    "Everyone can take one role only.": {
+      "kind": "Text",
+      "translation": "每人只能担任一个角色位。"
+    },
+    "Expand window": {
+      "kind": "Text",
+      "translation": "展开窗口"
+    },
+    "Facing": {
+      "kind": "Text",
+      "translation": "朝向"
+    },
+    "Favorites": {
+      "kind": "Text",
+      "translation": "收藏"
+    },
+    "Finding animations": {
+      "kind": "Text",
+      "translation": "查找动画"
+    },
+    "Fixed: Moving yourself with Simple Heels moved your partners too.": {
+      "kind": "Text",
+      "translation": "修复：使用 Simple Heels 移动自己时，搭档也会跟着移动的问题。"
+    },
+    "Fixed: Some emotes you have unlocked weren't found.": {
+      "kind": "Text",
+      "translation": "修复：部分已解锁的情感动作未能被识别的问题。"
+    },
+    "For when you join someone who starts it.": {
+      "kind": "Text",
+      "translation": "用于加入他人发起的动画时。"
+    },
+    "For when you play it alone or start it.": {
+      "kind": "Text",
+      "translation": "用于独自播放或由你发起动画时。"
+    },
+    "For when you start it, and for when you join someone.": {
+      "kind": "Text",
+      "translation": "用于由你发起动画或加入他人动画时。"
+    },
+    "Forget it": {
+      "kind": "Text",
+      "translation": "清除位置"
+    },
+    "Forget saved": {
+      "kind": "Text",
+      "translation": "清除已保存位置"
+    },
+    "GPose ended. ": {
+      "kind": "Text",
+      "translation": "GPose 已结束。 "
+    },
+    "Getting ready…": {
+      "kind": "Text",
+      "translation": "正在准备…"
+    },
+    "Getting the animation from your partner…": {
+      "kind": "Text",
+      "translation": "正在从搭档处获取动画…"
+    },
+    "Gives": {
+      "kind": "Text",
+      "translation": "主动方"
+    },
+    "Glamourer design": {
+      "kind": "Text",
+      "translation": "Glamourer 预设"
+    },
+    "Go by the mods' names": {
+      "kind": "Text",
+      "translation": "按模组名称识别"
+    },
+    "Hidden": {
+      "kind": "Text",
+      "translation": "已隐藏"
+    },
+    "Hide": {
+      "kind": "MenuItem",
+      "translation": "隐藏"
+    },
+    "How far into the animation a GPose picture is taken.": {
+      "kind": "Text",
+      "translation": "在动画播放到什么进度时拍摄 GPose 预览图。"
+    },
+    "How far this role plays ahead of the first one.": {
+      "kind": "Text",
+      "translation": "此角色位比第一个角色位提前播放的时间。"
+    },
+    "Idles and emotes that don't look like partner animations. Pair two of them yourself with New.": {
+      "kind": "Text",
+      "translation": "看起来不像搭档动画的待机与情感动作。你可以点击“新建”自行将其中两个配对。"
+    },
+    "If your partner doesn't have the mod, the sync plugin you both use sends them the animation.": {
+      "kind": "Text",
+      "translation": "如果搭档没有安装该模组，你们共同使用的同步插件会将动画发送给对方。"
+    },
+    "In GPose, move your character with your posing plugin.": {
+      "kind": "Text",
+      "translation": "在 GPose 中，请使用姿势插件移动你的角色。"
+    },
+    "Install an animation mod in Penumbra, then look again with the button at the top.": {
+      "kind": "Text",
+      "translation": "请在 Penumbra 中安装动画模组，然后点击顶部的按钮重新扫描。"
+    },
+    "It hasn't started yet, or isn't in your library.": {
+      "kind": "Text",
+      "translation": "动画尚未开始，或不在你的动画库中。"
+    },
+    "It never started.": {
+      "kind": "Text",
+      "translation": "动画未能启动。"
+    },
+    "It plays without: DPS is off in Slappy & Grabby, or its version is too old.": {
+      "kind": "Text",
+      "translation": "将不启用 DPS 播放：Slappy & Grabby 中已关闭 DPS，或其版本过旧。"
+    },
+    "Its animations stay in the library.": {
+      "kind": "Text",
+      "translation": "该分类下的动画仍会保留在动画库中。"
+    },
+    "Join the Discord": {
+      "kind": "Text",
+      "translation": "加入 Discord"
+    },
+    "Leave GPose first, then invite your partner.": {
+      "kind": "Text",
+      "translation": "请先退出 GPose，再邀请搭档。"
+    },
+    "Left hand": {
+      "kind": "Text",
+      "translation": "左手"
+    },
+    "Line up with Simple Heels": {
+      "kind": "Checkbox",
+      "translation": "使用 Simple Heels 对齐位置"
+    },
+    "Look through your mods again": {
+      "kind": "Text",
+      "translation": "重新扫描模组"
+    },
+    "Looking for the animation in your mods…": {
+      "kind": "Text",
+      "translation": "正在你的模组中查找该动画…"
+    },
+    "Looking through your mods": {
+      "kind": "Text",
+      "translation": "正在扫描你的模组"
+    },
+    "Make click-through": {
+      "kind": "Checkbox",
+      "translation": "启用鼠标穿透"
+    },
+    "Many more partner animations are found: Plappy now goes by your Penumbra folders too (2P, 3P and so on), not only by the mods' names. Set yours under Partner folders in the settings.": {
+      "kind": "Text",
+      "translation": "可识别更多搭档动画：Plappy 现在不仅根据模组名称识别，还会根据你的 Penumbra 文件夹（如 2P、3P 等）进行识别。你可以在设置的“搭档文件夹”中进行配置。"
+    },
+    "Metres to the left, up and forward of the first role's spot. Most animations need none.": {
+      "kind": "Text",
+      "translation": "相对于第一个角色位向左、向上、向前的偏移距离（单位：米）。大多数动画无需调整。"
+    },
+    "Mods in these folders of Penumbra's mod list are partner animations, whatever they are called. # is the number of people: #P is 2P, 3P and so on, and 1P is for one. Commas go between several. Mods anywhere else go by their names.": {
+      "kind": "Text",
+      "translation": "Penumbra 模组列表中位于这些文件夹内的模组无论名称如何，都会被视为搭档动画。用 # 代表人数：#P 表示 2P、3P 等，1P 表示单人。多个路径请用英文逗号分隔。其他位置的模组仍按名称识别。"
+    },
+    "More": {
+      "kind": "Text",
+      "translation": "更多"
+    },
+    "Mouth": {
+      "kind": "Text",
+      "translation": "口腔"
+    },
+    "Move": {
+      "kind": "Text",
+      "translation": "移动"
+    },
+    "Move and turn your character with arrows and a ring, and keep the position with the animation. This needs Simple Heels.": {
+      "kind": "Text",
+      "translation": "使用箭头和圆环移动并旋转你的角色，并将此位置随动画一起保存。此功能需要 Simple Heels。"
+    },
+    "Move and turn your character, and keep it with this animation.": {
+      "kind": "Text",
+      "translation": "移动并旋转你的角色，并将位置随此动画保存。"
+    },
+    "Move back": {
+      "kind": "Text",
+      "translation": "移回原位"
+    },
+    "Move down": {
+      "kind": "MenuItem",
+      "translation": "下移"
+    },
+    "Move up": {
+      "kind": "MenuItem",
+      "translation": "上移"
+    },
+    "Move your character": {
+      "kind": "Text",
+      "translation": "移动你的角色"
+    },
+    "Moving yourself needs Simple Heels.": {
+      "kind": "Text",
+      "translation": "移动自身位置需要 Simple Heels。"
+    },
+    "New animation": {
+      "kind": "Text",
+      "translation": "新建动画"
+    },
+    "New category": {
+      "kind": "Text",
+      "translation": "新建分类"
+    },
+    "New: put together an animation from any two mods": {
+      "kind": "Text",
+      "translation": "新建：将任意两个模组组合成一个动画"
+    },
+    "No answer. Your partner needs the same version of Plappy, with Slappy running.": {
+      "kind": "Text",
+      "translation": "对方无响应。你的搭档需要安装相同版本的 Plappy，并运行 Slappy & Grabby。"
+    },
+    "No category": {
+      "kind": "Text",
+      "translation": "未分类"
+    },
+    "No favorites yet": {
+      "kind": "Text",
+      "translation": "暂无收藏"
+    },
+    "No partner animations found": {
+      "kind": "Text",
+      "translation": "未找到搭档动画"
+    },
+    "Nobody is connected in Slappy & Grabby.": {
+      "kind": "Text",
+      "translation": "Slappy & Grabby 中没有已连接的用户。"
+    },
+    "None": {
+      "kind": "Combo",
+      "translation": "无"
+    },
+    "Normal": {
+      "kind": "Text",
+      "translation": "正常"
+    },
+    "Nothing from this group: it belongs to another role.": {
+      "kind": "Text",
+      "translation": "此分组无可选项：它属于另一个角色位。"
+    },
+    "Nothing here needs a picture.": {
+      "kind": "Text",
+      "translation": "当前显示的所有动画均已有预览图。"
+    },
+    "Nothing in this category yet": {
+      "kind": "Text",
+      "translation": "此分类下暂无内容"
+    },
+    "Nothing matches": {
+      "kind": "Text",
+      "translation": "没有匹配的结果"
+    },
+    "Off, a wireframe moves while the mouse is on it.": {
+      "kind": "Text",
+      "translation": "关闭后，线框动画仅在鼠标悬停时播放。"
+    },
+    "Only adult player characters can take part.": {
+      "kind": "Text",
+      "translation": "仅限成年玩家角色参与。"
+    },
+    "Only animations for four or more": {
+      "kind": "Text",
+      "translation": "仅显示四人及以上动画"
+    },
+    "Only one side was found. Add the partner's with Edit roles.": {
+      "kind": "Text",
+      "translation": "仅找到其中一方的动画。请通过“编辑角色位”添加搭档方的动画。"
+    },
+    "Opacity": {
+      "kind": "Text",
+      "translation": "不透明度"
+    },
+    "Open the partner animation library. \"/plappy stop\" ends what plays, \"/plappy move\" moves your character.": {
+      "kind": "CommandHelp",
+      "translation": "打开搭档动画库。“/plappy stop”停止当前播放的动画，“/plappy move”移动你的角色。"
+    },
+    "Other animations": {
+      "kind": "Text",
+      "translation": "其他动画"
+    },
+    "Partner animations": {
+      "kind": "Text",
+      "translation": "搭档动画"
+    },
+    "Partner folders": {
+      "kind": "Text",
+      "translation": "搭档文件夹"
+    },
+    "Partner in GPose": {
+      "kind": "Text",
+      "translation": "GPose 搭档"
+    },
+    "Partners who would face away from each other are turned around automatically. Change it with Facing under Edit roles.": {
+      "kind": "Text",
+      "translation": "原本会背对彼此的搭档现在会自动调整为面对面。你可以在“编辑角色位”的“朝向”中进行更改。"
+    },
+    "Penumbra isn't running": {
+      "kind": "Text",
+      "translation": "Penumbra 未运行"
+    },
+    "Penumbra isn't running.": {
+      "kind": "Text",
+      "translation": "Penumbra 未运行。"
+    },
+    "Pick a PNG or JPEG picture.": {
+      "kind": "Text",
+      "translation": "请选择 PNG 或 JPEG 格式的图片。"
+    },
+    "Pick a mod": {
+      "kind": "Combo",
+      "translation": "选择模组"
+    },
+    "Pick a partner": {
+      "kind": "Combo",
+      "translation": "选择搭档"
+    },
+    "Pick a partner for every role: someone connected in Slappy & Grabby who is near you and has Plappy.": {
+      "kind": "Text",
+      "translation": "为每个角色位选择一位搭档：需在 Slappy & Grabby 中已连接、位于你附近且安装了 Plappy。"
+    },
+    "Pick someone for every role.": {
+      "kind": "Text",
+      "translation": "请为每个角色位选择一位玩家。"
+    },
+    "Pick the DPS automatically": {
+      "kind": "Checkbox",
+      "translation": "自动选择 DPS"
+    },
+    "Picked": {
+      "kind": "Text",
+      "translation": "已选择"
+    },
+    "Picking it automatically is off in the settings, so none starts.": {
+      "kind": "Text",
+      "translation": "设置中已关闭自动选择功能，因此不会启动 DPS。"
+    },
+    "Picture": {
+      "kind": "Text",
+      "translation": "预览图"
+    },
+    "Picture taken at": {
+      "kind": "Text",
+      "translation": "拍摄时间点"
+    },
+    "Pin window": {
+      "kind": "Checkbox",
+      "translation": "固定窗口"
+    },
+    "Plappy": {
+      "kind": "WindowTitle",
+      "translation": "Plappy"
+    },
+    "Plappy can't spawn partners in this game version yet.": {
+      "kind": "Text",
+      "translation": "Plappy 暂不支持在当前游戏版本中生成搭档。"
+    },
+    "Plappy changelog": {
+      "kind": "WindowTitle",
+      "translation": "Plappy 更新日志"
+    },
+    "Plappy finds and plays the animations of your Penumbra mods.": {
+      "kind": "Text",
+      "translation": "Plappy 用于查找并播放你 Penumbra 模组中的动画。"
+    },
+    "Plappy sees in an animation who gives, who receives and where, and has Slappy & Grabby start that DPS with it. Slappy asks your partner by its own DPS permission. Off, only what you set with Edit roles starts.": {
+      "kind": "Text",
+      "translation": "Plappy 会分析动画中的主动方、被动方及作用位置，并让 Slappy & Grabby 随动画启动对应的 DPS。Slappy 会依据其自身的 DPS 权限向搭档请求确认。关闭后，仅会启动你在“编辑角色位”中手动设置的项。"
+    },
+    "Plappy settings": {
+      "kind": "WindowTitle",
+      "translation": "Plappy 设置"
+    },
+    "Play an animation from the library first.": {
+      "kind": "Text",
+      "translation": "请先从动画库中播放一个动画。"
+    },
+    "Play here": {
+      "kind": "Text",
+      "translation": "在此播放"
+    },
+    "Play one in GPose with partners Plappy adds there.": {
+      "kind": "Text",
+      "translation": "在 GPose 中与 Plappy 生成的搭档一起播放动画。"
+    },
+    "Play one with your partners: lined up, and started at the same moment for everyone. This needs Slappy & Grabby on both sides.": {
+      "kind": "Text",
+      "translation": "与搭档们同步播放动画：自动对齐位置，并为所有人同时开始播放。此功能需要双方均安装 Slappy & Grabby。"
+    },
+    "Play only on me": {
+      "kind": "Text",
+      "translation": "仅对自己播放"
+    },
+    "Play with partner": {
+      "kind": "Text",
+      "translation": "与搭档一起播放"
+    },
+    "Play with partners": {
+      "kind": "Text",
+      "translation": "与搭档们一起播放"
+    },
+    "Playing": {
+      "kind": "Text",
+      "translation": "正在播放"
+    },
+    "Playing with others needs Slappy & Grabby 0.1.1874 or newer.": {
+      "kind": "Text",
+      "translation": "与他人一起播放需要 Slappy & Grabby 0.1.1874 或更高版本。"
+    },
+    "Playing with others needs Slappy & Grabby with animation sync. Its permissions decide who may ask you.": {
+      "kind": "Text",
+      "translation": "与他人一起播放需要支持动画同步的 Slappy & Grabby。谁可以向你发起请求由其权限设置决定。"
+    },
+    "Plays on your character and a partner Plappy adds to GPose. The settings choose who the partner looks like.": {
+      "kind": "Text",
+      "translation": "在你的角色与 Plappy 添加到 GPose 的搭档身上播放。你可以在设置中指定搭档的外观。"
+    },
+    "Plugin actions": {
+      "kind": "Text",
+      "translation": "插件操作"
+    },
+    "Previews": {
+      "kind": "Text",
+      "translation": "预览"
+    },
+    "Pussy": {
+      "kind": "Text",
+      "translation": "阴道"
+    },
+    "Receives": {
+      "kind": "Text",
+      "translation": "被动方"
+    },
+    "Remove": {
+      "kind": "Text",
+      "translation": "移除"
+    },
+    "Remove from favorites": {
+      "kind": "MenuItem",
+      "translation": "取消收藏"
+    },
+    "Remove this role": {
+      "kind": "Text",
+      "translation": "移除此角色位"
+    },
+    "Rename": {
+      "kind": "MenuItem",
+      "translation": "重命名"
+    },
+    "Repeat emotes that play once": {
+      "kind": "Checkbox",
+      "translation": "循环播放单次情感动作"
+    },
+    "Reset": {
+      "kind": "Text",
+      "translation": "重置"
+    },
+    "Right hand": {
+      "kind": "Text",
+      "translation": "右手"
+    },
+    "Right-click a tile to add it here.": {
+      "kind": "Text",
+      "translation": "右键点击预览卡片即可添加到此处。"
+    },
+    "Role name": {
+      "kind": "Text",
+      "translation": "角色位名称"
+    },
+    "Roles": {
+      "kind": "Text",
+      "translation": "角色位"
+    },
+    "Roles are guessed better: a pair split over two mods, or a male and a female version on one emote. If a mod has a role on several emotes, you can pick which one plays.": {
+      "kind": "Text",
+      "translation": "优化了角色位识别：支持分布在两个不同模组中的配对动画，以及绑定在同一情感动作上的男女版本。如果模组将同一角色位绑定到了多个情感动作上，你可以自行选择要播放哪一个。"
+    },
+    "Save": {
+      "kind": "Text",
+      "translation": "保存"
+    },
+    "Save with this animation": {
+      "kind": "Text",
+      "translation": "随此动画保存"
+    },
+    "Search designs": {
+      "kind": "Text",
+      "translation": "搜索预设"
+    },
+    "Search mods": {
+      "kind": "Text",
+      "translation": "搜索模组"
+    },
+    "Seconds hair and clothes get to settle before a picture.": {
+      "kind": "Text",
+      "translation": "拍照前等待头发和衣物物理效果稳定的秒数。"
+    },
+    "Settings": {
+      "kind": "Text",
+      "translation": "设置"
+    },
+    "Settle time": {
+      "kind": "Text",
+      "translation": "稳定时间"
+    },
+    "Show again": {
+      "kind": "MenuItem",
+      "translation": "重新显示"
+    },
+    "Simple Heels can only move you in a looping emote, or while you sit or lie down.": {
+      "kind": "Text",
+      "translation": "Simple Heels 只能在循环情感动作、坐下或躺下状态下移动你。"
+    },
+    "Simple Heels isn't running.": {
+      "kind": "Text",
+      "translation": "Simple Heels 未运行。"
+    },
+    "Slappy & Grabby isn't connected.": {
+      "kind": "Text",
+      "translation": "Slappy & Grabby 未连接。"
+    },
+    "Slappy & Grabby lost its connection.": {
+      "kind": "Text",
+      "translation": "Slappy & Grabby 连接已断开。"
+    },
+    "Slappy & Grabby's DPS starts and ends with this animation. It asks your partner by its own DPS permission.": {
+      "kind": "Text",
+      "translation": "Slappy & Grabby 的 DPS 将随此动画自动启动和结束，并依据其自身的 DPS 权限向搭档请求确认。"
+    },
+    "Something went wrong; see the log. ": {
+      "kind": "Text",
+      "translation": "发生错误，请查看日志。 "
+    },
+    "Spot": {
+      "kind": "Text",
+      "translation": "站位偏移"
+    },
+    "Stand next to them.": {
+      "kind": "Text",
+      "translation": "请站在对方附近。"
+    },
+    "Starts and ends with the animation. Slappy & Grabby asks your partner by its own DPS permission. Change it with Edit roles.": {
+      "kind": "Text",
+      "translation": "随动画自动启动和结束。Slappy & Grabby 会依据其自身的 DPS 权限向搭档请求确认。可通过“编辑角色位”修改。"
+    },
+    "Starts and ends with the animation. Slappy & Grabby asks your partner by its own DPS permission. Change it with Edit roles.\n\nPlappy saw this in the animation. The settings turn this off.": {
+      "kind": "Text",
+      "translation": "随动画自动启动和结束。Slappy & Grabby 会依据其自身的 DPS 权限向搭档请求确认。可通过“编辑角色位”修改。\n\n此项由 Plappy 从动画中自动识别，可在设置中关闭。"
+    },
+    "Stay on top": {
+      "kind": "Checkbox",
+      "translation": "窗口置顶"
+    },
+    "Stop": {
+      "kind": "Button",
+      "translation": "停止"
+    },
+    "Stopped. ": {
+      "kind": "Text",
+      "translation": "已停止。 "
+    },
+    "Stopped: you moved.": {
+      "kind": "Text",
+      "translation": "已停止：你移动了位置。"
+    },
+    "Stopped: you opened GPose.": {
+      "kind": "Text",
+      "translation": "已停止：你进入了 GPose。"
+    },
+    "Take a picture in GPose": {
+      "kind": "MenuItem",
+      "translation": "在 GPose 中拍摄预览图"
+    },
+    "Take a picture of every animation shown that has none": {
+      "kind": "Text",
+      "translation": "为当前显示的所有无预览图动画批量拍照"
+    },
+    "Take preview pictures: enter GPose first and point the camera at your character": {
+      "kind": "Text",
+      "translation": "拍摄预览图：请先进入 GPose 并将镜头对准你的角色"
+    },
+    "That picture is too large.": {
+      "kind": "Text",
+      "translation": "该图片文件过大。"
+    },
+    "The first role is turned by hand, so this one stays as authored.": {
+      "kind": "Text",
+      "translation": "第一个角色位已手动旋转，因此此角色位保持原始朝向。"
+    },
+    "The first version: a library of the partner animations in your Penumbra mods, with moving previews, favorites, categories and search.": {
+      "kind": "Text",
+      "translation": "首个版本：整理你 Penumbra 模组中的搭档动画库，支持动态预览、收藏、分类与搜索功能。"
+    },
+    "The mod has this role on several emotes. Automatic takes the one that fits whoever plays it, else the one on in your collection.": {
+      "kind": "Text",
+      "translation": "该模组将此角色位绑定到了多个情感动作上。选择“自动”会优先选用适合当前播放角色的版本，否则使用你当前合集中启用的选项。"
+    },
+    "The next time, you are not moved.": {
+      "kind": "Text",
+      "translation": "下次播放时将不会自动移动你的位置。"
+    },
+    "The option whose name fits whoever plays this role, else the one on in your collection.": {
+      "kind": "Text",
+      "translation": "优先选用名称符合当前播放该角色位者的选项，否则使用你当前合集中启用的选项。"
+    },
+    "The partner can only be copied from an adult player character.": {
+      "kind": "Text",
+      "translation": "搭档外观仅可从成年玩家角色复制。"
+    },
+    "The partner list shows whoever can take part first, and says what the others need. Playing with others needs Slappy & Grabby 0.1.1874 or newer.": {
+      "kind": "Text",
+      "translation": "搭档列表会优先显示可参与的玩家，并标明其他人缺少的条件。与他人一起播放需要 Slappy & Grabby 0.1.1874 或更高版本。"
+    },
+    "They need Plappy, and Slappy & Grabby 0.1.1874 or newer.": {
+      "kind": "Text",
+      "translation": "对方需要安装 Plappy 以及 Slappy & Grabby 0.1.1874 或更高版本。"
+    },
+    "This animation has no roles.": {
+      "kind": "Text",
+      "translation": "此动画没有角色位。"
+    },
+    "To where you were before you moved yourself. A saved position is kept.": {
+      "kind": "Text",
+      "translation": "恢复到手动移动前的位置。已保存的位置仍会保留。"
+    },
+    "Use a picture file": {
+      "kind": "MenuItem",
+      "translation": "使用本地图片"
+    },
+    "Use your real emotes and poses": {
+      "kind": "Checkbox",
+      "translation": "使用真实情感动作与姿势"
+    },
+    "View changelog": {
+      "kind": "Text",
+      "translation": "查看更新日志"
+    },
+    "Waiting for everyone…": {
+      "kind": "Text",
+      "translation": "正在等待所有人…"
+    },
+    "Waiting for your partner to accept…": {
+      "kind": "Text",
+      "translation": "正在等待搭档接受…"
+    },
+    "When you join someone, your Simple Heels temporary offset moves you onto their spot, and your sync plugin shows it to everyone. Off, only those taking part see you there.": {
+      "kind": "Text",
+      "translation": "加入他人动画时，系统会通过 Simple Heels 的临时偏移将你移动到对方所在位置，并由同步插件向所有人显示。关闭后，仅参与动画的玩家能看到你在该位置。"
+    },
+    "Who may play animations with you is set in Slappy & Grabby: Animation sync, for everyone and for each pair.": {
+      "kind": "Text",
+      "translation": "谁可以与你共同播放动画需在 Slappy & Grabby 的“动画同步”中设置（支持全局设置及按配对单独设置）。"
+    },
+    "Whose body and mods the added partner has. Only adult player characters.": {
+      "kind": "Text",
+      "translation": "决定额外添加的搭档使用谁的体型与模组。仅限成年玩家角色。"
+    },
+    "Window options": {
+      "kind": "Text",
+      "translation": "窗口选项"
+    },
+    "Without a chair or bed, or without the emote unlocked, your character sits on the ground and the animation plays there, so people around you see it too.": {
+      "kind": "Text",
+      "translation": "若附近没有椅子或床，或尚未解锁该情感动作，你的角色会坐在地上并在此播放动画，从而让周围的人也能看到。"
+    },
+    "You": {
+      "kind": "Combo",
+      "translation": "你"
+    },
+    "Your character does the emote or pose for real when you have it, so everyone around sees it. Off, it only plays for people with Plappy.": {
+      "kind": "Text",
+      "translation": "当你已解锁该情感动作或姿势时，你的角色会实际执行该动作，让周围所有人都能看到。关闭后，仅安装了 Plappy 的玩家能看到。"
+    },
+    "Your character is busy.": {
+      "kind": "Text",
+      "translation": "你的角色当前正忙。"
+    },
+    "Your character isn't here yet.": {
+      "kind": "Text",
+      "translation": "你的角色尚未加载完成。"
+    },
+    "Your invitation was declined.": {
+      "kind": "Text",
+      "translation": "你的邀请已被拒绝。"
+    },
+    "Your mods couldn't be looked through. The Dalamud log (/xllog) says why.": {
+      "kind": "Text",
+      "translation": "无法扫描你的模组。请查看 Dalamud 日志 (/xllog) 了解原因。"
+    },
+    "Your partner couldn't load the animation.": {
+      "kind": "Text",
+      "translation": "你的搭档无法加载该动画。"
+    },
+    "Your partner didn't get the animation. Without a sync plugin between you, they need the same mod.": {
+      "kind": "Text",
+      "translation": "你的搭档未能收到该动画。如果你们之间没有使用同步插件，对方需要安装相同的模组。"
+    },
+    "Your partner is busy.": {
+      "kind": "Text",
+      "translation": "你的搭档当前正忙。"
+    },
+    "Your partner is in GPose.": {
+      "kind": "Text",
+      "translation": "你的搭档正处于 GPose 中。"
+    },
+    "Your partner left.": {
+      "kind": "Text",
+      "translation": "你的搭档已离开。"
+    },
+    "Your partner moved.": {
+      "kind": "Text",
+      "translation": "你的搭档移动了位置。"
+    },
+    "Your partner stopped it.": {
+      "kind": "Text",
+      "translation": "你的搭档停止了播放。"
+    },
+    "Your position": {
+      "kind": "WindowTitle",
+      "translation": "你的位置"
+    },
+    "Your position is saved": {
+      "kind": "Text",
+      "translation": "位置已保存"
+    },
+    "your partner is getting ready…": {
+      "kind": "Text",
+      "translation": "搭档正在准备…"
+    },
+    "your partner is getting the animation from you…": {
+      "kind": "Text",
+      "translation": "搭档正在从你这里获取动画…"
+    },
+    "your partner is looking for the animation in their mods…": {
+      "kind": "Text",
+      "translation": "搭档正在其模组中查找该动画…"
+    },
+    "♥ Support me on Ko-fi": {
+      "kind": "Text",
+      "translation": "♥ 在 Ko-fi 上支持作者"
+    }
+  },
+  "patterns": [
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (breasts)",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（胸部）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (breasts), automatic",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（胸部），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (butthole)",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（肛门）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (butthole), automatic",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（肛门），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (left hand)",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（左手）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (left hand), automatic",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（左手），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (mouth)",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（口腔）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (mouth), automatic",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（口腔），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (pussy)",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（阴道）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (pussy), automatic",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（阴道），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (right hand)",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（右手）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: Role {0:num} gives, Role {1:num} receives (right hand), automatic",
+      "translation": "DPS：角色位 {0:num} 主动，角色位 {1:num} 被动（右手），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (breasts)",
+      "translation": "DPS：{0} 主动，{1} 被动（胸部）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (breasts), automatic",
+      "translation": "DPS：{0} 主动，{1} 被动（胸部），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (butthole)",
+      "translation": "DPS：{0} 主动，{1} 被动（肛门）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (butthole), automatic",
+      "translation": "DPS：{0} 主动，{1} 被动（肛门），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (left hand)",
+      "translation": "DPS：{0} 主动，{1} 被动（左手）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (left hand), automatic",
+      "translation": "DPS：{0} 主动，{1} 被动（左手），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (mouth)",
+      "translation": "DPS：{0} 主动，{1} 被动（口腔）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (mouth), automatic",
+      "translation": "DPS：{0} 主动，{1} 被动（口腔），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (pussy)",
+      "translation": "DPS：{0} 主动，{1} 被动（阴道）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (pussy), automatic",
+      "translation": "DPS：{0} 主动，{1} 被动（阴道），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (right hand)",
+      "translation": "DPS：{0} 主动，{1} 被动（右手）"
+    },
+    {
+      "kind": "Text",
+      "template": "DPS: {0} gives, {1} receives (right hand), automatic",
+      "translation": "DPS：{0} 主动，{1} 被动（右手），自动"
+    },
+    {
+      "kind": "Text",
+      "template": "Facing: Role {0:num} is turned around, automatic",
+      "translation": "朝向：角色位 {0:num} 已翻转（自动）"
+    },
+    {
+      "kind": "Text",
+      "template": "Facing: {0} is turned around, automatic",
+      "translation": "朝向：{0} 已翻转（自动）"
+    },
+    {
+      "kind": "Text",
+      "template": "Only animations for {0:num} people",
+      "translation": "仅显示 {0:num} 人动画"
+    },
+    {
+      "kind": "Text",
+      "template": "Role {0:num}",
+      "translation": "角色位 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Search {0:num} animations",
+      "translation": "搜索 {0:num} 个动画"
+    },
+    {
+      "kind": "Text",
+      "template": "Taking pictures: {0:num} of {1:num}",
+      "translation": "正在拍摄预览图：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "The game has no animation called {0}.",
+      "translation": "游戏中没有名为 {0} 的动画。"
+    },
+    {
+      "kind": "Text",
+      "template": "The mod for {0} isn't installed any more.",
+      "translation": "{0} 对应的模组已不再安装。"
+    },
+    {
+      "kind": "Text",
+      "template": "The picture couldn't be copied: {0}",
+      "translation": "无法复制图片：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Version {0}",
+      "translation": "版本 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Your library couldn't be saved. It is tried again with the next change: {0}",
+      "translation": "无法保存动画库，将在下次更改时重试：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Your library file can't be read now, so nothing is saved until it can: {0}",
+      "translation": "当前无法读取动画库文件，在恢复正常前不会保存任何更改：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Your library file couldn't be read. It was kept as {0}.",
+      "translation": "无法读取动画库文件，已将其备份为 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}\n\nClick to copy.",
+      "translation": "{0}\n\n点击复制。"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}\nOnly one side was found. Add the partner's under Edit.",
+      "translation": "{0}\n仅找到其中一方的动画。请在“编辑”中添加搭档方的动画。"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0} (no Plappy)",
+      "translation": "{0}（未安装 Plappy）"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0} (not allowed)",
+      "translation": "{0}（无权限）"
+    },
+    {
+      "kind": "Selectable",
+      "template": "{0} (too far away)",
+      "translation": "{0}（距离过远）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} has a broken file path.",
+      "translation": "{0} 的文件路径已损坏。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} has no animation for {1}.",
+      "translation": "{0} 中没有适用于 {1} 的动画。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} is missing a file.",
+      "translation": "{0} 缺少文件。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} is too far away. Stand closer together first.",
+      "translation": "{0} 距离过远。请先靠近彼此。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} isn't near you, or can't take part (adult player characters only).",
+      "translation": "{0} 不在你附近，或无法参与（仅限成年玩家角色）。"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}: Automatic",
+      "translation": "{0}：自动"
+    },
+    {
+      "kind": "Combo",
+      "template": "{0}: None",
+      "translation": "{0}：无"
+    }
+  ]
+}
