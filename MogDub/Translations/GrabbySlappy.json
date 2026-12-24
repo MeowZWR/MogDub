@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.1.1819",
+  "pluginVersion": "0.1.1880",
   "entries": {
     "  (worn now)": {
       "kind": "Selectable",
@@ -34,6 +34,10 @@
     "(none found)": {
       "kind": "Text",
       "translation": "（未找到）"
+    },
+    "(not available right now)": {
+      "kind": "Text",
+      "translation": "（当前不可用）"
     },
     "(record it first for the deep hold)": {
       "kind": "Text",
@@ -143,6 +147,10 @@
       "kind": "Text",
       "translation": "一款同时包含 SFW 与 NSFW 内容的插件，可实时移动角色骨骼——带来各种有趣的效果。"
     },
+    "A bottle of water in your hand. The more you drink of it, the more sober you are.": {
+      "kind": "DrawListText",
+      "translation": "手里拿一瓶水。喝得越多，酒醒得越快。"
+    },
     "A brief tongue peek with each smile.": {
       "kind": "Text",
       "translation": "每次微笑时短暂探出舌尖。"
@@ -182,6 +190,10 @@
     "A leash from the leasher's hand to the leashed one. Between the same two again: that one changed to this.": {
       "kind": "Tooltip",
       "translation": "从牵引者手中连接到被牵引者的牵引绳。对同一对角色再次添加时，会直接修改原有牵引绳。"
+    },
+    "A library of partner animations to play with your pairs, by your Animation Sync permission.": {
+      "kind": "Text",
+      "translation": "互动动作库，可根据你的动作同步权限与同步好友一起播放。"
     },
     "A lighter's click, smoke breathed out.": {
       "kind": "Text",
@@ -239,6 +251,10 @@
       "kind": "Text",
       "translation": "轻吻身旁的目标——配对对象会先收到询问，除非对方已设为始终允许你。  (/slappy kiss target)"
     },
+    "A small bubble for whatever you're holding. Click to use it, hover for more, drag to move it, scroll to size it.": {
+      "kind": "Text",
+      "translation": "用于显示当前手持物品的小气泡。点击使用，悬停查看更多，拖动移动，滚轮缩放。"
+    },
     "A yank pulls them toward your hand. While walking, they also step toward you.": {
       "kind": "Text",
       "translation": "拉扯会将对方拉向你的手边。行走时，对方也会朝你迈步靠近。"
@@ -254,6 +270,10 @@
     "Above your chest the fingers point up, below it down; leaning the way the arm reaches (as on a partner).": {
       "kind": "Text",
       "translation": "胸部以上手指朝上，以下朝下；顺着手臂伸展的方向倾斜（与作用在搭档身上时一致）。"
+    },
+    "Absinthe": {
+      "kind": "Text",
+      "translation": "苦艾酒"
     },
     "Accept Once": {
       "kind": "Button",
@@ -318,6 +338,10 @@
     "Add to favorites": {
       "kind": "DrawListText",
       "translation": "添加到收藏"
+    },
+    "Adds five more slots.": {
+      "kind": "Text",
+      "translation": "额外增加五个栏位。"
     },
     "Adjust DPS speed": {
       "kind": "Text",
@@ -463,6 +487,10 @@
       "kind": "Text",
       "translation": "“允许”会在双手空闲时自动加入；“询问”会弹出请求提示；“拒绝”会静默婉拒。单独设置的玩家权限优先。"
     },
+    "Allow joins automatically. Ask shows a request. Deny declines silently. Needs the Plappy plugin on both sides. Individual permissions take priority.": {
+      "kind": "Text",
+      "translation": "“允许”会自动加入，“询问”会弹出请求，“拒绝”会静默拒绝。需要双方均安装 Plappy 插件。个人权限优先于默认设置。"
+    },
     "Allow skips the prompt. Ask shows a request. Deny declines requests automatically. Existing pair permissions still apply.": {
       "kind": "Text",
       "translation": "“允许”会跳过提示；“询问”会显示请求；“拒绝”会自动拒绝请求。现有配对权限仍然生效。"
@@ -495,6 +523,10 @@
       "kind": "Text",
       "translation": "已全部恢复默认。"
     },
+    "Already made": {
+      "kind": "Selectable",
+      "translation": "成品饮品"
+    },
     "Already the default.": {
       "kind": "Tooltip",
       "translation": "已经是默认值。"
@@ -510,6 +542,10 @@
     "Alt + Drag": {
       "kind": "Text",
       "translation": "Alt + 拖动"
+    },
+    "Alt + Q": {
+      "kind": "DrawListText",
+      "translation": "Alt + Q"
     },
     "Always Accept": {
       "kind": "Button",
@@ -539,6 +575,10 @@
       "kind": "Tooltip",
       "translation": "生成一个你的 NPC 替身——拥有你的外观和模组——用于抓取、牵手、牵引或拍摄。\n不会同步发送：仅你自己可见。"
     },
+    "An animation didn't start": {
+      "kind": "Text",
+      "translation": "某个动作未能启动"
+    },
     "Angle": {
       "kind": "Text",
       "translation": "角度"
@@ -559,6 +599,18 @@
       "kind": "Checkbox",
       "translation": "动画"
     },
+    "Animation": {
+      "kind": "Text",
+      "translation": "动作"
+    },
+    "Animation Sync": {
+      "kind": "Text",
+      "translation": "动作同步"
+    },
+    "Animation Sync (default)": {
+      "kind": "Text",
+      "translation": "动作同步（默认）"
+    },
     "Annoyed": {
       "kind": "Combo",
       "translation": "恼怒"
@@ -570,6 +622,14 @@
     "Any colour": {
       "kind": "Tooltip",
       "translation": "任意颜色"
+    },
+    "Any colour for it.": {
+      "kind": "Text",
+      "translation": "可自定义任意颜色。"
+    },
+    "Anything from the bar or the kitchen: your other hand pours it in. The longer you hold one down, the more.": {
+      "kind": "Text",
+      "translation": "吧台或厨房里的任意饮品配料：由你的另一只手倒入。按住越久，倒得越多。"
     },
     "Anywhere": {
       "kind": "Text",
@@ -654,6 +714,10 @@
     "Asking your test copy...": {
       "kind": "Text",
       "translation": "正在询问你的测试分身..."
+    },
+    "Asks you": {
+      "kind": "Text",
+      "translation": "询问你"
     },
     "Attach leash": {
       "kind": "Text",
@@ -819,6 +883,10 @@
       "kind": "Combo",
       "translation": "招手"
     },
+    "Beer": {
+      "kind": "Text",
+      "translation": "啤酒"
+    },
     "Behavior": {
       "kind": "Text",
       "translation": "行为"
@@ -915,6 +983,10 @@
       "kind": "Text",
       "translation": "身体起伏"
     },
+    "Body fit": {
+      "kind": "Text",
+      "translation": "体型适配"
+    },
     "Body part": {
       "kind": "Combo",
       "translation": "身体部位"
@@ -951,6 +1023,10 @@
       "kind": "Text",
       "translation": "双手手势。右手食指穿过左手围成的圆环来回滑动。"
     },
+    "Both hoses are taken.": {
+      "kind": "Text",
+      "translation": "两根水烟管都已被占用。"
+    },
     "Both partners can adjust the speed.": {
       "kind": "Text",
       "translation": "双方均可调整速度。"
@@ -958,6 +1034,10 @@
     "Both players must enable Auto-Pair and share a supported sync plugin. Direct pairs are unchanged.": {
       "kind": "Text",
       "translation": "双方玩家都必须启用自动配对，并使用同一个受支持的同步插件。直接配对不受影响。"
+    },
+    "Both players must enable Auto-Pair and share a supported sync plugin. Direct pairs are unchanged.\nDetected plugins: Lightless": {
+      "kind": "Text",
+      "translation": "双方玩家均须启用自动配对，并使用同一个受支持的同步插件。直接配对不受影响。\n已检测到插件：Lightless"
     },
     "Both players must enable Auto-Pair and share a supported sync plugin. Direct pairs are unchanged.\nDetected plugins: None detected": {
       "kind": "Text",
@@ -979,9 +1059,9 @@
       "kind": "Text",
       "translation": "两者皆可。"
     },
-    "Bottle": {
+    "Bottles": {
       "kind": "DrawListText",
-      "translation": "酒瓶"
+      "translation": "瓶类"
     },
     "Bounce speed": {
       "kind": "Text",
@@ -1043,6 +1123,14 @@
       "kind": "DrawListText",
       "translation": "浏览章节"
     },
+    "Bubble opacity": {
+      "kind": "Text",
+      "translation": "气泡透明度"
+    },
+    "Bubble size": {
+      "kind": "Text",
+      "translation": "气泡大小"
+    },
     "Bubbles in it.": {
       "kind": "Text",
       "translation": "带有气泡。"
@@ -1102,6 +1190,10 @@
     "CONTROLLING ACTOR!": {
       "kind": "Text",
       "translation": "正在控制演员！"
+    },
+    "Cafe": {
+      "kind": "DrawListText",
+      "translation": "咖啡厅"
     },
     "Cage Setup": {
       "kind": "CollapsingHeader",
@@ -1219,6 +1311,14 @@
       "kind": "Text",
       "translation": "联动：整张脸共用一个强度值。"
     },
+    "Champagne": {
+      "kind": "Text",
+      "translation": "香槟"
+    },
+    "Change": {
+      "kind": "Text",
+      "translation": "更改"
+    },
     "Changes apply from the next grab or slap. They are not saved: use Copy values and send them over.": {
       "kind": "Text",
       "translation": "修改将在下次抓取或拍打时生效。这些设置不会被保存：请点击“复制数值”并发送给开发者。"
@@ -1226,6 +1326,10 @@
     "Changes individual sound settings for the players in this list only. Search filters apply.": {
       "kind": "Text",
       "translation": "仅更改此列表中玩家的单独音效设置。受搜索筛选影响。"
+    },
+    "Character": {
+      "kind": "Text",
+      "translation": "角色"
     },
     "Characters beside you, on your screen only.\nGrab one, hold its hand, leash or carry it - it walks along with you.": {
       "kind": "Tooltip",
@@ -1250,6 +1354,10 @@
     "Chef's Kiss": {
       "kind": "Combo",
       "translation": "主厨之吻"
+    },
+    "Cherry": {
+      "kind": "Text",
+      "translation": "樱桃"
     },
     "Chest's share": {
       "kind": "Text",
@@ -1279,6 +1387,18 @@
       "kind": "Text",
       "translation": "选择哪些职业可以使用快捷键。"
     },
+    "Cigar": {
+      "kind": "DrawListText",
+      "translation": "雪茄"
+    },
+    "Cigar box": {
+      "kind": "DrawListText",
+      "translation": "雪茄盒"
+    },
+    "Cigar cutter": {
+      "kind": "DrawListText",
+      "translation": "雪茄剪"
+    },
     "Cigarette": {
       "kind": "DrawListText",
       "translation": "香烟"
@@ -1287,6 +1407,14 @@
       "kind": "DrawListText",
       "translation": "烟盒"
     },
+    "Cigars": {
+      "kind": "DrawListText",
+      "translation": "雪茄"
+    },
+    "Cinnamon": {
+      "kind": "Text",
+      "translation": "肉桂"
+    },
     "Circle": {
       "kind": "Text",
       "translation": "圆圈"
@@ -1294,6 +1422,14 @@
     "Circle size (m)": {
       "kind": "Text",
       "translation": "圆圈大小 (m)"
+    },
+    "Citrus soda": {
+      "kind": "DrawListText",
+      "translation": "柑橘汽水"
+    },
+    "Clamps, toys, cum and DPS go by the shape of the body someone wears, mods included.": {
+      "kind": "Text",
+      "translation": "夹子、玩具、精液和 DPS 会根据角色所穿戴的体型（含模组）自动适配。"
     },
     "Classic": {
       "kind": "ComboPreview",
@@ -1330,6 +1466,10 @@
     "Clear shortcut": {
       "kind": "Text",
       "translation": "清除快捷键"
+    },
+    "Clear the idle expression and restore its settings. Favorites and shared DPS anchor points are kept.": {
+      "kind": "DrawListText",
+      "translation": "清除待机表情并恢复其默认设置。收藏项和共享的 DPS 锚点将会保留。"
     },
     "Click it on you... (Esc)": {
       "kind": "Button",
@@ -1403,6 +1543,10 @@
       "kind": "Text",
       "translation": "点击阴茎最前端（Esc：取消）"
     },
+    "Click to confirm": {
+      "kind": "Text",
+      "translation": "点击确认"
+    },
     "Click to set the key.": {
       "kind": "Text",
       "translation": "点击设置快捷键。"
@@ -1419,6 +1563,10 @@
       "kind": "Text",
       "translation": "点击潮吹喷出的位置 (Esc：取消)"
     },
+    "Click where the glass goes, then everything's poured in there.": {
+      "kind": "Text",
+      "translation": "点击放置杯子的位置，然后把所有配料倒进去。"
+    },
     "Click where to aim (Esc: cancel)": {
       "kind": "Text",
       "translation": "请点击瞄准位置（按 Esc 取消）"
@@ -1430,6 +1578,10 @@
     "Click your lips...": {
       "kind": "Button",
       "translation": "请点击你的嘴唇..."
+    },
+    "Click: a sip. Hold: keep drinking, Shift for faster.": {
+      "kind": "Text",
+      "translation": "单击：啜饮一口。按住：持续饮用，按住 Shift 可加快速度。"
     },
     "Climax": {
       "kind": "CollapsingHeader",
@@ -1495,6 +1647,10 @@
       "kind": "Text",
       "translation": "衣物层级"
     },
+    "Cocktails, coffee, tea, hot chocolate, milkshakes, sodas: the right glass, and everything poured into it.": {
+      "kind": "DrawListText",
+      "translation": "鸡尾酒、咖啡、茶饮、热巧克力、奶昔、汽水：选好对应的杯子，再倒入所有配料。"
+    },
     "Cocky": {
       "kind": "Combo",
       "translation": "得意洋洋"
@@ -1502,6 +1658,26 @@
     "Code": {
       "kind": "Text",
       "translation": "配对码"
+    },
+    "Coffee": {
+      "kind": "Text",
+      "translation": "咖啡"
+    },
+    "Coffee and cocoa": {
+      "kind": "MenuItem",
+      "translation": "咖啡与可可"
+    },
+    "Coffee cup": {
+      "kind": "DrawListText",
+      "translation": "咖啡杯"
+    },
+    "Coffee pot": {
+      "kind": "DrawListText",
+      "translation": "咖啡壶"
+    },
+    "Cola": {
+      "kind": "Text",
+      "translation": "可乐"
     },
     "Colour": {
       "kind": "Text",
@@ -1703,6 +1879,10 @@
       "kind": "DrawListText",
       "translation": "碟形香槟杯"
     },
+    "Cranberry": {
+      "kind": "Text",
+      "translation": "蔓越莓"
+    },
     "Crash test": {
       "kind": "Text",
       "translation": "崩溃测试"
@@ -1710,6 +1890,10 @@
     "Crazy": {
       "kind": "Combo",
       "translation": "疯狂"
+    },
+    "Creamer": {
+      "kind": "DrawListText",
+      "translation": "奶壶"
     },
     "Crossed": {
       "kind": "Button",
@@ -1751,6 +1935,10 @@
       "kind": "Text",
       "translation": "Ctrl + 左键"
     },
+    "Ctrl + Scroll": {
+      "kind": "Text",
+      "translation": "Ctrl + 滚轮"
+    },
     "Ctrl + Wheel": {
       "kind": "Text",
       "translation": "Ctrl + 滚轮"
@@ -1779,9 +1967,21 @@
       "kind": "Text",
       "translation": "拢持"
     },
+    "Cups": {
+      "kind": "DrawListText",
+      "translation": "杯类"
+    },
+    "Customize+": {
+      "kind": "Text",
+      "translation": "Customize+"
+    },
     "Customize+ off; saved to the plugin folder's expressions": {
       "kind": "Tooltip",
       "translation": "请关闭 Customize+；表情将保存至插件目录的 expressions 文件夹"
+    },
+    "Cut the end": {
+      "kind": "DrawListText",
+      "translation": "剪去雪茄头"
     },
     "Cycle poses with /slappy cpose while targeting them.": {
       "kind": "Text",
@@ -1815,6 +2015,10 @@
       "kind": "WindowTitle",
       "translation": "DPS 调试"
     },
+    "DPS is switched off.": {
+      "kind": "Text",
+      "translation": "DPS 已关闭。"
+    },
     "DPS is unavailable for this character.": {
       "kind": "Text",
       "translation": "此角色无法使用 DPS。"
@@ -1830,6 +2034,10 @@
     "DPS sounds": {
       "kind": "Text",
       "translation": "DPS 音效"
+    },
+    "DPS spots you moved yourself stay where you put them. Until a body is measured, the usual spots are used.": {
+      "kind": "Text",
+      "translation": "你手动调整过的 DPS 点位会保留在原处。在完成体型测量前，将使用默认点位。"
     },
     "DPS window": {
       "kind": "Button",
@@ -1907,6 +2115,10 @@
       "kind": "Text",
       "translation": "默认权限"
     },
+    "Default slots": {
+      "kind": "Text",
+      "translation": "恢复默认栏位"
+    },
     "Defaults": {
       "kind": "Button",
       "translation": "恢复默认"
@@ -1934,6 +2146,10 @@
     "Deny": {
       "kind": "Button",
       "translation": "拒绝"
+    },
+    "Dependencies": {
+      "kind": "Text",
+      "translation": "依赖插件"
     },
     "Depth": {
       "kind": "Text",
@@ -2159,9 +2375,13 @@
       "kind": "Text",
       "translation": "梳妆台"
     },
-    "Drink up": {
+    "Drink": {
       "kind": "DrawListText",
-      "translation": "一饮而尽"
+      "translation": "饮用"
+    },
+    "Drink it: water sobers you up.": {
+      "kind": "Text",
+      "translation": "喝掉它：喝水可以醒酒。"
     },
     "Drinks": {
       "kind": "Text",
@@ -2215,6 +2435,18 @@
       "kind": "Text",
       "translation": "下垂上限"
     },
+    "Drunk and high": {
+      "kind": "Text",
+      "translation": "醉酒与上头"
+    },
+    "Drunk screen": {
+      "kind": "Text",
+      "translation": "醉酒画面"
+    },
+    "Drunk walk": {
+      "kind": "Text",
+      "translation": "醉酒步态"
+    },
     "Dynamic Penetration System": {
       "kind": "Text",
       "translation": "动态插入系统 (DPS)"
@@ -2234,6 +2466,10 @@
     "Each area's own way, switched at the border (as before 0.1.1644).": {
       "kind": "Text",
       "translation": "各部位保持各自朝向，在边界处直接切换（与 0.1.1644 之前一致）。"
+    },
+    "Each is optional. Without one, only what it is for is missing.": {
+      "kind": "Text",
+      "translation": "各项均为可选。缺少某项时，仅无法使用其对应功能。"
     },
     "Each rope gets a thickness somewhere between these.": {
       "kind": "Tooltip",
@@ -2331,6 +2567,18 @@
       "kind": "Combo",
       "translation": "害羞"
     },
+    "Empties this slot, right away.": {
+      "kind": "Text",
+      "translation": "立即清空此栏位。"
+    },
+    "Empty": {
+      "kind": "Text",
+      "translation": "空"
+    },
+    "Empty it": {
+      "kind": "Selectable",
+      "translation": "倒空"
+    },
     "Enable": {
       "kind": "Text",
       "translation": "启用"
@@ -2375,9 +2623,17 @@
       "kind": "Tooltip",
       "translation": "结束所有与你相关的互动——包括你发起的及他人的"
     },
+    "Ends it now and keeps it on the bar.": {
+      "kind": "Text",
+      "translation": "立即结束当前动作，但仍保留在快捷栏上。"
+    },
     "Endure": {
       "kind": "Combo",
       "translation": "忍耐"
+    },
+    "Energy drink": {
+      "kind": "DrawListText",
+      "translation": "能量饮料"
     },
     "Enter": {
       "kind": "Text",
@@ -2394,6 +2650,10 @@
     "Escalate": {
       "kind": "Text",
       "translation": "递增"
+    },
+    "Espresso cup": {
+      "kind": "DrawListText",
+      "translation": "意式浓缩杯"
     },
     "Even strokes, in and out.": {
       "kind": "Text",
@@ -2615,9 +2875,17 @@
       "kind": "Text",
       "translation": "对战"
     },
-    "Filled": {
+    "Fill it up": {
+      "kind": "Selectable",
+      "translation": "倒满"
+    },
+    "Fill up": {
       "kind": "Text",
-      "translation": "已倒满"
+      "translation": "倒满"
+    },
+    "Find": {
+      "kind": "Text",
+      "translation": "查找"
     },
     "Find an animation": {
       "kind": "Text",
@@ -2683,6 +2951,14 @@
       "kind": "Text",
       "translation": "请先完成当前手势"
     },
+    "Finish this first.": {
+      "kind": "Text",
+      "translation": "请先完成当前操作。"
+    },
+    "Finish what you're doing with it first.": {
+      "kind": "Text",
+      "translation": "请先完成手上正在进行的操作。"
+    },
     "Firm": {
       "kind": "Combo",
       "translation": "紧实"
@@ -2710,6 +2986,10 @@
     "Fist up": {
       "kind": "Text",
       "translation": "拳头抬高"
+    },
+    "Fit to each body": {
+      "kind": "Text",
+      "translation": "按各自体型适配"
     },
     "Fits what's in it": {
       "kind": "Checkbox",
@@ -2774,6 +3054,10 @@
     "Following by hand or leash is unavailable in duties and PvP.": {
       "kind": "Text",
       "translation": "在副本和 PvP 中无法通过牵手或牵引绳跟随。"
+    },
+    "Foot": {
+      "kind": "Text",
+      "translation": "脚"
     },
     "For reference: posing 16 m from the camera (5 m round you), fluid on pairs 4 m, jiggle 18 m.": {
       "kind": "Text",
@@ -2871,6 +3155,10 @@
       "kind": "Text",
       "translation": "距根部位置"
     },
+    "Fruit": {
+      "kind": "MenuItem",
+      "translation": "水果"
+    },
     "Full": {
       "kind": "Text",
       "translation": "完整"
@@ -2963,6 +3251,18 @@
       "kind": "Combo",
       "translation": "主动方"
     },
+    "Glamourer": {
+      "kind": "Text",
+      "translation": "Glamourer"
+    },
+    "Glass ashtray": {
+      "kind": "DrawListText",
+      "translation": "玻璃烟灰缸"
+    },
+    "Glasses": {
+      "kind": "DrawListText",
+      "translation": "玻璃杯"
+    },
     "Glow": {
       "kind": "Text",
       "translation": "自发光"
@@ -2978,6 +3278,10 @@
     "Goes soft when left alone, hard when touched.": {
       "kind": "Tooltip",
       "translation": "放置不管时会变软，受到触碰时会变硬。"
+    },
+    "Goes to head": {
+      "kind": "Text",
+      "translation": "上头速度"
     },
     "Gold": {
       "kind": "Selectable",
@@ -3019,9 +3323,9 @@
       "kind": "Text",
       "translation": "抓摸或拍打"
     },
-    "Grab surfaces (test)": {
-      "kind": "Checkbox",
-      "translation": "表面抓取（测试）"
+    "Grab walls, tables and other things around you. Crouch key + scroll wheel: bend over it. Hover your feet or knees there to pose your legs.": {
+      "kind": "Text",
+      "translation": "扶住周围的墙壁、桌子等物体。按住下蹲键 + 滚轮：伏在上面。将鼠标悬停在脚部或膝盖处可调整腿部姿势。"
     },
     "Grab with both hands and hold still.": {
       "kind": "Text",
@@ -3054,6 +3358,10 @@
     "Grabs, slaps and kisses with the mouse are this actor's, not yours, while it's picked - and the\nclimax heart is its own: Cum, Aimed cum, Clean up, Push out.\nYour own hands stay as they are. On your screen only - your pairs never see it.": {
       "kind": "Tooltip",
       "translation": "选中此演员期间，你用鼠标进行的抓握、拍打和亲吻均由此演员执行而非你自己，\n高潮爱心也对应此演员：射精、定点射精、清理、挤出。\n你自己的双手保持原状。仅在你本地屏幕生效——你的同步好友不会看到。"
+    },
+    "Grenadine": {
+      "kind": "Text",
+      "translation": "红石榴糖浆"
     },
     "Grid": {
       "kind": "Checkbox",
@@ -3170,6 +3478,14 @@
     "Hand lock on": {
       "kind": "Text",
       "translation": "手部锁定已开启"
+    },
+    "Hand off it": {
+      "kind": "Selectable",
+      "translation": "松开手"
+    },
+    "Hand on it": {
+      "kind": "Selectable",
+      "translation": "扶住它"
     },
     "Hand preview for grabs": {
       "kind": "Text",
@@ -3331,6 +3647,10 @@
       "kind": "DrawListText",
       "translation": "牵手"
     },
+    "Hands on objects": {
+      "kind": "Text",
+      "translation": "手扶物体"
+    },
     "Handshake": {
       "kind": "Text",
       "translation": "握手"
@@ -3459,6 +3779,10 @@
       "kind": "Text",
       "translation": "隐藏除指令帮助以外的插件消息。"
     },
+    "Hide the Quick Bar": {
+      "kind": "Text",
+      "translation": "隐藏快捷栏"
+    },
     "Hide with UI": {
       "kind": "Checkbox",
       "translation": "随 UI 隐藏"
@@ -3479,6 +3803,10 @@
       "kind": "Text",
       "translation": "击掌"
     },
+    "High screen": {
+      "kind": "Text",
+      "translation": "迷幻画面"
+    },
     "Highball": {
       "kind": "DrawListText",
       "translation": "高球杯"
@@ -3495,6 +3823,10 @@
       "kind": "Button",
       "translation": "按住"
     },
+    "Hold Ctrl and scroll over the bar to make it bigger or smaller.": {
+      "kind": "Text",
+      "translation": "在快捷栏上按住 Ctrl 并滚动滚轮以放大或缩小。"
+    },
     "Hold LMB": {
       "kind": "Text",
       "translation": "按住左键"
@@ -3503,9 +3835,33 @@
       "kind": "Text",
       "translation": "按住空格键拍照，照片会自动保存并复制到剪贴板。\n右键点击打开保存文件夹。"
     },
+    "Hold a blowtorch in the other hand": {
+      "kind": "Text",
+      "translation": "请用另一只手拿喷火枪"
+    },
+    "Hold a cutter in the other hand": {
+      "kind": "Text",
+      "translation": "请用另一只手拿雪茄剪"
+    },
+    "Hold a drink in the other hand.": {
+      "kind": "Text",
+      "translation": "请用另一只手拿一杯饮品。"
+    },
+    "Hold a filled one": {
+      "kind": "Text",
+      "translation": "请手持一杯已装满的饮品"
+    },
+    "Hold a glass in your other hand.": {
+      "kind": "Text",
+      "translation": "请用另一只手拿一个杯子。"
+    },
     "Hold a lighter in the other hand": {
       "kind": "Text",
       "translation": "另一只手请拿好打火机"
+    },
+    "Hold a matchbox in the other hand": {
+      "kind": "Text",
+      "translation": "请用另一只手拿火柴盒"
     },
     "Hold a pack in the other hand": {
       "kind": "Text",
@@ -3519,9 +3875,13 @@
       "kind": "Text",
       "translation": "请拿一个空的"
     },
-    "Hold an open glass with room in your other hand.": {
+    "Hold an open glass with room in the other hand, or put one down in reach.": {
       "kind": "Text",
-      "translation": "请在另一只手拿一个敞口且未满的杯子。"
+      "translation": "请用另一只手拿一个还有余量的敞口杯，或在触手可及处放一个。"
+    },
+    "Hold an open glass with room in your other hand, or put one down in reach.": {
+      "kind": "Text",
+      "translation": "请用另一只手拿一个还有余量的敞口杯，或在触手可及处放一个。"
     },
     "Hold and click to slap. Keep holding to grab.": {
       "kind": "Text",
@@ -3579,6 +3939,10 @@
       "kind": "Tooltip",
       "translation": "按住模式：按住即亲吻目标嘴唇，松开则结束。\n切换模式：按一次开始亲吻，再按一次结束。"
     },
+    "Hold one down for more. A click adds a splash.": {
+      "kind": "Text",
+      "translation": "按住可多倒一些，单击仅加少许。"
+    },
     "Hold the grab key and move the mouse slowly over the body. Don't click.": {
       "kind": "Text",
       "translation": "按住抓取键并在身体上缓慢移动鼠标，不要点击。"
@@ -3610,6 +3974,10 @@
     "Hold your target's hand": {
       "kind": "Text",
       "translation": "牵起目标的手"
+    },
+    "Hold: keep drinking": {
+      "kind": "DrawListText",
+      "translation": "按住：持续饮用"
     },
     "Hold: on while the key's held.\nToggle: press once on, once off.": {
       "kind": "Text",
@@ -3659,9 +4027,17 @@
       "kind": "Button",
       "translation": "头角"
     },
+    "Hot chocolate": {
+      "kind": "Text",
+      "translation": "热巧克力"
+    },
     "Hot pink": {
       "kind": "Text",
       "translation": "艳粉"
+    },
+    "House specials": {
+      "kind": "Text",
+      "translation": "招牌特调"
     },
     "Hover a raised hand or elbow to move it.": {
       "kind": "Text",
@@ -3670,6 +4046,10 @@
     "Hover over a permission for details.": {
       "kind": "Text",
       "translation": "将鼠标悬停在权限项上查看详情。"
+    },
+    "How big the bar is.": {
+      "kind": "Text",
+      "translation": "快捷栏的尺寸大小。"
     },
     "How big the drops and drips are.": {
       "kind": "Tooltip",
@@ -3827,9 +4207,17 @@
       "kind": "Text",
       "translation": "胸部沿其上下滑动的幅度"
     },
+    "How fast a drink works. 0: you drink all night and feel nothing.": {
+      "kind": "Text",
+      "translation": "酒精起效的速度。0：喝一整晚也没感觉。"
+    },
     "How fast every DPS posed here goes": {
       "kind": "Text",
       "translation": "此处所有 DPS 姿势的动作速度"
+    },
+    "How fast it goes. 1: a drink in about a quarter of an hour.": {
+      "kind": "Text",
+      "translation": "效果消退的速度。1：喝一杯约一刻钟消退。"
     },
     "How fast it wobbles (before the Bounce speed setting).": {
       "kind": "Tooltip",
@@ -4031,6 +4419,10 @@
       "kind": "Tooltip",
       "translation": "防止穿模时手臂的判定粗细（1 约等于上臂 8 厘米、前臂 6.5 厘米）。"
     },
+    "How visible the bar is while your mouse is off it.": {
+      "kind": "Text",
+      "translation": "鼠标移开时快捷栏的可见度。"
+    },
     "How you and your pairs see the phone in Me before a selfie.": {
       "kind": "Text",
       "translation": "在自拍前，你和配对对象在“本人”视角下看到的手机状态。"
@@ -4054,6 +4446,26 @@
     "I have a pussy": {
       "kind": "Checkbox",
       "translation": "我有阴道"
+    },
+    "Ice": {
+      "kind": "Text",
+      "translation": "冰块"
+    },
+    "Ice, a straw, cream, a slice: your other hand puts it on.": {
+      "kind": "Text",
+      "translation": "冰块、吸管、奶油、水果片：由你的另一只手添上去。"
+    },
+    "Iced cup": {
+      "kind": "DrawListText",
+      "translation": "冰饮杯"
+    },
+    "Icon size": {
+      "kind": "Text",
+      "translation": "图标大小"
+    },
+    "Idle opacity": {
+      "kind": "Text",
+      "translation": "闲置透明度"
     },
     "If kisses miss, select the center of your lips on your character.": {
       "kind": "Text",
@@ -4127,6 +4539,10 @@
       "kind": "Text",
       "translation": "拳中位置：朝向拇指"
     },
+    "In the lips": {
+      "kind": "Text",
+      "translation": "在唇间"
+    },
     "Include tongue movement with Matching Face.": {
       "kind": "Text",
       "translation": "启用配套表情时包含舌头动作。"
@@ -4179,6 +4595,10 @@
       "kind": "ComboLabel",
       "translation": "进入"
     },
+    "Into a glass: in your other hand, or put down in reach. Hold to keep pouring, Shift for faster. A click pours a measure.": {
+      "kind": "Text",
+      "translation": "倒入杯中：杯子可拿在另一只手里，或放在触手可及处。按住持续倾倒，按住 Shift 可加快速度。单击倒入一份量。"
+    },
     "Invalid sync server": {
       "kind": "Text",
       "translation": "无效的同步服务器"
@@ -4222,6 +4642,26 @@
     "It hits back": {
       "kind": "Checkbox",
       "translation": "允许替身反击"
+    },
+    "It stays on what it's touching.": {
+      "kind": "Text",
+      "translation": "它会保持贴在所接触的物体上。"
+    },
+    "It takes both hands - put the phone away first.": {
+      "kind": "Text",
+      "translation": "这需要双手操作——请先收起手机。"
+    },
+    "It's empty.": {
+      "kind": "Text",
+      "translation": "里面是空的。"
+    },
+    "It's full": {
+      "kind": "Text",
+      "translation": "已经满了"
+    },
+    "It's full.": {
+      "kind": "Text",
+      "translation": "已经满了。"
     },
     "Its animation: find an emote...": {
       "kind": "Text",
@@ -4278,6 +4718,10 @@
     "Just you come.": {
       "kind": "Tooltip",
       "translation": "仅你自己高潮/射精。"
+    },
+    "Keep": {
+      "kind": "Button",
+      "translation": "保留"
     },
     "Keep Expression": {
       "kind": "Text",
@@ -4339,6 +4783,10 @@
       "kind": "Text",
       "translation": "让持机手避开画面（仅自己的画面可见）"
     },
+    "Keep sipping": {
+      "kind": "Selectable",
+      "translation": "继续啜饮"
+    },
     "Keep the arm out of the body": {
       "kind": "Checkbox",
       "translation": "防止手臂穿入身体"
@@ -4347,9 +4795,21 @@
       "kind": "Text",
       "translation": "固定屏幕提示的位置。关闭后可任意拖动。"
     },
+    "Keep this": {
+      "kind": "Text",
+      "translation": "保留此项"
+    },
     "Keeps off the body": {
       "kind": "Text",
       "translation": "离身间距"
+    },
+    "Keeps the Quick Bar on your screen.": {
+      "kind": "Text",
+      "translation": "使快捷栏保持显示在屏幕上。"
+    },
+    "Keeps the bar on your screen while you fight.": {
+      "kind": "Text",
+      "translation": "战斗期间仍在屏幕上显示快捷栏。"
     },
     "Kept deep, short strokes.": {
       "kind": "Text",
@@ -4426,6 +4886,10 @@
     "Kissing.\nTicked: they can kiss you without asking.\nUnticked: you get asked first - Accept Once, Always Accept or Deny.": {
       "kind": "Tooltip",
       "translation": "亲吻。\n勾选：对方无需询问即可亲吻你。\n取消勾选：会先询问你——接受一次、始终接受或拒绝。"
+    },
+    "Knee": {
+      "kind": "Text",
+      "translation": "膝盖"
     },
     "Kneel down to clip it on (when it's low)": {
       "kind": "Checkbox",
@@ -4526,6 +4990,10 @@
     "Leash and chain": {
       "kind": "Text",
       "translation": "牵引绳与锁链"
+    },
+    "Leash looks, partial undressing and your mods on copies of you.": {
+      "kind": "Text",
+      "translation": "牵引绳外观、局部脱衣，以及在你分身上的模组效果。"
     },
     "Leash size": {
       "kind": "Text",
@@ -4687,6 +5155,10 @@
       "kind": "Text",
       "translation": "长度"
     },
+    "Less motion on screen": {
+      "kind": "Text",
+      "translation": "减少画面晃动"
+    },
     "Let go": {
       "kind": "Button",
       "translation": "松开"
@@ -4710,6 +5182,10 @@
     "Let go past arm's length (%)": {
       "kind": "Text",
       "translation": "超出臂长时松开 (%)"
+    },
+    "Let go when it's enough": {
+      "kind": "Text",
+      "translation": "够了就松手"
     },
     "Let go when turned away (deg)": {
       "kind": "Text",
@@ -4755,6 +5231,14 @@
       "kind": "Checkbox",
       "translation": "自动舔舐"
     },
+    "Lid": {
+      "kind": "Text",
+      "translation": "杯盖"
+    },
+    "Lift": {
+      "kind": "Text",
+      "translation": "抬起"
+    },
     "Lift (deg)": {
       "kind": "Text",
       "translation": "抬升 (度)"
@@ -4783,9 +5267,17 @@
       "kind": "Text",
       "translation": "类似牵手——不过是用牵引绳"
     },
+    "Lime": {
+      "kind": "Text",
+      "translation": "青柠"
+    },
     "Lined up on your partner before it starts - SimpleHeels moves you; animations synced with them.": {
       "kind": "Tooltip",
       "translation": "开始前与伴侣对齐位置——由 SimpleHeels 移动你的位置，并与对方同步动画。"
+    },
+    "Lines you up with your partner before a DPS.": {
+      "kind": "Text",
+      "translation": "在开始 DPS 前将你与搭档的位置对齐。"
     },
     "Lip Bite": {
       "kind": "Combo",
@@ -4810,6 +5302,10 @@
     "Lips: empty": {
       "kind": "Text",
       "translation": "嘴里：空"
+    },
+    "Liqueurs": {
+      "kind": "MenuItem",
+      "translation": "利口酒"
     },
     "Liquids": {
       "kind": "CollapsingHeader",
@@ -4919,6 +5415,26 @@
       "kind": "Button",
       "translation": "生成我的替身"
     },
+    "Make a drink": {
+      "kind": "MenuItem",
+      "translation": "调制饮品"
+    },
+    "Make in hand": {
+      "kind": "Selectable",
+      "translation": "手持调制"
+    },
+    "Manage": {
+      "kind": "Text",
+      "translation": "管理"
+    },
+    "Marble ashtray": {
+      "kind": "DrawListText",
+      "translation": "大理石烟灰缸"
+    },
+    "Marshmallows": {
+      "kind": "Text",
+      "translation": "棉花糖"
+    },
     "Martini": {
       "kind": "DrawListText",
       "translation": "马天尼杯"
@@ -4926,6 +5442,10 @@
     "Match the stroke": {
       "kind": "ComboPreview",
       "translation": "随抽插节奏"
+    },
+    "Matches": {
+      "kind": "DrawListText",
+      "translation": "火柴"
     },
     "Matching Face": {
       "kind": "Text",
@@ -4963,6 +5483,10 @@
       "kind": "Button",
       "translation": "重新测量"
     },
+    "Melon": {
+      "kind": "Text",
+      "translation": "蜜瓜"
+    },
     "Metal": {
       "kind": "Text",
       "translation": "金属"
@@ -4999,9 +5523,17 @@
       "kind": "Text",
       "translation": "挤奶"
     },
+    "Milk and cream": {
+      "kind": "MenuItem",
+      "translation": "牛奶与奶油"
+    },
     "Milk thickness": {
       "kind": "Text",
       "translation": "乳汁浓稠度"
+    },
+    "Mint": {
+      "kind": "Text",
+      "translation": "薄荷"
     },
     "Mirror": {
       "kind": "Text",
@@ -5026,6 +5558,10 @@
     "Mirror other hand": {
       "kind": "Text",
       "translation": "镜像另一只手"
+    },
+    "Mirror other leg": {
+      "kind": "Text",
+      "translation": "镜像另一条腿"
     },
     "Mirror tits": {
       "kind": "Checkbox",
@@ -5062,6 +5598,10 @@
     "Money": {
       "kind": "Combo",
       "translation": "数钱"
+    },
+    "More": {
+      "kind": "Text",
+      "translation": "更多"
     },
     "More elbow examples": {
       "kind": "Checkbox",
@@ -5127,10 +5667,6 @@
       "kind": "Text",
       "translation": "在第一人称视角下将头部下移。"
     },
-    "Move the source hand closer to the glass": {
-      "kind": "Text",
-      "translation": "请将倒饮品的手移近杯子"
-    },
     "Move the wrist clear of the lens in Selfie and Back. Other people see the normal grip.": {
       "kind": "Text",
       "translation": "在“自拍”和“后置”模式下将手腕移出镜头遮挡范围。其他玩家仍会看到正常的握持姿势。"
@@ -5171,9 +5707,17 @@
       "kind": "Tooltip",
       "translation": "微调你的位置和朝向——会在自动对齐（如果已启用）的基础上进行偏移。"
     },
+    "Moves the bar back to where it started, right away.": {
+      "kind": "Text",
+      "translation": "立即将快捷栏重置回初始位置。"
+    },
     "Muffled far off": {
       "kind": "Text",
       "translation": "远距离声音发闷"
+    },
+    "Mug": {
+      "kind": "DrawListText",
+      "translation": "马克杯"
     },
     "Mute": {
       "kind": "Text",
@@ -5267,6 +5811,14 @@
       "kind": "Tooltip",
       "translation": "绝不会超过此上限——以下各项强度均为此值的比例。"
     },
+    "News camera": {
+      "kind": "DrawListText",
+      "translation": "新闻摄像机"
+    },
+    "News mic": {
+      "kind": "DrawListText",
+      "translation": "新闻话筒"
+    },
     "Next": {
       "kind": "Text",
       "translation": "下一步"
@@ -5307,9 +5859,21 @@
       "kind": "Text",
       "translation": "当前无进行中的互动"
     },
+    "No alcohol": {
+      "kind": "Text",
+      "translation": "无酒精"
+    },
     "No animation of yours to copy.": {
       "kind": "Text",
       "translation": "没有可复制的自身动作动画。"
+    },
+    "No ashtray in reach": {
+      "kind": "Text",
+      "translation": "附近没有烟灰缸"
+    },
+    "No ashtray in reach.": {
+      "kind": "Text",
+      "translation": "附近没有烟灰缸。"
     },
     "No balloons in GPose.": {
       "kind": "Text",
@@ -5346,6 +5910,10 @@
     "No free slot for an actor.": {
       "kind": "Text",
       "translation": "没有可用的演员栏位。"
+    },
+    "No hookah in reach": {
+      "kind": "Text",
+      "translation": "附近没有水烟壶"
     },
     "No keybind for this one.": {
       "kind": "Text",
@@ -5447,6 +6015,10 @@
       "kind": "Text",
       "translation": "重装插件或更换电脑后出现此提示属正常现象。如不确定，请向对方确认。"
     },
+    "Not available right now.": {
+      "kind": "Text",
+      "translation": "当前不可用。"
+    },
     "Not connected - is Intiface Central running with its server started?": {
       "kind": "Text",
       "translation": "未连接——请检查 Intiface Central 是否正在运行且已启动服务器？"
@@ -5459,9 +6031,21 @@
       "kind": "Text",
       "translation": "不适用于拉拉菲尔族。"
     },
+    "Not in a duty, PvP or GPose.": {
+      "kind": "Text",
+      "translation": "无法在副本、PvP 或集体动作中使用。"
+    },
     "Not in a hand": {
       "kind": "Text",
       "translation": "未拿在手中"
+    },
+    "Not installed": {
+      "kind": "Text",
+      "translation": "未安装"
+    },
+    "Not running": {
+      "kind": "Text",
+      "translation": "未运行"
     },
     "Not set": {
       "kind": "Button",
@@ -5483,9 +6067,41 @@
       "kind": "ComboPreview",
       "translation": "无"
     },
+    "Nothing found.": {
+      "kind": "Text",
+      "translation": "未找到任何内容。"
+    },
+    "Nothing here to light.": {
+      "kind": "Text",
+      "translation": "这里没有可点燃的东西。"
+    },
+    "Nothing here yet.": {
+      "kind": "Text",
+      "translation": "这里还没有任何内容。"
+    },
+    "Nothing in it.": {
+      "kind": "Text",
+      "translation": "里面什么也没有。"
+    },
     "Nothing playing.": {
       "kind": "Text",
       "translation": "当前未播放任何动画。"
+    },
+    "Nothing to rest it in": {
+      "kind": "Text",
+      "translation": "没有可以搁置的容器"
+    },
+    "Nothing to stir": {
+      "kind": "Text",
+      "translation": "没有可搅拌的内容"
+    },
+    "Nothing to stir it with": {
+      "kind": "Text",
+      "translation": "没有可用来搅拌的工具"
+    },
+    "Nothing to take it out of": {
+      "kind": "Text",
+      "translation": "没有可取出的容器"
     },
     "Notifications": {
       "kind": "Text",
@@ -5547,6 +6163,10 @@
       "kind": "Text",
       "translation": "关闭：所有部位均使用张开的手掌，手指仅平贴在皮肤上。"
     },
+    "Offer": {
+      "kind": "DrawListText",
+      "translation": "递给对方"
+    },
     "Offline": {
       "kind": "Text",
       "translation": "离线"
@@ -5587,9 +6207,17 @@
       "kind": "Tooltip",
       "translation": "作用于阴茎时：撸动覆盖的长度比例。\n作用于小穴时：从外部爱抚（低）到手指深入（高）。"
     },
+    "On a table, a counter or the ground near you.": {
+      "kind": "Text",
+      "translation": "放在你附近的桌子、吧台或地面上。"
+    },
     "On screen": {
       "kind": "Checkbox",
       "translation": "屏幕显示"
+    },
+    "On the rim": {
+      "kind": "Text",
+      "translation": "挂在杯沿"
     },
     "On top of the game's own sound effects volume.": {
       "kind": "Text",
@@ -5663,6 +6291,10 @@
       "kind": "Text",
       "translation": "仅对来自此玩家的邀请生效。"
     },
+    "Only how you're drawn: you still go exactly where you steer.": {
+      "kind": "Text",
+      "translation": "仅影响角色外观表现：实际移动方向仍完全按你的操控走。"
+    },
     "Only in GPose.": {
       "kind": "Text",
       "translation": "仅在 GPose 中可用。"
@@ -5691,6 +6323,10 @@
       "kind": "Text",
       "translation": "仅拾取穿过躯干（从胯部到颈部，躺下时随之放平）的平面面向镜头一侧且朝向镜头的皮肤。打开此窗口时会在角色身上绘制该平面。"
     },
+    "Only the colours and the blur: nothing swims, doubles or trails.": {
+      "kind": "Text",
+      "translation": "仅保留色彩与模糊效果：画面不会晃动、重影或拖尾。"
+    },
     "Only what's done to you or by you - nobody else's. Nothing leaves this PC.": {
       "kind": "Text",
       "translation": "仅响应作用于你或由你发起的互动——不含他人。所有数据均不会离开本机。"
@@ -5699,6 +6335,10 @@
       "kind": "Text",
       "translation": "在自拍与后置模式下，只有你能看到此灯光。"
     },
+    "Open": {
+      "kind": "Text",
+      "translation": "打开"
+    },
     "Open DPS automatically": {
       "kind": "Text",
       "translation": "自动打开 DPS 窗口"
@@ -5706,6 +6346,10 @@
     "Open Slappy & Grabby settings. /slappy on | off: the whole plugin. /slappy stop (or letgo): let go of everything. /slappy clean: wipe all the cum around away (clean me: just you). /slappy climax: the heart's buttons out (again: away). /slappy cum: climax now. /slappy soft | hard: your penis (/slappy penis 0-100: how hard). /slappy flood (extreme) (pussy | anus): let it out. /slappy unleash: slip off a pair's leash. /slappy move: drag the status notes where you want them.": {
       "kind": "CommandHelp",
       "translation": "打开 Slappy & Grabby 设置。/slappy on | off：开关整个插件。/slappy stop（或 letgo）：松开所有互动。/slappy clean：清除周围所有精液（clean me：仅清除自己身上的）。/slappy climax：展开爱心菜单按钮（再次输入收起）。/slappy cum：立即高潮。/slappy soft | hard：控制阴茎疲软/勃起（/slappy penis 0-100：设置硬度）。/slappy flood (extreme) (pussy | anus)：排出体内液体。/slappy unleash：挣脱配对对象的牵引绳。/slappy move：拖动调整状态提示的位置。"
+    },
+    "Open and drink": {
+      "kind": "DrawListText",
+      "translation": "打开并饮用"
     },
     "Open default permissions and requests": {
       "kind": "DrawListText",
@@ -5718,6 +6362,10 @@
     "Open in separate window": {
       "kind": "Text",
       "translation": "在独立窗口中打开"
+    },
+    "Open it": {
+      "kind": "Selectable",
+      "translation": "打开它"
     },
     "Open pair settings": {
       "kind": "DrawListText",
@@ -5763,9 +6411,21 @@
       "kind": "Text",
       "translation": "打开此菜单"
     },
+    "Or drag a button here from the main, Signs or RP Props window.": {
+      "kind": "Text",
+      "translation": "或从主窗口、手势（Signs）或 RP 道具窗口拖一个按钮到这里。"
+    },
+    "Or scroll with the mouse on it.": {
+      "kind": "Text",
+      "translation": "也可以直接在上面滚动鼠标滚轮。"
+    },
     "Oral": {
       "kind": "CollapsingHeader",
       "translation": "口交"
+    },
+    "Orange": {
+      "kind": "Text",
+      "translation": "橙子"
     },
     "Orbit": {
       "kind": "Text",
@@ -5790,6 +6450,10 @@
     "Other player's sync code": {
       "kind": "Text",
       "translation": "对方玩家的同步码"
+    },
+    "Other plugins": {
+      "kind": "Text",
+      "translation": "其他插件"
     },
     "Others can kiss you": {
       "kind": "Text",
@@ -5859,6 +6523,10 @@
       "kind": "Text",
       "translation": "朝向镜头方向"
     },
+    "Outdated": {
+      "kind": "Text",
+      "translation": "版本过旧"
+    },
     "Over how much height it turns from down to up (small: sudden, big: gradual).": {
       "kind": "Tooltip",
       "translation": "在多大高度范围内从朝下转为朝上（小：突变，大：渐进）。"
@@ -5903,6 +6571,14 @@
       "kind": "Text",
       "translation": "配对对象不可用、超出距离或正忙。"
     },
+    "Pairs can take what I put down": {
+      "kind": "Text",
+      "translation": "同步好友可拿取我放下的物品"
+    },
+    "Pairs see it too.": {
+      "kind": "Text",
+      "translation": "同步好友也能看到。"
+    },
     "Pairs walking with me: their real character (held and placed - no copy)": {
       "kind": "Checkbox",
       "translation": "与我同行的配对对象：使用其真实角色（直接控制位置，不生成替身）"
@@ -5919,6 +6595,10 @@
       "kind": "Text",
       "translation": "掌心向上翻转"
     },
+    "Paper cup": {
+      "kind": "DrawListText",
+      "translation": "纸杯"
+    },
     "Part of an animation's name (e.g. landing, damage, stagger, knock) - Try plays it on the first one\non your leash (else your target, else you); Use makes it the yank's.": {
       "kind": "Tooltip",
       "translation": "输入动作名称的一部分（如 landing、damage、stagger、knock）——点击“试播”将在你牵引的第一个人身上播放\n（若无则在目标或自己身上播放）；点击“应用”可将其设为猛拉动作。"
@@ -5926,6 +6606,18 @@
     "Partial undressing": {
       "kind": "Text",
       "translation": "局部脱衣"
+    },
+    "Partner animations this player starts with you through Plappy.": {
+      "kind": "Text",
+      "translation": "该玩家通过 Plappy 与你发起的互动动作。"
+    },
+    "Partner animations this player starts with you through Plappy.\nPlappy hasn't been seen on their side.": {
+      "kind": "Text",
+      "translation": "该玩家通过 Plappy 与你发起的互动动作。\n未检测到对方安装 Plappy。"
+    },
+    "Partner animations this player starts with you through Plappy.\nThey have Plappy.": {
+      "kind": "Text",
+      "translation": "该玩家通过 Plappy 与你发起的互动动作。\n对方已安装 Plappy。"
     },
     "Partner copy": {
       "kind": "Text",
@@ -5983,6 +6675,10 @@
       "kind": "Button",
       "translation": "比耶"
     },
+    "Pearls": {
+      "kind": "Text",
+      "translation": "珍珠"
+    },
     "Penis": {
       "kind": "Checkbox",
       "translation": "阴茎"
@@ -6018,6 +6714,10 @@
     "Penis thickness (cm)": {
       "kind": "Text",
       "translation": "阴茎粗细 (cm)"
+    },
+    "Penumbra": {
+      "kind": "Text",
+      "translation": "Penumbra"
     },
     "Penumbra didn't say what you're drawn with - left as it is.": {
       "kind": "Text",
@@ -6126,6 +6826,10 @@
     "Pick a toy for it below.": {
       "kind": "Text",
       "translation": "在下方为其选择一个玩具。"
+    },
+    "Pick an action for this slot.": {
+      "kind": "Text",
+      "translation": "为此栏位选择一个动作。"
     },
     "Pick an expression first.": {
       "kind": "Text",
@@ -6239,6 +6943,10 @@
       "kind": "Text",
       "translation": "捏持"
     },
+    "Pineapple": {
+      "kind": "Text",
+      "translation": "菠萝"
+    },
     "Pink": {
       "kind": "Tooltip",
       "translation": "粉色"
@@ -6251,9 +6959,21 @@
       "kind": "Text",
       "translation": "俯仰角"
     },
+    "Place and make": {
+      "kind": "Selectable",
+      "translation": "放下调制"
+    },
     "Plap impact sounds": {
       "kind": "CollapsingHeader",
       "translation": "啪啪撞击声"
+    },
+    "Plappy": {
+      "kind": "Text",
+      "translation": "Plappy"
+    },
+    "Plappy's library: pick a partner animation and play it with your pairs - again: away.  (/plappy)": {
+      "kind": "Text",
+      "translation": "Plappy 动作库：选择一个互动动作与同步好友一起播放；再按一次收起。（/plappy）"
     },
     "Play": {
       "kind": "Button",
@@ -6315,6 +7035,10 @@
       "kind": "Text",
       "translation": "插件音效设置"
     },
+    "Plugins Slappy works with": {
+      "kind": "Text",
+      "translation": "与 Slappy 配合使用的插件"
+    },
     "Point": {
       "kind": "Combo",
       "translation": "指向"
@@ -6355,6 +7079,10 @@
       "kind": "Text",
       "translation": "位置 · 默认"
     },
+    "Pots": {
+      "kind": "DrawListText",
+      "translation": "壶类"
+    },
     "Pound": {
       "kind": "Combo",
       "translation": "猛击"
@@ -6362,6 +7090,14 @@
     "Pour": {
       "kind": "DrawListText",
       "translation": "倾倒"
+    },
+    "Pour into it": {
+      "kind": "Text",
+      "translation": "倒入其中"
+    },
+    "Pour slowly, in layers": {
+      "kind": "Text",
+      "translation": "缓缓分层倒入"
     },
     "Power": {
       "kind": "Text",
@@ -6435,9 +7171,17 @@
       "kind": "Text",
       "translation": "上一个手势"
     },
+    "Prop bubble": {
+      "kind": "Text",
+      "translation": "道具气泡"
+    },
     "Props": {
       "kind": "Text",
       "translation": "道具"
+    },
+    "Props, phone, toys, leashes and liquids. Room for more at once. Turn off if they don't show.": {
+      "kind": "Text",
+      "translation": "道具、手机、玩具、牵引绳与液体。允许同时显示更多内容；如无法正常显示请关闭。"
     },
     "Pucker Up": {
       "kind": "Combo",
@@ -6511,13 +7255,25 @@
       "kind": "Checkbox",
       "translation": "潮吹高潮"
     },
+    "Put a hookah down in reach.": {
+      "kind": "Text",
+      "translation": "在触手可及处放一个水烟壶。"
+    },
     "Put all away": {
       "kind": "Text",
       "translation": "全部收起"
     },
+    "Put an ashtray down in reach.": {
+      "kind": "Text",
+      "translation": "在触手可及处放一个烟灰缸。"
+    },
     "Put away": {
       "kind": "Text",
       "translation": "收起"
+    },
+    "Put cap on": {
+      "kind": "DrawListText",
+      "translation": "盖上瓶盖"
     },
     "Put down": {
       "kind": "Button",
@@ -6534,6 +7290,10 @@
     "Put it here again": {
       "kind": "Button",
       "translation": "重新放到这里"
+    },
+    "Put on any slot": {
+      "kind": "Text",
+      "translation": "放入任意栏位"
     },
     "Put out": {
       "kind": "Text",
@@ -6555,6 +7315,10 @@
       "kind": "Tooltip",
       "translation": "收起高潮爱心"
     },
+    "Put the coals out": {
+      "kind": "Selectable",
+      "translation": "熄灭炭火"
+    },
     "Put the phone away": {
       "kind": "Button",
       "translation": "收起手机"
@@ -6570,6 +7334,18 @@
     "Puts a hand on that part of your own character until you let go.": {
       "kind": "Tooltip",
       "translation": "将手放在你自己角色的该部位上，直到松开。"
+    },
+    "Quick Bar": {
+      "kind": "WindowTitle",
+      "translation": "快捷栏"
+    },
+    "Quick Bar - Pick an action": {
+      "kind": "WindowTitle",
+      "translation": "快捷栏 - 选择动作"
+    },
+    "Quick Bar settings": {
+      "kind": "Text",
+      "translation": "快捷栏设置"
     },
     "R Finger Anus": {
       "kind": "Combo",
@@ -6647,6 +7423,10 @@
       "kind": "Text",
       "translation": "就绪"
     },
+    "Ready ones, and those you've kept.": {
+      "kind": "DrawListText",
+      "translation": "成品饮品，以及你保存的配方。"
+    },
     "Rear camera": {
       "kind": "Text",
       "translation": "后置镜头"
@@ -6698,6 +7478,10 @@
     "Red": {
       "kind": "Tooltip",
       "translation": "红色"
+    },
+    "Red wine": {
+      "kind": "Text",
+      "translation": "红酒"
     },
     "Redirect grabs to your head.": {
       "kind": "Text",
@@ -6758,6 +7542,10 @@
     "Replace": {
       "kind": "Button",
       "translation": "替换"
+    },
+    "Replaces everything on the bar with the actions it came with.": {
+      "kind": "Text",
+      "translation": "将快捷栏上的所有内容重置为默认动作。"
     },
     "Replaces the favorite of that name.": {
       "kind": "Text",
@@ -6823,9 +7611,21 @@
       "kind": "Button",
       "translation": "恢复默认设置"
     },
+    "Resize": {
+      "kind": "Text",
+      "translation": "调整大小"
+    },
+    "Resize with Ctrl + Scroll": {
+      "kind": "Text",
+      "translation": "Ctrl + 滚轮缩放"
+    },
     "Respond to incoming pair emote invitations.": {
       "kind": "Text",
       "translation": "回应收到的双人情感动作邀请。"
+    },
+    "Respond to partner animations others start with you through Plappy.": {
+      "kind": "Text",
+      "translation": "回应他人通过 Plappy 向你发起的互动动作。"
     },
     "Responded, with no characters to sync.": {
       "kind": "Text",
@@ -6835,6 +7635,14 @@
       "kind": "Text",
       "translation": "将指尖轻抵在下唇上。"
     },
+    "Rest it": {
+      "kind": "Text",
+      "translation": "搁置"
+    },
+    "Rest it here": {
+      "kind": "Selectable",
+      "translation": "搁在这里"
+    },
     "Restart": {
       "kind": "Text",
       "translation": "重新开始"
@@ -6842,6 +7650,10 @@
     "Restore": {
       "kind": "Text",
       "translation": "恢复"
+    },
+    "Restore blend, tongue and drool settings. Keep the selected face and shared anchor points.": {
+      "kind": "DrawListText",
+      "translation": "恢复混合、舌头和口水设置。保留当前选择的脸型和共享锚点。"
     },
     "Restore default": {
       "kind": "Text",
@@ -7035,6 +7847,10 @@
       "kind": "Checkbox",
       "translation": "Rue 腹部"
     },
+    "Running": {
+      "kind": "Text",
+      "translation": "运行中"
+    },
     "SAVE": {
       "kind": "Button",
       "translation": "保存"
@@ -7066,6 +7882,10 @@
     "Sags fast and barely bounces.": {
       "kind": "Tooltip",
       "translation": "快速下垂且几乎不回弹。"
+    },
+    "Salt rim": {
+      "kind": "Text",
+      "translation": "盐边"
     },
     "Salute": {
       "kind": "Combo",
@@ -7119,6 +7939,10 @@
       "kind": "Text",
       "translation": "将此表情保存为收藏。"
     },
+    "Say no": {
+      "kind": "Text",
+      "translation": "拒绝"
+    },
     "Says on the screen what to do, part by part. About 3 minutes.": {
       "kind": "Text",
       "translation": "屏幕会分步骤提示具体操作，全程约 3 分钟。"
@@ -7147,6 +7971,14 @@
       "kind": "Text",
       "translation": "搜索 DPS 设置..."
     },
+    "Search all actions...": {
+      "kind": "Text",
+      "translation": "搜索所有动作..."
+    },
+    "Search all drinks": {
+      "kind": "Text",
+      "translation": "搜索所有饮品"
+    },
     "Search pairs by name, note or code": {
       "kind": "Text",
       "translation": "按名称、备注或同步码搜索配对"
@@ -7162,6 +7994,10 @@
     "Search...": {
       "kind": "InputHint",
       "translation": "搜索..."
+    },
+    "Second row": {
+      "kind": "Text",
+      "translation": "第二行"
     },
     "See yourself holding the phone.": {
       "kind": "Text",
@@ -7186,6 +8022,10 @@
     "Select a pair first. They receive a request unless they already allow DPS.": {
       "kind": "Text",
       "translation": "请先选择一个配对对象。除非对方已允许 DPS，否则将向其发送请求。"
+    },
+    "Select a target first.": {
+      "kind": "Text",
+      "translation": "请先选择一个目标。"
     },
     "Select actor": {
       "kind": "Text",
@@ -7407,6 +8247,10 @@
       "kind": "DrawListText",
       "translation": "显示爱心控制按钮"
     },
+    "Show in combat": {
+      "kind": "Text",
+      "translation": "战斗中显示"
+    },
     "Show it": {
       "kind": "Checkbox",
       "translation": "显示"
@@ -7434,6 +8278,14 @@
     "Show the DPS window when an interaction starts.": {
       "kind": "Text",
       "translation": "互动开始时自动显示 DPS 窗口。"
+    },
+    "Show the Quick Bar": {
+      "kind": "Text",
+      "translation": "显示快捷栏"
+    },
+    "Show the bar": {
+      "kind": "Text",
+      "translation": "显示快捷栏"
     },
     "Show the spots": {
       "kind": "Checkbox",
@@ -7603,6 +8455,10 @@
       "kind": "Combo",
       "translation": "柔和"
     },
+    "Simple Heels": {
+      "kind": "Text",
+      "translation": "Simple Heels"
+    },
     "Sip": {
       "kind": "DrawListText",
       "translation": "抿一口"
@@ -7679,6 +8535,18 @@
       "kind": "DtrTooltip",
       "translation": "Slappy & Grabby：已关闭"
     },
+    "Slappy - Change Permissions": {
+      "kind": "ContextMenu",
+      "translation": "Slappy - 更改权限"
+    },
+    "Slappy - Pause": {
+      "kind": "ContextMenu",
+      "translation": "Slappy - 暂停"
+    },
+    "Slappy - Resume": {
+      "kind": "ContextMenu",
+      "translation": "Slappy - 恢复"
+    },
     "Slappy also has lots of commands:": {
       "kind": "Text",
       "translation": "Slappy 还提供了许多聊天命令："
@@ -7690,6 +8558,10 @@
     "Slappy is off": {
       "kind": "Text",
       "translation": "Slappy 已关闭"
+    },
+    "Slappy is switched off.": {
+      "kind": "Text",
+      "translation": "Slappy 已关闭。"
     },
     "Slappy's": {
       "kind": "RadioButton",
@@ -7710,6 +8582,10 @@
     "Sleeve": {
       "kind": "Text",
       "translation": "套筒"
+    },
+    "Slices in it": {
+      "kind": "Text",
+      "translation": "杯中切片"
     },
     "Slid round to the back of the neck: how far behind the neck bone the ring sits.": {
       "kind": "Tooltip",
@@ -7751,6 +8627,10 @@
       "kind": "Combo",
       "translation": "着迷"
     },
+    "Smokes": {
+      "kind": "DrawListText",
+      "translation": "烟草"
+    },
     "Smoking": {
       "kind": "Text",
       "translation": "抽烟"
@@ -7771,9 +8651,25 @@
       "kind": "Text",
       "translation": "Snowcloak"
     },
+    "Sober": {
+      "kind": "Text",
+      "translation": "清醒"
+    },
+    "Sober up": {
+      "kind": "Text",
+      "translation": "醒酒"
+    },
+    "Sodas and water": {
+      "kind": "MenuItem",
+      "translation": "汽水与水"
+    },
     "Soft": {
       "kind": "Combo",
       "translation": "柔软"
+    },
+    "Soft drinks": {
+      "kind": "DrawListText",
+      "translation": "软饮"
     },
     "Soft: moves it out from your body (+) or in (-).": {
       "kind": "Text",
@@ -7851,6 +8747,10 @@
       "kind": "Text",
       "translation": "速度"
     },
+    "Spirits": {
+      "kind": "MenuItem",
+      "translation": "烈酒"
+    },
     "Splats": {
       "kind": "ComboPreview",
       "translation": "溅射"
@@ -7910,6 +8810,10 @@
     "Stand still. Don't touch any key or the mouse.": {
       "kind": "Text",
       "translation": "站立不动，不要触碰任何按键或鼠标。"
+    },
+    "Stands the bar upright.": {
+      "kind": "Text",
+      "translation": "将快捷栏切换为竖排显示。"
     },
     "Start": {
       "kind": "Text",
@@ -7991,6 +8895,18 @@
       "kind": "Tooltip",
       "translation": "如果持续受到抚摸，它只会半软——并在 10-20 秒后再次坚挺。可使用 /slappy soft | hard | penis 0-100 手动设置。"
     },
+    "Stir": {
+      "kind": "Text",
+      "translation": "搅拌"
+    },
+    "Stir it": {
+      "kind": "Selectable",
+      "translation": "搅拌一下"
+    },
+    "Stirred.": {
+      "kind": "Text",
+      "translation": "已搅拌。"
+    },
     "Stop": {
       "kind": "Button",
       "translation": "停止"
@@ -8015,21 +8931,37 @@
       "kind": "Button",
       "translation": "停止"
     },
+    "Stop making it": {
+      "kind": "Selectable",
+      "translation": "停止调制"
+    },
     "Stop sequence": {
       "kind": "Button",
       "translation": "停止序列"
+    },
+    "Stop sipping": {
+      "kind": "Selectable",
+      "translation": "停止啜饮"
     },
     "Stop the fight": {
       "kind": "Button",
       "translation": "停止格斗"
     },
-    "Stop: Take one": {
+    "Stop: Sip": {
       "kind": "DrawListText",
-      "translation": "停止：取一个"
+      "translation": "停止：啜饮"
+    },
+    "Stop: Take cap off": {
+      "kind": "DrawListText",
+      "translation": "停止：拧开瓶盖"
     },
     "Stops all devices and disables toys.": {
       "kind": "Text",
       "translation": "停止所有设备并禁用玩具。"
+    },
+    "Stops the bar and its slots from being dragged by accident.": {
+      "kind": "Text",
+      "translation": "防止误拖动快捷栏及其栏位。"
     },
     "Straight Face": {
       "kind": "Combo",
@@ -8042,6 +8974,10 @@
     "Strap width": {
       "kind": "Text",
       "translation": "提带宽度"
+    },
+    "Straw": {
+      "kind": "Text",
+      "translation": "吸管"
     },
     "Strength": {
       "kind": "Text",
@@ -8082,6 +9018,10 @@
     "Stroking only.": {
       "kind": "Tooltip",
       "translation": "仅限抚摸/撸动。"
+    },
+    "Stub it out": {
+      "kind": "Selectable",
+      "translation": "掐灭烟头"
     },
     "Stunned": {
       "kind": "Combo",
@@ -8126,6 +9066,10 @@
     "Suspicious": {
       "kind": "Combo",
       "translation": "怀疑"
+    },
+    "Sway and heavy eyes": {
+      "kind": "Text",
+      "translation": "摇晃与眼皮沉重"
     },
     "Swells with each climax inside. Push out to empty.": {
       "kind": "Tooltip",
@@ -8199,6 +9143,10 @@
       "kind": "Text",
       "translation": "同步当前 DPS 中所有人的动画"
     },
+    "Syrups": {
+      "kind": "MenuItem",
+      "translation": "糖浆"
+    },
     "System": {
       "kind": "Text",
       "translation": "系统"
@@ -8219,6 +9167,14 @@
       "kind": "Checkbox",
       "translation": "尾巴"
     },
+    "Take": {
+      "kind": "Text",
+      "translation": "拿取"
+    },
+    "Take a hose": {
+      "kind": "Selectable",
+      "translation": "拿起水烟管"
+    },
     "Take a leash in your hands": {
       "kind": "Text",
       "translation": "将牵引绳握在手中"
@@ -8226,6 +9182,22 @@
     "Take another leash out (to clip on someone).": {
       "kind": "Tooltip",
       "translation": "再拿出一条牵引绳（用来扣在某人身上）。"
+    },
+    "Take cap off": {
+      "kind": "DrawListText",
+      "translation": "拧开瓶盖"
+    },
+    "Take in left hand": {
+      "kind": "Selectable",
+      "translation": "左手拿取"
+    },
+    "Take in right hand": {
+      "kind": "Selectable",
+      "translation": "右手拿取"
+    },
+    "Take it off": {
+      "kind": "Text",
+      "translation": "取下"
     },
     "Take one": {
       "kind": "Text",
@@ -8238,6 +9210,10 @@
     "Takes the piece you have on that body part now.": {
       "kind": "Text",
       "translation": "自动获取你当前在该部位穿戴的装备。"
+    },
+    "Talk": {
+      "kind": "DrawListText",
+      "translation": "说话"
     },
     "Talking": {
       "kind": "Combo",
@@ -8295,6 +9271,18 @@
       "kind": "Combo",
       "translation": "挑衅"
     },
+    "Tea": {
+      "kind": "MenuItem",
+      "translation": "茶饮"
+    },
+    "Teacup": {
+      "kind": "DrawListText",
+      "translation": "茶杯"
+    },
+    "Teapot": {
+      "kind": "DrawListText",
+      "translation": "茶壶"
+    },
     "Tease": {
       "kind": "Text",
       "translation": "挑逗"
@@ -8335,6 +9323,10 @@
       "kind": "Text",
       "translation": "该物品无法放下"
     },
+    "That favorite was deleted.": {
+      "kind": "Text",
+      "translation": "该收藏已被删除。"
+    },
     "That file couldn't be read: it couldn't be read": {
       "kind": "Text",
       "translation": "无法读取该文件：文件读取失败"
@@ -8354,6 +9346,10 @@
     "That isn't flat enough.": {
       "kind": "Text",
       "translation": "此处不够平整。"
+    },
+    "That one's not to be shared.": {
+      "kind": "Text",
+      "translation": "该项不可共享。"
     },
     "That piece has no model of its own - pick another.": {
       "kind": "Text",
@@ -8451,6 +9447,10 @@
       "kind": "Text",
       "translation": "手指朝向对方 (+) 或远离对方 (-)。"
     },
+    "The finished drink in your hand.": {
+      "kind": "Text",
+      "translation": "直接将调好的饮品拿在手里。"
+    },
     "The fist tipped in toward your head (+) or out.": {
       "kind": "Tooltip",
       "translation": "拳头朝你头部方向内倾 (+) 或外倾 (-)。"
@@ -8458,6 +9458,10 @@
     "The fist turned round its own length.": {
       "kind": "Tooltip",
       "translation": "拳头沿自身轴线旋转。"
+    },
+    "The foot stays.": {
+      "kind": "Text",
+      "translation": "脚部保持原位。"
     },
     "The forearm twisted round its own length, the fist turning with it - the elbow and upper arm don't move.": {
       "kind": "Tooltip",
@@ -8490,6 +9494,10 @@
     "The giver's goes into the receiver's spot.\nA hand: the receiver's hand on the giver's.": {
       "kind": "Tooltip",
       "translation": "主动方的部位进入承受方的对应部位。\n若为手部：承受方的手放在主动方身上。"
+    },
+    "The glass in one hand, your other hand pours everything in.": {
+      "kind": "Text",
+      "translation": "一只手拿杯子，另一只手往里倒配料。"
     },
     "The hand bent at the wrist, back (toward the back of the hand) or forward (toward the palm). The arm stays.": {
       "kind": "Tooltip",
@@ -8538,6 +9546,10 @@
     "The heart: away again (/slappy climax)": {
       "kind": "Tooltip",
       "translation": "再次隐藏爱心图标（/slappy climax）"
+    },
+    "The hookah is gone.": {
+      "kind": "Text",
+      "translation": "水烟壶不见了。"
     },
     "The last spikes:": {
       "kind": "Text",
@@ -8650,6 +9662,10 @@
     "The preview pulses in this colour.": {
       "kind": "Text",
       "translation": "预览效果将以该颜色脉动闪烁。"
+    },
+    "The props couldn't be loaded.": {
+      "kind": "Text",
+      "translation": "道具加载失败。"
     },
     "The props couldn't be loaded. See /xllog.": {
       "kind": "Text",
@@ -8799,9 +9815,17 @@
       "kind": "Tooltip",
       "translation": "随后点击目标落点。"
     },
+    "There's no room in that one": {
+      "kind": "Text",
+      "translation": "那个杯子已经装不下了"
+    },
     "There's one in your lips already": {
       "kind": "Text",
       "translation": "嘴里已经叼着一个了"
+    },
+    "There's one in your lips already.": {
+      "kind": "Text",
+      "translation": "你嘴里已经叼着一根了。"
     },
     "They play one of the game's own animations as they're yanked - the hard landing stagger (normal/damage), unless another's picked below.": {
       "kind": "Tooltip",
@@ -9019,6 +10043,10 @@
       "kind": "DrawListText",
       "translation": "叼到嘴里"
     },
+    "To the brim": {
+      "kind": "Text",
+      "translation": "倒满至杯口"
+    },
     "To the clipboard - paste them to me to make them the defaults.": {
       "kind": "Tooltip",
       "translation": "复制到剪贴板——粘贴发送给开发者即可设为默认值。"
@@ -9123,6 +10151,14 @@
       "kind": "Text",
       "translation": "距离过远，请走近一些。"
     },
+    "Too far for the hose.": {
+      "kind": "Text",
+      "translation": "离水烟管太远了。"
+    },
+    "Too far from the glass.": {
+      "kind": "Text",
+      "translation": "离杯子太远了。"
+    },
     "Toolbar": {
       "kind": "Text",
       "translation": "工具栏"
@@ -9130,6 +10166,10 @@
     "Top": {
       "kind": "Text",
       "translation": "攻方"
+    },
+    "Toppings": {
+      "kind": "MenuItem",
+      "translation": "配料与装饰"
     },
     "Torch": {
       "kind": "Text",
@@ -9263,6 +10303,10 @@
       "kind": "Text",
       "translation": "面向目标"
     },
+    "Turn while sliding": {
+      "kind": "Text",
+      "translation": "滑动时转向"
+    },
     "Turned": {
       "kind": "Text",
       "translation": "朝向"
@@ -9311,6 +10355,10 @@
       "kind": "Text",
       "translation": "输入数值"
     },
+    "Umbrella": {
+      "kind": "Text",
+      "translation": "装饰小伞"
+    },
     "Unavailable action": {
       "kind": "Text",
       "translation": "操作不可用"
@@ -9342,6 +10390,10 @@
     "Undressed": {
       "kind": "Text",
       "translation": "已脱衣"
+    },
+    "Undressing, and your outfit on copies of you.": {
+      "kind": "Text",
+      "translation": "脱衣功能，以及在你分身上的外观穿搭。"
     },
     "Unequip": {
       "kind": "Button",
@@ -9527,6 +10579,10 @@
       "kind": "Text",
       "translation": "视角"
     },
+    "Violet": {
+      "kind": "Text",
+      "translation": "紫罗兰"
+    },
     "Visible": {
       "kind": "Text",
       "translation": "可见"
@@ -9550,6 +10606,10 @@
     "Waiting for Someone": {
       "kind": "Text",
       "translation": "正在等待对方回应"
+    },
+    "Waiting for a response.": {
+      "kind": "Text",
+      "translation": "正在等待回应。"
     },
     "Waiting for both poses to load.": {
       "kind": "Text",
@@ -9607,6 +10667,10 @@
       "kind": "Combo",
       "translation": "温柔微笑"
     },
+    "Water": {
+      "kind": "Text",
+      "translation": "水"
+    },
     "Wave": {
       "kind": "Text",
       "translation": "波浪"
@@ -9614,6 +10678,10 @@
     "Wear the expression that comes with each sign.": {
       "kind": "Text",
       "translation": "同时做出各手势配套的表情。"
+    },
+    "Wears off": {
+      "kind": "Text",
+      "translation": "消退速度"
     },
     "Welcome to Slappy & Grabby": {
       "kind": "WindowTitle",
@@ -9631,9 +10699,17 @@
       "kind": "Text",
       "translation": "什么是 Slappy & Grabby？"
     },
+    "What it does to you and your screen.": {
+      "kind": "DrawListText",
+      "translation": "对你和画面产生的影响。"
+    },
     "What the hands do - Cycle: each in turn": {
       "kind": "Tooltip",
       "translation": "手部动作模式——循环：依次轮流执行各项动作"
+    },
+    "What's in the glass stays in it.": {
+      "kind": "Text",
+      "translation": "杯中的液体会保留在里面。"
     },
     "Whatever their heights": {
       "kind": "Checkbox",
@@ -9674,6 +10750,10 @@
     "Where it drips from - the tongue's while it's out, else the lip's.": {
       "kind": "Text",
       "translation": "滴落位置——伸舌时从舌尖滴落，否则从嘴唇滴落。"
+    },
+    "Where it sits in your lips: 0 is the middle, then as far to your left or right as you like.": {
+      "kind": "Text",
+      "translation": "它在你唇间的位置：0 为正中，之后可根据喜好任意向左或向右调整。"
     },
     "Where on your head the eyes are (from the head bone) - what's aimed at the phone / camera.": {
       "kind": "Tooltip",
@@ -9751,9 +10831,17 @@
       "kind": "Text",
       "translation": "使用玩具遥控器（/slappy remote）拿出手机时：保持正常使用姿势手持——配对对象也会看到同样姿势。"
     },
+    "Whipped cream": {
+      "kind": "Text",
+      "translation": "鲜奶油"
+    },
     "Whiskey": {
       "kind": "DrawListText",
       "translation": "威士忌杯"
+    },
+    "Whisky": {
+      "kind": "Text",
+      "translation": "威士忌"
     },
     "Whistling": {
       "kind": "Combo",
@@ -9783,6 +10871,10 @@
       "kind": "DrawListText",
       "translation": "葡萄酒杯"
     },
+    "Wine and beer": {
+      "kind": "Text",
+      "translation": "葡萄酒与啤酒"
+    },
     "Wink (Left)": {
       "kind": "Combo",
       "translation": "眨眼（左）"
@@ -9810,6 +10902,10 @@
     "With the grab key held: your right hand.": {
       "kind": "Text",
       "translation": "按住抓取键时：控制你的右手。"
+    },
+    "With your other hand, if that's free. It stays off.": {
+      "kind": "Text",
+      "translation": "用另一只空着的手操作。取下后会保持打开状态。"
     },
     "With your target": {
       "kind": "Text",
@@ -9899,6 +10995,10 @@
       "kind": "Combo",
       "translation": "你"
     },
+    "You asked": {
+      "kind": "Text",
+      "translation": "你已请求"
+    },
     "You can change these any time in Settings, on the Consent tab.": {
       "kind": "Text",
       "translation": "你可以随时在“设置”的“同意权限”标签页中修改这些选项。"
@@ -9914,6 +11014,10 @@
     "You have an erect penis on.": {
       "kind": "Text",
       "translation": "你当前带有勃起状态的阴茎。"
+    },
+    "You have water already: drink it.": {
+      "kind": "Text",
+      "translation": "你手里已经有水了：喝掉吧。"
     },
     "You selected a custom clip position.": {
       "kind": "Text",
@@ -9943,6 +11047,10 @@
       "kind": "Tooltip",
       "translation": "无论站在目标身旁哪个方位，伸出双臂抱住目标。再按一次松开。 (/slappy hug)"
     },
+    "Your body's sizes on copies of you.": {
+      "kind": "Text",
+      "translation": "在你分身上应用你的体型比例。"
+    },
     "Your character drawn see-through to place the spots - on your screen only, while this window's open": {
       "kind": "Tooltip",
       "translation": "将你的角色显示为半透明以便放置点位——仅在你的屏幕上生效，且仅在此窗口打开期间有效"
@@ -9967,6 +11075,18 @@
       "kind": "Text",
       "translation": "面部位置：相对头部向上"
     },
+    "Your hand is full.": {
+      "kind": "Text",
+      "translation": "你的手已经满了。"
+    },
+    "Your hands are full.": {
+      "kind": "Text",
+      "translation": "你的双手都已经满了。"
+    },
+    "Your hands are full. Water needs one.": {
+      "kind": "Text",
+      "translation": "你的双手都已经满了，拿水需要空出一只手。"
+    },
     "Your head bobs back and forth on it by itself - on a penis. Your setting: pairs see your head bob as you set it.": {
       "kind": "Tooltip",
       "translation": "面对阴茎时，你的头部会自动前后套弄。此项为你个人设置：配对对象看到的点头动作将按你的设置同步。"
@@ -9982,6 +11102,10 @@
     "Your impact sounds (as the one being entered) with a space around them - a little echo, and duller further off.\nEveryone hears them so.": {
       "kind": "Text",
       "translation": "你的撞击声（作为被进入的一方）带有空间感——略带回声，距离越远越沉闷。\n所有人听到的效果都相同。"
+    },
+    "Your left hand is full.": {
+      "kind": "Text",
+      "translation": "你的左手已经满了。"
     },
     "Your look as it is now put on this clone.\nOtherwise it stays as you were when it was made.": {
       "kind": "Tooltip",
@@ -10003,9 +11127,17 @@
       "kind": "Tooltip",
       "translation": "当胸部夹住肉棒时，乳头会滴出乳汁。"
     },
+    "Your other hand has to be free: it pours.": {
+      "kind": "Text",
+      "translation": "另一只手必须空出来才能倒酒。"
+    },
     "Your other hand is busy.": {
       "kind": "Text",
       "translation": "你的另一只手正忙。"
+    },
+    "Your other hand is full": {
+      "kind": "Text",
+      "translation": "你的另一只手已经满了"
     },
     "Your other hand is full.": {
       "kind": "Text",
@@ -10027,6 +11159,10 @@
       "kind": "Text",
       "translation": "你在进行 DPS（主动或被动）时发出的喘息声：时不时响起，抽插时更频繁。\n从你的头部发出；配对对象能听到。"
     },
+    "Your own screen only. Off by itself in cutscenes, PvP, and fights outside duties.": {
+      "kind": "Text",
+      "translation": "仅在你的本地画面生效。过场动画、PvP 及野外战斗中会自动关闭。"
+    },
     "Your pairs see them within 8 m of you.": {
       "kind": "Text",
       "translation": "8 米内的配对玩家可以看到这些效果。"
@@ -10042,6 +11178,10 @@
     "Your phone is in this hand.": {
       "kind": "Text",
       "translation": "你的手机正拿在这只手里。"
+    },
+    "Your right hand is full.": {
+      "kind": "Text",
+      "translation": "你的右手已经满了。"
     },
     "Your stats": {
       "kind": "Text",
@@ -10134,6 +11274,10 @@
     "anus": {
       "kind": "Text",
       "translation": "后庭"
+    },
+    "are ready, getting you into place": {
+      "kind": "Text",
+      "translation": "已就绪，正在让你就位"
     },
     "arms round each other": {
       "kind": "Text",
@@ -10247,6 +11391,10 @@
       "kind": "Text",
       "translation": "垃圾回收"
     },
+    "getting ready with someone": {
+      "kind": "Text",
+      "translation": "正在与某人准备中"
+    },
     "given": {
       "kind": "DrawListText",
       "translation": "给出"
@@ -10342,6 +11490,10 @@
     "invites you to Thumb War.": {
       "kind": "Text",
       "translation": "邀请你进行「拇指摔跤」。"
+    },
+    "is ready, getting you into place": {
+      "kind": "Text",
+      "translation": "已就绪，正在让你就位"
     },
     "its dot": {
       "kind": "Text",
@@ -10439,6 +11591,14 @@
       "kind": "Text",
       "translation": "没有可用槽位来创建副本"
     },
+    "none (nobody near you to invite)": {
+      "kind": "Text",
+      "translation": "无（附近没有可邀请的玩家）"
+    },
+    "none (sync isn't connected, so only alone)": {
+      "kind": "Text",
+      "translation": "无（同步未连接，仅限单人）"
+    },
     "off": {
       "kind": "Text",
       "translation": "关"
@@ -10466,6 +11626,10 @@
     "on the shoulders": {
       "kind": "Text",
       "translation": "骑在肩上"
+    },
+    "on with someone": {
+      "kind": "Text",
+      "translation": "正在与某人进行中"
     },
     "on.": {
       "kind": "DtrTooltip",
@@ -10506,6 +11670,10 @@
     "plaps": {
       "kind": "Checkbox",
       "translation": "撞击"
+    },
+    "playing": {
+      "kind": "Text",
+      "translation": "正在播放"
     },
     "pussy": {
       "kind": "Selectable",
@@ -10551,17 +11719,161 @@
       "kind": "Combo",
       "translation": "玫瑰金"
     },
+    "rp_beer_amber": {
+      "kind": "Text",
+      "translation": "琥珀啤酒"
+    },
+    "rp_beer_lager": {
+      "kind": "Text",
+      "translation": "拉格啤酒"
+    },
+    "rp_can_citrus": {
+      "kind": "Text",
+      "translation": "柑橘汽水罐"
+    },
+    "rp_can_cola": {
+      "kind": "Text",
+      "translation": "可乐罐"
+    },
+    "rp_can_energy": {
+      "kind": "Text",
+      "translation": "能量饮料罐"
+    },
+    "rp_champagne": {
+      "kind": "Text",
+      "translation": "香槟"
+    },
     "rp_cigarette": {
       "kind": "Text",
       "translation": "香烟"
+    },
+    "rp_coffeepot": {
+      "kind": "Text",
+      "translation": "咖啡壶"
+    },
+    "rp_coupe": {
+      "kind": "Text",
+      "translation": "蝶形香槟杯"
+    },
+    "rp_cup": {
+      "kind": "Text",
+      "translation": "杯子"
+    },
+    "rp_cutter": {
+      "kind": "Text",
+      "translation": "雪茄剪"
+    },
+    "rp_espresso": {
+      "kind": "Text",
+      "translation": "意式浓缩"
+    },
+    "rp_highball": {
+      "kind": "Text",
+      "translation": "海波杯"
+    },
+    "rp_hose": {
+      "kind": "Text",
+      "translation": "水烟管"
+    },
+    "rp_iced": {
+      "kind": "Text",
+      "translation": "冰饮杯"
+    },
+    "rp_juice": {
+      "kind": "Text",
+      "translation": "果汁"
+    },
+    "rp_latte": {
+      "kind": "Text",
+      "translation": "拿铁"
     },
     "rp_lighter": {
       "kind": "Text",
       "translation": "打火机"
     },
+    "rp_liqueur": {
+      "kind": "Text",
+      "translation": "利口酒"
+    },
+    "rp_martini": {
+      "kind": "Text",
+      "translation": "马提尼杯"
+    },
+    "rp_matchbox": {
+      "kind": "Text",
+      "translation": "火柴盒"
+    },
+    "rp_milkjug": {
+      "kind": "Text",
+      "translation": "奶壶"
+    },
+    "rp_mug": {
+      "kind": "Text",
+      "translation": "马克杯"
+    },
     "rp_pack": {
       "kind": "Text",
       "translation": "烟盒"
+    },
+    "rp_rocks": {
+      "kind": "Text",
+      "translation": "威士忌杯"
+    },
+    "rp_shake": {
+      "kind": "Text",
+      "translation": "奶昔"
+    },
+    "rp_shot": {
+      "kind": "Text",
+      "translation": "烈酒杯"
+    },
+    "rp_soda": {
+      "kind": "Text",
+      "translation": "汽水"
+    },
+    "rp_spoon": {
+      "kind": "Text",
+      "translation": "搅拌勺"
+    },
+    "rp_syrup": {
+      "kind": "Text",
+      "translation": "糖浆"
+    },
+    "rp_teacup": {
+      "kind": "Text",
+      "translation": "茶杯"
+    },
+    "rp_teapot": {
+      "kind": "Text",
+      "translation": "茶壶"
+    },
+    "rp_togo": {
+      "kind": "Text",
+      "translation": "随行杯"
+    },
+    "rp_torch": {
+      "kind": "Text",
+      "translation": "喷火枪"
+    },
+    "rp_vodka": {
+      "kind": "Text",
+      "translation": "伏特加"
+    },
+    "rp_water": {
+      "kind": "Text",
+      "translation": "水"
+    },
+    "rp_whiskey": {
+      "kind": "Text",
+      "translation": "威士忌"
+    },
+    "rp_wine": {
+      "kind": "Text",
+      "translation": "红酒"
+    },
+    "rp_winebottle": {
+      "kind": "Text",
+      "translation": "葡萄酒瓶"
     },
     "server not answering": {
       "kind": "Text",
@@ -10610,6 +11922,54 @@
     "the game's own": {
       "kind": "Text",
       "translation": "游戏自带"
+    },
+    "theirs their breasts.": {
+      "kind": "Text",
+      "translation": "对方的 -> 对方的胸部。"
+    },
+    "theirs their butthole.": {
+      "kind": "Text",
+      "translation": "对方的 -> 对方的后穴。"
+    },
+    "theirs their left hand.": {
+      "kind": "Text",
+      "translation": "对方的 -> 对方的左手。"
+    },
+    "theirs their mouth.": {
+      "kind": "Text",
+      "translation": "对方的 -> 对方的嘴。"
+    },
+    "theirs their pussy.": {
+      "kind": "Text",
+      "translation": "对方的 -> 对方的小穴。"
+    },
+    "theirs their right hand.": {
+      "kind": "Text",
+      "translation": "对方的 -> 对方的右手。"
+    },
+    "theirs your breasts.": {
+      "kind": "Text",
+      "translation": "对方的 -> 你的胸部。"
+    },
+    "theirs your butthole.": {
+      "kind": "Text",
+      "translation": "对方的 -> 你的后穴。"
+    },
+    "theirs your left hand.": {
+      "kind": "Text",
+      "translation": "对方的 -> 你的左手。"
+    },
+    "theirs your mouth.": {
+      "kind": "Text",
+      "translation": "对方的 -> 你的嘴。"
+    },
+    "theirs your pussy.": {
+      "kind": "Text",
+      "translation": "对方的 -> 你的小穴。"
+    },
+    "theirs your right hand.": {
+      "kind": "Text",
+      "translation": "对方的 -> 你的右手。"
     },
     "this plugin": {
       "kind": "Text",
@@ -10867,6 +12227,54 @@
       "kind": "Text",
       "translation": "四肢自然放松"
     },
+    "yours their breasts.": {
+      "kind": "Text",
+      "translation": "你的 -> 对方的胸部。"
+    },
+    "yours their butthole.": {
+      "kind": "Text",
+      "translation": "你的 -> 对方的后穴。"
+    },
+    "yours their left hand.": {
+      "kind": "Text",
+      "translation": "你的 -> 对方的左手。"
+    },
+    "yours their mouth.": {
+      "kind": "Text",
+      "translation": "你的 -> 对方的嘴。"
+    },
+    "yours their pussy.": {
+      "kind": "Text",
+      "translation": "你的 -> 对方的小穴。"
+    },
+    "yours their right hand.": {
+      "kind": "Text",
+      "translation": "你的 -> 对方的右手。"
+    },
+    "yours your breasts.": {
+      "kind": "Text",
+      "translation": "你的 -> 你的胸部。"
+    },
+    "yours your butthole.": {
+      "kind": "Text",
+      "translation": "你的 -> 你的后穴。"
+    },
+    "yours your left hand.": {
+      "kind": "Text",
+      "translation": "你的 -> 你的左手。"
+    },
+    "yours your mouth.": {
+      "kind": "Text",
+      "translation": "你的 -> 你的嘴。"
+    },
+    "yours your pussy.": {
+      "kind": "Text",
+      "translation": "你的 -> 你的小穴。"
+    },
+    "yours your right hand.": {
+      "kind": "Text",
+      "translation": "你的 -> 你的右手。"
+    },
     "— depth": {
       "kind": "Text",
       "translation": "— 深度"
@@ -10898,6 +12306,91 @@
     },
     {
       "kind": "Text",
+      "template": "\"{0}\" didn't start",
+      "translation": "“{0}”未能启动"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": getting you into place",
+      "translation": "“{0}”：正在让你就位"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": looking for it in your mods",
+      "translation": "“{0}”：正在你的模组中查找"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": not in your mods, waiting for someone to send it",
+      "translation": "“{0}”：不在你的模组中，正在等待对方发送"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": not in your mods, waiting for {1} and {2} to send it",
+      "translation": "“{0}”：不在你的模组中，正在等待 {1} 和 {2} 发送"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": not in your mods, waiting for {1}, {2} and {3:num} more to send it",
+      "translation": "“{0}”：不在你的模组中，正在等待 {1}、{2} 及另外 {3:num} 人发送"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": playing with someone",
+      "translation": "“{0}”：正在与某人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": playing with someone and {1:num} more",
+      "translation": "“{0}”：正在与某人及另外 {1:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": playing with {1} and {2}",
+      "translation": "“{0}”：正在与 {1} 和 {2} 一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": playing with {1} and {2} and {3:num} more",
+      "translation": "“{0}”：正在与 {1}、{2} 及另外 {3:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": playing with {1}, {2} and {3:num} more",
+      "translation": "“{0}”：正在与 {1}、{2} 及另外 {3:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": playing with {1}, {2} and {3:num} more and {4:num} more",
+      "translation": "“{0}”：正在与 {1}、{2} 及另外 {3:num} 人和 {4:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": you're ready, waiting for someone to start it",
+      "translation": "“{0}”：你已就绪，正在等待对方启动"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": you're ready, waiting for {1} and {2} to start it",
+      "translation": "“{0}”：你已就绪，正在等待 {1} 和 {2} 启动"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": you're ready, waiting for {1}, {2} and {3:num} more to start it",
+      "translation": "“{0}”：你已就绪，正在等待 {1}、{2} 及另外 {3:num} 人启动"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": {1:num} of {2:num} ready",
+      "translation": "“{0}”：{1:num}/{2:num} 已就绪"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\": {1:num} of {2:num} said yes",
+      "translation": "“{0}”：{1:num}/{2:num} 已同意"
+    },
+    {
+      "kind": "Text",
       "template": "({0:num} motors)",
       "translation": "（{0:num} 个马达）"
     },
@@ -10918,6 +12411,66 @@
     },
     {
       "kind": "Text",
+      "template": "An animation: not in your mods, waiting for {0} and {1} to send it",
+      "translation": "某个动作：不在你的模组中，正在等待 {0} 和 {1} 发送"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: not in your mods, waiting for {0}, {1} and {2:num} more to send it",
+      "translation": "某个动作：不在你的模组中，正在等待 {0}、{1} 及另外 {2:num} 人发送"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: playing with someone and {0:num} more",
+      "translation": "某个动作：正在与某人及另外 {0:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: playing with {0} and {1}",
+      "translation": "某个动作：正在与 {0} 和 {1} 一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: playing with {0} and {1} and {2:num} more",
+      "translation": "某个动作：正在与 {0}、{1} 及另外 {2:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: playing with {0}, {1} and {2:num} more",
+      "translation": "某个动作：正在与 {0}、{1} 及另外 {2:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: playing with {0}, {1} and {2:num} more and {3:num} more",
+      "translation": "某个动作：正在与 {0}、{1} 及另外 {2:num} 人和 {3:num} 人一起播放"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: you're ready, waiting for {0} and {1} to start it",
+      "translation": "某个动作：你已就绪，正在等待 {0} 和 {1} 启动"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: you're ready, waiting for {0}, {1} and {2:num} more to start it",
+      "translation": "某个动作：你已就绪，正在等待 {0}、{1} 及另外 {2:num} 人启动"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: {0:num} of {1:num} ready",
+      "translation": "某个动作：{0:num}/{1:num} 已就绪"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: {0:num} of {1:num} said yes",
+      "translation": "某个动作：{0:num}/{1:num} 已同意"
+    },
+    {
+      "kind": "Text",
+      "template": "An animation: {0} {1}",
+      "translation": "某个动作：{0} {1}"
+    },
+    {
+      "kind": "Text",
       "template": "Auto  {0:num}",
       "translation": "自动  {0:num}"
     },
@@ -10935,6 +12488,11 @@
       "kind": "Tooltip",
       "template": "Block [{0}] - hold it\nHits do much less and can't stagger you. No attacking while you block.",
       "translation": "格挡 [{0}] - 按住\n大幅减少受到的伤害且不会陷入踉跄。格挡期间无法攻击。"
+    },
+    {
+      "kind": "Text",
+      "template": "Bottom: {0}",
+      "translation": "底部：{0}"
     },
     {
       "kind": "Text",
@@ -11217,6 +12775,11 @@
       "translation": "手部转向新朝向的速度。默认 {0:num}，经典 {1:num}。"
     },
     {
+      "kind": "Text",
+      "template": "Icon size: {0:num}%",
+      "translation": "图标大小：{0:num}%"
+    },
+    {
       "kind": "Combo",
       "template": "Item {0:num}",
       "translation": "项目 {0:num}"
@@ -11412,6 +12975,16 @@
       "translation": "拳击 [F]\n{0:num} 伤害 - 每 {1:num} 秒。{2}"
     },
     {
+      "kind": "Text",
+      "template": "Put down ({0:num})",
+      "translation": "已放下（{0:num}）"
+    },
+    {
+      "kind": "Text",
+      "template": "Put in slot {0:num}",
+      "translation": "放入栏位 {0:num}"
+    },
+    {
       "kind": "Tooltip",
       "template": "Put {0} down",
       "translation": "放下 {0}"
@@ -11503,6 +13076,16 @@
     },
     {
       "kind": "Text",
+      "template": "Slot {0:num}",
+      "translation": "栏位 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Slot {0:num} of {1:num}. Click to add, or drag onto the bar.",
+      "translation": "栏位 {0:num}/{1:num}。点击添加，或拖放到快捷栏上。"
+    },
+    {
+      "kind": "Text",
       "template": "Some spots are further than the chain reaches ({0:num} m) - it'll stretch.",
       "translation": "部分站位超出了链条长度 ({0:num} m)——链条将会被拉长。"
     },
@@ -11552,6 +13135,11 @@
       "translation": "时间轴：{0}"
     },
     {
+      "kind": "Text",
+      "template": "Top: {0}",
+      "translation": "顶部：{0}"
+    },
+    {
       "kind": "MenuItem",
       "template": "Type: {0}",
       "translation": "类型：{0}"
@@ -11560,6 +13148,11 @@
       "kind": "Tooltip",
       "template": "Unleash {0}",
       "translation": "解开 {0} 的牵引绳"
+    },
+    {
+      "kind": "Text",
+      "template": "Version {0}",
+      "translation": "版本 {0}"
     },
     {
       "kind": "Text",
@@ -11623,6 +13216,16 @@
     },
     {
       "kind": "Text",
+      "template": "getting ready with {0} and {1}",
+      "translation": "正在与 {0} 和 {1} 准备中"
+    },
+    {
+      "kind": "Text",
+      "template": "getting ready with {0}, {1} and {2:num} more",
+      "translation": "正在与 {0}、{1} 及另外 {2:num} 人准备中"
+    },
+    {
+      "kind": "Text",
       "template": "holding {0}'s hand",
       "translation": "正牵着 {0} 的手"
     },
@@ -11648,6 +13251,11 @@
     },
     {
       "kind": "Text",
+      "template": "none (you can invite {0})",
+      "translation": "无（你可以邀请 {0}）"
+    },
+    {
+      "kind": "Text",
       "template": "nothing.\n{0}",
       "translation": "无结果。\n{0}"
     },
@@ -11655,6 +13263,16 @@
       "kind": "Text",
       "template": "on Someone's {0}",
       "translation": "在某人的{0}上"
+    },
+    {
+      "kind": "Text",
+      "template": "on with {0} and {1}",
+      "translation": "正在与 {0} 和 {1} 进行中"
+    },
+    {
+      "kind": "Text",
+      "template": "on with {0}, {1} and {2:num} more",
+      "translation": "正在与 {0}、{1} 及另外 {2:num} 人进行中"
     },
     {
       "kind": "Text",
@@ -11690,6 +13308,11 @@
       "kind": "Combo",
       "template": "thin/{0}",
       "translation": "细款/{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "wants to play \"{0}\" with you.",
+      "translation": "想与你一起播放“{0}”。"
     },
     {
       "kind": "Text",
@@ -11735,6 +13358,11 @@
       "kind": "Text",
       "template": "{0:num} nearby",
       "translation": "附近 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num} props at once at most.",
+      "translation": "最多同时使用 {0:num} 个道具。"
     },
     {
       "kind": "Text",
@@ -11913,8 +13541,28 @@
     },
     {
       "kind": "Text",
+      "template": "{0} glass",
+      "translation": "{0}杯"
+    },
+    {
+      "kind": "Text",
       "template": "{0} online",
       "translation": "{0} 在线"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, a little high",
+      "translation": "{0}，有点上头"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, high",
+      "translation": "{0}，很上头"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}, very high",
+      "translation": "{0}，极度上头"
     },
     {
       "kind": "Combo",
@@ -12075,6 +13723,16 @@
       "kind": "Text",
       "template": "{0}: camera up",
       "translation": "{0}：镜头上移"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: click where the glass goes.",
+      "translation": "{0}：点击放置杯子的位置。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}: done.",
+      "translation": "{0}：已完成。"
     },
     {
       "kind": "CollapsingHeader",
