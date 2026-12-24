@@ -155,6 +155,10 @@
       "kind": "MenuItem",
       "translation": "删除"
     },
+    "Doze": {
+      "kind": "DrawListText",
+      "translation": "打盹"
+    },
     "Drag the arrows on your character to move, the ring to turn. Everyone sees it through Simple Heels.": {
       "kind": "Text",
       "translation": "拖动角色身上的箭头进行移动，拖动圆环进行旋转。其他人会通过 Simple Heels 看到你的位置变化。"
@@ -239,6 +243,10 @@
       "kind": "Text",
       "translation": "正在从搭档处获取动画…"
     },
+    "Giver": {
+      "kind": "Text",
+      "translation": "攻方"
+    },
     "Gives": {
       "kind": "Text",
       "translation": "主动方"
@@ -250,6 +258,10 @@
     "Go by the mods' names": {
       "kind": "Text",
       "translation": "按模组名称识别"
+    },
+    "Ground sit": {
+      "kind": "DrawListText",
+      "translation": "坐下到地上"
     },
     "Hidden": {
       "kind": "Text",
@@ -266,6 +278,10 @@
     "How far this role plays ahead of the first one.": {
       "kind": "Text",
       "translation": "此角色位比第一个角色位提前播放的时间。"
+    },
+    "Idle": {
+      "kind": "DrawListText",
+      "translation": "站姿"
     },
     "Idles and emotes that don't look like partner animations. Pair two of them yourself with New.": {
       "kind": "Text",
@@ -614,6 +630,10 @@
     "Pussy": {
       "kind": "Text",
       "translation": "阴道"
+    },
+    "Receiver": {
+      "kind": "Text",
+      "translation": "受方"
     },
     "Receives": {
       "kind": "Text",
