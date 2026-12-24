@@ -275,6 +275,10 @@
       "kind": "Text",
       "translation": "苦艾酒"
     },
+    "Absinthe  (60%)": {
+      "kind": "Text",
+      "translation": "苦艾酒（60%）"
+    },
     "Accept Once": {
       "kind": "Button",
       "translation": "接受一次"
@@ -378,6 +382,14 @@
     "Advanced": {
       "kind": "TabItem",
       "translation": "高级"
+    },
+    "Aether Fizz": {
+      "kind": "Selectable",
+      "translation": "以太气泡饮"
+    },
+    "After Dinner Mint": {
+      "kind": "Selectable",
+      "translation": "餐后薄荷"
     },
     "After a climax inside, or 2+ minutes of use.": {
       "kind": "Tooltip",
@@ -567,6 +579,14 @@
       "kind": "Combo",
       "translation": "惊叹"
     },
+    "Amber ale": {
+      "kind": "DrawListText",
+      "translation": "琥珀艾尔"
+    },
+    "Americano": {
+      "kind": "Selectable",
+      "translation": "美式咖啡"
+    },
     "Amount": {
       "kind": "Text",
       "translation": "强度"
@@ -638,6 +658,10 @@
     "Apologetic": {
       "kind": "Combo",
       "translation": "抱歉"
+    },
+    "Apple juice": {
+      "kind": "Selectable",
+      "translation": "苹果汁"
     },
     "Apply": {
       "kind": "Text",
@@ -855,6 +879,14 @@
       "kind": "Checkbox",
       "translation": "睾丸"
     },
+    "Banana": {
+      "kind": "Selectable",
+      "translation": "香蕉"
+    },
+    "Banana, Pineapple, Cream soda, Vanilla ice cream": {
+      "kind": "Text",
+      "translation": "香蕉、菠萝、奶油汽水、香草冰淇淋"
+    },
     "Bar": {
       "kind": "Text",
       "translation": "吧台"
@@ -886,6 +918,10 @@
     "Beer": {
       "kind": "Text",
       "translation": "啤酒"
+    },
+    "Beer  (5%)": {
+      "kind": "Text",
+      "translation": "啤酒（5%）"
     },
     "Behavior": {
       "kind": "Text",
@@ -927,6 +963,10 @@
       "kind": "Text",
       "translation": "弯曲限制 (度)"
     },
+    "Berry smoothie": {
+      "kind": "Selectable",
+      "translation": "浆果冰沙"
+    },
     "Between thumb and fingertips.": {
       "kind": "Text",
       "translation": "用拇指和指尖捏住。"
@@ -943,9 +983,41 @@
       "kind": "Combo",
       "translation": "破颜"
     },
+    "Bitter red aperitif, Champagne, Orange juice, Soda water  (13%)": {
+      "kind": "Text",
+      "translation": "红苦味开胃酒、香槟、橙汁、苏打水（13%）"
+    },
     "Black": {
       "kind": "Selectable",
       "translation": "黑色"
+    },
+    "Black Shroud Cooler": {
+      "kind": "Selectable",
+      "translation": "黑衣森林冰饮"
+    },
+    "Black coffee": {
+      "kind": "Selectable",
+      "translation": "黑咖啡"
+    },
+    "Black tea": {
+      "kind": "Selectable",
+      "translation": "红茶"
+    },
+    "Black tea, Lemon, Sugar syrup": {
+      "kind": "Text",
+      "translation": "红茶、柠檬、糖浆"
+    },
+    "Black tea, Milk": {
+      "kind": "Text",
+      "translation": "红茶、牛奶"
+    },
+    "Black tea, Milk, Caramel": {
+      "kind": "Text",
+      "translation": "红茶、牛奶、焦糖"
+    },
+    "Black tea, Peach, Sugar syrup": {
+      "kind": "Text",
+      "translation": "红茶、桃子、糖浆"
     },
     "Blend (cm)": {
       "kind": "Text",
@@ -958,6 +1030,10 @@
     "Block [F] - hold it\nHits do much less and can't stagger you. No attacking while you block.": {
       "kind": "Text",
       "translation": "格挡 [F] - 按住\n大幅降低所受伤害且不会陷入硬直。格挡期间无法攻击。"
+    },
+    "Bloody Mary": {
+      "kind": "Selectable",
+      "translation": "血腥玛丽"
     },
     "Blow Kiss": {
       "kind": "Combo",
@@ -974,6 +1050,30 @@
     "Blue": {
       "kind": "Tooltip",
       "translation": "蓝色"
+    },
+    "Blue Lagoon": {
+      "kind": "Selectable",
+      "translation": "蓝色珊瑚礁"
+    },
+    "Blue orange liqueur, Coconut cream, Vodka, Milk  (8%)": {
+      "kind": "Text",
+      "translation": "蓝柑橘利口酒、椰浆、伏特加、牛奶（8%）"
+    },
+    "Blue raspberry": {
+      "kind": "Selectable",
+      "translation": "蓝覆盆子"
+    },
+    "Blue raspberry syrup, Soda water": {
+      "kind": "Text",
+      "translation": "蓝覆盆子糖浆、苏打水"
+    },
+    "Blueberry": {
+      "kind": "Selectable",
+      "translation": "蓝莓"
+    },
+    "Blueberry, Strawberry, Milk": {
+      "kind": "Text",
+      "translation": "蓝莓、草莓、牛奶"
     },
     "Body": {
       "kind": "Text",
@@ -1075,6 +1175,14 @@
       "kind": "Combo",
       "translation": "Q弹"
     },
+    "Bourbon": {
+      "kind": "DrawListText",
+      "translation": "波本威士忌"
+    },
+    "Brandy, Orange liqueur, Lemon  (31%)": {
+      "kind": "Text",
+      "translation": "白兰地、柑橘利口酒、柠檬（31%）"
+    },
     "Breast grip": {
       "kind": "CollapsingHeader",
       "translation": "胸部抓握"
@@ -1130,6 +1238,10 @@
     "Bubble size": {
       "kind": "Text",
       "translation": "气泡大小"
+    },
+    "Bubble tea": {
+      "kind": "Selectable",
+      "translation": "珍珠奶茶"
     },
     "Bubbles in it.": {
       "kind": "Text",
@@ -1235,6 +1347,10 @@
       "kind": "Text",
       "translation": "取消选取"
     },
+    "Cappuccino": {
+      "kind": "Selectable",
+      "translation": "卡布奇诺"
+    },
     "Capture": {
       "kind": "Text",
       "translation": "拍摄"
@@ -1242,6 +1358,18 @@
     "Capture my face": {
       "kind": "Button",
       "translation": "捕获我的表情"
+    },
+    "Caramel frappé": {
+      "kind": "Selectable",
+      "translation": "焦糖咖啡冰沙"
+    },
+    "Caramel latte": {
+      "kind": "Selectable",
+      "translation": "焦糖拿铁"
+    },
+    "Caramel, Milk, Espresso": {
+      "kind": "Text",
+      "translation": "焦糖、牛奶、意式浓缩"
     },
     "Carried one: moved": {
       "kind": "Text",
@@ -1279,6 +1407,14 @@
       "kind": "Text",
       "translation": "跟上耗时"
     },
+    "Chai latte": {
+      "kind": "Selectable",
+      "translation": "香料茶拿铁"
+    },
+    "Chai, Milk": {
+      "kind": "Text",
+      "translation": "香料茶、牛奶"
+    },
     "Chain": {
       "kind": "Button",
       "translation": "链条"
@@ -1311,9 +1447,17 @@
       "kind": "Text",
       "translation": "联动：整张脸共用一个强度值。"
     },
+    "Chamomile tea": {
+      "kind": "Selectable",
+      "translation": "洋甘菊茶"
+    },
     "Champagne": {
       "kind": "Text",
       "translation": "香槟"
+    },
+    "Champagne  (12%)": {
+      "kind": "Text",
+      "translation": "香槟（12%）"
     },
     "Change": {
       "kind": "Text",
@@ -1359,6 +1503,10 @@
       "kind": "Text",
       "translation": "樱桃"
     },
+    "Cherry cola": {
+      "kind": "Selectable",
+      "translation": "樱桃可乐"
+    },
     "Chest's share": {
       "kind": "Text",
       "translation": "胸部占比"
@@ -1366,6 +1514,18 @@
     "Chewing": {
       "kind": "Combo",
       "translation": "咀嚼"
+    },
+    "Chocobo Float": {
+      "kind": "Selectable",
+      "translation": "陆行鸟漂浮饮"
+    },
+    "Chocolate": {
+      "kind": "Selectable",
+      "translation": "巧克力"
+    },
+    "Chocolate syrup, Espresso, Milk": {
+      "kind": "Text",
+      "translation": "巧克力糖浆、意式浓缩、牛奶"
     },
     "Choose a point": {
       "kind": "Text",
@@ -1386,6 +1546,14 @@
     "Choose which jobs can use shortcuts.": {
       "kind": "Text",
       "translation": "选择哪些职业可以使用快捷键。"
+    },
+    "Cider": {
+      "kind": "Selectable",
+      "translation": "苹果酒"
+    },
+    "Cider  (5%)": {
+      "kind": "Text",
+      "translation": "苹果酒（5%）"
     },
     "Cigar": {
       "kind": "DrawListText",
@@ -1647,6 +1815,10 @@
       "kind": "Text",
       "translation": "衣物层级"
     },
+    "Cocktails": {
+      "kind": "DrawListText",
+      "translation": "鸡尾酒"
+    },
     "Cocktails, coffee, tea, hot chocolate, milkshakes, sodas: the right glass, and everything poured into it.": {
       "kind": "DrawListText",
       "translation": "鸡尾酒、咖啡、茶饮、热巧克力、奶昔、汽水：选好对应的杯子，再倒入所有配料。"
@@ -1655,9 +1827,25 @@
       "kind": "Combo",
       "translation": "得意洋洋"
     },
+    "Cocoa, Milk": {
+      "kind": "Text",
+      "translation": "可可、牛奶"
+    },
+    "Cocoa, Milk, Dark rum  (6%)": {
+      "kind": "Text",
+      "translation": "可可、牛奶、黑朗姆酒（6%）"
+    },
+    "Cocoa, Milk, Mint syrup": {
+      "kind": "Text",
+      "translation": "可可、牛奶、薄荷糖浆"
+    },
     "Code": {
       "kind": "Text",
       "translation": "配对码"
+    },
+    "Coerthan Snowdrift": {
+      "kind": "Selectable",
+      "translation": "库尔札斯飞雪"
     },
     "Coffee": {
       "kind": "Text",
@@ -1671,13 +1859,53 @@
       "kind": "DrawListText",
       "translation": "咖啡杯"
     },
+    "Coffee liqueur, Irish cream, Orange liqueur  (25%)": {
+      "kind": "Text",
+      "translation": "咖啡利口酒、爱尔兰奶油利口酒、柑橘利口酒（25%）"
+    },
+    "Coffee liqueur, Vodka, Cream  (22%)": {
+      "kind": "Text",
+      "translation": "咖啡利口酒、伏特加、奶油（22%）"
+    },
     "Coffee pot": {
       "kind": "DrawListText",
       "translation": "咖啡壶"
     },
+    "Coffee to go": {
+      "kind": "Selectable",
+      "translation": "外带咖啡"
+    },
+    "Coffee with milk": {
+      "kind": "Selectable",
+      "translation": "牛奶咖啡"
+    },
+    "Coffee, Milk": {
+      "kind": "Text",
+      "translation": "咖啡、牛奶"
+    },
+    "Coffee, Whiskey, Sugar syrup  (8%)": {
+      "kind": "Text",
+      "translation": "咖啡、威士忌、糖浆（8%）"
+    },
     "Cola": {
       "kind": "Text",
       "translation": "可乐"
+    },
+    "Cola float": {
+      "kind": "Selectable",
+      "translation": "可乐漂浮饮"
+    },
+    "Cola, Cherry": {
+      "kind": "Text",
+      "translation": "可乐、樱桃"
+    },
+    "Cold brew": {
+      "kind": "Selectable",
+      "translation": "冷萃咖啡"
+    },
+    "Cold brew, Milk": {
+      "kind": "Text",
+      "translation": "冷萃咖啡、牛奶"
     },
     "Colour": {
       "kind": "Text",
@@ -1771,6 +1999,10 @@
       "kind": "Combo",
       "translation": "惬意"
     },
+    "Cookies and cream": {
+      "kind": "Selectable",
+      "translation": "曲奇奶油"
+    },
     "Copied": {
       "kind": "Text",
       "translation": "已复制"
@@ -1847,6 +2079,14 @@
       "kind": "Text",
       "translation": "绳索伸出长度"
     },
+    "Cosmopolitan": {
+      "kind": "Selectable",
+      "translation": "大都会"
+    },
+    "Costa del Sol Sunrise": {
+      "kind": "Selectable",
+      "translation": "太阳海岸日出"
+    },
     "Couldn't find the game's movement input (a game update may have moved it) - walking with a pair is off.": {
       "kind": "Text",
       "translation": "未能找到游戏的移动输入（可能是游戏更新导致偏移）——与配对好友同行功能已关闭。"
@@ -1890,6 +2130,10 @@
     "Crazy": {
       "kind": "Combo",
       "translation": "疯狂"
+    },
+    "Cream soda": {
+      "kind": "Selectable",
+      "translation": "奶油汽水"
     },
     "Creamer": {
       "kind": "DrawListText",
@@ -1954,6 +2198,14 @@
     "Ctrl / Alt + LMB": {
       "kind": "Text",
       "translation": "Ctrl / Alt + 左键"
+    },
+    "Cucumber cooler": {
+      "kind": "Selectable",
+      "translation": "黄瓜冰饮"
+    },
+    "Cucumber, Lime, Soda water": {
+      "kind": "Text",
+      "translation": "黄瓜、青柠、苏打水"
     },
     "Cum": {
       "kind": "Text",
@@ -2078,6 +2330,18 @@
     "Dark": {
       "kind": "Text",
       "translation": "深色"
+    },
+    "Dark rum, Cola, Lime  (9%)": {
+      "kind": "Text",
+      "translation": "黑朗姆酒、可乐、青柠（9%）"
+    },
+    "Dark rum, Hot water, Lemon, Honey  (9%)": {
+      "kind": "Text",
+      "translation": "黑朗姆酒、热水、柠檬、蜂蜜（9%）"
+    },
+    "Dark rum, Orange juice, Pineapple, Orange liqueur, White rum, Lime  (14%)": {
+      "kind": "Text",
+      "translation": "黑朗姆酒、橙汁、菠萝、柑橘利口酒、白朗姆酒、青柠（14%）"
     },
     "Dead Inside": {
       "kind": "Combo",
@@ -2447,6 +2711,10 @@
       "kind": "Text",
       "translation": "醉酒步态"
     },
+    "Dry lager can": {
+      "kind": "DrawListText",
+      "translation": "干爽拉格罐装"
+    },
     "Dynamic Penetration System": {
       "kind": "Text",
       "translation": "动态插入系统 (DPS)"
@@ -2651,9 +2919,37 @@
       "kind": "Text",
       "translation": "递增"
     },
+    "Espresso": {
+      "kind": "Selectable",
+      "translation": "意式浓缩"
+    },
+    "Espresso Martini": {
+      "kind": "Selectable",
+      "translation": "浓缩咖啡马提尼"
+    },
     "Espresso cup": {
       "kind": "DrawListText",
       "translation": "意式浓缩杯"
+    },
+    "Espresso, Hot water": {
+      "kind": "Text",
+      "translation": "意式浓缩、热水"
+    },
+    "Espresso, Milk": {
+      "kind": "Text",
+      "translation": "意式浓缩、牛奶"
+    },
+    "Espresso, Milk, Milk foam": {
+      "kind": "Text",
+      "translation": "意式浓缩、牛奶、奶泡"
+    },
+    "Espresso, Milk, Vanilla ice cream, Caramel": {
+      "kind": "Text",
+      "translation": "意式浓缩、牛奶、香草冰淇淋、焦糖"
+    },
+    "Espresso, Milk, Vanilla ice cream, Chocolate syrup": {
+      "kind": "Text",
+      "translation": "意式浓缩、牛奶、香草冰淇淋、巧克力糖浆"
     },
     "Even strokes, in and out.": {
       "kind": "Text",
@@ -3003,6 +3299,10 @@
       "kind": "Text",
       "translation": "扩口"
     },
+    "Flat white": {
+      "kind": "Selectable",
+      "translation": "澳白咖啡"
+    },
     "Flex": {
       "kind": "Button",
       "translation": "秀肌肉"
@@ -3147,6 +3447,10 @@
       "kind": "Button",
       "translation": "冻结目标（测试）"
     },
+    "Fresh mint tea": {
+      "kind": "Selectable",
+      "translation": "鲜薄荷茶"
+    },
     "From an MCDF file...": {
       "kind": "Selectable",
       "translation": "从 MCDF 文件加载..."
@@ -3158,6 +3462,10 @@
     "Fruit": {
       "kind": "MenuItem",
       "translation": "水果"
+    },
+    "Fruit tea": {
+      "kind": "Selectable",
+      "translation": "水果茶"
     },
     "Full": {
       "kind": "Text",
@@ -3226,6 +3534,26 @@
     "Getting up ends the fight for you.": {
       "kind": "Text",
       "translation": "起身将结束你的这场格斗。"
+    },
+    "Gin and Tonic": {
+      "kind": "Selectable",
+      "translation": "金汤力"
+    },
+    "Gin, Bitter red aperitif, Red vermouth  (27%)": {
+      "kind": "Text",
+      "translation": "金酒、红苦味开胃酒、红味美思（27%）"
+    },
+    "Gin, Dry vermouth  (37%)": {
+      "kind": "Text",
+      "translation": "金酒、干味美思（37%）"
+    },
+    "Gin, Tonic  (9%)": {
+      "kind": "Text",
+      "translation": "金酒、汤力水（9%）"
+    },
+    "Ginger ale": {
+      "kind": "Selectable",
+      "translation": "干姜水"
     },
     "GitHub": {
       "kind": "Text",
@@ -3359,9 +3687,25 @@
       "kind": "Tooltip",
       "translation": "选中此演员期间，你用鼠标进行的抓握、拍打和亲吻均由此演员执行而非你自己，\n高潮爱心也对应此演员：射精、定点射精、清理、挤出。\n你自己的双手保持原状。仅在你本地屏幕生效——你的同步好友不会看到。"
     },
+    "Green tea": {
+      "kind": "Selectable",
+      "translation": "绿茶"
+    },
     "Grenadine": {
       "kind": "Text",
       "translation": "红石榴糖浆"
+    },
+    "Grenadine, Ginger ale, Lime": {
+      "kind": "Text",
+      "translation": "红石榴糖浆、干姜水、青柠"
+    },
+    "Grenadine, Orange juice, Peach, Champagne  (5%)": {
+      "kind": "Text",
+      "translation": "红石榴糖浆、橙汁、桃子、香槟（5%）"
+    },
+    "Grenadine, Orange juice, Tequila  (9%)": {
+      "kind": "Text",
+      "translation": "红石榴糖浆、橙汁、龙舌兰酒（9%）"
     },
     "Grid": {
       "kind": "Checkbox",
@@ -3743,6 +4087,10 @@
       "kind": "Text",
       "translation": "一直举在嘴边，直到你停止。"
     },
+    "Held out to someone.": {
+      "kind": "Text",
+      "translation": "递向某人。"
+    },
     "Held while selected.": {
       "kind": "Text",
       "translation": "选中时持续保持。"
@@ -3750,6 +4098,22 @@
     "Held: the hand on a body - or your mouth - follows the mouse over the skin.": {
       "kind": "Text",
       "translation": "按住时：搭在身体上的手（或你的嘴）会随鼠标在皮肤表面移动。"
+    },
+    "Herbal": {
+      "kind": "Selectable",
+      "translation": "草本茶"
+    },
+    "Herbal liqueur": {
+      "kind": "DrawListText",
+      "translation": "草本利口酒"
+    },
+    "Herbal liqueur  (35%)": {
+      "kind": "Text",
+      "translation": "草本利口酒（35%）"
+    },
+    "Herbal tea, Honey": {
+      "kind": "Text",
+      "translation": "草本茶、蜂蜜"
     },
     "Hidden along with the game's own UI. Off: it stays up.": {
       "kind": "Tooltip",
@@ -4034,6 +4398,10 @@
     "Hot chocolate": {
       "kind": "Text",
       "translation": "热巧克力"
+    },
+    "Hot chocolate with rum": {
+      "kind": "Selectable",
+      "translation": "朗姆热巧克力"
     },
     "Hot pink": {
       "kind": "Text",
@@ -4459,9 +4827,29 @@
       "kind": "Text",
       "translation": "冰块、吸管、奶油、水果片：由你的另一只手添上去。"
     },
+    "Iced coffee": {
+      "kind": "Selectable",
+      "translation": "冰咖啡"
+    },
     "Iced cup": {
       "kind": "DrawListText",
       "translation": "冰饮杯"
+    },
+    "Iced latte": {
+      "kind": "Selectable",
+      "translation": "冰拿铁"
+    },
+    "Iced lemon tea": {
+      "kind": "Selectable",
+      "translation": "冰柠檬茶"
+    },
+    "Iced matcha latte": {
+      "kind": "Selectable",
+      "translation": "冰抹茶拿铁"
+    },
+    "Iced peach tea": {
+      "kind": "Selectable",
+      "translation": "冰蜜桃茶"
     },
     "Icon size": {
       "kind": "Text",
@@ -4511,6 +4899,10 @@
       "kind": "Tooltip",
       "translation": "在 DPS 互动中：所有与你互动的参与者一同高潮；否则仅你高潮。"
     },
+    "In an ashtray in reach. It stays in there.": {
+      "kind": "Text",
+      "translation": "放进触手可及的烟灰缸里。它会留在里面。"
+    },
     "In front: out": {
       "kind": "Text",
       "translation": "前方：向外"
@@ -4546,6 +4938,10 @@
     "In the lips": {
       "kind": "Text",
       "translation": "在唇间"
+    },
+    "In your lips, a lighter under it. Needs your other hand empty, or a lighter in it.": {
+      "kind": "Text",
+      "translation": "叼在嘴里，下面用打火机点燃。需要另一只手空着，或拿着打火机。"
     },
     "Include tongue movement with Matching Face.": {
       "kind": "Text",
@@ -4622,6 +5018,10 @@
     "Invitations": {
       "kind": "Text",
       "translation": "邀请"
+    },
+    "Irish Coffee": {
+      "kind": "Selectable",
+      "translation": "爱尔兰咖啡"
     },
     "It does what you're doing now, and stays in it": {
       "kind": "Tooltip",
@@ -4718,6 +5118,10 @@
     "Judging": {
       "kind": "Combo",
       "translation": "审视"
+    },
+    "Juice": {
+      "kind": "DrawListText",
+      "translation": "果汁"
     },
     "Just you come.": {
       "kind": "Tooltip",
@@ -4967,6 +5371,10 @@
       "kind": "Text",
       "translation": "泌乳"
     },
+    "Lager": {
+      "kind": "DrawListText",
+      "translation": "拉格啤酒"
+    },
     "Landing on or by an eye shuts that eye.": {
       "kind": "Tooltip",
       "translation": "落在眼睛上或眼周时会闭上该侧眼睛。"
@@ -4978,6 +5386,14 @@
     "Last server count from the main window.": {
       "kind": "Text",
       "translation": "主窗口中上次统计的服务器人数。"
+    },
+    "Latte": {
+      "kind": "Selectable",
+      "translation": "拿铁"
+    },
+    "Latte macchiato": {
+      "kind": "Selectable",
+      "translation": "拿铁玛奇朵"
     },
     "Laugh": {
       "kind": "Combo",
@@ -5155,6 +5571,18 @@
       "kind": "Button",
       "translation": "腿部"
     },
+    "Lemonade": {
+      "kind": "Selectable",
+      "translation": "柠檬水"
+    },
+    "Lemonade, Lemon": {
+      "kind": "Text",
+      "translation": "柠檬水、柠檬"
+    },
+    "Lemonade, Raspberry, Soda water": {
+      "kind": "Text",
+      "translation": "柠檬水、覆盆子、苏打水"
+    },
     "Length": {
       "kind": "Text",
       "translation": "长度"
@@ -5275,6 +5703,14 @@
       "kind": "Text",
       "translation": "青柠"
     },
+    "Lime, Sugar syrup, Soda water": {
+      "kind": "Text",
+      "translation": "青柠、糖浆、苏打水"
+    },
+    "Limsan Grog": {
+      "kind": "Selectable",
+      "translation": "利姆萨格罗格酒"
+    },
     "Lined up on your partner before it starts - SimpleHeels moves you; animations synced with them.": {
       "kind": "Tooltip",
       "translation": "开始前与伴侣对齐位置——由 SimpleHeels 移动你的位置，并与对方同步动画。"
@@ -5347,6 +5783,10 @@
       "kind": "Checkbox",
       "translation": "日志记录"
     },
+    "Long Island Iced Tea": {
+      "kind": "Selectable",
+      "translation": "长岛冰茶"
+    },
     "Look": {
       "kind": "Combo",
       "translation": "外观"
@@ -5411,9 +5851,17 @@
       "kind": "CollapsingHeader",
       "translation": "自己视角 - 手机握持位置（配对对象看到此姿势）"
     },
+    "Macchiato": {
+      "kind": "Selectable",
+      "translation": "玛奇朵"
+    },
     "Made for a neck at": {
       "kind": "Text",
       "translation": "基准颈部高度"
+    },
+    "Mai Tai": {
+      "kind": "Selectable",
+      "translation": "迈泰"
     },
     "Make a copy of me": {
       "kind": "Button",
@@ -5431,9 +5879,25 @@
       "kind": "Text",
       "translation": "管理"
     },
+    "Mango smoothie": {
+      "kind": "Selectable",
+      "translation": "芒果冰沙"
+    },
+    "Mango, Milk, Orange juice": {
+      "kind": "Text",
+      "translation": "芒果、牛奶、橙汁"
+    },
+    "Manhattan": {
+      "kind": "Selectable",
+      "translation": "曼哈顿"
+    },
     "Marble ashtray": {
       "kind": "DrawListText",
       "translation": "大理石烟灰缸"
+    },
+    "Margarita": {
+      "kind": "Selectable",
+      "translation": "玛格丽特"
     },
     "Marshmallows": {
       "kind": "Text",
@@ -5446,6 +5910,14 @@
     "Match the stroke": {
       "kind": "ComboPreview",
       "translation": "随抽插节奏"
+    },
+    "Matcha latte": {
+      "kind": "Selectable",
+      "translation": "抹茶拿铁"
+    },
+    "Matcha, Milk": {
+      "kind": "Text",
+      "translation": "抹茶、牛奶"
     },
     "Matches": {
       "kind": "DrawListText",
@@ -5491,6 +5963,26 @@
       "kind": "Text",
       "translation": "蜜瓜"
     },
+    "Melon Sour": {
+      "kind": "Selectable",
+      "translation": "蜜瓜酸酒"
+    },
+    "Melon cream soda": {
+      "kind": "Selectable",
+      "translation": "蜜瓜奶油汽水"
+    },
+    "Melon liqueur, Gin, Cucumber, Lime, Tonic  (6%)": {
+      "kind": "Text",
+      "translation": "蜜瓜利口酒、金酒、黄瓜、青柠、汤力水（6%）"
+    },
+    "Melon liqueur, Lemon, Soda water  (7%)": {
+      "kind": "Text",
+      "translation": "蜜瓜利口酒、柠檬、苏打水（7%）"
+    },
+    "Melon syrup, Soda water": {
+      "kind": "Text",
+      "translation": "蜜瓜糖浆、苏打水"
+    },
     "Metal": {
       "kind": "Text",
       "translation": "金属"
@@ -5535,9 +6027,41 @@
       "kind": "Text",
       "translation": "乳汁浓稠度"
     },
+    "Milk, Espresso": {
+      "kind": "Text",
+      "translation": "牛奶、意式浓缩"
+    },
+    "Milk, Honey": {
+      "kind": "Text",
+      "translation": "牛奶、蜂蜜"
+    },
+    "Milk, Matcha": {
+      "kind": "Text",
+      "translation": "牛奶、抹茶"
+    },
+    "Milkshakes": {
+      "kind": "DrawListText",
+      "translation": "奶昔"
+    },
     "Mint": {
       "kind": "Text",
       "translation": "薄荷"
+    },
+    "Mint chocolate": {
+      "kind": "Selectable",
+      "translation": "薄荷巧克力"
+    },
+    "Mint hot chocolate": {
+      "kind": "Selectable",
+      "translation": "薄荷热巧克力"
+    },
+    "Mint liqueur, Irish cream  (20%)": {
+      "kind": "Text",
+      "translation": "薄荷利口酒、爱尔兰奶油利口酒（20%）"
+    },
+    "Mint tea": {
+      "kind": "Text",
+      "translation": "薄荷茶"
     },
     "Mirror": {
       "kind": "Text",
@@ -5587,6 +6111,14 @@
       "kind": "Tooltip",
       "translation": "呻吟、撞击、吮吸和哽咽声。"
     },
+    "Mocha": {
+      "kind": "Selectable",
+      "translation": "摩卡"
+    },
+    "Mocha frappé": {
+      "kind": "Selectable",
+      "translation": "摩卡咖啡冰沙"
+    },
     "Mode:": {
       "kind": "Text",
       "translation": "模式："
@@ -5599,9 +6131,17 @@
       "kind": "Text",
       "translation": "已修改设置"
     },
+    "Mojito": {
+      "kind": "Selectable",
+      "translation": "莫吉托"
+    },
     "Money": {
       "kind": "Combo",
       "translation": "数钱"
+    },
+    "Moogle Milkshake": {
+      "kind": "Selectable",
+      "translation": "莫古力奶昔"
     },
     "More": {
       "kind": "Text",
@@ -5723,6 +6263,10 @@
       "kind": "DrawListText",
       "translation": "马克杯"
     },
+    "Mulled wine": {
+      "kind": "Selectable",
+      "translation": "热红酒"
+    },
     "Mute": {
       "kind": "Text",
       "translation": "静音"
@@ -5810,6 +6354,10 @@
     "Needy": {
       "kind": "Combo",
       "translation": "渴求"
+    },
+    "Negroni": {
+      "kind": "Selectable",
+      "translation": "内格罗尼"
     },
     "Never stronger than this - everything below is a share of it.": {
       "kind": "Tooltip",
@@ -6187,6 +6735,10 @@
       "kind": "Combo",
       "translation": "OK手势"
     },
+    "Old Fashioned": {
+      "kind": "Selectable",
+      "translation": "古典鸡尾酒"
+    },
     "On": {
       "kind": "Checkbox",
       "translation": "开启"
@@ -6278,6 +6830,10 @@
     "One hand": {
       "kind": "Text",
       "translation": "单手"
+    },
+    "One out of it, into your other hand.": {
+      "kind": "Text",
+      "translation": "从中取出一个，拿到另一只手里。"
     },
     "One strength for the whole face.": {
       "kind": "Text",
@@ -6430,6 +6986,18 @@
     "Orange": {
       "kind": "Text",
       "translation": "橙子"
+    },
+    "Orange Spritz": {
+      "kind": "Selectable",
+      "translation": "香橙斯普里茨"
+    },
+    "Orange juice": {
+      "kind": "Selectable",
+      "translation": "橙汁"
+    },
+    "Orange soda": {
+      "kind": "Selectable",
+      "translation": "橘子汽水"
     },
     "Orbit": {
       "kind": "Text",
@@ -6955,6 +7523,10 @@
       "kind": "Tooltip",
       "translation": "粉色"
     },
+    "Pink lemonade": {
+      "kind": "Selectable",
+      "translation": "粉红柠檬水"
+    },
     "Pinky Promise": {
       "kind": "Text",
       "translation": "拉钩"
@@ -6962,6 +7534,10 @@
     "Pitch": {
       "kind": "Text",
       "translation": "俯仰角"
+    },
+    "Piña Colada": {
+      "kind": "Selectable",
+      "translation": "椰林飘香"
     },
     "Place and make": {
       "kind": "Selectable",
@@ -7411,6 +7987,10 @@
       "kind": "Combo",
       "translation": "随机"
     },
+    "Raspberry, Orange juice, Passion fruit, Soda water": {
+      "kind": "Text",
+      "translation": "覆盆子、橙汁、百香果、苏打水"
+    },
     "Reach": {
       "kind": "Text",
       "translation": "臂展范围"
@@ -7498,6 +8078,14 @@
     "Red wine": {
       "kind": "Text",
       "translation": "红酒"
+    },
+    "Red wine  (14%)": {
+      "kind": "Text",
+      "translation": "红酒（14%）"
+    },
+    "Red wine, Orange juice, Honey  (11%)": {
+      "kind": "Text",
+      "translation": "红酒、橙汁、蜂蜜（11%）"
     },
     "Redirect grabs to your head.": {
       "kind": "Text",
@@ -7851,6 +8439,14 @@
       "kind": "Selectable",
       "translation": "玫瑰金"
     },
+    "Rosé": {
+      "kind": "Selectable",
+      "translation": "桃红葡萄酒"
+    },
+    "Rosé  (12%)": {
+      "kind": "Text",
+      "translation": "桃红葡萄酒（12%）"
+    },
     "Rotate": {
       "kind": "Text",
       "translation": "旋转"
@@ -7862,6 +8458,10 @@
     "Rue belly": {
       "kind": "Checkbox",
       "translation": "Rue 腹部"
+    },
+    "Rum and Cola": {
+      "kind": "Selectable",
+      "translation": "朗姆可乐"
     },
     "Running": {
       "kind": "Text",
@@ -7902,6 +8502,10 @@
     "Salt rim": {
       "kind": "Text",
       "translation": "盐边"
+    },
+    "Salted caramel": {
+      "kind": "Selectable",
+      "translation": "海盐焦糖"
     },
     "Salute": {
       "kind": "Combo",
@@ -8175,6 +8779,10 @@
       "kind": "Button",
       "translation": "设置贞操锁"
     },
+    "Shaker": {
+      "kind": "DrawListText",
+      "translation": "调酒壶"
+    },
     "Shape": {
       "kind": "Combo",
       "translation": "形状"
@@ -8203,6 +8811,10 @@
       "kind": "Text",
       "translation": "光泽度"
     },
+    "Shirley Temple": {
+      "kind": "Selectable",
+      "translation": "秀兰邓波儿"
+    },
     "Shoot milk": {
       "kind": "Text",
       "translation": "喷乳"
@@ -8210,6 +8822,14 @@
     "Shortcut": {
       "kind": "Text",
       "translation": "快捷键"
+    },
+    "Shot": {
+      "kind": "DrawListText",
+      "translation": "烈酒杯"
+    },
+    "Shots": {
+      "kind": "DrawListText",
+      "translation": "一口烈酒"
     },
     "Shoulder goes with it": {
       "kind": "Text",
@@ -8342,6 +8962,10 @@
     "Side (cm)": {
       "kind": "Text",
       "translation": "侧向（厘米）"
+    },
+    "Sidecar": {
+      "kind": "Selectable",
+      "translation": "边车"
     },
     "Sides": {
       "kind": "Text",
@@ -8479,9 +9103,25 @@
       "kind": "DrawListText",
       "translation": "抿一口"
     },
+    "Six ales": {
+      "kind": "DrawListText",
+      "translation": "六瓶装艾尔啤酒"
+    },
     "Six is all your hands can hold.": {
       "kind": "Tooltip",
       "translation": "双手最多只能同时牵六个。"
+    },
+    "Six lager cans": {
+      "kind": "DrawListText",
+      "translation": "六罐装拉格啤酒"
+    },
+    "Six lagers": {
+      "kind": "DrawListText",
+      "translation": "六瓶装拉格啤酒"
+    },
+    "Six stout cans": {
+      "kind": "DrawListText",
+      "translation": "六罐装世涛啤酒"
     },
     "Size": {
       "kind": "Text",
@@ -8674,6 +9314,10 @@
     "Sober up": {
       "kind": "Text",
       "translation": "醒酒"
+    },
+    "Sodas": {
+      "kind": "DrawListText",
+      "translation": "汽水"
     },
     "Sodas and water": {
       "kind": "MenuItem",
@@ -8963,6 +9607,10 @@
       "kind": "Button",
       "translation": "停止格斗"
     },
+    "Stop: Offer": {
+      "kind": "DrawListText",
+      "translation": "停止：递给对方"
+    },
     "Stop: Sip": {
       "kind": "DrawListText",
       "translation": "停止：啜饮"
@@ -8979,6 +9627,18 @@
       "kind": "Text",
       "translation": "防止误拖动快捷栏及其栏位。"
     },
+    "Stout": {
+      "kind": "Selectable",
+      "translation": "世涛啤酒"
+    },
+    "Stout  (5%)": {
+      "kind": "Text",
+      "translation": "世涛啤酒（5%）"
+    },
+    "Stout can": {
+      "kind": "DrawListText",
+      "translation": "世涛啤酒罐"
+    },
     "Straight Face": {
       "kind": "Combo",
       "translation": "面无表情"
@@ -8994,6 +9654,22 @@
     "Straw": {
       "kind": "Text",
       "translation": "吸管"
+    },
+    "Strawberry": {
+      "kind": "Selectable",
+      "translation": "草莓"
+    },
+    "Strawberry Daiquiri": {
+      "kind": "Selectable",
+      "translation": "草莓代基里"
+    },
+    "Strawberry bubble tea": {
+      "kind": "Selectable",
+      "translation": "草莓珍珠奶茶"
+    },
+    "Strawberry, Milk": {
+      "kind": "Text",
+      "translation": "草莓、牛奶"
     },
     "Strength": {
       "kind": "Text",
@@ -9039,6 +9715,10 @@
       "kind": "Selectable",
       "translation": "掐灭烟头"
     },
+    "Stub out": {
+      "kind": "DrawListText",
+      "translation": "掐灭"
+    },
     "Stunned": {
       "kind": "Combo",
       "translation": "呆滞"
@@ -9070,6 +9750,10 @@
     "Sulking": {
       "kind": "Combo",
       "translation": "赌气"
+    },
+    "Sunset fizz": {
+      "kind": "Selectable",
+      "translation": "日落气泡饮"
     },
     "Super eepy": {
       "kind": "Combo",
@@ -9158,6 +9842,10 @@
     "Syncs up the animations of everyone in a DPS": {
       "kind": "Text",
       "translation": "同步当前 DPS 中所有人的动画"
+    },
+    "Syrup": {
+      "kind": "DrawListText",
+      "translation": "糖浆"
     },
     "Syrups": {
       "kind": "MenuItem",
@@ -9283,6 +9971,14 @@
       "kind": "Checkbox",
       "translation": "目标的"
     },
+    "Taro bubble tea": {
+      "kind": "Selectable",
+      "translation": "香芋珍珠奶茶"
+    },
+    "Taro, Milk": {
+      "kind": "Text",
+      "translation": "香芋、牛奶"
+    },
     "Taunt": {
       "kind": "Combo",
       "translation": "挑衅"
@@ -9290,6 +9986,10 @@
     "Tea": {
       "kind": "MenuItem",
       "translation": "茶饮"
+    },
+    "Tea with milk": {
+      "kind": "Selectable",
+      "translation": "奶茶"
     },
     "Teacup": {
       "kind": "DrawListText",
@@ -9310,6 +10010,22 @@
     "Tentacle": {
       "kind": "Text",
       "translation": "触手"
+    },
+    "Tequila": {
+      "kind": "Selectable",
+      "translation": "龙舌兰酒"
+    },
+    "Tequila  (38%)": {
+      "kind": "Text",
+      "translation": "龙舌兰酒（38%）"
+    },
+    "Tequila Sunrise": {
+      "kind": "Selectable",
+      "translation": "龙舌兰日出"
+    },
+    "Tequila, Orange liqueur, Lime  (27%)": {
+      "kind": "Text",
+      "translation": "龙舌兰酒、柑橘利口酒、青柠（27%）"
     },
     "Test": {
       "kind": "Button",
@@ -9334,6 +10050,10 @@
     "Text": {
       "kind": "Text",
       "translation": "文本"
+    },
+    "Thanalan Gold": {
+      "kind": "Selectable",
+      "translation": "萨纳兰之金"
     },
     "That can't be put down": {
       "kind": "Text",
@@ -9926,6 +10646,10 @@
     "This toy buzzes with the impacts (the Impacts row below).": {
       "kind": "Tooltip",
       "translation": "此玩具随撞击而震动（对应下方「撞击」行）。"
+    },
+    "Three Layers": {
+      "kind": "Selectable",
+      "translation": "三层特调"
     },
     "Three shallow, then one all the way.": {
       "kind": "Text",
@@ -10571,6 +11295,42 @@
       "kind": "Checkbox",
       "translation": "原版大腿"
     },
+    "Vanilla ice cream, Milk, Banana": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、香蕉"
+    },
+    "Vanilla ice cream, Milk, Blueberry": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、蓝莓"
+    },
+    "Vanilla ice cream, Milk, Caramel": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、焦糖"
+    },
+    "Vanilla ice cream, Milk, Chocolate syrup": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、巧克力糖浆"
+    },
+    "Vanilla ice cream, Milk, Cookie crumbs": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、曲奇碎"
+    },
+    "Vanilla ice cream, Milk, Espresso": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、意式浓缩"
+    },
+    "Vanilla ice cream, Milk, Mint syrup": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、薄荷糖浆"
+    },
+    "Vanilla ice cream, Milk, Strawberry": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、草莓"
+    },
+    "Vanilla ice cream, Milk, Vanilla syrup": {
+      "kind": "Text",
+      "translation": "香草冰淇淋、牛奶、香草糖浆"
+    },
     "Vape pen": {
       "kind": "DrawListText",
       "translation": "电子烟"
@@ -10591,6 +11351,10 @@
       "kind": "Checkbox",
       "translation": "震动器"
     },
+    "Vienna coffee": {
+      "kind": "Selectable",
+      "translation": "维也纳咖啡"
+    },
     "View angle": {
       "kind": "Text",
       "translation": "视角"
@@ -10599,6 +11363,10 @@
       "kind": "Text",
       "translation": "紫罗兰"
     },
+    "Virgin mojito": {
+      "kind": "Selectable",
+      "translation": "无酒精莫吉托"
+    },
     "Visible": {
       "kind": "Text",
       "translation": "可见"
@@ -10606,6 +11374,42 @@
     "Visible pairs": {
       "kind": "Text",
       "translation": "可见配对"
+    },
+    "Vodka": {
+      "kind": "DrawListText",
+      "translation": "伏特加"
+    },
+    "Vodka  (40%)": {
+      "kind": "Text",
+      "translation": "伏特加（40%）"
+    },
+    "Vodka Mule": {
+      "kind": "Selectable",
+      "translation": "伏特加骡子"
+    },
+    "Vodka, Blue orange liqueur, Lemonade, Soda water  (15%)": {
+      "kind": "Text",
+      "translation": "伏特加、蓝柑橘利口酒、柠檬水、苏打水（15%）"
+    },
+    "Vodka, Coffee liqueur, Espresso  (22%)": {
+      "kind": "Text",
+      "translation": "伏特加、咖啡利口酒、意式浓缩（22%）"
+    },
+    "Vodka, Gin, White rum, Tequila, Orange liqueur, Lemon, Cola  (18%)": {
+      "kind": "Text",
+      "translation": "伏特加、金酒、白朗姆酒、龙舌兰酒、柑橘利口酒、柠檬、可乐（18%）"
+    },
+    "Vodka, Ginger ale, Lime  (7%)": {
+      "kind": "Text",
+      "translation": "伏特加、干姜水、青柠（7%）"
+    },
+    "Vodka, Orange liqueur, Cranberry, Lime  (21%)": {
+      "kind": "Text",
+      "translation": "伏特加、柑橘利口酒、蔓越莓、青柠（21%）"
+    },
+    "Vodka, Tomato, Lemon  (9%)": {
+      "kind": "Text",
+      "translation": "伏特加、番茄、柠檬（9%）"
     },
     "Voice": {
       "kind": "ComboLabel",
@@ -10683,9 +11487,21 @@
       "kind": "Combo",
       "translation": "温柔微笑"
     },
+    "Warm milk and honey": {
+      "kind": "Selectable",
+      "translation": "蜂蜜热牛奶"
+    },
     "Water": {
       "kind": "Text",
       "translation": "水"
+    },
+    "Watermelon crush": {
+      "kind": "Selectable",
+      "translation": "西瓜冰饮"
+    },
+    "Watermelon, Lime, Soda water": {
+      "kind": "Text",
+      "translation": "西瓜、青柠、苏打水"
     },
     "Wave": {
       "kind": "Text",
@@ -10855,6 +11671,30 @@
       "kind": "DrawListText",
       "translation": "威士忌杯"
     },
+    "Whiskey  (43%)": {
+      "kind": "Text",
+      "translation": "威士忌（43%）"
+    },
+    "Whiskey Sour": {
+      "kind": "Selectable",
+      "translation": "威士忌酸酒"
+    },
+    "Whiskey, Honey, Passion fruit, Lemon  (22%)": {
+      "kind": "Text",
+      "translation": "威士忌、蜂蜜、百香果、柠檬（22%）"
+    },
+    "Whiskey, Lemon, Sugar syrup  (23%)": {
+      "kind": "Text",
+      "translation": "威士忌、柠檬、糖浆（23%）"
+    },
+    "Whiskey, Red vermouth  (35%)": {
+      "kind": "Text",
+      "translation": "威士忌、红味美思（35%）"
+    },
+    "Whiskey, Sugar syrup  (39%)": {
+      "kind": "Text",
+      "translation": "威士忌、糖浆（39%）"
+    },
     "Whisky": {
       "kind": "Text",
       "translation": "威士忌"
@@ -10866,6 +11706,38 @@
     "White": {
       "kind": "Tooltip",
       "translation": "白色"
+    },
+    "White Russian": {
+      "kind": "Selectable",
+      "translation": "白俄罗斯"
+    },
+    "White chocolate": {
+      "kind": "Text",
+      "translation": "白巧克力"
+    },
+    "White hot chocolate": {
+      "kind": "Selectable",
+      "translation": "白热巧克力"
+    },
+    "White rum, Coconut cream, Pineapple  (7%)": {
+      "kind": "Text",
+      "translation": "白朗姆酒、椰浆、菠萝（7%）"
+    },
+    "White rum, Lime, Sugar syrup, Soda water  (7%)": {
+      "kind": "Text",
+      "translation": "白朗姆酒、青柠、糖浆、苏打水（7%）"
+    },
+    "White rum, Strawberry, Lime, Sugar syrup  (14%)": {
+      "kind": "Text",
+      "translation": "白朗姆酒、草莓、青柠、糖浆（14%）"
+    },
+    "White wine": {
+      "kind": "Selectable",
+      "translation": "白葡萄酒"
+    },
+    "White wine  (12%)": {
+      "kind": "Text",
+      "translation": "白葡萄酒（12%）"
     },
     "Who": {
       "kind": "Text",
@@ -10907,6 +11779,10 @@
       "kind": "Tooltip",
       "translation": "拥有女性私处时：高潮会触发潮吹——喷出一道水柱，或沿着插入物周围四溅。"
     },
+    "With marshmallows": {
+      "kind": "Selectable",
+      "translation": "加棉花糖"
+    },
     "With the flame that's burning.": {
       "kind": "Text",
       "translation": "使用正燃着的火焰。"
@@ -10918,6 +11794,10 @@
     "With the grab key held: your right hand.": {
       "kind": "Text",
       "translation": "按住抓取键时：控制你的右手。"
+    },
+    "With whipped cream": {
+      "kind": "Selectable",
+      "translation": "加鲜奶油"
     },
     "With your other hand, if that's free. It stays off.": {
       "kind": "Text",
@@ -12414,6 +13294,11 @@
       "kind": "Text",
       "template": "({0:num} motors, a stroker)",
       "translation": "（{0:num} 个马达，含飞机杯）"
+    },
+    {
+      "kind": "Text",
+      "template": "100% full, light, {0:num}% alcohol",
+      "translation": "已装 100%，低度，酒精度 {0:num}%"
     },
     {
       "kind": "Combo",
