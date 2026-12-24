@@ -1,0 +1,210 @@
+using System;
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using System.Text.Json;
+using MogDub.Core;
+using MogDub.Models;
+
+namespace MogDub.Tests;
+
+internal static class TranslationRepositoryTests
+{
+    private static string CreateTempDir()
+    {
+        var dir = Path.Combine(Path.GetTempPath(), "MogDubRepoTests_" + Guid.NewGuid().ToString("N")[..8]);
+        Directory.CreateDirectory(dir);
+        return dir;
+    }
+
+    private static void WriteTranslationJson(string path, TranslationFile file)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+        var json = JsonSerializer.Serialize(file, new JsonSerializerOptions { WriteIndented = true });
+        File.WriteAllText(path, json, new UTF8Encoding(false));
+    }
+
+    [TestFact]
+    public static void ReloadAll_MergesBundledAndUserOverrideRespectingPriorityModes()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            var config = new Configuration();
+            using var repo = new TranslationRepository(tempDir, config);
+
+            WriteTranslationJson(
+                Path.Combine(repo.OfficialDirectory, "SamplePlugin.json"),
+                new TranslationFile
+                {
+                    InternalName = "SamplePlugin",
+                    PluginVersion = "1.0.0",
+                    Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+                    {
+                        ["Save"] = new() { Kind = "Button", Translation = "保存(官方)" },
+                        ["Cancel"] = new() { Kind = "Button", Translation = "取消" },
+                    },
+                });
+
+            WriteTranslationJson(
+                Path.Combine(repo.UserOverrideDirectory, "SamplePlugin.json"),
+                new TranslationFile
+                {
+                    InternalName = "SamplePlugin",
+                    PluginVersion = "1.1.0",
+                    Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+                    {
+                        ["Save"] = new() { Kind = "Button", Translation = "保存(本地)" },
+                        ["Extra"] = new() { Kind = "Button", Translation = "额外" },
+                    },
+                });
+
+            repo.SyncActivePlugins(["SamplePlugin"]);
+            repo.ReloadAll();
+
+            var infos = repo.GetAllPluginInfos();
+            Assert.Equal(1, infos.Count);
+            Assert.Equal(3, infos[0].TranslatedEntries);
+
+            var snap = repo.GetSnapshot("SamplePlugin");
+            Assert.NotNull(snap);
+            Assert.True(snap!.TryTranslatePlainText("Save", out var bundledFirstSave));
+            Assert.Equal("保存(官方)", bundledFirstSave);
+            Assert.True(snap.TryTranslatePlainText("Extra", out var extraTrans));
+            Assert.Equal("额外", extraTrans);
+
+            // Switch to LocalFirst
+            config.SetPriorityMode("SamplePlugin", TranslationPriorityMode.LocalFirst);
+            repo.ReloadPlugin("SamplePlugin");
+            snap = repo.GetSnapshot("SamplePlugin");
+            Assert.NotNull(snap);
+            Assert.True(snap!.TryTranslatePlainText("Save", out var localFirstSave));
+            Assert.Equal("保存(本地)", localFirstSave);
+
+            // Resident metrics reflect active snapshot
+            var metrics = repo.GetResidentMetrics();
+            Assert.Equal(1, metrics.ActiveSnapshotCount);
+            Assert.Equal(3, metrics.ResidentEntryCount);
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [TestFact]
+    public static void ExportForRelease_And_CleanInvalidEntries_FilterNoiseAndRedundantKeys()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            using var repo = new TranslationRepository(tempDir);
+            WriteTranslationJson(
+                Path.Combine(repo.UserOverrideDirectory, "SamplePlugin.json"),
+                new TranslationFile
+                {
+                    InternalName = "SamplePlugin",
+                    PluginVersion = "2.0.0",
+                    Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+                    {
+                        ["Valid Label"] = new() { Kind = "Text", Translation = "有效标签" },
+                        ["Untranslated Key"] = new() { Kind = "Text", Translation = "" },
+                        ["12:34:56"] = new() { Kind = "Text", Translation = "" },
+                        ["Count: 15"] = new() { Kind = "Text", Translation = "数量：15" },
+                    },
+                    Patterns =
+                    [
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Count: {0:num}",
+                            Translation = "数量：{0}",
+                        },
+                    ],
+                });
+
+            repo.ReloadAll();
+
+            var release = repo.ExportForRelease("SamplePlugin", "2.0.0");
+            Assert.True(release.Success, release.Message);
+            Assert.NotNull(release.OutputPath);
+            Assert.True(File.Exists(release.OutputPath!));
+            Assert.Equal(2, release.ExportedCount); // Valid Label + pattern
+            Assert.Equal(1, release.FilteredRedundantByPatternCount);
+            Assert.Equal(1, release.FilteredInvalidCount);
+            Assert.Equal(1, release.FilteredUntranslatedCount);
+
+            var clean = repo.CleanInvalidEntries("SamplePlugin");
+            Assert.True(clean.Success, clean.Message);
+            Assert.True(clean.RemovedCount >= 2);
+            Assert.Equal(1, clean.RemovedRedundantByPatternCount);
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [TestFact]
+    public static void StaleAuditPrune_And_StaticScanAutoRevival_RoundTrip()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            using var repo = new TranslationRepository(tempDir);
+            WriteTranslationJson(
+                Path.Combine(repo.UserOverrideDirectory, "SamplePlugin.json"),
+                new TranslationFile
+                {
+                    InternalName = "SamplePlugin",
+                    PluginVersion = "1.0.0",
+                    Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+                    {
+                        ["Active Label"] = new() { Kind = "Text", Translation = "活跃标签" },
+                        ["Removed Old Label"] = new() { Kind = "Text", Translation = "已移除旧标签" },
+                    },
+                });
+
+            repo.ReloadAll();
+
+            var scanResult = new StaticScanResult(
+                Success: true,
+                Message: "ok",
+                AssemblyPath: null,
+                Entries: new Dictionary<string, string>(StringComparer.Ordinal) { ["Active Label"] = "Text" },
+                Patterns: Array.Empty<PatternTranslationEntry>(),
+                ScannedMethodCount: 1,
+                ScannedAssemblyCount: 1,
+                LiteralPool: new HashSet<string>(StringComparer.Ordinal) { "Active Label" });
+
+            var report = repo.AuditStaleEntries("SamplePlugin", "2.0.0", scanResult, null, null, null);
+            Assert.True(report.Success, report.Message);
+            Assert.Equal(1, report.StaleUserEntryKeys.Count);
+            Assert.True(report.StaleUserEntryKeys.Contains("Removed Old Label"));
+
+            var prune = repo.ApplyStalePrune(report, pruneUserOverride: true, pruneOfficial: false, includePatterns: true);
+            Assert.True(prune.Success, prune.Message);
+            Assert.Equal(1, prune.RemovedUserEntriesCount);
+            Assert.Equal(1, prune.ArchivedEntriesCount);
+
+            // Re-introduce the removed label in a later static scan -> translation must auto-revive from _archive
+            var revivedScan = new Dictionary<string, string>(StringComparer.Ordinal)
+            {
+                ["Active Label"] = "Text",
+                ["Removed Old Label"] = "Text",
+            };
+            var merge = repo.MergeStaticScanToUserOverride("SamplePlugin", "2.1.0", revivedScan, Array.Empty<PatternTranslationEntry>());
+            Assert.True(merge.Success, merge.Message);
+            Assert.Contains("已从历史归档自动恢复 1 条译文", merge.Message);
+
+            var userPath = repo.GetUserOverrideFilePath("SamplePlugin");
+            Assert.NotNull(userPath);
+            Assert.True(TranslationRepository.TryValidateTranslationFile(userPath!, "SamplePlugin", out var parsed, out _));
+            Assert.Equal("已移除旧标签", parsed!.Entries["Removed Old Label"].Translation);
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+}
