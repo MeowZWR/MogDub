@@ -2107,9 +2107,17 @@
       "kind": "Text",
       "translation": "判定区偏移（米）"
     },
+    "Hold Alt and click someone to pet. Keep the button down to hold, drag to move.\nLeft button: left foot. Right button: right foot. Ctrl: both.\nWith Alt held, the ground, a wall or furniture works the same: what you put there stays (Shift as you let go takes it back). Press your own hand or foot to pick it up.": {
+      "kind": "Text",
+      "translation": "按住 Alt 并点击他人即可抚摸。按住鼠标键不放可握持，拖动可移动。\n左键：左脚。右键：右脚。Ctrl：双脚。\n按住 Alt 时，地面、墙壁或家具的操作方式相同：放上去后会留在原地（松手时按住 Shift 可收回）。点击自己的手或脚即可收回。"
+    },
     "Hold Alt and click someone to pet. Keep the button down to hold, drag to move.\nLeft button: left hand. Right button: right hand. Ctrl: both.": {
       "kind": "Text",
       "translation": "按住 Alt 并点击他人即可轻抚。保持按住鼠标键可抓握，拖动即可移动。\n左键：左手。右键：右手。Ctrl：双手。"
+    },
+    "Hold Alt and click someone to pet. Keep the button down to hold, drag to move.\nLeft button: left hand. Right button: right hand. Ctrl: both.\nWith Alt held, the ground, a wall or furniture works the same: what you put there stays (Shift as you let go takes it back). Press your own hand or foot to pick it up.": {
+      "kind": "Text",
+      "translation": "按住 Alt 并点击他人即可抚摸。按住鼠标键不放可握持，拖动可移动。\n左键：左手。右键：右手。Ctrl：双手。\n按住 Alt 时，地面、墙壁或家具的操作方式相同：放上去后会留在原地（松手时按住 Shift 可收回）。点击自己的手或脚即可收回。"
     },
     "Hold hands": {
       "kind": "Text",
@@ -3683,9 +3691,17 @@
       "kind": "Text",
       "translation": "他人会进入你的阴道。"
     },
+    "Others may pat your head and touch your shoulders, arms and back.": {
+      "kind": "Text",
+      "translation": "他人可以摸你的头，也可以触碰你的肩膀、手臂和背部。"
+    },
     "Others may touch you everywhere, except your private places.": {
       "kind": "Text",
       "translation": "他人可以触碰你除私密部位以外的所有位置。"
+    },
+    "Others may touch you everywhere, your private places too.": {
+      "kind": "Text",
+      "translation": "他人可以触碰你全身各处，包括私密部位。"
     },
     "Others may touch you: 1 place": {
       "kind": "Text",
