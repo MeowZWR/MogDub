@@ -7095,6 +7095,10 @@
       "kind": "DrawListText",
       "translation": "倾倒"
     },
+    "Pour  (hold)": {
+      "kind": "DrawListText",
+      "translation": "倾倒（按住）"
+    },
     "Pour into it": {
       "kind": "Text",
       "translation": "倒入其中"
