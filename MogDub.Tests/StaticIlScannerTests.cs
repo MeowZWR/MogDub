@@ -495,4 +495,93 @@ internal static class StaticIlScannerTests
             Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
         }
     }
+
+    [TestFact]
+    public static void ScanPlugin_ExtractsSliderAndDragFormatStringsWhileSkippingPureFormats()
+    {
+        var dllPath = BuildFixtureDll((module, rootType) =>
+        {
+            var strType = module.TypeSystem.String;
+            var floatType = module.TypeSystem.Single;
+            var floatByRef = new ByReferenceType(floatType);
+            var boolType = module.TypeSystem.Boolean;
+            var voidType = module.TypeSystem.Void;
+
+            var imGuiDragFloat = MakeExternalStaticMethod(
+                module,
+                "Dalamud.Bindings.ImGui",
+                "ImGui",
+                "DragFloat",
+                boolType,
+                strType,
+                floatByRef,
+                floatType,
+                floatType,
+                floatType,
+                strType);
+
+            var imGuiSliderFloat = MakeExternalStaticMethod(
+                module,
+                "Dalamud.Bindings.ImGui",
+                "ImGui",
+                "SliderFloat",
+                boolType,
+                strType,
+                floatByRef,
+                floatType,
+                floatType,
+                strType);
+
+            var draw = new MethodDefinition("DrawSliders", MethodAttributes.Public | MethodAttributes.Static, voidType);
+            var valLocal = new VariableDefinition(floatType);
+            draw.Body.Variables.Add(valLocal);
+            var il = draw.Body.GetILProcessor();
+
+            // ImGui.DragFloat("##turn", ref val, 1f, -180f, 180f, "Turn %.1f")
+            il.Append(il.Create(OpCodes.Ldstr, "##turn"));
+            il.Append(il.Create(OpCodes.Ldloca_S, valLocal));
+            il.Append(il.Create(OpCodes.Ldc_R4, 1f));
+            il.Append(il.Create(OpCodes.Ldc_R4, -180f));
+            il.Append(il.Create(OpCodes.Ldc_R4, 180f));
+            il.Append(il.Create(OpCodes.Ldstr, "Turn %.1f"));
+            il.Append(il.Create(OpCodes.Call, imGuiDragFloat));
+            il.Append(il.Create(OpCodes.Pop));
+
+            // ImGui.DragFloat("##lead", ref val, 0.01f, 0f, 10f, "Ahead %.3f s")
+            il.Append(il.Create(OpCodes.Ldstr, "##lead"));
+            il.Append(il.Create(OpCodes.Ldloca_S, valLocal));
+            il.Append(il.Create(OpCodes.Ldc_R4, 0.01f));
+            il.Append(il.Create(OpCodes.Ldc_R4, 0f));
+            il.Append(il.Create(OpCodes.Ldc_R4, 10f));
+            il.Append(il.Create(OpCodes.Ldstr, "Ahead %.3f s"));
+            il.Append(il.Create(OpCodes.Call, imGuiDragFloat));
+            il.Append(il.Create(OpCodes.Pop));
+
+            // ImGui.SliderFloat("Scale", ref val, 0f, 1f, "%.3f")
+            il.Append(il.Create(OpCodes.Ldstr, "Scale"));
+            il.Append(il.Create(OpCodes.Ldloca_S, valLocal));
+            il.Append(il.Create(OpCodes.Ldc_R4, 0f));
+            il.Append(il.Create(OpCodes.Ldc_R4, 1f));
+            il.Append(il.Create(OpCodes.Ldstr, "%.3f"));
+            il.Append(il.Create(OpCodes.Call, imGuiSliderFloat));
+            il.Append(il.Create(OpCodes.Pop));
+
+            il.Append(il.Create(OpCodes.Ret));
+            rootType.Methods.Add(draw);
+        });
+
+        try
+        {
+            var result = StaticIlScanner.ScanPlugin("SampleFixturePlugin", dllPath);
+            Assert.True(result.Success, result.Message);
+            Assert.True(result.Entries.ContainsKey("Turn %.1f"), "Missing DragFloat format 'Turn %.1f'");
+            Assert.True(result.Entries.ContainsKey("Ahead %.3f s"), "Missing DragFloat format 'Ahead %.3f s'");
+            Assert.True(result.Entries.ContainsKey("Scale"), "Missing SliderFloat label 'Scale'");
+            Assert.False(result.Entries.ContainsKey("%.3f"), "Pure printf format '%.3f' must be filtered out");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
+        }
+    }
 }

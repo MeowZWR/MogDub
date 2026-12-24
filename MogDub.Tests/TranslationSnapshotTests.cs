@@ -154,4 +154,45 @@ internal static unsafe class TranslationSnapshotTests
         Assert.False(snapshot.ContainsKey("Hello"));
         Assert.False(snapshot.IsKnownTranslationValue("你好"));
     }
+
+    [TestFact]
+    public static void ColonCompositeFallback_TranslatesPartialAndFullComboPreviews()
+    {
+        var partialEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+        {
+            ["Front Facing Target"] = new() { Kind = "Text", Translation = "面对目标" },
+            ["Back Facing Target"] = new() { Kind = "Text", Translation = "背对目标" },
+        };
+
+        using (var partialSnapshot = new TranslationSnapshot("Plappy", TranslationSource.Bundled, partialEntries))
+        {
+            Assert.True(partialSnapshot.TryTranslatePlainText("Rotation Toggle: Front Facing Target", out var partialTrans));
+            Assert.Equal("Rotation Toggle: 面对目标", partialTrans);
+
+            Assert.False(partialSnapshot.TryTranslatePlainText("Unknown Group: Unknown Option", out _));
+        }
+
+        var fullEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+        {
+            ["Rotation Toggle"] = new() { Kind = "Combo", Translation = "旋转切换" },
+            ["Front Facing Target"] = new() { Kind = "Text", Translation = "面对目标" },
+            ["Facing Mode:"] = new() { Kind = "Combo", Translation = "朝向模式：" },
+        };
+
+        var patterns = new List<PatternTranslationEntry>
+        {
+            new() { Kind = "Combo", Template = "{0}: Automatic", Translation = "{0}：自动" },
+        };
+
+        using var fullSnapshot = new TranslationSnapshot("Plappy", TranslationSource.Merged, fullEntries, patterns);
+
+        Assert.True(fullSnapshot.TryTranslatePlainText("Rotation Toggle: Front Facing Target", out var fullTrans));
+        Assert.Equal("旋转切换: 面对目标", fullTrans);
+
+        Assert.True(fullSnapshot.TryTranslatePlainText("Facing Mode: Front Facing Target", out var colonIncludedTrans));
+        Assert.Equal("朝向模式：面对目标", colonIncludedTrans);
+
+        Assert.True(fullSnapshot.TryTranslatePlainText("Rotation Toggle: Automatic", out var patternSlotTrans));
+        Assert.Equal("旋转切换：自动", patternSlotTrans);
+    }
 }

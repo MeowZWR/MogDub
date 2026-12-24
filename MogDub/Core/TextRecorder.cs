@@ -452,13 +452,15 @@ public sealed class TextRecorder
         string pluginVersion,
         string visibleText,
         string kind,
-        TranslationSnapshot? snapshot)
+        TranslationSnapshot? snapshot,
+        bool allowComboColonSplit = true)
     {
         if (string.IsNullOrWhiteSpace(visibleText) || visibleText.Contains("##", StringComparison.Ordinal))
         {
             return;
         }
 
+        var matchedWholePattern = false;
         if (snapshot != null)
         {
             if (snapshot.IsKnownTranslationValue(visibleText))
@@ -471,11 +473,18 @@ public sealed class TextRecorder
                 this.pluginVersions[internalName] = pluginVersion;
             }
 
-            var matchedWholePattern = this.activityTracker.TrackObservedActiveText(internalName, visibleText, snapshot);
-            if (matchedWholePattern)
-            {
-                return;
-            }
+            matchedWholePattern = this.activityTracker.TrackObservedActiveText(internalName, visibleText, snapshot);
+        }
+
+        if (allowComboColonSplit &&
+            this.TryRecordComboColonParts(internalName, pluginVersion, visibleText, kind, snapshot, matchedWholePattern))
+        {
+            return;
+        }
+
+        if (matchedWholePattern)
+        {
+            return;
         }
 
         if (TranslationTextPolicy.IsHighEntropyRepeatedIdList(visibleText))
@@ -592,6 +601,66 @@ public sealed class TextRecorder
         {
             Interlocked.Increment(ref this.captureMutationVersion);
         }
+    }
+
+    private bool TryRecordComboColonParts(
+        string internalName,
+        string pluginVersion,
+        string visibleText,
+        string kind,
+        TranslationSnapshot? snapshot,
+        bool matchedWholePattern)
+    {
+        if (!string.Equals(kind, "ComboPreview", StringComparison.Ordinal) &&
+            !string.Equals(kind, "Combo", StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        var colonIdx = visibleText.IndexOf(": ", StringComparison.Ordinal);
+        if (colonIdx <= 0 || colonIdx + 2 >= visibleText.Length)
+        {
+            return false;
+        }
+
+        var prefix = visibleText[..colonIdx].Trim();
+        var value = visibleText[(colonIdx + 2)..].Trim();
+        if (prefix.Length == 0 || value.Length == 0)
+        {
+            return false;
+        }
+
+        var valueKnown = matchedWholePattern ||
+                         (snapshot != null &&
+                          (snapshot.ContainsKey(value) ||
+                           snapshot.MatchesAnyPattern(value) ||
+                           snapshot.IsKnownTranslationValue(value))) ||
+                         (this.capturedByPlugin.TryGetValue(internalName, out var captured) &&
+                          captured.ContainsKey(value));
+
+        var prefixKnown = snapshot != null &&
+                          (snapshot.ContainsKey(prefix) ||
+                           snapshot.ContainsKey(prefix + ":") ||
+                           snapshot.MatchesAnyPattern(prefix) ||
+                           snapshot.IsKnownTranslationValue(prefix));
+
+        if (valueKnown)
+        {
+            if (!prefixKnown)
+            {
+                this.RecordVisibleText(internalName, pluginVersion, prefix, "Combo", snapshot, allowComboColonSplit: false);
+            }
+
+            return true;
+        }
+
+        if (prefixKnown)
+        {
+            this.RecordVisibleText(internalName, pluginVersion, value, "Combo", snapshot, allowComboColonSplit: false);
+            return true;
+        }
+
+        return false;
     }
 
     private void RecordCapturedPattern(

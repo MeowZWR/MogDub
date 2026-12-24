@@ -506,7 +506,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
 
     private bool TryGetDynamicRawTranslation(ReadOnlySpan<byte> originalUtf8, out byte* translatedPtr, out int translatedByteLen)
     {
-        if (!this.dynamicTranslator.CanAttempt(originalUtf8, out var canPattern, out var canMultiline, out var canDelimited))
+        if (!this.dynamicTranslator.CanAttempt(originalUtf8, out var canPattern, out var canMultiline, out var canDelimited, out var canColonComposite))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -519,7 +519,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return cacheHit;
         }
 
-        if (!this.dynamicTranslator.TryResolveVisibleUtf8(originalUtf8, canPattern, canMultiline, canDelimited, out var translatedUtf8))
+        if (!this.dynamicTranslator.TryResolveVisibleUtf8(originalUtf8, canPattern, canMultiline, canDelimited, canColonComposite, out var translatedUtf8))
         {
             this.dynamicCache.RecordNegative(hash, originalUtf8);
             translatedPtr = null;
@@ -538,7 +538,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
     {
         var visibleUtf8 = doubleHashIdx > 0 ? originalUtf8[..doubleHashIdx] : originalUtf8;
         if (visibleUtf8.IsEmpty ||
-            !this.dynamicTranslator.CanAttempt(visibleUtf8, out var canPattern, out var canMultiline, out var canDelimited))
+            !this.dynamicTranslator.CanAttempt(visibleUtf8, out var canPattern, out var canMultiline, out var canDelimited, out var canColonComposite))
         {
             translatedPtr = null;
             translatedByteLen = 0;
@@ -559,7 +559,7 @@ public sealed unsafe class TranslationSnapshot : IDisposable
             return cacheHit;
         }
 
-        if (!this.dynamicTranslator.TryResolveVisibleUtf8(visibleUtf8, canPattern, canMultiline, canDelimited, out var translatedVisibleUtf8))
+        if (!this.dynamicTranslator.TryResolveVisibleUtf8(visibleUtf8, canPattern, canMultiline, canDelimited, canColonComposite, out var translatedVisibleUtf8))
         {
             this.dynamicCache.RecordNegative(visibleHash, visibleUtf8);
             translatedPtr = null;

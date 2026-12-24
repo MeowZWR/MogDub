@@ -142,6 +142,21 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
     private delegate byte IgBeginComboDelegate(byte* label, byte* previewValue, ImGuiComboFlags flags);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgComboStrArrDelegate(byte* label, int* currentItem, byte** items, int itemsCount, int popupMaxHeightInItems);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgComboStrDelegate(byte* label, int* currentItem, byte* itemsSeparatedByZeros, int popupMaxHeightInItems);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
+    private delegate byte IgComboFnBoolPtrDelegate(
+        byte* label,
+        int* currentItem,
+        nint itemsGetter,
+        void* data,
+        int itemsCount,
+        int popupMaxHeightInItems);
+
+    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
     private delegate byte IgTreeNodeStrDelegate(byte* label);
 
     [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
@@ -374,10 +389,18 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
     [ThreadStatic]
     private static bool inWindowNameLookup;
 
+    [ThreadStatic]
+    private static ImGuiHookManager? activeComboHookManager;
+
+    [ThreadStatic]
+    private static PluginDrawContext activeComboDrawContext;
+
     public static void ResetThreadState()
     {
         highLevelHookDepth = 0;
         inWindowNameLookup = false;
+        activeComboHookManager = null;
+        activeComboDrawContext = default;
     }
 
     private readonly Configuration configuration;
@@ -406,6 +429,9 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
     private Hook<ImDrawListAddTextFontPtrDelegate>? drawListAddTextFontPtrHook;
     private Hook<IgSmallButtonDelegate>? smallButtonHook;
     private Hook<IgBeginComboDelegate>? beginComboHook;
+    private Hook<IgComboStrArrDelegate>? comboStrArrHook;
+    private Hook<IgComboStrDelegate>? comboStrHook;
+    private Hook<IgComboFnBoolPtrDelegate>? comboFnBoolPtrHook;
     private Hook<IgTreeNodeStrDelegate>? treeNodeStrHook;
     private Hook<IgTreeNodeExStrDelegate>? treeNodeExStrHook;
     private Hook<IgTreeNodeBehaviorDelegate>? treeNodeBehaviorHook;
@@ -455,6 +481,9 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
     private readonly HookEntryStatus drawListAddTextFontPtrStatus;
     private readonly HookEntryStatus smallButtonStatus;
     private readonly HookEntryStatus beginComboStatus;
+    private readonly HookEntryStatus comboStrArrStatus;
+    private readonly HookEntryStatus comboStrStatus;
+    private readonly HookEntryStatus comboFnBoolPtrStatus;
     private readonly HookEntryStatus treeNodeStrStatus;
     private readonly HookEntryStatus treeNodeExStrStatus;
     private readonly HookEntryStatus treeNodeBehaviorStatus;
@@ -527,6 +556,9 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
         this.drawListAddTextFontPtrStatus = AddStatus("DrawListAddText", "ImDrawList_AddText_FontPtr");
         this.smallButtonStatus = AddStatus("SmallButton", "igSmallButton");
         this.beginComboStatus = AddStatus("BeginCombo", "igBeginCombo");
+        this.comboStrArrStatus = AddStatus("Combo", "igCombo_Str_arr");
+        this.comboStrStatus = AddStatus("Combo", "igCombo_Str");
+        this.comboFnBoolPtrStatus = AddStatus("Combo", "igCombo_FnBoolPtr");
         this.treeNodeStrStatus = AddStatus("TreeNode", "igTreeNode_Str");
         this.treeNodeExStrStatus = AddStatus("TreeNode", "igTreeNodeEx_Str");
         this.treeNodeBehaviorStatus = AddStatus("TreeNode", "igTreeNodeBehavior");
@@ -590,6 +622,9 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
         this.drawListAddTextFontPtrHook = this.InstallHook<ImDrawListAddTextFontPtrDelegate>(moduleHandle, this.drawListAddTextFontPtrStatus, this.DetourDrawListAddTextFontPtr);
         this.smallButtonHook = this.InstallHook<IgSmallButtonDelegate>(moduleHandle, this.smallButtonStatus, this.DetourSmallButton);
         this.beginComboHook = this.InstallHook<IgBeginComboDelegate>(moduleHandle, this.beginComboStatus, this.DetourBeginCombo);
+        this.comboStrArrHook = this.InstallHook<IgComboStrArrDelegate>(moduleHandle, this.comboStrArrStatus, this.DetourComboStrArr);
+        this.comboStrHook = this.InstallHook<IgComboStrDelegate>(moduleHandle, this.comboStrStatus, this.DetourComboStr);
+        this.comboFnBoolPtrHook = this.InstallHook<IgComboFnBoolPtrDelegate>(moduleHandle, this.comboFnBoolPtrStatus, this.DetourComboFnBoolPtr);
         this.treeNodeStrHook = this.InstallHook<IgTreeNodeStrDelegate>(moduleHandle, this.treeNodeStrStatus, this.DetourTreeNodeStr);
         this.treeNodeExStrHook = this.InstallHook<IgTreeNodeExStrDelegate>(moduleHandle, this.treeNodeExStrStatus, this.DetourTreeNodeExStr);
         this.treeNodeBehaviorHook = this.InstallHook<IgTreeNodeBehaviorDelegate>(moduleHandle, this.treeNodeBehaviorStatus, this.DetourTreeNodeBehavior);
@@ -934,6 +969,357 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
         catch
         {
             // Fallback to original
+        }
+
+        return true;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool TryPrepareFormatLabelDetour(
+        byte* label,
+        string labelKind,
+        byte* format,
+        byte* formatMax,
+        HookEntryStatus status,
+        bool checkReentrancy,
+        out byte* callLabel,
+        out byte* callFormat,
+        out byte* callFormatMax,
+        out ImFont* fallbackFont)
+    {
+        status.IncrementIntercept();
+        callLabel = label;
+        callFormat = format;
+        callFormatMax = formatMax;
+        fallbackFont = null;
+
+        if ((checkReentrancy && highLevelHookDepth > 0) ||
+            (label == null && format == null && formatMax == null) ||
+            !PluginContextTracker.TryGetCurrent(out var ctx) ||
+            ctx.IsBypassed)
+        {
+            status.IncrementPassthrough();
+            return false;
+        }
+
+        try
+        {
+            if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+            {
+                status.IncrementPassthrough();
+            }
+
+            if (label != null &&
+                this.TryTranslateIdSafeControl(ctx, label, labelKind, status, out var transLabel, out var labelFallback, countPassthrough: false))
+            {
+                callLabel = transLabel;
+                if (labelFallback != null)
+                {
+                    fallbackFont = labelFallback;
+                }
+            }
+
+            if (format != null &&
+                this.TryTranslatePrintfFormatControl(ctx, format, labelKind, status, out var transFormat, out var formatFallback))
+            {
+                callFormat = transFormat;
+                if (formatFallback != null)
+                {
+                    fallbackFont = formatFallback;
+                }
+            }
+
+            if (formatMax != null &&
+                this.TryTranslatePrintfFormatControl(ctx, formatMax, labelKind, status, out var transFormatMax, out var formatMaxFallback))
+            {
+                callFormatMax = transFormatMax;
+                if (formatMaxFallback != null)
+                {
+                    fallbackFont = formatMaxFallback;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        return true;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool TryTranslatePrintfFormatControl(
+        in PluginDrawContext ctx,
+        byte* formatPtr,
+        string controlKind,
+        HookEntryStatus status,
+        out byte* translatedPtr,
+        out ImFont* fallbackFont)
+    {
+        translatedPtr = null;
+        fallbackFont = null;
+        if (!TryCreateSpanFromNullTerminated(formatPtr, out var utf8Span) || utf8Span.IsEmpty)
+        {
+            return false;
+        }
+
+        if (this.ShouldRecordForPlugin(ctx.InternalName))
+        {
+            this.recorder.RecordUtf8(ctx.InternalName, ctx.PluginVersion, utf8Span, controlKind, stripImGuiId: false, ctx.Snapshot);
+        }
+
+        if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+        {
+            return false;
+        }
+
+        if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
+            ctx.Snapshot.TryGetRawTranslation(utf8Span, out var ptr, out var transLen) &&
+            ptr != null &&
+            transLen > 0 &&
+            ArePrintfSpecifiersCompatible(utf8Span, new ReadOnlySpan<byte>(ptr, transLen)))
+        {
+            status.IncrementTranslationHit();
+            translatedPtr = ptr;
+            fallbackFont = candidateFallback;
+            return true;
+        }
+
+        return false;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool TryPrepareComboDetour(
+        byte* label,
+        HookEntryStatus status,
+        bool invalidArgs,
+        out PluginDrawContext ctx,
+        out byte* callLabel,
+        out ImFont* fallbackFont)
+    {
+        status.IncrementIntercept();
+        callLabel = label;
+        fallbackFont = null;
+
+        if (highLevelHookDepth > 0 ||
+            invalidArgs ||
+            !PluginContextTracker.TryGetCurrent(out ctx) ||
+            ctx.IsBypassed)
+        {
+            ctx = default;
+            status.IncrementPassthrough();
+            return false;
+        }
+
+        try
+        {
+            if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+            {
+                status.IncrementPassthrough();
+            }
+
+            if (label != null &&
+                this.TryTranslateIdSafeControl(ctx, label, "ComboLabel", status, out var transLabel, out var labelFallback, countPassthrough: false))
+            {
+                callLabel = transLabel;
+                fallbackFont = labelFallback;
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        return true;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private bool TryTranslateComboItem(
+        in PluginDrawContext ctx,
+        byte* itemPtr,
+        HookEntryStatus status,
+        out byte* translatedPtr,
+        out ImFont* fallbackFont)
+    {
+        translatedPtr = null;
+        fallbackFont = null;
+        if (!TryCreateSpanFromNullTerminated(itemPtr, out var utf8Span) || utf8Span.IsEmpty)
+        {
+            return false;
+        }
+
+        var hasDoubleHash = ImGuiIdHelper.FindDoubleHashUtf8(utf8Span) >= 0;
+        return hasDoubleHash
+            ? this.TryTranslateIdSafeControl(ctx, itemPtr, "Combo", status, out translatedPtr, out fallbackFont, countPassthrough: false)
+            : this.TryTranslateRawControl(ctx, itemPtr, "Combo", status, out translatedPtr, out fallbackFont, countPassthrough: false);
+    }
+
+    internal static bool ArePrintfSpecifiersCompatible(ReadOnlySpan<byte> originalUtf8, ReadOnlySpan<byte> translatedUtf8)
+    {
+        Span<int> origTokens = stackalloc int[16];
+        Span<int> transTokens = stackalloc int[16];
+        if (!TryExtractPrintfSpecifiers(originalUtf8, origTokens, out var origCount) ||
+            !TryExtractPrintfSpecifiers(translatedUtf8, transTokens, out var transCount) ||
+            origCount != transCount)
+        {
+            return false;
+        }
+
+        for (var i = 0; i < origCount; i++)
+        {
+            if (origTokens[i] != transTokens[i])
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    private static bool TryExtractPrintfSpecifiers(ReadOnlySpan<byte> utf8, Span<int> output, out int count)
+    {
+        count = 0;
+        var i = 0;
+        while (i < utf8.Length)
+        {
+            if (utf8[i] != (byte)'%')
+            {
+                i++;
+                continue;
+            }
+
+            i++;
+            if (i >= utf8.Length)
+            {
+                return false;
+            }
+
+            if (utf8[i] == (byte)'%')
+            {
+                i++;
+                continue;
+            }
+
+            // Flags
+            while (i < utf8.Length && utf8[i] is (byte)'-' or (byte)'+' or (byte)' ' or (byte)'#' or (byte)'0')
+            {
+                i++;
+            }
+
+            // Width
+            if (i < utf8.Length && utf8[i] == (byte)'*')
+            {
+                if (count >= output.Length)
+                {
+                    return false;
+                }
+
+                output[count++] = 2; // dynamic int width
+                i++;
+            }
+            else
+            {
+                while (i < utf8.Length && utf8[i] is >= (byte)'0' and <= (byte)'9')
+                {
+                    i++;
+                }
+            }
+
+            // Precision
+            if (i < utf8.Length && utf8[i] == (byte)'.')
+            {
+                i++;
+                if (i < utf8.Length && utf8[i] == (byte)'*')
+                {
+                    if (count >= output.Length)
+                    {
+                        return false;
+                    }
+
+                    output[count++] = 2; // dynamic int precision
+                    i++;
+                }
+                else
+                {
+                    while (i < utf8.Length && utf8[i] is >= (byte)'0' and <= (byte)'9')
+                    {
+                        i++;
+                    }
+                }
+            }
+
+            // Length modifier
+            var lengthMod = 0;
+            if (i < utf8.Length)
+            {
+                switch (utf8[i])
+                {
+                    case (byte)'h':
+                        i++;
+                        if (i < utf8.Length && utf8[i] == (byte)'h')
+                        {
+                            lengthMod = 1; // hh
+                            i++;
+                        }
+                        else
+                        {
+                            lengthMod = 2; // h
+                        }
+                        break;
+                    case (byte)'l':
+                        i++;
+                        if (i < utf8.Length && utf8[i] == (byte)'l')
+                        {
+                            lengthMod = 4; // ll
+                            i++;
+                        }
+                        else
+                        {
+                            lengthMod = 3; // l
+                        }
+                        break;
+                    case (byte)'j':
+                        lengthMod = 5;
+                        i++;
+                        break;
+                    case (byte)'z':
+                        lengthMod = 6;
+                        i++;
+                        break;
+                    case (byte)'t':
+                        lengthMod = 7;
+                        i++;
+                        break;
+                    case (byte)'L':
+                        lengthMod = 8;
+                        i++;
+                        break;
+                }
+            }
+
+            if (i >= utf8.Length)
+            {
+                return false;
+            }
+
+            var group = utf8[i] switch
+            {
+                (byte)'f' or (byte)'F' or (byte)'e' or (byte)'E' or (byte)'g' or (byte)'G' or (byte)'a' or (byte)'A' => 1,
+                (byte)'d' or (byte)'i' => 2,
+                (byte)'u' or (byte)'o' or (byte)'x' or (byte)'X' => 3,
+                (byte)'c' => 4,
+                (byte)'s' => 5,
+                (byte)'p' => 6,
+                _ => 0,
+            };
+
+            if (group == 0 || count >= output.Length)
+            {
+                return false;
+            }
+
+            output[count++] = (lengthMod << 4) | group;
+            i++;
         }
 
         return true;

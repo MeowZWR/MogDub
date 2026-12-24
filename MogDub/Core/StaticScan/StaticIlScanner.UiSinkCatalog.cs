@@ -279,26 +279,46 @@ public static partial class StaticIlScanner
                 case "InputText":
                 case "InputTextMultiline":
                 case "InputInt":
-                case "InputFloat":
-                case "InputFloat2":
-                case "InputFloat3":
-                case "InputFloat4":
-                case "DragInt":
-                case "DragFloat":
-                case "DragFloat2":
-                case "DragFloat3":
-                case "DragFloat4":
-                case "SliderInt":
-                case "SliderFloat":
-                case "SliderFloat2":
-                case "SliderFloat3":
-                case "SliderFloat4":
-                case "SliderAngle":
                 case "ColorEdit3":
                 case "ColorEdit4":
                 case "ColorPicker3":
                 case "ColorPicker4":
                     return SingleStringTarget(callee, "Text");
+
+                case "InputFloat":
+                case "InputFloat2":
+                case "InputFloat3":
+                case "InputFloat4":
+                case "InputDouble":
+                case "InputScalar":
+                case "InputScalarN":
+                case "DragInt":
+                case "DragInt2":
+                case "DragInt3":
+                case "DragInt4":
+                case "DragFloat":
+                case "DragFloat2":
+                case "DragFloat3":
+                case "DragFloat4":
+                case "DragFloatRange2":
+                case "DragIntRange2":
+                case "DragScalar":
+                case "DragScalarN":
+                case "SliderInt":
+                case "SliderInt2":
+                case "SliderInt3":
+                case "SliderInt4":
+                case "SliderFloat":
+                case "SliderFloat2":
+                case "SliderFloat3":
+                case "SliderFloat4":
+                case "SliderAngle":
+                case "SliderScalar":
+                case "SliderScalarN":
+                case "VSliderInt":
+                case "VSliderFloat":
+                case "VSliderScalar":
+                    return AllStringTargets(callee, "Text");
 
                 default:
                     return null;
@@ -329,6 +349,21 @@ public static partial class StaticIlScanner
         }
 
         return list.Count > 0 ? list : null;
+    }
+
+    private static List<UiParamTarget>? AllStringTargets(MethodReference callee, string kind)
+    {
+        List<UiParamTarget>? list = null;
+        for (var i = 0; i < callee.Parameters.Count; i++)
+        {
+            if (IsUiTextType(callee.Parameters[i].ParameterType))
+            {
+                list ??= new List<UiParamTarget>(2);
+                list.Add(new UiParamTarget(i, kind));
+            }
+        }
+
+        return list;
     }
 
     private static int FindStringParamIndex(MethodReference callee, int startIndex)

@@ -56,4 +56,28 @@ internal static class PolicyAndPatternEngineTests
         Assert.True(PatternRuleEngine.PatternMatchesAnySample(patterns[0], samples));
         Assert.False(PatternRuleEngine.PatternMatchesAnySample(patterns[1], samples));
     }
+
+    [TestFact]
+    public static void PrintfFormatPolicyAndCompatibilityGuard_WorkCorrectly()
+    {
+        // Pure printf formats are rejected for both recording and static scan
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.3f"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.0f%%"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%d / %d"));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey("%.1f°"));
+
+        // Formats with English text are accepted
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("Turn %.1f"));
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("Ahead %.3f s"));
+        Assert.True(TranslationTextPolicy.IsValidStaticScanEntryKey("Turn %.1f"));
+        Assert.True(TranslationTextPolicy.IsValidStaticScanEntryKey("Ahead %.3f s"));
+
+        // Printf specifier compatibility guard
+        Assert.True(ImGuiHookManager.ArePrintfSpecifiersCompatible("Turn %.1f"u8, "转向 %.1f"u8));
+        Assert.True(ImGuiHookManager.ArePrintfSpecifiersCompatible("Ahead %.3f s"u8, "提前 %.3f 秒"u8));
+        Assert.True(ImGuiHookManager.ArePrintfSpecifiersCompatible("Opacity %.0f%%"u8, "不透明度 %.0f%%"u8));
+        Assert.False(ImGuiHookManager.ArePrintfSpecifiersCompatible("Turn %.1f"u8, "转向 %s"u8));
+        Assert.False(ImGuiHookManager.ArePrintfSpecifiersCompatible("Turn %.1f"u8, "转向 %.1f %.1f"u8));
+        Assert.False(ImGuiHookManager.ArePrintfSpecifiersCompatible("Turn %.1f"u8, "转向"u8));
+    }
 }

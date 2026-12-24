@@ -121,4 +121,30 @@ internal static class TextRecorderTests
         recorder.RecordUtf8("Plappy", "1.0.1.0", Encoding.UTF8.GetBytes("[IVCS] External Mod Name"), "Text", stripImGuiId: false);
         Assert.True(recorder.GetCapturedEntries("Plappy").ContainsKey("[IVCS] External Mod Name"));
     }
+
+    [TestFact]
+    public static void ComboPreviewColonComposite_CapturesUntranslatedPrefixSeparately()
+    {
+        var recorder = new TextRecorder();
+        var entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+        {
+            ["Front Facing Target"] = new() { Kind = "Text", Translation = "面对目标" },
+        };
+        var patterns = new List<PatternTranslationEntry>
+        {
+            new() { Kind = "Combo", Template = "{0}: Automatic", Translation = "{0}：自动" },
+        };
+
+        using var snapshot = new TranslationSnapshot("Plappy", TranslationSource.Bundled, entries, patterns);
+
+        // Right-hand value is already in snapshot -> splits and records untranslated prefix only
+        recorder.RecordUtf8("Plappy", "1.0.1.0", "Rotation Toggle: Front Facing Target"u8, "ComboPreview", stripImGuiId: false, snapshot);
+        // Whole string matches "{0}: Automatic" pattern -> still records untranslated prefix
+        recorder.RecordUtf8("Plappy", "1.0.1.0", "Pose Variant: Automatic"u8, "ComboPreview", stripImGuiId: false, snapshot);
+
+        var captured = recorder.GetCapturedEntries("Plappy");
+        Assert.True(captured.ContainsKey("Rotation Toggle"), "Should capture 'Rotation Toggle' from ComboPreview");
+        Assert.True(captured.ContainsKey("Pose Variant"), "Should capture 'Pose Variant' from pattern-matched ComboPreview");
+        Assert.False(captured.ContainsKey("Rotation Toggle: Front Facing Target"), "Should not record redundant full composite");
+    }
 }

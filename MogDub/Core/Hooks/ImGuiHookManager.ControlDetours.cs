@@ -1,4 +1,8 @@
+using System;
+using System.IO;
 using System.Numerics;
+using System.Runtime.CompilerServices;
+using System.Runtime.InteropServices;
 using System.Threading;
 using Dalamud.Bindings.ImGui;
 
@@ -300,6 +304,318 @@ public sealed unsafe partial class ImGuiHookManager
         }
     }
 
+    private struct ComboGetterContext
+    {
+        public delegate* unmanaged[Cdecl]<void*, int, byte**, byte> OriginalGetter;
+        public void* OriginalData;
+    }
+
+    [UnmanagedCallersOnly(CallConvs = [typeof(CallConvCdecl)])]
+    private static byte ComboItemsGetterProxy(void* userData, int idx, byte** outText)
+    {
+        var proxyCtx = (ComboGetterContext*)userData;
+        if (proxyCtx == null || proxyCtx->OriginalGetter == null)
+        {
+            return 0;
+        }
+
+        var ok = proxyCtx->OriginalGetter(proxyCtx->OriginalData, idx, outText);
+        if (ok == 0 || outText == null || *outText == null)
+        {
+            return ok;
+        }
+
+        var manager = activeComboHookManager;
+        if (manager is null || Volatile.Read(ref manager.disposed) != 0)
+        {
+            return ok;
+        }
+
+        try
+        {
+            if (manager.TryTranslateComboItem(activeComboDrawContext, *outText, manager.comboFnBoolPtrStatus, out var transPtr, out _) &&
+                transPtr != null)
+            {
+                *outText = transPtr;
+            }
+        }
+        catch
+        {
+            // Never propagate managed exceptions into native cimgui stack frames
+        }
+
+        return ok;
+    }
+
+    private byte DetourComboFnBoolPtr(
+        byte* label,
+        int* currentItem,
+        nint itemsGetter,
+        void* data,
+        int itemsCount,
+        int popupMaxHeightInItems)
+    {
+        var original = this.comboFnBoolPtrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 ||
+            !this.TryPrepareComboDetour(label, this.comboFnBoolPtrStatus, invalidArgs: itemsGetter == 0, out var ctx, out var callLabel, out var fallbackFont))
+        {
+            return original(label, currentItem, itemsGetter, data, itemsCount, popupMaxHeightInItems);
+        }
+
+        try
+        {
+            if (fallbackFont == null &&
+                this.configuration.GlobalEnabled &&
+                ctx.Snapshot != null &&
+                !GlyphGuard.CurrentFontSupportsCjk() &&
+                itemsCount > 0 &&
+                currentItem != null &&
+                *currentItem >= 0 &&
+                *currentItem < itemsCount)
+            {
+                var getterFn = (delegate* unmanaged[Cdecl]<void*, int, byte**, byte>)itemsGetter;
+                byte* probeText = null;
+                if (getterFn(data, *currentItem, &probeText) != 0 &&
+                    probeText != null &&
+                    TryCreateSpanFromNullTerminated(probeText, out var probeSpan) &&
+                    GlyphGuard.CanTranslateWithFallback(probeSpan, out var probeFallback) &&
+                    probeFallback != null)
+                {
+                    fallbackFont = probeFallback;
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        var prevManager = activeComboHookManager;
+        var prevDrawCtx = activeComboDrawContext;
+        activeComboHookManager = this;
+        activeComboDrawContext = ctx;
+
+        var proxyCtx = new ComboGetterContext
+        {
+            OriginalGetter = (delegate* unmanaged[Cdecl]<void*, int, byte**, byte>)itemsGetter,
+            OriginalData = data,
+        };
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            return original(
+                callLabel,
+                currentItem,
+                (nint)(delegate* unmanaged[Cdecl]<void*, int, byte**, byte>)&ComboItemsGetterProxy,
+                &proxyCtx,
+                itemsCount,
+                popupMaxHeightInItems);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+            activeComboHookManager = prevManager;
+            activeComboDrawContext = prevDrawCtx;
+        }
+    }
+
+    private bool TranslateComboItemArray(
+        in PluginDrawContext ctx,
+        byte** srcItems,
+        byte** dstItems,
+        int itemsCount,
+        HookEntryStatus status,
+        ref ImFont* fallbackFont)
+    {
+        var anyTranslated = false;
+        for (var i = 0; i < itemsCount; i++)
+        {
+            var itemPtr = srcItems[i];
+            if (itemPtr != null &&
+                this.TryTranslateComboItem(ctx, itemPtr, status, out var transItem, out var itemFallback) &&
+                transItem != null)
+            {
+                dstItems[i] = transItem;
+                anyTranslated = true;
+                if (itemFallback != null)
+                {
+                    fallbackFont = itemFallback;
+                }
+            }
+            else
+            {
+                dstItems[i] = itemPtr;
+            }
+        }
+
+        return anyTranslated;
+    }
+
+    private byte DetourComboStrArr(
+        byte* label,
+        int* currentItem,
+        byte** items,
+        int itemsCount,
+        int popupMaxHeightInItems)
+    {
+        var original = this.comboStrArrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 ||
+            !this.TryPrepareComboDetour(label, this.comboStrArrStatus, invalidArgs: false, out var ctx, out var callLabel, out var fallbackFont))
+        {
+            return original(label, currentItem, items, itemsCount, popupMaxHeightInItems);
+        }
+
+        if (items != null && itemsCount is > 0 and <= 256)
+        {
+            byte** stackItems = stackalloc byte*[itemsCount];
+            var anyTranslated = false;
+            try
+            {
+                anyTranslated = this.TranslateComboItemArray(ctx, items, stackItems, itemsCount, this.comboStrArrStatus, ref fallbackFont);
+            }
+            catch
+            {
+                anyTranslated = false;
+            }
+
+            highLevelHookDepth++;
+            try
+            {
+                using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+                return original(callLabel, currentItem, anyTranslated ? stackItems : items, itemsCount, popupMaxHeightInItems);
+            }
+            finally
+            {
+                highLevelHookDepth--;
+            }
+        }
+
+        byte*[]? heapItems = null;
+        var anyHeapTranslated = false;
+        if (items != null && itemsCount is > 256 and <= 4096)
+        {
+            try
+            {
+                heapItems = new byte*[itemsCount];
+                fixed (byte** pinnedDst = heapItems)
+                {
+                    anyHeapTranslated = this.TranslateComboItemArray(ctx, items, pinnedDst, itemsCount, this.comboStrArrStatus, ref fallbackFont);
+                }
+            }
+            catch
+            {
+                anyHeapTranslated = false;
+            }
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            if (anyHeapTranslated && heapItems is not null)
+            {
+                fixed (byte** pinnedItems = heapItems)
+                {
+                    return original(callLabel, currentItem, pinnedItems, itemsCount, popupMaxHeightInItems);
+                }
+            }
+
+            return original(callLabel, currentItem, items, itemsCount, popupMaxHeightInItems);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
+    private byte DetourComboStr(
+        byte* label,
+        int* currentItem,
+        byte* itemsSeparatedByZeros,
+        int popupMaxHeightInItems)
+    {
+        var original = this.comboStrHook!.Original;
+        if (Volatile.Read(ref this.disposed) != 0 ||
+            !this.TryPrepareComboDetour(label, this.comboStrStatus, invalidArgs: false, out var ctx, out var callLabel, out var fallbackFont))
+        {
+            return original(label, currentItem, itemsSeparatedByZeros, popupMaxHeightInItems);
+        }
+
+        byte[]? rebuiltItems = null;
+        try
+        {
+            if (itemsSeparatedByZeros != null && itemsSeparatedByZeros[0] != 0)
+            {
+                var p = itemsSeparatedByZeros;
+                var totalScanned = 0;
+                var itemCount = 0;
+                var anyTranslated = false;
+                using var ms = new MemoryStream(256);
+
+                while (*p != 0 && itemCount < 512 && totalScanned < MaxNullTerminatedProbeBytes * 4)
+                {
+                    if (!TryCreateSpanFromNullTerminated(p, out var segSpan))
+                    {
+                        anyTranslated = false;
+                        break;
+                    }
+
+                    if (this.TryTranslateComboItem(ctx, p, this.comboStrStatus, out var transItem, out var itemFallback) &&
+                        transItem != null &&
+                        TryCreateSpanFromNullTerminated(transItem, out var transSpan))
+                    {
+                        ms.Write(transSpan);
+                        anyTranslated = true;
+                        if (itemFallback != null)
+                        {
+                            fallbackFont = itemFallback;
+                        }
+                    }
+                    else
+                    {
+                        ms.Write(segSpan);
+                    }
+
+                    ms.WriteByte(0);
+                    p += segSpan.Length + 1;
+                    totalScanned += segSpan.Length + 1;
+                    itemCount++;
+                }
+
+                if (anyTranslated)
+                {
+                    ms.WriteByte(0);
+                    rebuiltItems = ms.ToArray();
+                }
+            }
+        }
+        catch
+        {
+            // Fallback to original
+        }
+
+        highLevelHookDepth++;
+        try
+        {
+            using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
+            if (rebuiltItems is not null)
+            {
+                fixed (byte* pinnedBuf = rebuiltItems)
+                {
+                    return original(callLabel, currentItem, pinnedBuf, popupMaxHeightInItems);
+                }
+            }
+
+            return original(callLabel, currentItem, itemsSeparatedByZeros, popupMaxHeightInItems);
+        }
+        finally
+        {
+            highLevelHookDepth--;
+        }
+    }
+
     private byte DetourTreeNodeStr(byte* label)
     {
         var original = this.treeNodeStrHook!.Original;
@@ -410,7 +726,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.sliderScalarHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Slider", this.sliderScalarStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Slider", format, null, this.sliderScalarStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, dataType, pData, pMin, pMax, format, flags);
         }
@@ -419,7 +735,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, dataType, pData, pMin, pMax, format, flags);
+            return original(callLabel, dataType, pData, pMin, pMax, callFormat, flags);
         }
         finally
         {
@@ -439,7 +755,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.sliderScalarNHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Slider", this.sliderScalarNStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Slider", format, null, this.sliderScalarNStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, dataType, pData, components, pMin, pMax, format, flags);
         }
@@ -448,7 +764,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, dataType, pData, components, pMin, pMax, format, flags);
+            return original(callLabel, dataType, pData, components, pMin, pMax, callFormat, flags);
         }
         finally
         {
@@ -466,7 +782,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.sliderAngleHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Slider", this.sliderAngleStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Slider", format, null, this.sliderAngleStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, vRad, vDegreesMin, vDegreesMax, format, flags);
         }
@@ -475,7 +791,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, vRad, vDegreesMin, vDegreesMax, format, flags);
+            return original(callLabel, vRad, vDegreesMin, vDegreesMax, callFormat, flags);
         }
         finally
         {
@@ -495,7 +811,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.vSliderScalarHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Slider", this.vSliderScalarStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Slider", format, null, this.vSliderScalarStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, size, dataType, pData, pMin, pMax, format, flags);
         }
@@ -504,7 +820,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, size, dataType, pData, pMin, pMax, format, flags);
+            return original(callLabel, size, dataType, pData, pMin, pMax, callFormat, flags);
         }
         finally
         {
@@ -524,7 +840,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.dragScalarHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Drag", this.dragScalarStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Drag", format, null, this.dragScalarStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, dataType, pData, vSpeed, pMin, pMax, format, flags);
         }
@@ -533,7 +849,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, dataType, pData, vSpeed, pMin, pMax, format, flags);
+            return original(callLabel, dataType, pData, vSpeed, pMin, pMax, callFormat, flags);
         }
         finally
         {
@@ -554,7 +870,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.dragScalarNHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Drag", this.dragScalarNStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Drag", format, null, this.dragScalarNStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, dataType, pData, components, vSpeed, pMin, pMax, format, flags);
         }
@@ -563,7 +879,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, dataType, pData, components, vSpeed, pMin, pMax, format, flags);
+            return original(callLabel, dataType, pData, components, vSpeed, pMin, pMax, callFormat, flags);
         }
         finally
         {
@@ -584,7 +900,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.dragFloatRange2Hook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Drag", this.dragFloatRange2Status, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Drag", format, formatMax, this.dragFloatRange2Status, checkReentrancy: true, out var callLabel, out var callFormat, out var callFormatMax, out var fallbackFont))
         {
             return original(label, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
         }
@@ -593,7 +909,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+            return original(callLabel, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, callFormat, callFormatMax, flags);
         }
         finally
         {
@@ -614,7 +930,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.dragIntRange2Hook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "Drag", this.dragIntRange2Status, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "Drag", format, formatMax, this.dragIntRange2Status, checkReentrancy: true, out var callLabel, out var callFormat, out var callFormatMax, out var fallbackFont))
         {
             return original(label, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
         }
@@ -623,7 +939,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, format, formatMax, flags);
+            return original(callLabel, vCurrentMin, vCurrentMax, vSpeed, vMin, vMax, callFormat, callFormatMax, flags);
         }
         finally
         {
@@ -642,7 +958,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.inputScalarHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "InputScalar", this.inputScalarStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "InputScalar", format, null, this.inputScalarStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, dataType, pData, pStep, pStepFast, format, flags);
         }
@@ -651,7 +967,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, dataType, pData, pStep, pStepFast, format, flags);
+            return original(callLabel, dataType, pData, pStep, pStepFast, callFormat, flags);
         }
         finally
         {
@@ -671,7 +987,7 @@ public sealed unsafe partial class ImGuiHookManager
     {
         var original = this.inputScalarNHook!.Original;
         if (Volatile.Read(ref this.disposed) != 0 ||
-            !this.TryPrepareSingleLabelDetour(label, "InputScalar", this.inputScalarNStatus, checkReentrancy: true, idSafe: true, out var callLabel, out var fallbackFont))
+            !this.TryPrepareFormatLabelDetour(label, "InputScalar", format, null, this.inputScalarNStatus, checkReentrancy: true, out var callLabel, out var callFormat, out _, out var fallbackFont))
         {
             return original(label, dataType, pData, components, pStep, pStepFast, format, flags);
         }
@@ -680,7 +996,7 @@ public sealed unsafe partial class ImGuiHookManager
         try
         {
             using var _ = new GlyphGuard.ScopedFallbackFont(fallbackFont);
-            return original(callLabel, dataType, pData, components, pStep, pStepFast, format, flags);
+            return original(callLabel, dataType, pData, components, pStep, pStepFast, callFormat, flags);
         }
         finally
         {

@@ -15,7 +15,7 @@ public static partial class TranslationTextPolicy
     private const int MaxCompactIdItemLength = 64;
     private static readonly char[] CommaSeparators = [',', '，'];
 
-    [GeneratedRegex(@"^%[-+0-9.*# ]*[dfsuixXegGcsp%]+$", RegexOptions.CultureInvariant)]
+    [GeneratedRegex(@"^[^A-Za-z]*(?:%[-+0-9.*# ]*(?:hh|h|ll|l|j|z|t|L)?[diuoxXfFeEgGaAcspn%][^A-Za-z]*)+$", RegexOptions.CultureInvariant)]
     private static partial Regex PrintfFormatOnlyRegex();
 
     [GeneratedRegex(@"^[A-Za-z0-9_./\\:-]+$", RegexOptions.CultureInvariant)]
@@ -120,6 +120,11 @@ public static partial class TranslationTextPolicy
             return false;
         }
 
+        if (PrintfFormatOnlyRegex().IsMatch(key.Trim()))
+        {
+            return false;
+        }
+
         return !ImGuiIdHelper.IsNoiseForRecording(key);
     }
 
@@ -131,10 +136,6 @@ public static partial class TranslationTextPolicy
         }
 
         var trimmed = visible!.Trim();
-        if (PrintfFormatOnlyRegex().IsMatch(trimmed))
-        {
-            return false;
-        }
 
         // Reject control chars other than \n, \r, \t
         for (var i = 0; i < trimmed.Length; i++)
