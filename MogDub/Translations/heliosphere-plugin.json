@@ -111,6 +111,14 @@
       "kind": "Button",
       "translation": "继续"
     },
+    "Control Heliosphere - try \"/heliosphere help\"": {
+      "kind": "CommandHelp",
+      "translation": "控制 Heliosphere - 尝试输入 \"/heliosphere help\""
+    },
+    "Control Heliosphere - try \"/hs help\"": {
+      "kind": "CommandHelp",
+      "translation": "控制 Heliosphere - 尝试输入 \"/hs help\""
+    },
     "Controls if mods should be checked for updates/have updates applied on login.": {
       "kind": "Text",
       "translation": "控制登录时是否检查并应用模组更新。"
@@ -222,6 +230,11 @@
     "Download updates": {
       "kind": "Button",
       "translation": "下载更新"
+    },
+    "Downloads": {
+      "kind": "TabItem",
+      "translation": "下载记录",
+      "pinned": true
     },
     "Edit": {
       "kind": "Text",
@@ -363,9 +376,19 @@
       "kind": "Button",
       "translation": "安装"
     },
+    "Latest update": {
+      "kind": "TabItem",
+      "translation": "最近更新",
+      "pinned": true
+    },
     "Login update behaviour": {
       "kind": "Text",
       "translation": "登录时更新行为"
+    },
+    "Manager": {
+      "kind": "TabItem",
+      "translation": "模组管理",
+      "pinned": true
     },
     "Manual update behaviour": {
       "kind": "Text",
@@ -597,7 +620,7 @@
     },
     "Settings": {
       "kind": "TabItem",
-      "translation": "设置"
+      "translation": "插件设置"
     },
     "Show Heliosphere buttons in Penumbra": {
       "kind": "Checkbox",
@@ -642,6 +665,11 @@
     "Start progress notifications minimised": {
       "kind": "Checkbox",
       "translation": "以最小化状态启动进度通知"
+    },
+    "Support": {
+      "kind": "TabItem",
+      "translation": "支持",
+      "pinned": true
     },
     "Support is offered on our official forums. Click the button below to open them.": {
       "kind": "Text",
@@ -702,6 +730,14 @@
     "This is the collection that will be selected by default in the installation prompt.": {
       "kind": "Text",
       "translation": "安装确认弹窗中默认选中的合集。"
+    },
+    "This mod needs one file, and the selected mod does not have it. Proceed?": {
+      "kind": "Text",
+      "translation": "此模组需要一个文件，但所选模组中不包含该文件。是否继续？"
+    },
+    "This mod needs one file, and the selected mod has it. Proceed?": {
+      "kind": "Text",
+      "translation": "此模组需要一个文件，且所选模组中包含该文件。是否继续？"
     },
     "This only affects mods installed after changing the setting.": {
       "kind": "Text",
@@ -851,8 +887,43 @@
   "patterns": [
     {
       "kind": "Text",
+      "template": "Adding mod: {0:num} / {1:num}",
+      "translation": "正在添加模组：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Cancelled: {0:num} / {1:num}",
+      "translation": "已取消：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Checking existing files: {0:num} / {1:num}",
+      "translation": "正在检查现有文件：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Constructing mod pack: {0:num} / {1:num}",
+      "translation": "正在构建模组包：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
       "template": "Dalamud thinks you have version {0} installed, but this is actually version {1}.",
       "translation": "Dalamud 认为你安装的是 {0} 版本，但实际版本为 {1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Downloading files: {0:num} / {1:num}",
+      "translation": "正在下载文件：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Downloading package info: {0:num} / {1:num}",
+      "translation": "正在下载包信息：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Errored: {0:num} / {1:num}",
+      "translation": "出错：{0:num} / {1:num}"
     },
     {
       "kind": "Text",
@@ -920,6 +991,11 @@
       "translation": "已完成：{0:num}"
     },
     {
+      "kind": "Text",
+      "template": "Finished: {0:num} / {1:num}",
+      "translation": "已完成：{0:num} / {1:num}"
+    },
+    {
       "kind": "Button",
       "template": "Import {0:num} new mod...",
       "translation": "导入 {0:num} 个新模组..."
@@ -966,8 +1042,18 @@
     },
     {
       "kind": "Text",
+      "template": "Not started: {0:num} / {1:num}",
+      "translation": "未开始：{0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
       "template": "Of the {0:num} files this mod needs, the selected mod has {1:num} of them. Proceed?",
       "translation": "此模组所需的 {0:num} 个文件中，所选模组包含其中 {1:num} 个。是否继续？"
+    },
+    {
+      "kind": "Text",
+      "template": "Removing old files: {0:num} / {1:num}",
+      "translation": "正在移除旧文件：{0:num} / {1:num}"
     },
     {
       "kind": "Text",
@@ -978,6 +1064,11 @@
       "kind": "Text",
       "template": "Scanning - {0:num} / {1:num}",
       "translation": "正在扫描 - {0:num} / {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Setting up existing files: {0:num} / {1:num}",
+      "translation": "正在配置现有文件：{0:num} / {1:num}"
     },
     {
       "kind": "Text",
