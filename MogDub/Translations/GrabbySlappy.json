@@ -2163,6 +2163,10 @@
       "kind": "Text",
       "translation": "点击：抽一口。按住：按住多久就抽多久。"
     },
+    "Click: stop": {
+      "kind": "Text",
+      "translation": "点击：停止"
+    },
     "Climax": {
       "kind": "CollapsingHeader",
       "translation": "高潮"
@@ -3611,6 +3615,10 @@
       "kind": "DrawListText",
       "translation": "能量饮料"
     },
+    "Enough": {
+      "kind": "Text",
+      "translation": "够了"
+    },
     "Enter": {
       "kind": "Text",
       "translation": "回车键"
@@ -4967,6 +4975,10 @@
       "kind": "Text",
       "translation": "递向某人。"
     },
+    "Held out to them till they take it.": {
+      "kind": "Text",
+      "translation": "向对方递出，直到对方接过。"
+    },
     "Held to their lips": {
       "kind": "Text",
       "translation": "凑到对方唇边"
@@ -5263,9 +5275,21 @@
       "kind": "Text",
       "translation": "牵起目标的手"
     },
+    "Hold: a longer one. Double click: by itself": {
+      "kind": "Text",
+      "translation": "按住：持续更久。双击：自动进行"
+    },
     "Hold: keep drinking": {
       "kind": "DrawListText",
       "translation": "按住：持续饮用"
+    },
+    "Hold: keep pouring": {
+      "kind": "Text",
+      "translation": "按住：持续倒入"
+    },
+    "Hold: keep sipping": {
+      "kind": "Text",
+      "translation": "按住：持续小口喝"
     },
     "Hold: on while the key's held.\nToggle: press once on, once off.": {
       "kind": "Text",
@@ -5574,6 +5598,10 @@
     "How high above your face the phone (and camera) can go.": {
       "kind": "Tooltip",
       "translation": "手机（及镜头）最多可高出你面部的角度。"
+    },
+    "How it's held": {
+      "kind": "Text",
+      "translation": "握持方式"
     },
     "How long a tossed one lies there before it's gone.": {
       "kind": "Text",
@@ -6827,6 +6855,14 @@
       "kind": "Text",
       "translation": "点燃水烟壶"
     },
+    "Light it": {
+      "kind": "Text",
+      "translation": "点燃"
+    },
+    "Light it and puff": {
+      "kind": "Text",
+      "translation": "点燃并抽一口"
+    },
     "Light it first": {
       "kind": "Text",
       "translation": "请先点燃"
@@ -6834,6 +6870,10 @@
     "Light models": {
       "kind": "Text",
       "translation": "轻量模型"
+    },
+    "Light one": {
+      "kind": "Text",
+      "translation": "点一根"
     },
     "Light pink": {
       "kind": "Text",
@@ -6982,6 +7022,10 @@
     "Look for toys again - turn yours on first.": {
       "kind": "Tooltip",
       "translation": "重新扫描玩具——请先打开你的玩具。"
+    },
+    "Look in it": {
+      "kind": "Text",
+      "translation": "往里看"
     },
     "Look in mirror": {
       "kind": "Text",
@@ -8979,6 +9023,10 @@
       "kind": "Text",
       "translation": "选择作为贞操锁的装备部位，并设置各自的锁孔与滴落点位置。"
     },
+    "Pick it up": {
+      "kind": "Text",
+      "translation": "拿起来"
+    },
     "Pick lip": {
       "kind": "Button",
       "translation": "点选嘴唇"
@@ -9271,6 +9319,10 @@
       "kind": "Text",
       "translation": "倒入其中"
     },
+    "Pour it in": {
+      "kind": "Text",
+      "translation": "倒进去"
+    },
     "Pour slowly, in layers": {
       "kind": "Text",
       "translation": "缓缓分层倒入"
@@ -9486,6 +9538,10 @@
     "Put it here again": {
       "kind": "Button",
       "translation": "重新放到这里"
+    },
+    "Put it on": {
+      "kind": "Text",
+      "translation": "戴上"
     },
     "Put on any slot": {
       "kind": "Text",
@@ -16035,6 +16091,16 @@
     },
     {
       "kind": "Text",
+      "template": "\"{0}\" didn't start with {1}",
+      "translation": "“{0}”未能与 {1} 开始"
+    },
+    {
+      "kind": "Text",
+      "template": "\"{0}\" didn't start with {1}: {2}",
+      "translation": "“{0}”未能与 {1} 开始：{2}"
+    },
+    {
+      "kind": "Text",
       "template": "\"{0}\": getting ready with {1}",
       "translation": "“{0}”：正在与 {1} 准备中"
     },
@@ -16735,6 +16801,16 @@
     },
     {
       "kind": "Text",
+      "template": "Give to {0}",
+      "translation": "递给 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Give {0} a puff",
+      "translation": "喂 {0} 抽一口"
+    },
+    {
+      "kind": "Text",
       "template": "Grabbing and kissing as: {0}",
       "translation": "当前抓握与亲吻身份：{0}"
     },
@@ -16942,6 +17018,11 @@
       "kind": "Text",
       "template": "Let go of {0} - off they float",
       "translation": "松开 {0} —— 对方飘走了"
+    },
+    {
+      "kind": "Text",
+      "template": "Let {0} drink",
+      "translation": "喂 {0} 喝"
     },
     {
       "kind": "Text",
@@ -17585,6 +17666,16 @@
     },
     {
       "kind": "Text",
+      "template": "no answer from {0} to \"{1}\"",
+      "translation": "{0} 未回应“{1}”"
+    },
+    {
+      "kind": "Text",
+      "template": "no answer from {0} to the animation",
+      "translation": "{0} 未回应该动作"
+    },
+    {
+      "kind": "Text",
       "template": "no area  (areas {0:num}%)",
       "translation": "无部位  (部位 {0:num}%)"
     },
@@ -17652,6 +17743,16 @@
       "kind": "Text",
       "template": "stuck - jumping (try {0:num})",
       "translation": "卡住了 — 尝试跳跃（第 {0:num} 次）"
+    },
+    {
+      "kind": "Text",
+      "template": "the animation didn't start with {0}",
+      "translation": "该动作未能与 {0} 开始"
+    },
+    {
+      "kind": "Text",
+      "template": "the animation didn't start with {0}: {1}",
+      "translation": "该动作未能与 {0} 开始：{1}"
     },
     {
       "kind": "Text",
@@ -18175,8 +18276,28 @@
     },
     {
       "kind": "Text",
+      "template": "{0} declined \"{1}\"",
+      "translation": "{0} 拒绝了“{1}”"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} declined the animation",
+      "translation": "{0} 拒绝了该动作"
+    },
+    {
+      "kind": "Text",
       "template": "{0} didn't say yes.",
       "translation": "{0} 没有同意。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} ended \"{1}\"",
+      "translation": "{0} 结束了“{1}”"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} ended the animation",
+      "translation": "{0} 结束了该动作"
     },
     {
       "kind": "Text",
@@ -18207,6 +18328,16 @@
       "kind": "Text",
       "template": "{0} is ready",
       "translation": "{0} 已就绪"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} left \"{1}\"",
+      "translation": "{0} 退出了“{1}”"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} left the animation",
+      "translation": "{0} 退出了该动作"
     },
     {
       "kind": "Text",
