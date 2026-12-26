@@ -67,6 +67,14 @@
       "kind": "Text",
       "translation": "启用的楼层"
     },
+    "Exterior Fixture": {
+      "kind": "CollapsingHeader",
+      "translation": "室外装潢"
+    },
+    "Exterior Furniture": {
+      "kind": "CollapsingHeader",
+      "translation": "庭具"
+    },
     "Exterior Wall": {
       "kind": "Text",
       "translation": "外墙"
@@ -139,9 +147,21 @@
       "kind": "Tooltip",
       "translation": "按住 Ctrl 键以应用染色"
     },
+    "Interior Fixture": {
+      "kind": "CollapsingHeader",
+      "translation": "室内装潢"
+    },
+    "Interior Furniture": {
+      "kind": "CollapsingHeader",
+      "translation": "室内家具"
+    },
     "Item": {
       "kind": "Text",
       "translation": "物品"
+    },
+    "Label Furniture": {
+      "kind": "Checkbox",
+      "translation": "显示家具标签"
     },
     "Landmark": {
       "kind": "Text",
@@ -338,6 +358,14 @@
     "Unknown": {
       "kind": "Text",
       "translation": "未知"
+    },
+    "Unused Fixture": {
+      "kind": "CollapsingHeader",
+      "translation": "未使用装潢"
+    },
+    "Unused Furniture": {
+      "kind": "CollapsingHeader",
+      "translation": "未使用家具"
     },
     "Upper Floor": {
       "kind": "Text",
