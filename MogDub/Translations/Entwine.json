@@ -631,6 +631,10 @@
       "kind": "Text",
       "translation": "正前方"
     },
+    "All": {
+      "kind": "DrawListText",
+      "translation": "全部"
+    },
     "All bones, A to Z": {
       "kind": "Text",
       "translation": "所有骨骼（按 A 到 Z 排序）"
@@ -1086,6 +1090,10 @@
     "Calls Entwine.SetSetup for your target with the code of your own setup.": {
       "kind": "Text",
       "translation": "使用你自己的配置代码对你的目标调用 Entwine.SetSetup。"
+    },
+    "Calm": {
+      "kind": "DrawListText",
+      "translation": "平静"
     },
     "Can't pick a profile while it wears an MCDF: its body comes from the file.": {
       "kind": "Text",
@@ -3462,6 +3470,10 @@
     "Little things that float round you, three at the most. Only you see them: your pairs don't. Needs Penumbra.": {
       "kind": "Text",
       "translation": "漂浮在你周围的小物件，最多三个。只有你自己能看到，配对对象看不到。需要 Penumbra。"
+    },
+    "Lively": {
+      "kind": "DrawListText",
+      "translation": "活泼"
     },
     "Locked boxes it can't open. It is never told a name.": {
       "kind": "Text",
