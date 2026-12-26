@@ -14,52 +14,150 @@ namespace MogDub.Core;
 
 internal sealed class NamePlateHandlerListProxy : IReadOnlyList<INamePlateUpdateHandler>
 {
-    private readonly IReadOnlyList<INamePlateUpdateHandler> inner;
-    private readonly NamePlateInterceptContext interceptContext;
-    private readonly NamePlateUpdateInterceptor?[] wrappers;
-
-    public NamePlateHandlerListProxy(
-        IReadOnlyList<INamePlateUpdateHandler> inner,
-        NamePlateInterceptContext interceptContext)
+    private sealed class PooledEnumerator : IEnumerator<INamePlateUpdateHandler>
     {
-        this.inner = inner;
-        this.interceptContext = interceptContext;
-        this.wrappers = new NamePlateUpdateInterceptor?[inner.Count];
+        private readonly NamePlateHandlerListProxy owner;
+        private readonly bool isPooled;
+        private int index = -1;
+
+        public PooledEnumerator(NamePlateHandlerListProxy owner, bool isPooled)
+        {
+            this.owner = owner;
+            this.isPooled = isPooled;
+        }
+
+        public INamePlateUpdateHandler Current => this.owner.GetOrCreate(this.index);
+
+        object IEnumerator.Current => this.Current;
+
+        public bool MoveNext()
+        {
+            var next = this.index + 1;
+            if (next < this.owner.count)
+            {
+                this.index = next;
+                return true;
+            }
+
+            return false;
+        }
+
+        public void Reset() => this.index = -1;
+
+        public void Dispose()
+        {
+            this.index = -1;
+            if (this.isPooled)
+            {
+                this.owner.enumeratorInUse = false;
+            }
+        }
     }
 
-    public int Count => this.inner.Count;
+    private readonly NamePlateInterceptContext interceptContext = new();
+    private readonly PooledEnumerator pooledEnumerator;
+
+    private IReadOnlyList<INamePlateUpdateHandler>? inner;
+    private int count;
+    private NamePlateUpdateInterceptor?[] wrapperPool = Array.Empty<NamePlateUpdateInterceptor?>();
+    private bool[] activeFlags = Array.Empty<bool>();
+    private int[] activeIndices = Array.Empty<int>();
+    private int activeCount;
+    private bool enumeratorInUse;
+
+    public NamePlateHandlerListProxy()
+    {
+        this.pooledEnumerator = new PooledEnumerator(this, isPooled: true);
+    }
+
+    public long HitCountDelta => this.interceptContext.HitCountDelta;
+
+    public int Count => this.count;
 
     public INamePlateUpdateHandler this[int index] => this.GetOrCreate(index);
 
+    public void Reset(
+        IReadOnlyList<INamePlateUpdateHandler> innerList,
+        string ownerName,
+        bool allowTranslate,
+        bool shouldRecord,
+        TranslationSnapshot? snapshot,
+        TextRecorder recorder)
+    {
+        this.inner = innerList;
+        this.count = innerList.Count;
+        this.activeCount = 0;
+        this.enumeratorInUse = false;
+        this.interceptContext.Reset(ownerName, allowTranslate, shouldRecord, snapshot, recorder);
+
+        if (this.wrapperPool.Length < this.count)
+        {
+            Array.Resize(ref this.wrapperPool, this.count);
+            this.activeFlags = new bool[this.count];
+            this.activeIndices = new int[this.count];
+        }
+    }
+
+    public void Clear()
+    {
+        for (var i = 0; i < this.activeCount; i++)
+        {
+            var idx = this.activeIndices[i];
+            this.wrapperPool[idx]?.Clear();
+            this.activeFlags[idx] = false;
+        }
+
+        this.activeCount = 0;
+        this.inner = null;
+        this.count = 0;
+        this.enumeratorInUse = false;
+        this.interceptContext.Clear();
+    }
+
     public IEnumerator<INamePlateUpdateHandler> GetEnumerator()
     {
-        for (var i = 0; i < this.inner.Count; i++)
+        if (!this.enumeratorInUse)
         {
-            yield return this.GetOrCreate(i);
+            this.enumeratorInUse = true;
+            this.pooledEnumerator.Reset();
+            return this.pooledEnumerator;
         }
+
+        return new PooledEnumerator(this, isPooled: false);
     }
 
     IEnumerator IEnumerable.GetEnumerator() => this.GetEnumerator();
 
     public void FinalizeTouchedParts()
     {
-        for (var i = 0; i < this.wrappers.Length; i++)
+        if (!this.interceptContext.AnyPartsTouched)
         {
-            this.wrappers[i]?.FinalizeTouchedParts();
+            return;
+        }
+
+        for (var i = 0; i < this.activeCount; i++)
+        {
+            this.wrapperPool[this.activeIndices[i]]?.FinalizeTouchedParts();
         }
     }
 
     private NamePlateUpdateInterceptor GetOrCreate(int index)
     {
-        var existing = this.wrappers[index];
-        if (existing is not null)
+        var wrapper = this.wrapperPool[index];
+        if (wrapper is null)
         {
-            return existing;
+            wrapper = new NamePlateUpdateInterceptor(this.interceptContext);
+            this.wrapperPool[index] = wrapper;
         }
 
-        var created = new NamePlateUpdateInterceptor(this.inner[index], this.interceptContext);
-        this.wrappers[index] = created;
-        return created;
+        if (!this.activeFlags[index])
+        {
+            wrapper.Reset(this.inner![index]);
+            this.activeFlags[index] = true;
+            this.activeIndices[this.activeCount++] = index;
+        }
+
+        return wrapper;
     }
 }
 
@@ -67,19 +165,21 @@ internal sealed class NamePlateInterceptContext
 {
     private long hitCountDelta;
 
-    public string OwnerName { get; }
+    public string OwnerName { get; private set; } = string.Empty;
 
-    public bool AllowTranslate { get; }
+    public bool AllowTranslate { get; private set; }
 
-    public bool ShouldRecord { get; }
+    public bool ShouldRecord { get; private set; }
 
-    public TranslationSnapshot? Snapshot { get; }
+    public TranslationSnapshot? Snapshot { get; private set; }
 
-    public TextRecorder Recorder { get; }
+    public TextRecorder? Recorder { get; private set; }
 
-    public long HitCountDelta => Volatile.Read(ref this.hitCountDelta);
+    public bool AnyPartsTouched { get; set; }
 
-    public NamePlateInterceptContext(
+    public long HitCountDelta => this.hitCountDelta;
+
+    public void Reset(
         string ownerName,
         bool allowTranslate,
         bool shouldRecord,
@@ -91,9 +191,22 @@ internal sealed class NamePlateInterceptContext
         this.ShouldRecord = shouldRecord;
         this.Snapshot = snapshot;
         this.Recorder = recorder;
+        this.AnyPartsTouched = false;
+        this.hitCountDelta = 0;
     }
 
-    public void IncrementHit() => Interlocked.Increment(ref this.hitCountDelta);
+    public void Clear()
+    {
+        this.OwnerName = string.Empty;
+        this.AllowTranslate = false;
+        this.ShouldRecord = false;
+        this.Snapshot = null;
+        this.Recorder = null;
+        this.AnyPartsTouched = false;
+        this.hitCountDelta = 0;
+    }
+
+    public void IncrementHit() => this.hitCountDelta++;
 }
 
 internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandler
@@ -109,8 +222,8 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
         FreeCompanyTag = 4,
     }
 
-    private readonly INamePlateUpdateHandler inner;
     private readonly NamePlateInterceptContext ctx;
+    private INamePlateUpdateHandler inner = null!;
 
     private TouchedPartsMask touchedParts;
     private SeString? beforeNamePartsText;
@@ -122,10 +235,39 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
     private (SeString, SeString)? beforeFcPartsWrap;
     private (SeString, SeString)? beforeFcPartsOuterWrap;
 
-    public NamePlateUpdateInterceptor(INamePlateUpdateHandler inner, NamePlateInterceptContext ctx)
+    private HashSet<string>? infoViewExclusionCache;
+    private HashSet<string>? fieldBeforeExclusionCache;
+    private bool infoViewExclusionPopulated;
+
+    public NamePlateUpdateInterceptor(NamePlateInterceptContext ctx)
     {
-        this.inner = inner;
         this.ctx = ctx;
+    }
+
+    public void Reset(INamePlateUpdateHandler innerHandler)
+    {
+        this.inner = innerHandler;
+    }
+
+    public void Clear()
+    {
+        this.inner = null!;
+        this.touchedParts = TouchedPartsMask.None;
+        this.beforeNamePartsText = null;
+        this.beforeNamePartsWrap = null;
+        this.beforeTitlePartsText = null;
+        this.beforeTitlePartsWrap = null;
+        this.beforeTitlePartsOuterWrap = null;
+        this.beforeFcPartsText = null;
+        this.beforeFcPartsWrap = null;
+        this.beforeFcPartsOuterWrap = null;
+        if (this.infoViewExclusionPopulated)
+        {
+            this.infoViewExclusionCache?.Clear();
+            this.infoViewExclusionPopulated = false;
+        }
+
+        this.fieldBeforeExclusionCache?.Clear();
     }
 
     public ulong GameObjectId => this.inner.GameObjectId;
@@ -210,6 +352,7 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
             if ((this.touchedParts & TouchedPartsMask.Name) == 0)
             {
                 this.touchedParts |= TouchedPartsMask.Name;
+                this.ctx.AnyPartsTouched = true;
                 this.beforeNamePartsText = parts.Text;
                 this.beforeNamePartsWrap = parts.TextWrap;
             }
@@ -232,6 +375,7 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
             if ((this.touchedParts & TouchedPartsMask.Title) == 0)
             {
                 this.touchedParts |= TouchedPartsMask.Title;
+                this.ctx.AnyPartsTouched = true;
                 this.beforeTitlePartsText = parts.Text;
                 this.beforeTitlePartsWrap = parts.TextWrap;
                 this.beforeTitlePartsOuterWrap = parts.OuterWrap;
@@ -255,6 +399,7 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
             if ((this.touchedParts & TouchedPartsMask.FreeCompanyTag) == 0)
             {
                 this.touchedParts |= TouchedPartsMask.FreeCompanyTag;
+                this.ctx.AnyPartsTouched = true;
                 this.beforeFcPartsText = parts.Text;
                 this.beforeFcPartsWrap = parts.TextWrap;
                 this.beforeFcPartsOuterWrap = parts.OuterWrap;
@@ -348,6 +493,26 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
             return;
         }
 
+        if (!this.ctx.ShouldRecord)
+        {
+            if (!this.ctx.AllowTranslate || this.ctx.Snapshot is null)
+            {
+                this.inner.SetField(field, value);
+                return;
+            }
+
+            if (this.TryHandlePlainUtf8Fast(field, trimmed, out var handled))
+            {
+                return;
+            }
+
+            if (handled)
+            {
+                this.inner.SetField(field, value);
+                return;
+            }
+        }
+
         var parsed = SeString.Parse(trimmed);
         var processed = this.ProcessSeStringForField(field, parsed, out var changed);
         if (changed)
@@ -372,6 +537,26 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
         {
             this.inner.SetField(field, value);
             return;
+        }
+
+        if (!this.ctx.ShouldRecord)
+        {
+            if (!this.ctx.AllowTranslate || this.ctx.Snapshot is null)
+            {
+                this.inner.SetField(field, value);
+                return;
+            }
+
+            if (this.TryHandlePlainUtf8Fast(field, span, out var handled))
+            {
+                return;
+            }
+
+            if (handled)
+            {
+                this.inner.SetField(field, value);
+                return;
+            }
         }
 
         var parsed = SeString.Parse(span);
@@ -477,8 +662,8 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
     {
         if (this.ctx.ShouldRecord)
         {
-            var excluded = this.BuildExclusionSet(before);
-            this.RecordFilteredSeString(value, excluded);
+            this.PrepareExclusionState(before);
+            this.RecordFilteredSeString(value);
         }
 
         if (this.ctx.AllowTranslate &&
@@ -511,16 +696,45 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
         return (left!, right!);
     }
 
+    private bool TryHandlePlainUtf8Fast(NamePlateStringField field, ReadOnlySpan<byte> trimmed, out bool definitivelyUnmatched)
+    {
+        definitivelyUnmatched = false;
+        if (trimmed.IndexOf((byte)0x02) >= 0)
+        {
+            return false;
+        }
+
+        if (this.ctx.Snapshot!.TryGetRawTranslation(trimmed, out var translatedPtr, out var translatedLen) &&
+            translatedPtr != null &&
+            translatedLen > 0)
+        {
+            var translatedSpan = new ReadOnlySpan<byte>(translatedPtr, translatedLen);
+            if (!translatedSpan.SequenceEqual(trimmed) && !IsAsciiWhitespaceOnly(translatedSpan))
+            {
+                this.ctx.IncrementHit();
+                this.inner.SetField(field, translatedSpan);
+                return true;
+            }
+        }
+
+        if (trimmed.IndexOf((byte)'\n') < 0)
+        {
+            definitivelyUnmatched = true;
+        }
+
+        return false;
+    }
+
     private void RecordPlainStringDiff(NamePlateStringField field, string value)
     {
-        var excluded = this.BuildExclusionSet(this.SafeGetBeforeField(field));
-        this.RecordFilteredSegmentText(value, excluded);
+        this.PrepareExclusionState(this.SafeGetBeforeField(field));
+        this.RecordFilteredSegmentText(value);
     }
 
     private void RecordSeStringDiff(NamePlateStringField field, SeString value)
     {
-        var excluded = this.BuildExclusionSet(this.SafeGetBeforeField(field));
-        this.RecordFilteredSeString(value, excluded);
+        this.PrepareExclusionState(this.SafeGetBeforeField(field));
+        this.RecordFilteredSeString(value);
     }
 
     private SeString? SafeGetBeforeField(NamePlateStringField field)
@@ -535,33 +749,48 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
         }
     }
 
-    private HashSet<string> BuildExclusionSet(SeString? beforeField)
+    private void PrepareExclusionState(SeString? beforeField)
     {
-        var excluded = new HashSet<string>(StringComparer.Ordinal);
-        AddSeStringLinesToSet(beforeField, excluded);
-
-        try
+        if (!this.infoViewExclusionPopulated)
         {
-            var info = this.inner.InfoView;
-            if (info is not null)
+            this.infoViewExclusionPopulated = true;
+            this.infoViewExclusionCache ??= new HashSet<string>(StringComparer.Ordinal);
+            this.infoViewExclusionCache.Clear();
+
+            try
             {
-                AddSeStringLinesToSet(info.Name, excluded);
-                AddSeStringLinesToSet(info.Title, excluded);
-                AddSeStringLinesToSet(info.QuotedTitle, excluded);
-                AddSeStringLinesToSet(info.FreeCompanyTag, excluded);
-                AddSeStringLinesToSet(info.QuotedFreeCompanyTag, excluded);
-                AddSeStringLinesToSet(info.LevelText, excluded);
+                var info = this.inner.InfoView;
+                if (info is not null)
+                {
+                    AddSeStringLinesToSet(info.Name, this.infoViewExclusionCache);
+                    AddSeStringLinesToSet(info.Title, this.infoViewExclusionCache);
+                    AddSeStringLinesToSet(info.QuotedTitle, this.infoViewExclusionCache);
+                    AddSeStringLinesToSet(info.FreeCompanyTag, this.infoViewExclusionCache);
+                    AddSeStringLinesToSet(info.QuotedFreeCompanyTag, this.infoViewExclusionCache);
+                    AddSeStringLinesToSet(info.LevelText, this.infoViewExclusionCache);
+                }
+            }
+            catch
+            {
+                // Ignore InfoView read issues on partially initialized handlers
             }
         }
-        catch
-        {
-            // Ignore InfoView read issues on partially initialized handlers
-        }
 
-        return excluded;
+        this.fieldBeforeExclusionCache?.Clear();
+        if (beforeField is not null)
+        {
+            this.fieldBeforeExclusionCache ??= new HashSet<string>(StringComparer.Ordinal);
+            AddSeStringLinesToSet(beforeField, this.fieldBeforeExclusionCache);
+        }
     }
 
-    private void RecordFilteredSeString(SeString value, HashSet<string> excluded)
+    private bool IsExcluded(string text)
+    {
+        return (this.infoViewExclusionCache is not null && this.infoViewExclusionCache.Contains(text)) ||
+               (this.fieldBeforeExclusionCache is not null && this.fieldBeforeExclusionCache.Contains(text));
+    }
+
+    private void RecordFilteredSeString(SeString value)
     {
         var payloads = value.Payloads;
         if (payloads is null || payloads.Count == 0)
@@ -585,20 +814,20 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
             }
 
             var segment = CombineTextPayloads(payloads, runStart, i);
-            this.RecordFilteredSegmentText(segment, excluded);
+            this.RecordFilteredSegmentText(segment);
         }
     }
 
-    private void RecordFilteredSegmentText(string segment, HashSet<string> excluded)
+    private void RecordFilteredSegmentText(string segment)
     {
-        if (string.IsNullOrWhiteSpace(segment))
+        if (string.IsNullOrWhiteSpace(segment) || this.ctx.Recorder is null)
         {
             return;
         }
 
         if (segment.IndexOf('\n') < 0)
         {
-            if (!excluded.Contains(segment))
+            if (!this.IsExcluded(segment))
             {
                 this.ctx.Recorder.RecordPlainText(this.ctx.OwnerName, segment, RecordKind, this.ctx.Snapshot);
             }
@@ -615,7 +844,7 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
             var contentEnd = hasCr ? lineEnd - 1 : lineEnd;
             var line = segment[pos..contentEnd];
 
-            if (!string.IsNullOrWhiteSpace(line) && !excluded.Contains(line))
+            if (!string.IsNullOrWhiteSpace(line) && !this.IsExcluded(line))
             {
                 this.ctx.Recorder.RecordPlainText(this.ctx.OwnerName, line, RecordKind, this.ctx.Snapshot);
             }
@@ -627,6 +856,20 @@ internal sealed unsafe class NamePlateUpdateInterceptor : INamePlateUpdateHandle
 
             pos = nlIdx + 1;
         }
+    }
+
+    private static bool IsAsciiWhitespaceOnly(ReadOnlySpan<byte> utf8)
+    {
+        for (var i = 0; i < utf8.Length; i++)
+        {
+            var b = utf8[i];
+            if (b != (byte)' ' && b != (byte)'\t' && b != (byte)'\r' && b != (byte)'\n')
+            {
+                return false;
+            }
+        }
+
+        return true;
     }
 
     private static void AddSeStringLinesToSet(SeString? seString, HashSet<string> set)

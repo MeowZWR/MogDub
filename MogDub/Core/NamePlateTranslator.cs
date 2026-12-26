@@ -30,6 +30,18 @@ public sealed class NamePlateTranslator : IDisposable
         public readonly EventSlot OnDataUpdate = new();
     }
 
+    private sealed class ParentEventCache
+    {
+        public Delegate? LastParentDelegate;
+        public (object ScopedObj, TrackedScopedNamePlate Tracked)[] Targets = Array.Empty<(object, TrackedScopedNamePlate)>();
+
+        public void Clear()
+        {
+            this.LastParentDelegate = null;
+            this.Targets = Array.Empty<(object, TrackedScopedNamePlate)>();
+        }
+    }
+
     private readonly INamePlateGui namePlateGui;
     private readonly IDalamudPluginInterface pluginInterface;
     private readonly PluginContextTracker contextTracker;
@@ -42,12 +54,15 @@ public sealed class NamePlateTranslator : IDisposable
     private readonly ConditionalWeakTable<object, TrackedScopedNamePlate> trackedScoped = new();
     private readonly List<WeakReference<object>> scopedRefs = new();
     private readonly HashSet<string> syncOwners = new(StringComparer.OrdinalIgnoreCase);
+    private readonly ParentEventCache onNamePlateUpdateCache = new();
+    private readonly ParentEventCache onDataUpdateCache = new();
 
     private readonly Dictionary<string, string> assemblyPathToPlugin = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<string, string> assemblyNameToPlugin = new(StringComparer.OrdinalIgnoreCase);
     private readonly Dictionary<AssemblyLoadContext, string> alcToPlugin = new();
 
     private volatile HashSet<string> detectedOwners = new(StringComparer.OrdinalIgnoreCase);
+    private NamePlateHandlerListProxy? pooledProxy;
 
     private object? parentService;
     private Type? scopedType;
@@ -152,6 +167,7 @@ public sealed class NamePlateTranslator : IDisposable
                 this.ScanParentDelegate(
                     this.parentOnNamePlateUpdateField,
                     this.scopedOnNamePlateUpdateField,
+                    this.onNamePlateUpdateCache,
                     static t => t.OnNamePlateUpdate,
                     ref ownershipIndexRefreshed,
                     ref needRedraw);
@@ -161,6 +177,7 @@ public sealed class NamePlateTranslator : IDisposable
                     this.ScanParentDelegate(
                         this.parentOnDataUpdateField,
                         this.scopedOnDataUpdateField,
+                        this.onDataUpdateCache,
                         static t => t.OnDataUpdate,
                         ref ownershipIndexRefreshed,
                         ref needRedraw);
@@ -207,9 +224,12 @@ public sealed class NamePlateTranslator : IDisposable
 
             this.scopedRefs.Clear();
             this.syncOwners.Clear();
+            this.onNamePlateUpdateCache.Clear();
+            this.onDataUpdateCache.Clear();
             this.assemblyPathToPlugin.Clear();
             this.assemblyNameToPlugin.Clear();
             this.alcToPlugin.Clear();
+            this.pooledProxy = null;
             this.detectedOwners = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             Volatile.Write(ref this.detectedPluginCount, 0);
         }
@@ -283,27 +303,44 @@ public sealed class NamePlateTranslator : IDisposable
     private void ScanParentDelegate(
         FieldInfo parentEventField,
         FieldInfo scopedEventField,
+        ParentEventCache cache,
         Func<TrackedScopedNamePlate, EventSlot> slotSelector,
         ref bool ownershipIndexRefreshed,
         ref bool needRedraw)
     {
         if (parentEventField.GetValue(this.parentService) is not Delegate parentDelegate)
         {
+            cache.Clear();
             return;
         }
 
-        var invocationList = parentDelegate.GetInvocationList();
-        for (var i = 0; i < invocationList.Length; i++)
+        if (!ReferenceEquals(parentDelegate, cache.LastParentDelegate))
         {
-            var target = invocationList[i].Target;
-            if (target is null ||
-                ReferenceEquals(target, this.namePlateGui) ||
-                (this.scopedType is not null && !this.scopedType.IsInstanceOfType(target)))
+            var invocationList = parentDelegate.GetInvocationList();
+            var list = new List<(object ScopedObj, TrackedScopedNamePlate Tracked)>(invocationList.Length);
+            for (var i = 0; i < invocationList.Length; i++)
             {
-                continue;
+                var target = invocationList[i].Target;
+                if (target is null ||
+                    ReferenceEquals(target, this.namePlateGui) ||
+                    (this.scopedType is not null && !this.scopedType.IsInstanceOfType(target)))
+                {
+                    continue;
+                }
+
+                list.Add((target, this.GetOrTrackScoped(target)));
             }
 
-            var tracked = this.GetOrTrackScoped(target);
+            cache.Targets = list.Count > 0
+                ? list.ToArray()
+                : Array.Empty<(object, TrackedScopedNamePlate)>();
+            cache.LastParentDelegate = parentDelegate;
+        }
+
+        var targets = cache.Targets;
+        for (var i = 0; i < targets.Length; i++)
+        {
+            var (target, tracked) = targets[i];
             var slot = slotSelector(tracked);
             if (this.SyncScopedSlot(target, tracked, slot, scopedEventField, ref ownershipIndexRefreshed, out var wrappedNow))
             {
@@ -417,13 +454,14 @@ public sealed class NamePlateTranslator : IDisposable
             return;
         }
 
-        var interceptContext = new NamePlateInterceptContext(
+        var proxyList = Interlocked.Exchange(ref this.pooledProxy, null) ?? new NamePlateHandlerListProxy();
+        proxyList.Reset(
+            handlers,
             ownerName,
             allowTranslate && snapshot is not null,
             shouldRecord,
             snapshot,
             this.recorder);
-        var proxyList = new NamePlateHandlerListProxy(handlers, interceptContext);
 
         try
         {
@@ -432,11 +470,14 @@ public sealed class NamePlateTranslator : IDisposable
         }
         finally
         {
-            var delta = interceptContext.HitCountDelta;
+            var delta = proxyList.HitCountDelta;
             if (delta > 0)
             {
                 Interlocked.Add(ref this.translationHitCount, delta);
             }
+
+            proxyList.Clear();
+            Interlocked.CompareExchange(ref this.pooledProxy, proxyList, null);
         }
     }
 
@@ -706,6 +747,12 @@ public sealed class NamePlateTranslator : IDisposable
     private void PublishSyncMetrics(int detectedPlugins)
     {
         Volatile.Write(ref this.detectedPluginCount, detectedPlugins);
+        var current = this.detectedOwners;
+        if (current.Count == this.syncOwners.Count && current.SetEquals(this.syncOwners))
+        {
+            return;
+        }
+
         this.detectedOwners = this.syncOwners.Count > 0
             ? new HashSet<string>(this.syncOwners, StringComparer.OrdinalIgnoreCase)
             : new HashSet<string>(StringComparer.OrdinalIgnoreCase);
