@@ -273,7 +273,7 @@ public static partial class StaticIlScanner
     private static bool RecordReturnSummary(MethodDefinition method, EvalValue retVal, ScanContext context)
     {
         var key = GetCanonicalMethodKey(method);
-        if (IsValueTupleWithUiText(method.ReturnType))
+        if (IsValueTupleWithUiText(method.ReturnType) || IsValueTupleCollectionWithUiText(method.ReturnType))
         {
             return RecordTupleReturnSummary(key, retVal, context, depth: 0);
         }
@@ -318,6 +318,17 @@ public static partial class StaticIlScanner
             for (var i = 0; i < cv.Branches.Count; i++)
             {
                 changed |= RecordTupleReturnSummary(methodKey, cv.Branches[i], context, depth + 1);
+            }
+
+            return changed;
+        }
+
+        if (retVal is ArrayValue av)
+        {
+            var changed = false;
+            for (var i = 0; i < av.Elements.Count && i < MaxArrayElements; i++)
+            {
+                changed |= RecordTupleReturnSummary(methodKey, av.Elements[i], context, depth + 1);
             }
 
             return changed;

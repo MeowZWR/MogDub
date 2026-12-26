@@ -168,11 +168,12 @@ public sealed unsafe partial class ImGuiHookManager
                     this.recorder.RecordUtf8(ctx.InternalName, ctx.PluginVersion, utf8Span, "DrawListText", stripImGuiId: false, ctx.Snapshot);
                 }
 
-                if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+                if (!this.configuration.GlobalEnabled)
                 {
                     this.drawListAddTextVec2Status.IncrementPassthrough();
                 }
-                else if (GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
+                else if (ctx.Snapshot != null &&
+                         GlyphGuard.CanTranslateWithFallback(utf8Span, out var candidateFallback) &&
                          ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) &&
                          transPtr != null)
                 {
@@ -180,6 +181,18 @@ public sealed unsafe partial class ImGuiHookManager
                     callBegin = transPtr;
                     callEnd = transPtr + transLen;
                     fallbackFont = candidateFallback;
+                }
+                else
+                {
+                    if (ctx.Snapshot == null)
+                    {
+                        this.drawListAddTextVec2Status.IncrementPassthrough();
+                    }
+
+                    if (GlyphGuard.TryGetUntranslatedCjkFallbackFont(utf8Span, null, out var cjkFallback))
+                    {
+                        fallbackFont = cjkFallback;
+                    }
                 }
             }
         }
@@ -242,11 +255,12 @@ public sealed unsafe partial class ImGuiHookManager
                     this.recorder.RecordUtf8(ctx.InternalName, ctx.PluginVersion, utf8Span, "DrawListText", stripImGuiId: false, ctx.Snapshot);
                 }
 
-                if (!this.configuration.GlobalEnabled || ctx.Snapshot == null)
+                if (!this.configuration.GlobalEnabled)
                 {
                     this.drawListAddTextFontPtrStatus.IncrementPassthrough();
                 }
-                else if (GlyphGuard.CanTranslateWithFallback(utf8Span, font, out var fallbackFont) &&
+                else if (ctx.Snapshot != null &&
+                         GlyphGuard.CanTranslateWithFallback(utf8Span, font, out var fallbackFont) &&
                          ctx.Snapshot.TryGetRawTranslation(utf8Span, out var transPtr, out var transLen) &&
                          transPtr != null)
                 {
@@ -256,6 +270,18 @@ public sealed unsafe partial class ImGuiHookManager
                     if (fallbackFont != null)
                     {
                         callFont = fallbackFont;
+                    }
+                }
+                else
+                {
+                    if (ctx.Snapshot == null)
+                    {
+                        this.drawListAddTextFontPtrStatus.IncrementPassthrough();
+                    }
+
+                    if (GlyphGuard.TryGetUntranslatedCjkFallbackFont(utf8Span, font, out var cjkFallback))
+                    {
+                        callFont = cjkFallback;
                     }
                 }
             }

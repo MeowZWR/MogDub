@@ -323,6 +323,34 @@ public static partial class StaticIlScanner
                 return false;
             }
 
+            if (isNewObj &&
+                methodName.Equals(".ctor", StringComparison.Ordinal) &&
+                callee.DeclaringType is GenericInstanceType listGit &&
+                listGit.GenericArguments.Count == 1 &&
+                listGit.ElementType.FullName.Equals("System.Collections.Generic.List`1", StringComparison.Ordinal) &&
+                (args.Length == 0 || (args.Length == 1 && IsNumericType(callee.Parameters[0].ParameterType))) &&
+                IsValueTupleWithUiText(listGit.GenericArguments[0]))
+            {
+                stack.Add(new ArrayValue(new List<EvalValue>(), isStringArray: false));
+                return false;
+            }
+
+            if (!isNewObj &&
+                args.Length == 1 &&
+                methodName.Equals("Add", StringComparison.Ordinal))
+            {
+                var resolvedThis = thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown;
+                if (resolvedThis is ArrayValue arr && !arr.IsStringArray)
+                {
+                    if (arr.Elements.Count < MaxArrayElements)
+                    {
+                        arr.Elements.Add(ResolveArgValue(args[0], locals, handlerParts));
+                    }
+
+                    return false;
+                }
+            }
+
             if (methodName.Equals(".ctor", StringComparison.Ordinal) && args.Length >= 1)
             {
                 var resolved = ResolveArgValue(args[0], locals, handlerParts);
@@ -356,6 +384,12 @@ public static partial class StaticIlScanner
                 if (resolvedThis is TupleArrayFieldRefValue tupleArrRef)
                 {
                     stack.Add(new TupleArrayElemRefValue(tupleArrRef.FieldFullName));
+                    return false;
+                }
+
+                if (resolvedThis is TupleMethodCallRefValue tupleMethodRef)
+                {
+                    stack.Add(tupleMethodRef);
                     return false;
                 }
 
@@ -566,6 +600,34 @@ public static partial class StaticIlScanner
 
             stack.Add(new TupleValue(tupleItems));
             return false;
+        }
+
+        // 1g2. System.Nullable<ValueTuple<...>> construction & unwrapping
+        if (declaringFullName.StartsWith("System.Nullable`1<System.ValueTuple`", StringComparison.Ordinal))
+        {
+            if (methodName.Equals(".ctor", StringComparison.Ordinal) && args.Length == 1)
+            {
+                var innerVal = ResolveArgValue(args[0], locals, handlerParts);
+                if (isNewObj)
+                {
+                    stack.Add(innerVal);
+                }
+                else if (thisArg is LocalAddrValue la && la.LocalIndex >= 0 && la.LocalIndex < locals.Length)
+                {
+                    locals[la.LocalIndex] = innerVal;
+                }
+
+                return false;
+            }
+
+            if (!isNewObj &&
+                (methodName.Equals("GetValueOrDefault", StringComparison.Ordinal) ||
+                 methodName.Equals("get_Value", StringComparison.Ordinal)))
+            {
+                var resolvedThis = thisArg is not null ? ResolveArgValue(thisArg, locals, handlerParts) : EvalValue.Unknown;
+                stack.Add(resolvedThis);
+                return false;
+            }
         }
 
         // 2a. FormattableStringFactory.Create & FormattableString.Invariant / CurrentCulture

@@ -117,6 +117,12 @@ public static partial class StaticIlScanner
                 stack.Add(new FieldRefValue(field.FullName, isStringCollection: false, isFuncReturningString: true));
                 return;
             }
+
+            if (IsValueTupleOrNullableValueTupleWithUiText(field.FieldType))
+            {
+                stack.Add(new FieldRefValue(field.FullName, isStringCollection: false, isFuncReturningString: false, isTupleField: true));
+                return;
+            }
         }
 
         if (context.StaticTupleArrayFieldNames.Contains(field.FullName))
@@ -330,6 +336,16 @@ public static partial class StaticIlScanner
             return true;
         }
 
+        if (instanceVal is FieldRefValue { IsTupleField: true, TupleItemIndex: < 0 } tupleFieldRef)
+        {
+            resolvedValue = new FieldRefValue(
+                tupleFieldRef.FieldFullName,
+                isStringCollection: false,
+                isFuncReturningString: false,
+                tupleItemIndex: itemIndex);
+            return true;
+        }
+
         if (instanceVal is TupleMethodCallRefValue tmcr)
         {
             if (context.TupleMethodReturnSummaries.TryGetValue((tmcr.MethodKey, itemIndex), out var colVals) &&
@@ -439,6 +455,60 @@ public static partial class StaticIlScanner
                 {
                     return true;
                 }
+            }
+        }
+
+        return false;
+    }
+
+    private static bool IsValueTupleOrNullableValueTupleWithUiText(TypeReference? type)
+    {
+        if (type is null)
+        {
+            return false;
+        }
+
+        type = UnwrapTypeModifiers(type);
+        if (type is GenericInstanceType git &&
+            git.GenericArguments.Count == 1 &&
+            git.ElementType.FullName.Equals("System.Nullable`1", StringComparison.Ordinal))
+        {
+            return IsValueTupleWithUiText(git.GenericArguments[0]);
+        }
+
+        return IsValueTupleWithUiText(type);
+    }
+
+    private static bool IsValueTupleCollectionWithUiText(TypeReference? type)
+    {
+        if (type is null)
+        {
+            return false;
+        }
+
+        while (type is ByReferenceType or OptionalModifierType or RequiredModifierType)
+        {
+            type = ((TypeSpecification)type).ElementType;
+        }
+
+        if (type is ArrayType at)
+        {
+            return IsValueTupleWithUiText(at.ElementType);
+        }
+
+        if (type is GenericInstanceType git && git.GenericArguments.Count == 1)
+        {
+            var elemName = git.ElementType.FullName;
+            if (elemName.Equals("System.ReadOnlySpan`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Span`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.IReadOnlyList`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.IList`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.IReadOnlyCollection`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.ICollection`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.IEnumerable`1", StringComparison.Ordinal) ||
+                elemName.Equals("System.Collections.Generic.List`1", StringComparison.Ordinal))
+            {
+                return IsValueTupleWithUiText(git.GenericArguments[0]);
             }
         }
 

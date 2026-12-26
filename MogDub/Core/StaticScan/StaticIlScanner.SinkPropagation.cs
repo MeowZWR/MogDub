@@ -124,6 +124,33 @@ public static partial class StaticIlScanner
         return true;
     }
 
+    private static bool RegisterUiModelTupleFieldSink(
+        ScanContext context,
+        string fieldFullName,
+        int itemIndex,
+        string kind)
+    {
+        if (itemIndex < 0 || itemIndex >= MaxTupleArity)
+        {
+            return false;
+        }
+
+        var key = (fieldFullName, itemIndex);
+        if (context.UiModelTupleFieldSinks.ContainsKey(key))
+        {
+            return false;
+        }
+
+        if (context.UiModelTupleFieldSinks.Count >= MaxTrackedFieldsPerScan)
+        {
+            return false;
+        }
+
+        context.UiModelTupleFieldSinks[key] = kind;
+        context.UiModelTupleFieldSinkNames.Add(fieldFullName);
+        return true;
+    }
+
     private static bool RegisterUiModelPropSink(
         ScanContext context,
         string declaringTypeFullName,
@@ -324,7 +351,11 @@ public static partial class StaticIlScanner
                 break;
 
             case FieldRefValue fr:
-                if (!fr.IsFuncReturningString)
+                if (fr.TupleItemIndex >= 0)
+                {
+                    changed |= RegisterUiModelTupleFieldSink(context, fr.FieldFullName, fr.TupleItemIndex, kind);
+                }
+                else if (!fr.IsFuncReturningString && !fr.IsTupleField)
                 {
                     changed |= RegisterUiModelFieldSink(context, fr.FieldFullName, kind, fr.IsStringCollection || targetIsStringArray);
                 }
@@ -475,6 +506,17 @@ public static partial class StaticIlScanner
             changed |= PropagateUiSinkSources(currentMethod, val, fieldSink.Kind, fieldSink.IsStringCollection, StringCaseTransform.Original, -1, context);
         }
 
+        if (context.UiModelTupleFieldSinkNames.Contains(field.FullName))
+        {
+            for (var col = 0; col < MaxTupleArity; col++)
+            {
+                if (context.UiModelTupleFieldSinks.TryGetValue((field.FullName, col), out var colKind))
+                {
+                    changed |= PropagateUiSinkSources(currentMethod, val, colKind, targetIsStringArray: false, StringCaseTransform.Original, targetTupleItemIndex: col, context);
+                }
+            }
+        }
+
         if (context.UiDelegateFieldSinks.TryGetValue(field.FullName, out var delegateKind))
         {
             changed |= PropagateDelegateSinkSources(currentMethod, val, delegateKind, context);
@@ -494,6 +536,17 @@ public static partial class StaticIlScanner
             else
             {
                 ExtractUiValue(val, fieldSink.Kind, context);
+            }
+        }
+
+        if (context.UiModelTupleFieldSinkNames.Contains(field.FullName))
+        {
+            for (var col = 0; col < MaxTupleArity; col++)
+            {
+                if (context.UiModelTupleFieldSinks.TryGetValue((field.FullName, col), out var colKind))
+                {
+                    ExtractTupleColumnValue(val, col, colKind, StringCaseTransform.Original, context);
+                }
             }
         }
 

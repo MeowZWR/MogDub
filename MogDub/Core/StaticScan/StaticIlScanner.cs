@@ -182,7 +182,7 @@ public static partial class StaticIlScanner
                 for (var i = 0; i < allMethods.Count; i++)
                 {
                     var m = allMethods[i];
-                    if (!m.HasBody || m.IsConstructor || (!IsUiTextType(m.ReturnType) && !IsValueTupleWithUiText(m.ReturnType)))
+                    if (!m.HasBody || m.IsConstructor || (!IsUiTextType(m.ReturnType) && !IsValueTupleWithUiText(m.ReturnType) && !IsValueTupleCollectionWithUiText(m.ReturnType)))
                     {
                         continue;
                     }

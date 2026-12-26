@@ -597,4 +597,138 @@ internal static class StaticIlScannerTests
             Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
         }
     }
+
+    [TestFact]
+    public static void ScanPlugin_TracksNullableTupleFieldAndTupleListReturnSummary()
+    {
+        var dllPath = BuildFixtureDll((module, rootType) =>
+        {
+            var strType = module.TypeSystem.String;
+            var intType = module.TypeSystem.Int32;
+            var boolType = module.TypeSystem.Boolean;
+            var voidType = module.TypeSystem.Void;
+
+            var imGuiText = MakeExternalStaticMethod(module, "Dalamud.Bindings.ImGui", "ImGui", "Text", voidType, strType);
+            var imGuiButton = MakeExternalStaticMethod(module, "Dalamud.Bindings.ImGui", "ImGui", "Button", boolType, strType);
+            var strConcat2 = MakeExternalStaticMethod(module, "System", "String", "Concat", strType, strType, strType);
+
+            var tupleDef = new TypeReference("System", "ValueTuple`2", module, module.TypeSystem.CoreLibrary) { IsValueType = true };
+            var tupleStrInt = new GenericInstanceType(tupleDef);
+            tupleStrInt.GenericArguments.Add(strType);
+            tupleStrInt.GenericArguments.Add(intType);
+
+            var tupleCtor = new MethodReference(".ctor", voidType, tupleStrInt) { HasThis = true };
+            tupleCtor.Parameters.Add(new ParameterDefinition(strType));
+            tupleCtor.Parameters.Add(new ParameterDefinition(intType));
+            var tupleItem1 = new FieldReference("Item1", strType, tupleStrInt);
+
+            var nullableDef = new TypeReference("System", "Nullable`1", module, module.TypeSystem.CoreLibrary) { IsValueType = true };
+            var nullableTuple = new GenericInstanceType(nullableDef);
+            nullableTuple.GenericArguments.Add(tupleStrInt);
+
+            var nullableCtor = new MethodReference(".ctor", voidType, nullableTuple) { HasThis = true };
+            nullableCtor.Parameters.Add(new ParameterDefinition(tupleStrInt));
+            var nullableGetValOrDefault = new MethodReference("GetValueOrDefault", tupleStrInt, nullableTuple) { HasThis = true };
+
+            var listDef = new TypeReference("System.Collections.Generic", "List`1", module, module.TypeSystem.CoreLibrary);
+            var listTuple = new GenericInstanceType(listDef);
+            listTuple.GenericArguments.Add(tupleStrInt);
+
+            var listCtor = new MethodReference(".ctor", voidType, listTuple) { HasThis = true };
+            var listAdd = new MethodReference("Add", voidType, listTuple) { HasThis = true };
+            listAdd.Parameters.Add(new ParameterDefinition(tupleStrInt));
+            var listGetItem = new MethodReference("get_Item", tupleStrInt, listTuple) { HasThis = true };
+            listGetItem.Parameters.Add(new ParameterDefinition(intType));
+
+            var tipField = new FieldDefinition("bubbleTip", FieldAttributes.Private, nullableTuple);
+            rootType.Fields.Add(tipField);
+
+            // private void SetTip(string text) { this.bubbleTip = new (string, int)?((text, 1)); }
+            var setTip = new MethodDefinition("SetTip", MethodAttributes.Private, voidType);
+            setTip.Parameters.Add(new ParameterDefinition("text", ParameterAttributes.None, strType));
+            var stIl = setTip.Body.GetILProcessor();
+            stIl.Append(stIl.Create(OpCodes.Ldarg_0));
+            stIl.Append(stIl.Create(OpCodes.Ldarg_1));
+            stIl.Append(stIl.Create(OpCodes.Ldc_I4_1));
+            stIl.Append(stIl.Create(OpCodes.Newobj, tupleCtor));
+            stIl.Append(stIl.Create(OpCodes.Newobj, nullableCtor));
+            stIl.Append(stIl.Create(OpCodes.Stfld, tipField));
+            stIl.Append(stIl.Create(OpCodes.Ret));
+            rootType.Methods.Add(setTip);
+
+            // private List<(string, int)> BuildActions(string playerName)
+            var buildActions = new MethodDefinition("BuildActions", MethodAttributes.Private, listTuple);
+            buildActions.Parameters.Add(new ParameterDefinition("playerName", ParameterAttributes.None, strType));
+            var listLocal = new VariableDefinition(listTuple);
+            buildActions.Body.Variables.Add(listLocal);
+            var baIl = buildActions.Body.GetILProcessor();
+            baIl.Append(baIl.Create(OpCodes.Newobj, listCtor));
+            baIl.Append(baIl.Create(OpCodes.Stloc, listLocal));
+            baIl.Append(baIl.Create(OpCodes.Ldloc, listLocal));
+            baIl.Append(baIl.Create(OpCodes.Ldstr, "Pour for "));
+            baIl.Append(baIl.Create(OpCodes.Ldarg_1));
+            baIl.Append(baIl.Create(OpCodes.Call, strConcat2));
+            baIl.Append(baIl.Create(OpCodes.Ldc_I4_1));
+            baIl.Append(baIl.Create(OpCodes.Newobj, tupleCtor));
+            baIl.Append(baIl.Create(OpCodes.Callvirt, listAdd));
+            baIl.Append(baIl.Create(OpCodes.Ldloc, listLocal));
+            baIl.Append(baIl.Create(OpCodes.Ret));
+            rootType.Methods.Add(buildActions);
+
+            // public void Draw(string playerName)
+            var draw = new MethodDefinition("Draw", MethodAttributes.Public, voidType);
+            draw.Parameters.Add(new ParameterDefinition("playerName", ParameterAttributes.None, strType));
+            var tipLocal = new VariableDefinition(nullableTuple);
+            var tupLocal = new VariableDefinition(tupleStrInt);
+            draw.Body.Variables.Add(tipLocal);
+            draw.Body.Variables.Add(tupLocal);
+            var dIl = draw.Body.GetILProcessor();
+
+            // SetTip("Give to " + playerName)
+            dIl.Append(dIl.Create(OpCodes.Ldarg_0));
+            dIl.Append(dIl.Create(OpCodes.Ldstr, "Give to "));
+            dIl.Append(dIl.Create(OpCodes.Ldarg_1));
+            dIl.Append(dIl.Create(OpCodes.Call, strConcat2));
+            dIl.Append(dIl.Create(OpCodes.Call, setTip));
+
+            // ImGui.Text(this.bubbleTip.GetValueOrDefault().Item1)
+            dIl.Append(dIl.Create(OpCodes.Ldarg_0));
+            dIl.Append(dIl.Create(OpCodes.Ldfld, tipField));
+            dIl.Append(dIl.Create(OpCodes.Stloc, tipLocal));
+            dIl.Append(dIl.Create(OpCodes.Ldloca, tipLocal));
+            dIl.Append(dIl.Create(OpCodes.Call, nullableGetValOrDefault));
+            dIl.Append(dIl.Create(OpCodes.Ldfld, tupleItem1));
+            dIl.Append(dIl.Create(OpCodes.Call, imGuiText));
+
+            // ImGui.Button(BuildActions(playerName)[0].Item1)
+            dIl.Append(dIl.Create(OpCodes.Ldarg_0));
+            dIl.Append(dIl.Create(OpCodes.Ldarg_1));
+            dIl.Append(dIl.Create(OpCodes.Call, buildActions));
+            dIl.Append(dIl.Create(OpCodes.Ldc_I4_0));
+            dIl.Append(dIl.Create(OpCodes.Callvirt, listGetItem));
+            dIl.Append(dIl.Create(OpCodes.Stloc, tupLocal));
+            dIl.Append(dIl.Create(OpCodes.Ldloca, tupLocal));
+            dIl.Append(dIl.Create(OpCodes.Ldfld, tupleItem1));
+            dIl.Append(dIl.Create(OpCodes.Call, imGuiButton));
+            dIl.Append(dIl.Create(OpCodes.Pop));
+            dIl.Append(dIl.Create(OpCodes.Ret));
+            rootType.Methods.Add(draw);
+        });
+
+        try
+        {
+            var result = StaticIlScanner.ScanPlugin("SampleFixturePlugin", dllPath);
+            Assert.True(result.Success, result.Message);
+            Assert.True(
+                result.Patterns.Any(p => string.Equals(p.Template, "Give to {0}", StringComparison.Ordinal)),
+                "Expected nullable tuple field wrapper to emit pattern 'Give to {0}'");
+            Assert.True(
+                result.Patterns.Any(p => string.Equals(p.Template, "Pour for {0}", StringComparison.Ordinal)),
+                "Expected tuple list return summary to emit pattern 'Pour for {0}'");
+        }
+        finally
+        {
+            Directory.Delete(Path.GetDirectoryName(dllPath)!, recursive: true);
+        }
+    }
 }

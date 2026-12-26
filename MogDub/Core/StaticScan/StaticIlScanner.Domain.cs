@@ -114,11 +114,18 @@ public static partial class StaticIlScanner
         public string MethodKey { get; } = methodKey;
     }
 
-    private sealed class FieldRefValue(string fieldFullName, bool isStringCollection, bool isFuncReturningString) : EvalValue
+    private sealed class FieldRefValue(
+        string fieldFullName,
+        bool isStringCollection,
+        bool isFuncReturningString,
+        bool isTupleField = false,
+        int tupleItemIndex = -1) : EvalValue
     {
         public string FieldFullName { get; } = fieldFullName;
         public bool IsStringCollection { get; } = isStringCollection;
         public bool IsFuncReturningString { get; } = isFuncReturningString;
+        public bool IsTupleField { get; } = isTupleField;
+        public int TupleItemIndex { get; } = tupleItemIndex;
     }
 
     private sealed class PropGetterRefValue(string declaringTypeFullName, string propertyName, bool isStringCollection, bool isFuncReturningString) : EvalValue
@@ -192,6 +199,8 @@ public static partial class StaticIlScanner
         public readonly Dictionary<(string TypeFullName, string PropName), string> PropertyBackingFields = new();
         public readonly Dictionary<string, (string TypeFullName, string PropName)> FieldToProperty = new(StringComparer.Ordinal);
         public readonly Dictionary<string, UiFieldSink> UiModelFieldSinks = new(StringComparer.Ordinal);
+        public readonly Dictionary<(string FieldFullName, int ItemIndex), string> UiModelTupleFieldSinks = new();
+        public readonly HashSet<string> UiModelTupleFieldSinkNames = new(StringComparer.Ordinal);
         public readonly Dictionary<string, string> UiDelegateFieldSinks = new(StringComparer.Ordinal);
         public readonly Dictionary<string, string> UiDelegateTargetMethods = new(StringComparer.Ordinal);
         public readonly Dictionary<string, string> Entries = new(StringComparer.Ordinal);
@@ -646,7 +655,9 @@ public static partial class StaticIlScanner
             (ArgRefValue aa, ArgRefValue ab) => aa.ParamIndex == ab.ParamIndex && aa.IsFromStringCollection == ab.IsFromStringCollection && aa.CaseTransform == ab.CaseTransform && aa.TupleItemIndex == ab.TupleItemIndex && aa.IsTupleCollection == ab.IsTupleCollection,
             (FieldRefValue fa, FieldRefValue fb) => string.Equals(fa.FieldFullName, fb.FieldFullName, StringComparison.Ordinal) &&
                                                     fa.IsStringCollection == fb.IsStringCollection &&
-                                                    fa.IsFuncReturningString == fb.IsFuncReturningString,
+                                                    fa.IsFuncReturningString == fb.IsFuncReturningString &&
+                                                    fa.IsTupleField == fb.IsTupleField &&
+                                                    fa.TupleItemIndex == fb.TupleItemIndex,
             (PropGetterRefValue pa, PropGetterRefValue pb) => string.Equals(pa.DeclaringTypeFullName, pb.DeclaringTypeFullName, StringComparison.Ordinal) &&
                                                               string.Equals(pa.PropertyName, pb.PropertyName, StringComparison.Ordinal) &&
                                                               pa.IsStringCollection == pb.IsStringCollection &&

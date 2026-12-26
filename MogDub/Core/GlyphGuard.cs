@@ -77,6 +77,71 @@ public static unsafe class GlyphGuard
     private static int nextEvictIndex;
 
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool ContainsCjkUtf8(ReadOnlySpan<byte> utf8)
+    {
+        var i = 0;
+        var len = utf8.Length;
+        while (i < len)
+        {
+            var b0 = utf8[i];
+            if (b0 < 0x80)
+            {
+                i++;
+                continue;
+            }
+
+            if ((b0 & 0xE0) == 0xC0)
+            {
+                i += 2;
+                continue;
+            }
+
+            if ((b0 & 0xF0) == 0xE0)
+            {
+                if (i + 2 < len)
+                {
+                    var b1 = utf8[i + 1];
+                    var b2 = utf8[i + 2];
+                    if (b1 >= 0x80 && b1 <= 0xBF && b2 >= 0x80 && b2 <= 0xBF)
+                    {
+                        // U+3000..U+9FFF (CJK punctuation, kana, CJK Unified Ideographs + Ext A)
+                        // or U+FF00..U+FFEF (Fullwidth forms)
+                        if ((b0 >= 0xE3 && b0 <= 0xE9) || (b0 == 0xEF && b1 >= 0xBC))
+                        {
+                            return true;
+                        }
+                    }
+                }
+
+                i += 3;
+                continue;
+            }
+
+            if ((b0 & 0xF8) == 0xF0)
+            {
+                i += 4;
+                continue;
+            }
+
+            i++;
+        }
+
+        return false;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    public static bool TryGetUntranslatedCjkFallbackFont(ReadOnlySpan<byte> utf8, ImFont* font, out ImFont* fallbackFont)
+    {
+        fallbackFont = null;
+        if (!ContainsCjkUtf8(utf8))
+        {
+            return false;
+        }
+
+        return CanTranslateWithFallback(utf8, font, out fallbackFont) && fallbackFont != null;
+    }
+
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
     public static bool ContainsPrivateUseIconUtf8(ReadOnlySpan<byte> utf8)
     {
         // Unicode Private Use Area U+E000..U+F8FF encodes in UTF-8 as:
