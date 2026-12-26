@@ -269,6 +269,9 @@ public sealed partial class MainWindow
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.repository.ReloadAll();
+            this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
+            this.namePlateTranslator.RequestRedraw();
             this.PostNotice("已重载全部翻译词典。", StatusNoticeLevel.Success);
         }
 

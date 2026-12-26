@@ -28,11 +28,15 @@ public sealed class Configuration : IPluginConfiguration
 
     public bool EnableContextMenuTranslation { get; set; } = true;
 
+    public bool EnableNamePlateTranslation { get; set; } = true;
+
     public bool EnableCjkWordWrap { get; set; } = false;
 
     public HashSet<string> DisabledDtrPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public HashSet<string> DisabledContextMenuPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
+
+    public HashSet<string> DisabledNamePlatePlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
     public HashSet<string> DisabledPlugins { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 
@@ -76,6 +80,7 @@ public sealed class Configuration : IPluginConfiguration
             this.AutoUpdatePlugins = NormalizeTrimmedSet(this.AutoUpdatePlugins);
             this.DisabledDtrPlugins = NormalizeTrimmedSet(this.DisabledDtrPlugins);
             this.DisabledContextMenuPlugins = NormalizeTrimmedSet(this.DisabledContextMenuPlugins);
+            this.DisabledNamePlatePlugins = NormalizeTrimmedSet(this.DisabledNamePlatePlugins);
 
             var normalizedModes = new Dictionary<string, TranslationPriorityMode>(StringComparer.OrdinalIgnoreCase);
             if (this.PluginPriorityModes is not null)
@@ -175,6 +180,17 @@ public sealed class Configuration : IPluginConfiguration
         lock (this.stateLock)
         {
             this.DisabledContextMenuPlugins = UpdateDisabledSet(this.DisabledContextMenuPlugins, internalName, enabled);
+        }
+    }
+
+    public bool IsNamePlateTranslationEnabled(string internalName)
+        => this.IsEnabledInDisabledSet(this.DisabledNamePlatePlugins, internalName);
+
+    public void SetNamePlateTranslationEnabled(string internalName, bool enabled)
+    {
+        lock (this.stateLock)
+        {
+            this.DisabledNamePlatePlugins = UpdateDisabledSet(this.DisabledNamePlatePlugins, internalName, enabled);
         }
     }
 

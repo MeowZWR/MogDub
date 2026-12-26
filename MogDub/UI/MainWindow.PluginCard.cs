@@ -231,16 +231,76 @@ public sealed partial class MainWindow
         var showContextMenuPill = this.contextMenuTranslator.HasContextMenu(canonicalName);
         var contextMenuEnabled = showContextMenuPill && this.configuration.IsContextMenuTranslationEnabled(canonicalName);
         var contextMenuPillWidth = showContextMenuPill ? UiControls.MeasurePillBadge(contextMenuPillText).X : 0f;
+
+        const string namePlatePillText = "名牌";
+        var showNamePlatePill = this.namePlateTranslator.HasNamePlate(canonicalName);
+        var namePlateEnabled = showNamePlatePill && this.configuration.IsNamePlateTranslationEnabled(canonicalName);
+        var namePlatePillWidth = showNamePlatePill ? UiControls.MeasurePillBadge(namePlatePillText).X : 0f;
         var (_, _, versionTooltip, hasVersionMismatch) = GetVersionBadgeInfo(jsonVersion, loadedVersion, theme);
+
+        var useMutedTags = runState != CardRunState.Active;
+        var regularTagBg = useMutedTags ? theme.StandbyBg : theme.TagBg;
+        var regularTagText = useMutedTags ? theme.StandbyText : theme.TagText;
+        var regularTagBorder = useMutedTags ? theme.StandbyBorder : theme.TagBorder;
+
+        string? liveBadgeTooltip = null;
+        string? liveBadgeText = null;
+        var liveBadgeBg = regularTagBg;
+        var liveBadgeFg = regularTagText;
+        var liveBadgeBorder = regularTagBorder;
+        if (isScanningThis)
+        {
+            liveBadgeText = "扫描中";
+            liveBadgeTooltip = "正在后台静态扫描该插件的程序集文本...";
+            liveBadgeBg = theme.AccentSoftBg;
+            liveBadgeFg = theme.AccentText;
+            liveBadgeBorder = theme.AccentSoftBorder;
+        }
+        else if (isRecordingThis)
+        {
+            var isFilteredRecording = this.recorder.HasLiteralPoolFilter(canonicalName);
+            if (isFilteredRecording)
+            {
+                liveBadgeText = newCapturedCount > 0 ? $"过滤录制 +{newCapturedCount}" : "过滤录制";
+                liveBadgeTooltip = newCapturedCount > 0
+                    ? $"正在过滤录制（仅捕获程序集内置字面量），已捕获 {newCapturedCount} 条新未译词条"
+                    : "正在过滤录制（仅捕获程序集内置字面量，自动过滤外部数据）";
+                liveBadgeBg = theme.RecordSoftBg;
+                liveBadgeFg = theme.DangerText;
+                liveBadgeBorder = theme.RecordBorder;
+            }
+            else
+            {
+                liveBadgeText = newCapturedCount > 0 ? $"全量录制 +{newCapturedCount}" : "全量录制";
+                liveBadgeTooltip = newCapturedCount > 0
+                    ? $"正在全量录制该插件界面上的所有文本，已捕获 {newCapturedCount} 条新未译词条"
+                    : "正在全量录制该插件界面上的所有文本（包含外部数据）";
+                liveBadgeBg = theme.WarningSoftBg;
+                liveBadgeFg = theme.WarningText;
+                liveBadgeBorder = theme.WarningColor;
+            }
+        }
+        else if (this.configuration.IsAuthorMode && newCapturedCount > 0)
+        {
+            liveBadgeText = $"+{newCapturedCount}";
+            liveBadgeTooltip = $"已捕获 {newCapturedCount} 条新未译词条，展开卡片可导出";
+        }
+
+        var liveBadgeWidth = liveBadgeText != null ? UiControls.MeasurePillBadge(liveBadgeText).X : 0f;
+        var captureOverridesTags = isRecordingThis && liveBadgeText != null;
 
         var hasDifferentInternalName = !string.Equals(displayName, canonicalName, StringComparison.OrdinalIgnoreCase);
         var itemGap = 5f * scale;
 
         var nameStartX = contentOrigin.X + chevronSlotWidth + chevronGap;
-        var trailingMetaWidth = sourcePillWidth + itemGap
-            + (showStandbyPill ? standbyPillWidth + itemGap : 0f)
-            + (showDtrPill ? dtrPillWidth + itemGap : 0f)
-            + (showContextMenuPill ? contextMenuPillWidth + itemGap : 0f);
+        var trailingMetaWidth = captureOverridesTags
+            ? liveBadgeWidth + itemGap
+            : sourcePillWidth + itemGap
+                + (showStandbyPill ? standbyPillWidth + itemGap : 0f)
+                + (showDtrPill ? dtrPillWidth + itemGap : 0f)
+                + (showContextMenuPill ? contextMenuPillWidth + itemGap : 0f)
+                + (showNamePlatePill ? namePlatePillWidth + itemGap : 0f)
+                + (liveBadgeText != null ? liveBadgeWidth + itemGap : 0f);
         var fullNameWidth = ImGui.CalcTextSize(displayName).X;
         var availableForNames = MathF.Max(52f * scale, (leftMaxScreenX - nameStartX) - trailingMetaWidth);
 
@@ -339,108 +399,94 @@ public sealed partial class MainWindow
             }
         }
 
-        var useMutedTags = runState != CardRunState.Active;
-        var regularTagBg = useMutedTags ? theme.StandbyBg : theme.TagBg;
-        var regularTagText = useMutedTags ? theme.StandbyText : theme.TagText;
-        var regularTagBorder = useMutedTags ? theme.StandbyBorder : theme.TagBorder;
         var pillMaxX = leftMaxScreenX + (2f * scale);
 
-        TryDrawHeaderPill(sourceText, sourcePillWidth, itemGap, row1Y, pillMaxX, regularTagBg, regularTagText, regularTagBorder, sourceTooltip);
-
-        if (showStandbyPill)
+        if (captureOverridesTags)
         {
-            TryDrawHeaderPill(standbyPillText, standbyPillWidth, itemGap, row1Y, pillMaxX, theme.StandbyBg, theme.StandbyText, theme.StandbyBorder, StandbyTooltip);
-        }
-
-        if (showDtrPill)
-        {
-            var useTintedDtr = !useMutedTags && dtrEnabled;
             TryDrawHeaderPill(
-                dtrPillText,
-                dtrPillWidth,
+                liveBadgeText!,
+                liveBadgeWidth,
                 itemGap,
                 row1Y,
                 pillMaxX,
-                useTintedDtr ? theme.TagBg : theme.StandbyBg,
-                useTintedDtr ? theme.TagText : theme.StandbyText,
-                useTintedDtr ? theme.TagBorder : theme.StandbyBorder,
-                dtrEnabled
-                    ? "已检测到 DTR 信息栏条目 · DTR 汉化已开启（展开卡片可单独开关）"
-                    : "已检测到 DTR 信息栏条目 · DTR 汉化已关闭（展开卡片可重新开启）");
-        }
-
-        if (showContextMenuPill)
-        {
-            var useTintedContextMenu = !useMutedTags && contextMenuEnabled;
-            TryDrawHeaderPill(
-                contextMenuPillText,
-                contextMenuPillWidth,
-                itemGap,
-                row1Y,
-                pillMaxX,
-                useTintedContextMenu ? theme.TagBg : theme.StandbyBg,
-                useTintedContextMenu ? theme.TagText : theme.StandbyText,
-                useTintedContextMenu ? theme.TagBorder : theme.StandbyBorder,
-                contextMenuEnabled
-                    ? "已检测到右键菜单注入 · 右键菜单汉化已开启（展开卡片可单独开关）"
-                    : "已检测到右键菜单注入 · 右键菜单汉化已关闭（展开卡片可重新开启）");
-        }
-
-        string? liveBadgeTooltip = null;
-        string? liveBadgeText = null;
-        var liveBadgeBg = regularTagBg;
-        var liveBadgeFg = regularTagText;
-        var liveBadgeBorder = regularTagBorder;
-        if (isScanningThis)
-        {
-            liveBadgeText = "扫描中";
-            liveBadgeTooltip = "正在后台静态扫描该插件的程序集文本...";
-            liveBadgeBg = theme.AccentSoftBg;
-            liveBadgeFg = theme.AccentText;
-            liveBadgeBorder = theme.AccentSoftBorder;
-        }
-        else if (isRecordingThis)
-        {
-            var isFilteredRecording = this.recorder.HasLiteralPoolFilter(canonicalName);
-            if (isFilteredRecording)
-            {
-                liveBadgeText = newCapturedCount > 0 ? $"过滤录制 +{newCapturedCount}" : "过滤录制";
-                liveBadgeTooltip = newCapturedCount > 0
-                    ? $"正在过滤录制（仅捕获程序集内置字面量），已捕获 {newCapturedCount} 条新未译词条"
-                    : "正在过滤录制（仅捕获程序集内置字面量，自动过滤外部数据）";
-                liveBadgeBg = theme.RecordSoftBg;
-                liveBadgeFg = theme.DangerText;
-                liveBadgeBorder = theme.RecordBorder;
-            }
-            else
-            {
-                liveBadgeText = newCapturedCount > 0 ? $"全量录制 +{newCapturedCount}" : "全量录制";
-                liveBadgeTooltip = newCapturedCount > 0
-                    ? $"正在全量录制该插件界面上的所有文本，已捕获 {newCapturedCount} 条新未译词条"
-                    : "正在全量录制该插件界面上的所有文本（包含外部数据）";
-                liveBadgeBg = theme.WarningSoftBg;
-                liveBadgeFg = theme.WarningText;
-                liveBadgeBorder = theme.WarningColor;
-            }
-        }
-        else if (this.configuration.IsAuthorMode && newCapturedCount > 0)
-        {
-            liveBadgeText = $"+{newCapturedCount}";
-            liveBadgeTooltip = $"已捕获 {newCapturedCount} 条新未译词条，展开卡片可导出";
-        }
-
-        if (liveBadgeText != null)
-        {
-            TryDrawHeaderPill(
-                liveBadgeText,
-                UiControls.MeasurePillBadge(liveBadgeText).X,
-                itemGap,
-                row1Y,
-                leftMaxScreenX,
                 liveBadgeBg,
                 liveBadgeFg,
                 liveBadgeBorder,
                 liveBadgeTooltip);
+        }
+        else
+        {
+            TryDrawHeaderPill(sourceText, sourcePillWidth, itemGap, row1Y, pillMaxX, regularTagBg, regularTagText, regularTagBorder, sourceTooltip);
+
+            if (showStandbyPill)
+            {
+                TryDrawHeaderPill(standbyPillText, standbyPillWidth, itemGap, row1Y, pillMaxX, theme.StandbyBg, theme.StandbyText, theme.StandbyBorder, StandbyTooltip);
+            }
+
+            if (showDtrPill)
+            {
+                var useTintedDtr = !useMutedTags && dtrEnabled;
+                TryDrawHeaderPill(
+                    dtrPillText,
+                    dtrPillWidth,
+                    itemGap,
+                    row1Y,
+                    pillMaxX,
+                    useTintedDtr ? theme.TagBg : theme.StandbyBg,
+                    useTintedDtr ? theme.TagText : theme.StandbyText,
+                    useTintedDtr ? theme.TagBorder : theme.StandbyBorder,
+                    dtrEnabled
+                        ? "已检测到 DTR 信息栏条目 · DTR 汉化已开启（展开卡片可单独开关）"
+                        : "已检测到 DTR 信息栏条目 · DTR 汉化已关闭（展开卡片可重新开启）");
+            }
+
+            if (showContextMenuPill)
+            {
+                var useTintedContextMenu = !useMutedTags && contextMenuEnabled;
+                TryDrawHeaderPill(
+                    contextMenuPillText,
+                    contextMenuPillWidth,
+                    itemGap,
+                    row1Y,
+                    pillMaxX,
+                    useTintedContextMenu ? theme.TagBg : theme.StandbyBg,
+                    useTintedContextMenu ? theme.TagText : theme.StandbyText,
+                    useTintedContextMenu ? theme.TagBorder : theme.StandbyBorder,
+                    contextMenuEnabled
+                        ? "已检测到右键菜单注入 · 右键菜单汉化已开启（展开卡片可单独开关）"
+                        : "已检测到右键菜单注入 · 右键菜单汉化已关闭（展开卡片可重新开启）");
+            }
+
+            if (showNamePlatePill)
+            {
+                var useTintedNamePlate = !useMutedTags && namePlateEnabled;
+                TryDrawHeaderPill(
+                    namePlatePillText,
+                    namePlatePillWidth,
+                    itemGap,
+                    row1Y,
+                    pillMaxX,
+                    useTintedNamePlate ? theme.TagBg : theme.StandbyBg,
+                    useTintedNamePlate ? theme.TagText : theme.StandbyText,
+                    useTintedNamePlate ? theme.TagBorder : theme.StandbyBorder,
+                    namePlateEnabled
+                        ? "已检测到名牌注入 · 名牌汉化已开启（展开卡片可单独开关）"
+                        : "已检测到名牌注入 · 名牌汉化已关闭（展开卡片可重新开启）");
+            }
+
+            if (liveBadgeText != null)
+            {
+                TryDrawHeaderPill(
+                    liveBadgeText,
+                    liveBadgeWidth,
+                    itemGap,
+                    row1Y,
+                    pillMaxX,
+                    liveBadgeBg,
+                    liveBadgeFg,
+                    liveBadgeBorder,
+                    liveBadgeTooltip);
+            }
         }
 
         if (dimmed)
@@ -512,6 +558,9 @@ public sealed partial class MainWindow
             this.configuration.Save();
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+            this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
+            this.namePlateTranslator.RequestRedraw();
         }
 
         if (ImGui.IsItemHovered(ImGuiHoveredFlags.AllowWhenDisabled) || ImGui.IsItemActive())
@@ -714,6 +763,7 @@ public sealed partial class MainWindow
         var showAutoUpdate = onlineState.HasOnlinePack || onlineState.IsOfficialDownloaded;
         var showDtrCheckbox = this.dtrBarTranslator.HasDtrEntry(canonicalName);
         var showContextMenuCheckbox = this.contextMenuTranslator.HasContextMenu(canonicalName);
+        var showNamePlateCheckbox = this.namePlateTranslator.HasNamePlate(canonicalName);
         var showSwitchToBundled = !this.configuration.IsAuthorMode &&
                                   localInfo?.BundledPath != null &&
                                   localInfo?.UserOverridePath != null &&
@@ -726,6 +776,7 @@ public sealed partial class MainWindow
             !showAutoUpdate &&
             !showDtrCheckbox &&
             !showContextMenuCheckbox &&
+            !showNamePlateCheckbox &&
             !showSwitchToBundled &&
             !showPriorityDropdown &&
             !showUserRemoveBtn &&
@@ -855,6 +906,35 @@ public sealed partial class MainWindow
                         ? $"已开启 {canonicalName} 的游戏右键菜单汉化。"
                         : $"已关闭 {canonicalName} 的游戏右键菜单汉化。",
                     cmEnabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
+            }
+        }
+
+        if (showNamePlateCheckbox)
+        {
+            var npEnabled = this.configuration.IsNamePlateTranslationEnabled(canonicalName);
+            if (DrawGroupedToggleCheckbox(
+                    "名牌",
+                    $"名牌###NamePlateEnable_{canonicalName}",
+                    ref npEnabled,
+                    "控制是否汉化该插件注入到游戏原生名牌的文本；若此插件名牌显示异常可单独关闭",
+                    contentStartX,
+                    contentRightScreenX,
+                    rowHeight,
+                    wrapRowGap,
+                    scale,
+                    theme,
+                    ref rowY,
+                    ref leftEndX))
+            {
+                this.configuration.SetNamePlateTranslationEnabled(canonicalName, npEnabled);
+                this.configuration.Save();
+                this.namePlateTranslator.Sync();
+                this.namePlateTranslator.RequestRedraw();
+                this.PostNotice(
+                    npEnabled
+                        ? $"已开启 {canonicalName} 的游戏名牌汉化。"
+                        : $"已关闭 {canonicalName} 的游戏名牌汉化。",
+                    npEnabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
             }
         }
 

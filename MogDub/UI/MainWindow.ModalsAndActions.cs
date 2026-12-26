@@ -344,6 +344,7 @@ public sealed partial class MainWindow
             this.configuration.RecordingEnabled = true;
             this.configuration.RecordingTargetPlugin = internalName;
             this.configuration.Save();
+            this.namePlateTranslator.RequestRedraw();
             this.PostNotice($"已开始全量捕获 {internalName}（录制界面上所有未译文本）。", StatusNoticeLevel.Warning);
             return;
         }
@@ -367,6 +368,7 @@ public sealed partial class MainWindow
                     this.configuration.RecordingEnabled = true;
                     this.configuration.RecordingTargetPlugin = internalName;
                     this.configuration.Save();
+                    this.namePlateTranslator.RequestRedraw();
                     this.PostNotice(
                         $"已开始过滤捕获 {internalName}（仅录制程序集字面量池中的 {literalPool.Count} 条内置文本，自动过滤外部数据）。",
                         StatusNoticeLevel.Success);
@@ -377,6 +379,7 @@ public sealed partial class MainWindow
                     this.configuration.RecordingEnabled = true;
                     this.configuration.RecordingTargetPlugin = internalName;
                     this.configuration.Save();
+                    this.namePlateTranslator.RequestRedraw();
                     this.PostNotice(
                         $"未能读取 {internalName} 的程序集字面量池，已自动降级为全量捕获。",
                         StatusNoticeLevel.Warning);
@@ -389,6 +392,7 @@ public sealed partial class MainWindow
                 this.configuration.RecordingEnabled = true;
                 this.configuration.RecordingTargetPlugin = internalName;
                 this.configuration.Save();
+                this.namePlateTranslator.RequestRedraw();
                 this.PostNotice($"加载字面量池异常，已降级为全量捕获 {internalName}。", StatusNoticeLevel.Warning);
             }
         });

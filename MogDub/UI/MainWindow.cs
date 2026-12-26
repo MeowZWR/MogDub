@@ -38,6 +38,7 @@ public sealed partial class MainWindow : Window, IDisposable
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
     private readonly ContextMenuTranslator contextMenuTranslator;
+    private readonly NamePlateTranslator namePlateTranslator;
     private readonly DiagnosticWindow diagnosticWindow;
     private readonly IPluginLog log;
     private readonly HashSet<uint> hoveredIconIds = new();
@@ -83,6 +84,7 @@ public sealed partial class MainWindow : Window, IDisposable
         ImGuiHookManager hookManager,
         DtrBarTranslator dtrBarTranslator,
         ContextMenuTranslator contextMenuTranslator,
+        NamePlateTranslator namePlateTranslator,
         DiagnosticWindow diagnosticWindow,
         IPluginLog log)
         : base("MogDub - 莫古同传###MogDubMainWindow")
@@ -96,6 +98,7 @@ public sealed partial class MainWindow : Window, IDisposable
         this.hookManager = hookManager;
         this.dtrBarTranslator = dtrBarTranslator;
         this.contextMenuTranslator = contextMenuTranslator;
+        this.namePlateTranslator = namePlateTranslator;
         this.diagnosticWindow = diagnosticWindow;
         this.log = log;
 
@@ -472,6 +475,9 @@ public sealed partial class MainWindow : Window, IDisposable
         this.configuration.Save();
         this.contextTracker.SyncPlugins();
         this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
+        this.contextMenuTranslator.Sync();
+        this.namePlateTranslator.Sync();
+        this.namePlateTranslator.RequestRedraw();
         this.PostNotice(noticeMessage, enabled ? StatusNoticeLevel.Success : StatusNoticeLevel.Warning);
     }
 

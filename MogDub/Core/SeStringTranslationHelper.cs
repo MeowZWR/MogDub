@@ -414,7 +414,7 @@ internal static class SeStringTranslationHelper
         return sb.ToString();
     }
 
-    private static bool TryTranslateTextSegment(
+    internal static bool TryTranslateTextSegment(
         string segmentText,
         TranslationSnapshot snapshot,
         out string translated)

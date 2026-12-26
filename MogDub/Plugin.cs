@@ -29,6 +29,7 @@ public sealed class Plugin : IDalamudPlugin
     private readonly ImGuiHookManager hookManager;
     private readonly DtrBarTranslator dtrBarTranslator;
     private readonly ContextMenuTranslator contextMenuTranslator;
+    private readonly NamePlateTranslator namePlateTranslator;
     private readonly WindowSystem windowSystem;
     private readonly DiagnosticWindow diagnosticWindow;
     private readonly MainWindow mainWindow;
@@ -46,7 +47,8 @@ public sealed class Plugin : IDalamudPlugin
         IChatGui chatGui,
         IObjectTable objectTable,
         IDtrBar dtrBar,
-        IContextMenu contextMenu)
+        IContextMenu contextMenu,
+        INamePlateGui namePlateGui)
     {
         this.pluginInterface = pluginInterface;
         this.log = log;
@@ -93,6 +95,14 @@ public sealed class Plugin : IDalamudPlugin
             this.repository,
             this.recorder,
             this.log);
+        this.namePlateTranslator = new NamePlateTranslator(
+            namePlateGui,
+            this.pluginInterface,
+            this.contextTracker,
+            this.configuration,
+            this.repository,
+            this.recorder,
+            this.log);
 
         this.windowSystem = new WindowSystem("MogDub");
         this.diagnosticWindow = new DiagnosticWindow(
@@ -102,7 +112,8 @@ public sealed class Plugin : IDalamudPlugin
             this.contextTracker,
             this.hookManager,
             this.dtrBarTranslator,
-            this.contextMenuTranslator);
+            this.contextMenuTranslator,
+            this.namePlateTranslator);
         this.mainWindow = new MainWindow(
             this.configuration,
             this.repository,
@@ -113,6 +124,7 @@ public sealed class Plugin : IDalamudPlugin
             this.hookManager,
             this.dtrBarTranslator,
             this.contextMenuTranslator,
+            this.namePlateTranslator,
             this.diagnosticWindow,
             this.log);
         this.windowSystem.AddWindow(this.mainWindow);
@@ -146,6 +158,7 @@ public sealed class Plugin : IDalamudPlugin
             $"[MogDub] 初始化完成: ContextTracker={(this.contextTracker.IsHealthy ? "Healthy" : this.contextTracker.StatusMessage)}, " +
             $"Dtr={(this.dtrBarTranslator.IsHealthy ? "Healthy" : this.dtrBarTranslator.StatusMessage)}, " +
             $"ContextMenu={(this.contextMenuTranslator.IsHealthy ? "Healthy" : this.contextMenuTranslator.StatusMessage)}, " +
+            $"NamePlate={(this.namePlateTranslator.IsHealthy ? "Healthy" : this.namePlateTranslator.StatusMessage)}, " +
             $"DiscoveredPlugins={this.contextTracker.GetDiscoveredPlugins().Count}, " +
             $"Hooks={healthyHooks}/{hookStatuses.Count}, " +
             $"Translations={this.repository.GetAllPluginInfos().Count}");
@@ -167,6 +180,8 @@ public sealed class Plugin : IDalamudPlugin
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
+            this.namePlateTranslator.RequestRedraw();
             this.chatGui.Print("[MogDub 莫古同传] 全局汉化已开启。");
             return;
         }
@@ -178,6 +193,8 @@ public sealed class Plugin : IDalamudPlugin
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
+            this.namePlateTranslator.RequestRedraw();
             this.chatGui.Print("[MogDub 莫古同传] 全局汉化已紧急关闭。");
             return;
         }
@@ -213,6 +230,8 @@ public sealed class Plugin : IDalamudPlugin
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.repository.ReloadAll();
             this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
+            this.namePlateTranslator.RequestRedraw();
             this.onlineService.StartRefreshManifest(runAutoUpdates: true, userInitiated: true);
             this.chatGui.Print("[MogDub 莫古同传] 已重载全部插件翻译词典，并触发后台刷新在线索引。");
             return;
@@ -260,6 +279,8 @@ public sealed class Plugin : IDalamudPlugin
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
+            this.namePlateTranslator.RequestRedraw();
             return;
         }
 
@@ -270,6 +291,7 @@ public sealed class Plugin : IDalamudPlugin
             this.contextTracker.SyncPlugins();
             this.repository.SyncActivePlugins(this.contextTracker.GetDiscoveredPlugins());
             this.contextMenuTranslator.Sync();
+            this.namePlateTranslator.Sync();
         }
     }
 
@@ -291,6 +313,7 @@ public sealed class Plugin : IDalamudPlugin
 
         // Strictly ordered teardown: onlineService -> native translators -> hooks -> contextTracker -> repository -> UI
         this.onlineService.Dispose();
+        this.namePlateTranslator.Dispose();
         this.contextMenuTranslator.Dispose();
         this.dtrBarTranslator.Dispose();
         this.hookManager.Dispose();
