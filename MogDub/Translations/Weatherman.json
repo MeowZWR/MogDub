@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Weatherman",
-  "pluginVersion": "2.5.0.8",
+  "pluginVersion": "2.5.0.10",
   "entries": {
     "Additional offset, hours: ": {
       "kind": "Text",
@@ -59,6 +59,10 @@
       "kind": "TabItem",
       "translation": "调试"
     },
+    "Default": {
+      "kind": "Tooltip",
+      "translation": "默认"
+    },
     "Disable \"Stop Time/Weather\" in gpose to control them with Weatherman.": {
       "kind": "Text",
       "translation": "在集体动作中关闭“停止时间/天气”，即可使用 Weatherman 进行控制。"
@@ -111,6 +115,14 @@
       "kind": "Text",
       "translation": "筛选："
     },
+    "Fixed": {
+      "kind": "Combo",
+      "translation": "固定"
+    },
+    "Full Moon": {
+      "kind": "PrintfFormat",
+      "translation": "满月"
+    },
     "Global setting": {
       "kind": "TabItem",
       "translation": "全局设置"
@@ -135,6 +147,22 @@
       "kind": "Text",
       "translation": "如果没有非黑名单天气可供选择，将保留原始天气。"
     },
+    "InfiniDay": {
+      "kind": "Combo",
+      "translation": "永昼"
+    },
+    "InfiniDay reversed": {
+      "kind": "Combo",
+      "translation": "永昼（反向）"
+    },
+    "InfiniNight": {
+      "kind": "Combo",
+      "translation": "永夜"
+    },
+    "InfiniNight reversed": {
+      "kind": "Combo",
+      "translation": "永夜（反向）"
+    },
     "Location": {
       "kind": "Text",
       "translation": "地点"
@@ -147,13 +175,25 @@
       "kind": "Text",
       "translation": "未启用音乐"
     },
+    "New Moon": {
+      "kind": "PrintfFormat",
+      "translation": "新月"
+    },
     "New mult": {
       "kind": "Text",
       "translation": "新倍率"
     },
+    "No override": {
+      "kind": "Combo",
+      "translation": "不覆盖"
+    },
     "No override - time controlled by game;\nNormal - time controlled by plugin, normal flow; \nFixed - time is fixed to specified value;\nInfiniDay - instead of night, another day cycle will begin\nInfiniDay reversed - instead of night, day cycle rewinds backward\nInfiniNight/InfiniNight reversed - same as day options": {
       "kind": "Text",
       "translation": "No override（不覆盖）- 由游戏控制时间；\nNormal（正常）- 由插件控制时间，正常流逝；\nFixed（固定）- 时间固定为指定值；\nInfiniDay（永昼）- 不会进入夜晚，而是开始新的白天循环\nInfiniDay reversed（永昼倒流）- 不会进入夜晚，白天循环会向后倒流\nInfiniNight/InfiniNight reversed（永夜/永夜倒流）- 与永昼选项相同"
+    },
+    "Normal": {
+      "kind": "Combo",
+      "translation": "正常"
     },
     "Normally occurring weathers in current zone are highlighted green.": {
       "kind": "Text",
@@ -171,6 +211,10 @@
       "kind": "Checkbox",
       "translation": "仅显示已修改"
     },
+    "Open plugin UI": {
+      "kind": "RadioButton",
+      "translation": "打开插件界面"
+    },
     "Orchestrion not found": {
       "kind": "Text",
       "translation": "未找到 Orchestrion 插件"
@@ -186,6 +230,10 @@
     "Pause Weatherman": {
       "kind": "Checkbox",
       "translation": "暂停 Weatherman"
+    },
+    "Pause plugin": {
+      "kind": "RadioButton",
+      "translation": "暂停插件"
     },
     "Pause plugin execution": {
       "kind": "Checkbox",
@@ -210,6 +258,10 @@
     "Random normally occurring non-blacklisted weather will be selected to replace blacklisted one.": {
       "kind": "Text",
       "translation": "将随机选择一个正常出现且不在黑名单中的天气来替换黑名单天气。"
+    },
+    "Real world time": {
+      "kind": "Combo",
+      "translation": "现实时间"
     },
     "Reload zone settings": {
       "kind": "Button",
@@ -287,6 +339,18 @@
       "kind": "Text",
       "translation": "如需将特定区域移出黑名单而不覆盖其天气，请前往“区域专属设置”并勾选“天气控制”"
     },
+    "Toggle plugin settings": {
+      "kind": "CommandHelp",
+      "translation": "切换插件设置"
+    },
+    "Trace logging": {
+      "kind": "Checkbox",
+      "translation": "追踪日志"
+    },
+    "Unknown": {
+      "kind": "DtrText",
+      "translation": "未知"
+    },
     "Unsupported": {
       "kind": "Text",
       "translation": "不支持"
@@ -298,6 +362,30 @@
     "Use server time (GMT time)": {
       "kind": "RadioButton",
       "translation": "使用服务器时间（GMT 时间）"
+    },
+    "Waning Crescent": {
+      "kind": "PrintfFormat",
+      "translation": "残月"
+    },
+    "Waning Gibbous": {
+      "kind": "PrintfFormat",
+      "translation": "亏凸月"
+    },
+    "Waning Half Moon": {
+      "kind": "PrintfFormat",
+      "translation": "下弦月"
+    },
+    "Waxing Crescent": {
+      "kind": "PrintfFormat",
+      "translation": "蛾眉月"
+    },
+    "Waxing Gibbous": {
+      "kind": "PrintfFormat",
+      "translation": "盈凸月"
+    },
+    "Waxing Half Moon": {
+      "kind": "PrintfFormat",
+      "translation": "上弦月"
     },
     "Weather allowed zones": {
       "kind": "CollapsingHeader",
@@ -318,10 +406,6 @@
     "Weather list": {
       "kind": "Text",
       "translation": "天气列表"
-    },
-    "Weatherman 2.0": {
-      "kind": "WindowTitle",
-      "translation": "Weatherman 2.0"
     },
     "Zone has no supported weathers": {
       "kind": "Text",
@@ -363,6 +447,46 @@
       "kind": "Text",
       "template": "Day from asm: {0:num} / {1:num}",
       "translation": "ASM 读取日期：{0:num} / {1:num}"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Full Moon",
+      "translation": "第 {0} 天 - 满月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - New Moon",
+      "translation": "第 {0} 天 - 新月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Waning Crescent",
+      "translation": "第 {0} 天 - 残月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Waning Gibbous",
+      "translation": "第 {0} 天 - 亏凸月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Waning Half Moon",
+      "translation": "第 {0} 天 - 下弦月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Waxing Crescent",
+      "translation": "第 {0} 天 - 蛾眉月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Waxing Gibbous",
+      "translation": "第 {0} 天 - 盈凸月"
+    },
+    {
+      "kind": "PrintfFormat",
+      "template": "Day {0:num} - Waxing Half Moon",
+      "translation": "第 {0} 天 - 上弦月"
     },
     {
       "kind": "Text",
@@ -443,6 +567,11 @@
       "kind": "Text",
       "template": "Weather asm: {0}",
       "translation": "天气 asm：{0}"
+    },
+    {
+      "kind": "WindowTitle",
+      "template": "Weatherman {0}",
+      "translation": "Weatherman {0}"
     },
     {
       "kind": "Combo",
