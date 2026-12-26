@@ -318,7 +318,7 @@ public static partial class StaticIlScanner
                 case "VSliderInt":
                 case "VSliderFloat":
                 case "VSliderScalar":
-                    return AllStringTargets(callee, "Text");
+                    return LabelAndFormatTargets(callee, labelKind: "Text", formatKind: "PrintfFormat");
 
                 default:
                     return null;
@@ -351,7 +351,7 @@ public static partial class StaticIlScanner
         return list.Count > 0 ? list : null;
     }
 
-    private static List<UiParamTarget>? AllStringTargets(MethodReference callee, string kind)
+    private static List<UiParamTarget>? LabelAndFormatTargets(MethodReference callee, string labelKind, string formatKind)
     {
         List<UiParamTarget>? list = null;
         for (var i = 0; i < callee.Parameters.Count; i++)
@@ -359,7 +359,7 @@ public static partial class StaticIlScanner
             if (IsUiTextType(callee.Parameters[i].ParameterType))
             {
                 list ??= new List<UiParamTarget>(2);
-                list.Add(new UiParamTarget(i, kind));
+                list.Add(new UiParamTarget(i, list.Count == 0 ? labelKind : formatKind));
             }
         }
 

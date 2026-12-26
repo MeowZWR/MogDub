@@ -268,6 +268,12 @@ internal sealed unsafe class DynamicTextTranslator
            utf8.Length <= MaxDelimitedFallbackBytes &&
            utf8.IndexOf(": "u8) > 0;
 
+    [MethodImpl(MethodImplOptions.AggressiveInlining)]
+    private static bool ContainsSentenceBreakUtf8(ReadOnlySpan<byte> utf8)
+        => utf8.IndexOf(". "u8) >= 0 ||
+           utf8.IndexOf("? "u8) >= 0 ||
+           utf8.IndexOf("! "u8) >= 0;
+
     private bool TryTranslateSingleSegmentUtf8(
         ReadOnlySpan<byte> segment,
         bool allowPatterns,
@@ -335,7 +341,12 @@ internal sealed unsafe class DynamicTextTranslator
         var prefix = visibleUtf8[..colonIdx];
         var prefixWithColon = visibleUtf8[..(colonIdx + 1)];
         var value = visibleUtf8[(colonIdx + 2)..];
-        if (prefix.IsEmpty || value.IsEmpty || IsAsciiWhitespaceOnly(prefix) || IsAsciiWhitespaceOnly(value))
+        if (prefix.IsEmpty ||
+            value.IsEmpty ||
+            prefix.Length > 48 ||
+            IsAsciiWhitespaceOnly(prefix) ||
+            IsAsciiWhitespaceOnly(value) ||
+            ContainsSentenceBreakUtf8(prefix))
         {
             return false;
         }
@@ -354,6 +365,12 @@ internal sealed unsafe class DynamicTextTranslator
 
         var rightChanged = this.TryTranslateSingleSegmentUtf8(value, allowPatterns, allowDelimited: true, out var rightSpan, out var rightHeap);
         if (!leftChanged && !rightChanged)
+        {
+            return false;
+        }
+
+        if (!rightChanged &&
+            (ContainsSentenceBreakUtf8(value) || (value.Length > 64 && value[^1] == (byte)'.')))
         {
             return false;
         }

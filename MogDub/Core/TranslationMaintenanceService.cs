@@ -116,7 +116,9 @@ internal sealed class TranslationMaintenanceService
 
             if (userPatternMap.TryGetValue(key, out var existingPattern))
             {
-                if (string.IsNullOrWhiteSpace(existingPattern.Kind) && !string.IsNullOrWhiteSpace(scanned.Kind))
+                if ((string.IsNullOrWhiteSpace(existingPattern.Kind) && !string.IsNullOrWhiteSpace(scanned.Kind)) ||
+                    (string.Equals(existingPattern.Kind, "Text", StringComparison.Ordinal) &&
+                     string.Equals(scanned.Kind, "PrintfFormat", StringComparison.Ordinal)))
                 {
                     existingPattern.Kind = scanned.Kind;
                 }
@@ -202,7 +204,9 @@ internal sealed class TranslationMaintenanceService
 
             if (userEntries.TryGetValue(visibleText, out var existingEntry))
             {
-                if (string.IsNullOrWhiteSpace(existingEntry.Kind) && !string.IsNullOrWhiteSpace(kind))
+                if ((string.IsNullOrWhiteSpace(existingEntry.Kind) && !string.IsNullOrWhiteSpace(kind)) ||
+                    (string.Equals(existingEntry.Kind, "Text", StringComparison.Ordinal) &&
+                     string.Equals(kind, "PrintfFormat", StringComparison.Ordinal)))
                 {
                     existingEntry.Kind = kind;
                 }
@@ -334,10 +338,22 @@ internal sealed class TranslationMaintenanceService
 
         var bundledPath = this.store.GetOfficialFilePath(internalName);
         var bundledFile = bundledPath != null ? TranslationFileStore.TryLoadTranslationFile(bundledPath) : null;
-        var allMergedPatterns = TranslationMergeEngine.MergePatterns(bundledFile, userFile, this.getPriorityMode(internalName));
+        var priorityMode = this.getPriorityMode(internalName);
+        var mergedEntries = TranslationMergeEngine.MergeEntries(bundledFile, userFile, priorityMode);
+        var allMergedPatterns = TranslationMergeEngine.MergePatterns(bundledFile, userFile, priorityMode);
         var translatedPatternsIndex = PatternRuleEngine.CompileMaintenanceIndex(allMergedPatterns, translatedOnly: true);
         var translatedTemplatesIndex = PatternRuleEngine.CompileMaintenanceIndex(allMergedPatterns, translatedOnly: true, templatesOnly: true);
         var allPatternsIndex = PatternRuleEngine.CompileMaintenanceIndex(allMergedPatterns, translatedOnly: false);
+        var staticCoverageIndex = PatternRuleEngine.CompileStaticCoverageIndex(allMergedPatterns);
+
+        var translatedEntryKeys = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (k, e) in mergedEntries)
+        {
+            if (!string.IsNullOrEmpty(k) && e != null && !string.IsNullOrWhiteSpace(e.Translation))
+            {
+                translatedEntryKeys.Add(k);
+            }
+        }
 
         var removedCount = 0;
         var preservedTranslatedCount = 0;
@@ -353,6 +369,12 @@ internal sealed class TranslationMaintenanceService
                 var key = p?.EffectiveKey ?? string.Empty;
                 if (p is null || string.IsNullOrWhiteSpace(key))
                 {
+                    continue;
+                }
+
+                if (p.IsTemplate && !p.HasTranslation && !TranslationTextPolicy.IsValidStaticScanTemplate(key))
+                {
+                    removedCount++;
                     continue;
                 }
 
@@ -405,25 +427,19 @@ internal sealed class TranslationMaintenanceService
                 continue;
             }
 
-            if (translatedPatternsIndex.IsRedundant(key, translation))
+            if (string.IsNullOrWhiteSpace(translation))
             {
-                removedCount++;
-                removedRedundantByPatternCount++;
-                continue;
-            }
-
-            if (allPatternsIndex.MatchesAny(key))
-            {
-                if (string.IsNullOrWhiteSpace(translation))
+                if (staticCoverageIndex.IsCoveredByStaticCoverage(key, translatedEntryKeys))
                 {
                     removedCount++;
                     removedRedundantByPatternCount++;
                     continue;
                 }
 
-                if (!translatedPatternsIndex.MatchesAny(key))
+                if (!TranslationTextPolicy.IsValidStaticScanEntryKey(key, kind))
                 {
-                    preservedTranslatedCount++;
+                    removedCount++;
+                    continue;
                 }
 
                 cleanedEntries[key] = new TranslationEntry
@@ -435,14 +451,15 @@ internal sealed class TranslationMaintenanceService
                 continue;
             }
 
+            if (translatedPatternsIndex.IsRedundant(key, translation))
+            {
+                removedCount++;
+                removedRedundantByPatternCount++;
+                continue;
+            }
+
             if (!TranslationTextPolicy.IsValidEntryKey(key, kind))
             {
-                if (string.IsNullOrWhiteSpace(translation))
-                {
-                    removedCount++;
-                    continue;
-                }
-
                 if (string.Equals(translation.Trim(), key.Trim(), StringComparison.Ordinal))
                 {
                     removedCount++;

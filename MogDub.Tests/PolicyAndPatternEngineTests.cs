@@ -60,17 +60,57 @@ internal static class PolicyAndPatternEngineTests
     [TestFact]
     public static void PrintfFormatPolicyAndCompatibilityGuard_WorkCorrectly()
     {
-        // Pure printf formats are rejected for both recording and static scan
+        // Pure printf formats and pure SI/unit/multiplier formats are rejected
         Assert.False(TranslationTextPolicy.IsValidEntryKey("%.3f"));
         Assert.False(TranslationTextPolicy.IsValidEntryKey("%.0f%%"));
         Assert.False(TranslationTextPolicy.IsValidEntryKey("%d / %d"));
         Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey("%.1f°"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%+.1f cm"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.0f m"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.0f px"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%d ms"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.0f / min"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.1fx"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("x%.2f"));
+        Assert.False(TranslationTextPolicy.IsValidEntryKey("%.1f x"));
 
-        // Formats with English text are accepted
+        // Formats with semantic English text are accepted
         Assert.True(TranslationTextPolicy.IsValidEntryKey("Turn %.1f"));
         Assert.True(TranslationTextPolicy.IsValidEntryKey("Ahead %.3f s"));
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("Within %.0f m"));
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("%.0f a minute"));
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("%.1f minutes"));
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("%.0f %% wider"));
+        Assert.True(TranslationTextPolicy.IsValidEntryKey("from %.2f"));
         Assert.True(TranslationTextPolicy.IsValidStaticScanEntryKey("Turn %.1f"));
         Assert.True(TranslationTextPolicy.IsValidStaticScanEntryKey("Ahead %.3f s"));
+
+        // Template static content rejects pure printf/unit static text and ignores printf letters
+        Assert.False(TranslationTextPolicy.IsValidTemplateStaticContent("%.0f / min"));
+        Assert.False(TranslationTextPolicy.IsValidTemplateStaticContent("%.2f a"));
+        Assert.True(TranslationTextPolicy.IsValidTemplateStaticContent("Frame %d / "));
+        Assert.True(TranslationTextPolicy.IsValidTemplateStaticContent("Arm %%"));
+
+        // Embedded game asset paths, empty-slot artifacts, and leading-whitespace glue fragments are rejected
+        Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey("Game file: chara/human/c0101/animation/a0001/bt_common/#1.pap"));
+        Assert.True(TranslationTextPolicy.IsSlashAssetPathOrInternalKey("Playing: chara/human/c{0:num}/animation/a0001/bt_common/#{1:num}.pap"));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey("Not there now: . It goes back when it can."));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey("Entwine waits while you're .\nClick: switch it off."));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey(" and "));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanEntryKey(" is here."));
+        Assert.True(TranslationTextPolicy.IsValidStaticScanEntryKey("Pick the .obj file of your own model."));
+        Assert.True(TranslationTextPolicy.IsValidStaticScanEntryKey("Game file: "));
+
+        // Leading printf specifier vs literal percent sign after numeric slots
+        Assert.True(TranslationTextPolicy.StartsWithPrintfSpecifier("%.0f / min"));
+        Assert.True(TranslationTextPolicy.StartsWithPrintfSpecifier("%d"));
+        Assert.False(TranslationTextPolicy.StartsWithPrintfSpecifier("% full"));
+        Assert.False(TranslationTextPolicy.StartsWithPrintfSpecifier("%%"));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanTemplate("{0}%.0f / min"));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanTemplate("Game file: chara/human/c{0:num}/animation/a0001/bt_common/#{1:num}.pap"));
+        Assert.False(TranslationTextPolicy.IsValidStaticScanTemplate("Hand on {0}'s {1}\n\nNot there now: ."));
+        Assert.True(TranslationTextPolicy.IsValidStaticScanTemplate("{0:num}% full, light, {1:num}% alcohol"));
+        Assert.True(TranslationTextPolicy.IsValidStaticScanTemplate("Arm {0:num}%%"));
 
         // Printf specifier compatibility guard
         Assert.True(ImGuiHookManager.ArePrintfSpecifiersCompatible("Turn %.1f"u8, "转向 %.1f"u8));

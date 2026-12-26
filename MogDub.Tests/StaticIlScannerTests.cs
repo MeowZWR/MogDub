@@ -566,6 +566,15 @@ internal static class StaticIlScannerTests
             il.Append(il.Create(OpCodes.Call, imGuiSliderFloat));
             il.Append(il.Create(OpCodes.Pop));
 
+            // ImGui.SliderFloat("Distance", ref val, 0f, 10f, "%.1f m")
+            il.Append(il.Create(OpCodes.Ldstr, "Distance"));
+            il.Append(il.Create(OpCodes.Ldloca_S, valLocal));
+            il.Append(il.Create(OpCodes.Ldc_R4, 0f));
+            il.Append(il.Create(OpCodes.Ldc_R4, 10f));
+            il.Append(il.Create(OpCodes.Ldstr, "%.1f m"));
+            il.Append(il.Create(OpCodes.Call, imGuiSliderFloat));
+            il.Append(il.Create(OpCodes.Pop));
+
             il.Append(il.Create(OpCodes.Ret));
             rootType.Methods.Add(draw);
         });
@@ -574,10 +583,14 @@ internal static class StaticIlScannerTests
         {
             var result = StaticIlScanner.ScanPlugin("SampleFixturePlugin", dllPath);
             Assert.True(result.Success, result.Message);
-            Assert.True(result.Entries.ContainsKey("Turn %.1f"), "Missing DragFloat format 'Turn %.1f'");
-            Assert.True(result.Entries.ContainsKey("Ahead %.3f s"), "Missing DragFloat format 'Ahead %.3f s'");
-            Assert.True(result.Entries.ContainsKey("Scale"), "Missing SliderFloat label 'Scale'");
+            Assert.True(result.Entries.TryGetValue("Turn %.1f", out var turnKind), "Missing DragFloat format 'Turn %.1f'");
+            Assert.Equal("PrintfFormat", turnKind);
+            Assert.True(result.Entries.TryGetValue("Ahead %.3f s", out var aheadKind), "Missing DragFloat format 'Ahead %.3f s'");
+            Assert.Equal("PrintfFormat", aheadKind);
+            Assert.True(result.Entries.TryGetValue("Scale", out var scaleKind), "Missing SliderFloat label 'Scale'");
+            Assert.Equal("Text", scaleKind);
             Assert.False(result.Entries.ContainsKey("%.3f"), "Pure printf format '%.3f' must be filtered out");
+            Assert.False(result.Entries.ContainsKey("%.1f m"), "Pure unit printf format '%.1f m' must be filtered out");
         }
         finally
         {

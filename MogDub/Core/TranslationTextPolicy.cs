@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -14,9 +15,23 @@ public static partial class TranslationTextPolicy
     private const int MinRepeatedIdListItems = 3;
     private const int MaxCompactIdItemLength = 64;
     private static readonly char[] CommaSeparators = [',', '，'];
+    private static readonly HashSet<string> PurePrintfUnitTokens = new(StringComparer.OrdinalIgnoreCase)
+    {
+        "cm", "mm", "m", "km", "px", "pt", "ms", "us", "ns", "s", "sec", "min", "hr", "h",
+        "deg", "rad", "fps", "hz", "khz", "mhz", "ghz", "kb", "mb", "gb", "tb", "x", "db", "bpm", "rpm",
+    };
 
-    [GeneratedRegex(@"^[^A-Za-z]*(?:%[-+0-9.*# ]*(?:hh|h|ll|l|j|z|t|L)?[diuoxXfFeEgGaAcspn%][^A-Za-z]*)+$", RegexOptions.CultureInvariant)]
-    private static partial Regex PrintfFormatOnlyRegex();
+    [GeneratedRegex(@"%[-+0-9.*# ]*(?:hh|h|ll|l|j|z|t|L)?[diuoxXfFeEgGaAcspn%]", RegexOptions.CultureInvariant)]
+    private static partial Regex PrintfSpecifierRegex();
+
+    [GeneratedRegex(@"^%[-+0-9.*#]*(?:hh|h|ll|l|j|z|t|L)?[diuoxXfFeEgGaAcspn]", RegexOptions.CultureInvariant)]
+    private static partial Regex LeadingPrintfSpecifierRegex();
+
+    [GeneratedRegex(@"\{[0-9]+(?::num)?\}", RegexOptions.CultureInvariant)]
+    private static partial Regex TemplateSlotRegex();
+
+    [GeneratedRegex(@"(?:^|\s)(?:chara|bg|vfx)/\S+|\S+/\S+\.(?:pap|mdl|mtrl|tex|sklb|avfx)\b", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant)]
+    private static partial Regex EmbeddedGameAssetPathRegex();
 
     [GeneratedRegex(@"^[A-Za-z0-9_./\\:-]+$", RegexOptions.CultureInvariant)]
     private static partial Regex PathOrIdentifierLikeRegex();
@@ -120,12 +135,74 @@ public static partial class TranslationTextPolicy
             return false;
         }
 
-        if (PrintfFormatOnlyRegex().IsMatch(key.Trim()))
+        if (IsPurePrintfOrUnitFormat(key))
         {
             return false;
         }
 
         return !ImGuiIdHelper.IsNoiseForRecording(key);
+    }
+
+    public static bool IsPurePrintfOrUnitFormat(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text) || !text.Contains('%', StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        if (!PrintfSpecifierRegex().IsMatch(text))
+        {
+            return false;
+        }
+
+        var stripped = PrintfSpecifierRegex().Replace(text, " ");
+        var i = 0;
+        while (i < stripped.Length)
+        {
+            while (i < stripped.Length && !IsAsciiLetter(stripped[i]))
+            {
+                i++;
+            }
+
+            if (i >= stripped.Length)
+            {
+                break;
+            }
+
+            var start = i;
+            while (i < stripped.Length && IsAsciiLetter(stripped[i]))
+            {
+                i++;
+            }
+
+            var token = stripped[start..i];
+            if (!PurePrintfUnitTokens.Contains(token))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
+    public static bool StartsWithPrintfSpecifier(string? text)
+        => !string.IsNullOrEmpty(text) &&
+           text[0] == '%' &&
+           LeadingPrintfSpecifierRegex().IsMatch(text);
+
+    public static bool IsValidStaticScanTemplate(string? templateText)
+    {
+        if (string.IsNullOrWhiteSpace(templateText) ||
+            templateText.Contains("##", StringComparison.Ordinal) ||
+            IsSlashAssetPathOrInternalKey(templateText) ||
+            HasUnmatchedClosingParen(templateText) ||
+            HasEmptySlotArtifact(templateText))
+        {
+            return false;
+        }
+
+        var staticOnly = TemplateSlotRegex().Replace(templateText, string.Empty);
+        return IsValidTemplateStaticContent(staticOnly, rejectBraces: true);
     }
 
     public static bool IsValidStaticScanEntryKey(string? visible, string? kind = null)
@@ -162,7 +239,10 @@ public static partial class TranslationTextPolicy
             return false;
         }
 
-        if (IsSlashAssetPathOrInternalKey(trimmed) || HasUnmatchedClosingParen(trimmed))
+        if (IsSlashAssetPathOrInternalKey(trimmed) ||
+            HasUnmatchedClosingParen(trimmed) ||
+            HasEmptySlotArtifact(trimmed) ||
+            IsLeadingWhitespaceGlueFragment(visible!))
         {
             return false;
         }
@@ -170,11 +250,54 @@ public static partial class TranslationTextPolicy
         return true;
     }
 
+    public static bool HasEmptySlotArtifact(string? text)
+    {
+        if (string.IsNullOrEmpty(text))
+        {
+            return false;
+        }
+
+        if (text.Contains(": .", StringComparison.Ordinal))
+        {
+            return true;
+        }
+
+        var idx = text.IndexOf(" .", StringComparison.Ordinal);
+        while (idx >= 0)
+        {
+            var afterDot = idx + 2;
+            if (afterDot >= text.Length || text[afterDot] is '\r' or '\n' or ' ')
+            {
+                return true;
+            }
+
+            idx = text.IndexOf(" .", afterDot, StringComparison.Ordinal);
+        }
+
+        return false;
+    }
+
+    private static bool IsLeadingWhitespaceGlueFragment(string rawVisible)
+    {
+        return rawVisible.Length > 0 &&
+            rawVisible.Length <= 16 &&
+            char.IsWhiteSpace(rawVisible[0]) &&
+            CountWords(rawVisible) <= 2;
+    }
+
     public static bool IsSlashAssetPathOrInternalKey(string? text)
     {
-        if (string.IsNullOrEmpty(text) ||
-            text.Contains(' ', StringComparison.Ordinal) ||
-            !text.Contains('/', StringComparison.Ordinal))
+        if (string.IsNullOrEmpty(text) || !text.Contains('/', StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        if (EmbeddedGameAssetPathRegex().IsMatch(text))
+        {
+            return true;
+        }
+
+        if (text.Contains(' ', StringComparison.Ordinal))
         {
             return false;
         }
@@ -279,10 +402,19 @@ public static partial class TranslationTextPolicy
             return false;
         }
 
-        var asciiLetters = 0;
-        for (var i = 0; i < staticOnly.Length; i++)
+        if (IsPurePrintfOrUnitFormat(staticOnly))
         {
-            var ch = staticOnly[i];
+            return false;
+        }
+
+        var effectiveStatic = staticOnly.Contains('%', StringComparison.Ordinal)
+            ? PrintfSpecifierRegex().Replace(staticOnly, " ")
+            : staticOnly;
+
+        var asciiLetters = 0;
+        for (var i = 0; i < effectiveStatic.Length; i++)
+        {
+            var ch = effectiveStatic[i];
             if (ch is >= '\uE000' and <= '\uF8FF')
             {
                 return false;

@@ -146,6 +146,109 @@ internal static class TranslationRepositoryTests
     }
 
     [TestFact]
+    public static void CleanInvalidEntries_PreservesUncoveredSentencesAndCleansInvalidTemplates_AndMergeUpgradesPrintfKind()
+    {
+        var tempDir = CreateTempDir();
+        try
+        {
+            using var repo = new TranslationRepository(tempDir);
+            WriteTranslationJson(
+                Path.Combine(repo.UserOverrideDirectory, "EntwineLike.json"),
+                new TranslationFile
+                {
+                    InternalName = "EntwineLike",
+                    PluginVersion = "1.0.0",
+                    Entries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+                    {
+                        ["Entwine is off. Switch it on first."] = new() { Kind = "Text", Translation = "" },
+                        ["Not for their body."] = new() { Kind = "Text", Translation = "" },
+                        ["Count: 12"] = new() { Kind = "Text", Translation = "" },
+                        ["On your screen: ."] = new() { Kind = "Text", Translation = "" },
+                        [" and "] = new() { Kind = "Text", Translation = "" },
+                        ["Within %.0f m"] = new() { Kind = "Text", Translation = "" },
+                    },
+                    Patterns =
+                    [
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Entwine {0}",
+                            Translation = "缠绕 {0}",
+                        },
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Not {0}",
+                            Translation = "",
+                        },
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Count: {0:num}",
+                            Translation = "数量：{0}",
+                        },
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Game file: chara/human/c{0:num}/animation/a0001/bt_common/#{1:num}.pap",
+                            Translation = "",
+                        },
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "{0}%.0f / min",
+                            Translation = "",
+                        },
+                        new PatternTranslationEntry
+                        {
+                            Kind = "Text",
+                            Template = "Hand on {0}'s {1}\n\nNot there now: .",
+                            Translation = "",
+                        },
+                    ],
+                });
+
+            repo.ReloadAll();
+
+            // Merge should upgrade existing "Text" printf entry kind to "PrintfFormat"
+            var merge = repo.MergeStaticScanToUserOverride(
+                "EntwineLike",
+                "1.1.0",
+                new Dictionary<string, string>(StringComparer.Ordinal) { ["Within %.0f m"] = "PrintfFormat" },
+                Array.Empty<PatternTranslationEntry>());
+            Assert.True(merge.Success, merge.Message);
+
+            var clean = repo.CleanInvalidEntries("EntwineLike");
+            Assert.True(clean.Success, clean.Message);
+
+            var userPath = repo.GetUserOverrideFilePath("EntwineLike");
+            Assert.NotNull(userPath);
+            Assert.True(TranslationRepository.TryValidateTranslationFile(userPath!, "EntwineLike", out var parsed, out _));
+
+            // Legitimate untranslated sentences matched only by loose {0} patterns must be preserved
+            Assert.True(parsed!.Entries.ContainsKey("Entwine is off. Switch it on first."));
+            Assert.True(parsed.Entries.ContainsKey("Not for their body."));
+            Assert.True(parsed.Entries.TryGetValue("Within %.0f m", out var printfEntry));
+            Assert.Equal("PrintfFormat", printfEntry!.Kind);
+
+            // Truly covered numeric entry, empty-slot artifact, and whitespace fragment must be removed
+            Assert.False(parsed.Entries.ContainsKey("Count: 12"));
+            Assert.False(parsed.Entries.ContainsKey("On your screen: ."));
+            Assert.False(parsed.Entries.ContainsKey(" and "));
+
+            // Invalid untranslated templates must be removed
+            Assert.NotNull(parsed.Patterns);
+            Assert.False(parsed.Patterns!.Exists(static p => p.Template == "{0}%.0f / min"));
+            Assert.False(parsed.Patterns.Exists(static p => p.Template != null && p.Template.Contains(".pap", StringComparison.Ordinal)));
+            Assert.False(parsed.Patterns.Exists(static p => p.Template != null && p.Template.Contains(": .", StringComparison.Ordinal)));
+        }
+        finally
+        {
+            Directory.Delete(tempDir, recursive: true);
+        }
+    }
+
+    [TestFact]
     public static void StaleAuditPrune_And_StaticScanAutoRevival_RoundTrip()
     {
         var tempDir = CreateTempDir();

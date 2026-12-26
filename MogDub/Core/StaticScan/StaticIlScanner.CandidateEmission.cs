@@ -277,9 +277,19 @@ public static partial class StaticIlScanner
         }
 
         // Reject directly adjacent slots with no literal separator (e.g. "{0}{1}")
-        for (var i = 1; i < truncated.Count; i++)
+        // or a slot glued directly before a printf specifier (e.g. "{0}%.0f / min")
+        for (var i = 0; i < truncated.Count; i++)
         {
-            if (truncated[i].IsSlot && truncated[i - 1].IsSlot)
+            if (i > 0 && truncated[i].IsSlot && truncated[i - 1].IsSlot)
+            {
+                return;
+            }
+
+            if (truncated[i].IsSlot &&
+                !truncated[i].IsNumeric &&
+                i + 1 < truncated.Count &&
+                !truncated[i + 1].IsSlot &&
+                TranslationTextPolicy.StartsWithPrintfSpecifier(truncated[i + 1].Literal))
             {
                 return;
             }
@@ -329,6 +339,7 @@ public static partial class StaticIlScanner
             templateText.Contains("##", StringComparison.Ordinal) ||
             TranslationTextPolicy.IsSlashAssetPathOrInternalKey(templateText) ||
             TranslationTextPolicy.HasUnmatchedClosingParen(templateText) ||
+            TranslationTextPolicy.HasEmptySlotArtifact(templateText) ||
             !PatternRuleEngine.TryCompileTemplate(templateText, string.Empty, out _, out _, out _))
         {
             return;

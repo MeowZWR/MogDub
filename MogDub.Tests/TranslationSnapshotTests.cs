@@ -194,5 +194,15 @@ internal static unsafe class TranslationSnapshotTests
 
         Assert.True(fullSnapshot.TryTranslatePlainText("Rotation Toggle: Automatic", out var patternSlotTrans));
         Assert.Equal("旋转切换：自动", patternSlotTrans);
+
+        // Prose sentences with ": " must not be half-translated when only a short left word matches
+        var proseEntries = new Dictionary<string, TranslationEntry>(StringComparer.Ordinal)
+        {
+            ["Click"] = new() { Kind = "Text", Translation = "点击" },
+            ["Off"] = new() { Kind = "Text", Translation = "关闭" },
+        };
+        using var proseSnapshot = new TranslationSnapshot("ProsePlugin", TranslationSource.Bundled, proseEntries);
+        Assert.False(proseSnapshot.TryTranslatePlainText("Click: one puff. Hold: for as long as you hold.", out _));
+        Assert.False(proseSnapshot.TryTranslatePlainText("Off: it only bounces around on the floor when you throw it hard enough.", out _));
     }
 }

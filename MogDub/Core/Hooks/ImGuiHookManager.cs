@@ -1020,7 +1020,7 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
             }
 
             if (format != null &&
-                this.TryTranslatePrintfFormatControl(ctx, format, labelKind, status, out var transFormat, out var formatFallback))
+                this.TryTranslatePrintfFormatControl(ctx, format, "PrintfFormat", status, out var transFormat, out var formatFallback))
             {
                 callFormat = transFormat;
                 if (formatFallback != null)
@@ -1030,7 +1030,7 @@ public sealed unsafe partial class ImGuiHookManager : IDisposable
             }
 
             if (formatMax != null &&
-                this.TryTranslatePrintfFormatControl(ctx, formatMax, labelKind, status, out var transFormatMax, out var formatMaxFallback))
+                this.TryTranslatePrintfFormatControl(ctx, formatMax, "PrintfFormat", status, out var transFormatMax, out var formatMaxFallback))
             {
                 callFormatMax = transFormatMax;
                 if (formatMaxFallback != null)
