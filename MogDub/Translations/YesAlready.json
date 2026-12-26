@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "YesAlready",
-  "pluginVersion": "1.15.8.0",
+  "pluginVersion": "1.15.9.0",
   "entries": {
     "(100%) Add some text here!": {
       "kind": "TreeNode",
@@ -10,6 +10,10 @@
     "(none)": {
       "kind": "Combo",
       "translation": "(无)"
+    },
+    "/yesalready alias": {
+      "kind": "CommandHelp",
+      "translation": "/yesalready 别名"
     },
     "Add Folder": {
       "kind": "Button",
@@ -254,6 +258,10 @@
     "Category": {
       "kind": "Text",
       "translation": "分类"
+    },
+    "Clear search": {
+      "kind": "Text",
+      "translation": "清空搜索"
     },
     "Click No": {
       "kind": "Button",
@@ -643,6 +651,10 @@
       "kind": "Text",
       "translation": "仅在未启用任何对应内置规则的窗口上显示徽标。"
     },
+    "Opens the plugin window.": {
+      "kind": "CommandHelp",
+      "translation": "打开插件窗口。"
+    },
     "Other": {
       "kind": "CollapsingHeader",
       "translation": "其他"
@@ -754,6 +766,18 @@
     "Seed": {
       "kind": "Combo",
       "translation": "种子"
+    },
+    "Select the chat channel for YesAlready messages to output to.": {
+      "kind": "Text",
+      "translation": "选择 YesAlready 消息的输出聊天频道。"
+    },
+    "Select type and preview:": {
+      "kind": "Text",
+      "translation": "选择类型并预览："
+    },
+    "Select zones": {
+      "kind": "WindowTitle",
+      "translation": "选择区域"
     },
     "Separate Yes/Talk": {
       "kind": "Checkbox",
@@ -887,6 +911,14 @@
       "kind": "Text",
       "translation": "YesAlready"
     },
+    "YesAlready Materia Blacklist": {
+      "kind": "WindowTitle",
+      "translation": "YesAlready 魔晶石黑名单"
+    },
+    "YesAlready can automate this window": {
+      "kind": "Text",
+      "translation": "YesAlready 可自动处理此窗口"
+    },
     "YesNo": {
       "kind": "TabItem",
       "translation": "是/否"
@@ -932,6 +964,11 @@
       "translation": "当前 ID: {0:num}"
     },
     {
+      "kind": "RadioButton",
+      "template": "Current: #{0:num}",
+      "translation": "当前：#{0}"
+    },
+    {
       "kind": "CollapsingHeader",
       "template": "DoH ({0:num})",
       "translation": "能工巧匠 ({0:num})"
@@ -960,6 +997,11 @@
       "kind": "WindowTitle",
       "template": "YesAlready {0}",
       "translation": "YesAlready {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "[Off] {0}",
+      "translation": "[已关闭] {0}"
     },
     {
       "kind": "Text",
