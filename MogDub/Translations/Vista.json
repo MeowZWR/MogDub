@@ -3,6 +3,22 @@
   "internalName": "Vista",
   "pluginVersion": "0.18.0.1",
   "entries": {
+    "%.1f steps/s": {
+      "kind": "PrintfFormat",
+      "translation": "%.1f 步/秒"
+    },
+    "%.2f y": {
+      "kind": "PrintfFormat",
+      "translation": "%.2f 米"
+    },
+    "%.2f y/s": {
+      "kind": "PrintfFormat",
+      "translation": "%.2f 米/秒"
+    },
+    "/vista opens the editor": {
+      "kind": "CommandHelp",
+      "translation": "/vista 打开编辑器"
+    },
     "Action safe area": {
       "kind": "MenuItem",
       "translation": "动作安全区"
@@ -179,6 +195,10 @@
       "kind": "Tooltip",
       "translation": "删除动作"
     },
+    "Delete expression": {
+      "kind": "Tooltip",
+      "translation": "删除表情"
+    },
     "Delete scene": {
       "kind": "MenuItem",
       "translation": "删除场景"
@@ -186,6 +206,14 @@
     "Delete selected points": {
       "kind": "MenuItem",
       "translation": "删除选中点位"
+    },
+    "Delete sitting": {
+      "kind": "Tooltip",
+      "translation": "删除坐姿"
+    },
+    "Delete target": {
+      "kind": "Tooltip",
+      "translation": "删除目标"
     },
     "Direct cut": {
       "kind": "Tooltip",
@@ -218,6 +246,14 @@
     "Duplicate": {
       "kind": "Tooltip",
       "translation": "复制"
+    },
+    "Duplicate point": {
+      "kind": "MenuItem",
+      "translation": "复制点位"
+    },
+    "Duplicate scene": {
+      "kind": "MenuItem",
+      "translation": "复制场景"
     },
     "Duration (s)": {
       "kind": "Text",
@@ -359,6 +395,14 @@
       "kind": "Tooltip",
       "translation": "隐藏"
     },
+    "Hide all UI": {
+      "kind": "Text",
+      "translation": "隐藏全部界面"
+    },
+    "Hide game UI": {
+      "kind": "Text",
+      "translation": "隐藏游戏界面"
+    },
     "Hierarchy": {
       "kind": "MenuItem",
       "translation": "层级面板"
@@ -471,6 +515,14 @@
       "kind": "Tooltip",
       "translation": "移动"
     },
+    "Move (local)": {
+      "kind": "Tooltip",
+      "translation": "移动（局部）"
+    },
+    "Move (world)": {
+      "kind": "Tooltip",
+      "translation": "移动（世界）"
+    },
     "Move anchor to me": {
       "kind": "MenuItem",
       "translation": "将锚点移至当前位置"
@@ -490,6 +542,14 @@
     "Name": {
       "kind": "Text",
       "translation": "名称"
+    },
+    "New scene": {
+      "kind": "MenuItem",
+      "translation": "新建场景"
+    },
+    "New track": {
+      "kind": "Text",
+      "translation": "新建轨道"
     },
     "Next": {
       "kind": "Text",
@@ -671,6 +731,14 @@
       "kind": "Tooltip",
       "translation": "重命名"
     },
+    "Rename scene": {
+      "kind": "MenuItem",
+      "translation": "重命名场景"
+    },
+    "Rename slot": {
+      "kind": "Text",
+      "translation": "重命名槽位"
+    },
     "Repeats": {
       "kind": "Tooltip",
       "translation": "重复次数"
@@ -706,6 +774,10 @@
     "Reset to the game's field of view": {
       "kind": "Tooltip",
       "translation": "重置为游戏默认视野"
+    },
+    "Reset turn speed": {
+      "kind": "Tooltip",
+      "translation": "重置转向速度"
     },
     "Reset walk": {
       "kind": "Tooltip",
@@ -798,6 +870,14 @@
     "Show": {
       "kind": "Tooltip",
       "translation": "显示"
+    },
+    "Show all UI": {
+      "kind": "Text",
+      "translation": "显示全部界面"
+    },
+    "Show the whole track": {
+      "kind": "Tooltip",
+      "translation": "显示完整轨道"
     },
     "Sitting": {
       "kind": "Text",
@@ -1011,6 +1091,10 @@
       "kind": "Tooltip",
       "translation": "偏航"
     },
+    "actors": {
+      "kind": "Text",
+      "translation": "角色"
+    },
     "hierarchy": {
       "kind": "Tooltip",
       "translation": "层级面板"
@@ -1022,6 +1106,18 @@
     "playlist": {
       "kind": "Tooltip",
       "translation": "播放列表"
+    },
+    "points": {
+      "kind": "Text",
+      "translation": "点位"
+    },
+    "rows": {
+      "kind": "Text",
+      "translation": "行"
+    },
+    "tracks": {
+      "kind": "Text",
+      "translation": "轨道"
     }
   },
   "patterns": [
@@ -1057,8 +1153,23 @@
     },
     {
       "kind": "Tooltip",
+      "template": "Delete expression ({0})",
+      "translation": "删除表情（{0}）"
+    },
+    {
+      "kind": "Tooltip",
       "template": "Delete point ({0})",
       "translation": "删除点位 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete sitting ({0})",
+      "translation": "删除坐姿（{0}）"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete target ({0})",
+      "translation": "删除目标（{0}）"
     },
     {
       "kind": "Text",
@@ -1079,6 +1190,11 @@
       "kind": "Tooltip",
       "template": "Edit {0}",
       "translation": "编辑 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Expression at {0:num} s",
+      "translation": "{0} 秒处的表情"
     },
     {
       "kind": "Text",
@@ -1112,8 +1228,18 @@
     },
     {
       "kind": "Text",
+      "template": "Key: {0:num} s",
+      "translation": "关键帧：{0} 秒"
+    },
+    {
+      "kind": "Text",
       "template": "Key: {0} s",
       "translation": "关键帧：{0} 秒"
+    },
+    {
+      "kind": "Text",
+      "template": "Leg {0:num} → {1:num}",
+      "translation": "路径段 {0} → {1}"
     },
     {
       "kind": "Tooltip",
@@ -1222,8 +1348,23 @@
     },
     {
       "kind": "Text",
+      "template": "Sitting at {0:num} s",
+      "translation": "{0} 秒处的坐姿"
+    },
+    {
+      "kind": "Text",
       "template": "Sitting at {0} s",
       "translation": "{0} 秒处的坐姿"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Starts {0:num} s in",
+      "translation": "于第 {0} 秒开始"
+    },
+    {
+      "kind": "Text",
+      "template": "Target at {0:num} s",
+      "translation": "{0} 秒处的目标"
     },
     {
       "kind": "Text",
@@ -1246,6 +1387,21 @@
       "translation": "拔武待机姿势 {0:num}"
     },
     {
+      "kind": "Tooltip",
+      "template": "{0:num} s  ·  {1}  ·  {2:num} y/s",
+      "translation": "{0} 秒  ·  {1}  ·  {2} 米/秒"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0} (Not found)",
+      "translation": "{0}（未找到）"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0} (Not found): {1}",
+      "translation": "{0}（未找到）：{1}"
+    },
+    {
       "kind": "Combo",
       "template": "{0} (missing)",
       "translation": "{0}（缺失）"
@@ -1261,6 +1417,11 @@
       "translation": "{0} 副本 {1:num}"
     },
     {
+      "kind": "Tooltip",
+      "template": "{0} s  ·  {1}  ·  {2:num} y/s",
+      "translation": "{0} 秒  ·  {1}  ·  {2} 米/秒"
+    },
+    {
       "kind": "Text",
       "template": "{0} to mark {1:num}",
       "translation": "{0}至标记 {1:num}"
@@ -1274,6 +1435,11 @@
       "kind": "Combo",
       "template": "{0}, Pose {1:num}",
       "translation": "{0}，姿势 {1:num}"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "{0}: choose a character",
+      "translation": "{0}：选择角色"
     }
   ]
 }
