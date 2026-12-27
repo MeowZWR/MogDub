@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.9.0.0",
+  "pluginVersion": "1.9.1.1",
   "entries": {
     "\nNo sync plugin found: pairs see it without mods.": {
       "kind": "Text",
@@ -699,6 +699,10 @@
       "kind": "Text",
       "translation": "好友为你保存的 MCDF 文件。其中的 Mod、幻化和体型仅应用于此伙伴。"
     },
+    "An animation goes on when you walk, and you glide along in it. With a pair both of you need this on, and to walk together.": {
+      "kind": "Text",
+      "translation": "行走时动画会继续播放，你会保持该动画状态滑行移动。与配对对象一起时，双方都需开启此项并同步移动。"
+    },
     "An animation plays.": {
       "kind": "Text",
       "translation": "正在播放一个动画。"
@@ -1093,7 +1097,11 @@
     },
     "Calm": {
       "kind": "DrawListText",
-      "translation": "平静"
+      "translation": "舒缓"
+    },
+    "Can be targeted": {
+      "kind": "Text",
+      "translation": "可选中为目标"
     },
     "Can't pick a profile while it wears an MCDF: its body comes from the file.": {
       "kind": "Text",
@@ -1218,6 +1226,10 @@
     "Click on someone to pet them, keep the button down to hold. Again to give the mouse back.": {
       "kind": "Text",
       "translation": "点击某人即可抚摸对方，按住按键不放即可持续按住。再次按下将鼠标交还游戏。"
+    },
+    "Click one to target it, as you would a player. Not in fights or duties. Only you know: nothing of it is sent.": {
+      "kind": "Text",
+      "translation": "像选中其他玩家一样点击即可将其选为目标。战斗或副本中不可用。仅你自己可见：不会对外发送任何相关信息。"
     },
     "Click others to pet and hold without holding a key. Also /entwine touch.": {
       "kind": "Text",
@@ -1442,6 +1454,10 @@
     "Companions walk round walls.": {
       "kind": "Text",
       "translation": "让伙伴能够绕过墙壁行走。"
+    },
+    "Companions walk round walls. Until you switch, vnavmesh works too.": {
+      "kind": "Text",
+      "translation": "同伴会自动绕开墙壁。在切换之前，vnavmesh 也同样可用。"
     },
     "Connect to Intiface Central": {
       "kind": "Text",
@@ -1803,6 +1819,10 @@
       "kind": "Text",
       "translation": "除非开启配对，否则 Entwine 不会连接任何网络。支持 Entwine 的同步插件会自动传递你的部位数据。"
     },
+    "Entwine from before 1.9.1": {
+      "kind": "Text",
+      "translation": "1.9.1 之前的旧版 Entwine"
+    },
     "Entwine guide": {
       "kind": "WindowTitle",
       "translation": "Entwine 指南"
@@ -2030,6 +2050,10 @@
     "File": {
       "kind": "Text",
       "translation": "文件"
+    },
+    "Final thrust": {
+      "kind": "Text",
+      "translation": "最终深入"
     },
     "Find it again in Settings, General.": {
       "kind": "Text",
@@ -3023,6 +3047,10 @@
       "kind": "Text",
       "translation": "它的名称与你自己的角色重名，因此 Entwine 会将其识别为你本人。请先为它改用其他名称。"
     },
+    "It is not in their box yet.": {
+      "kind": "Text",
+      "translation": "尚未进入对方的信箱。"
+    },
     "It is off now. Switch it on to go on, or press Done.": {
       "kind": "Text",
       "translation": "当前已关闭。开启后即可继续，或点击“完成”。"
@@ -3271,6 +3299,10 @@
       "kind": "Text",
       "translation": "保持阴茎尺寸"
     },
+    "Keep playing while walking": {
+      "kind": "Text",
+      "translation": "行走时继续播放"
+    },
     "Keeps going": {
       "kind": "Text",
       "translation": "持续动作"
@@ -3423,6 +3455,10 @@
       "kind": "Text",
       "translation": "Lightless"
     },
+    "Like any character's name in your game. Glamourer and Penumbra know it by this name too.": {
+      "kind": "Text",
+      "translation": "与游戏内任何角色的名字格式相同。Glamourer 和 Penumbra 也会通过此名称识别它。"
+    },
     "Line up": {
       "kind": "Text",
       "translation": "对齐"
@@ -3550,6 +3586,14 @@
     "Makes the calls a sync plugin makes, with your target standing in for a pair.": {
       "kind": "Text",
       "translation": "模拟同步插件发起的接口调用，并以你当前的目标代替配对对象。"
+    },
+    "MappingTheRealm": {
+      "kind": "Text",
+      "translation": "MappingTheRealm"
+    },
+    "MappingTheRealm is not installed.": {
+      "kind": "Text",
+      "translation": "未安装 MappingTheRealm。"
     },
     "Marks": {
       "kind": "Text",
@@ -4231,6 +4275,10 @@
       "kind": "Text",
       "translation": "没有可接纳的部位。请在“微调”中开启“阴茎进入口中”，或从模组添加一个部位。"
     },
+    "Nothing was heard of their Entwine yet.": {
+      "kind": "Text",
+      "translation": "尚未收到对方 Entwine 的消息。"
+    },
     "Now": {
       "kind": "Text",
       "translation": "当前"
@@ -4426,6 +4474,10 @@
     "One pace slower; during a build-up it holds back.": {
       "kind": "Text",
       "translation": "放慢一档节奏；蓄势期间则会暂缓。"
+    },
+    "One word of up to six characters, like names in your game: Luna.": {
+      "kind": "Text",
+      "translation": "最多六个字符的单个词，就像游戏中的名字一样，例如：Luna。"
     },
     "Only hands now. Click to let others use their feet too.": {
       "kind": "Text",
@@ -4884,6 +4936,10 @@
       "translation": "Penumbra"
     },
     "Penumbra is not here.": {
+      "kind": "Text",
+      "translation": "未检测到 Penumbra。"
+    },
+    "Penumbra is not there.": {
       "kind": "Text",
       "translation": "未检测到 Penumbra。"
     },
@@ -6151,6 +6207,10 @@
       "kind": "Text",
       "translation": "“动画”标签页按文件夹分类收录了你 Penumbra Mod 中的双人动画，每个动画都带有动态缩略预览。点击即可在你与同伴当前站立或落座的位置播放。若选择了配对对象，会先向对方发送请求，同意后在双方画面上同步播放。图标上的双箭头可互换双方位置，爱心图标可将其收藏到“喜爱”中。“舞蹈”和“单人”中的动画仅作用于你一人，附近的配对对象可以看到；播放舞蹈时，你的同伴会在原地一同起舞。"
     },
+    "The Animations tab has the animations for two from your Penumbra mods, in folders, each as a small moving preview. Click one: it plays on you and a companion, where you stand or sit. With a pair picked it asks them first, and then plays on both your screens; whoever is paired with both of you sees it too. The two arrows on it swap you round, the heart keeps it under Loved. Those in Dances and Solo are for you alone, and your pairs near you see them; in a dance your companion dances along where it stands.": {
+      "kind": "Text",
+      "translation": "“动画”标签页按文件夹分类收录了你 Penumbra Mod 中的双人动画，每个动画都带有动态缩略预览。点击即可在你与同伴当前站立或落座的位置播放。若选择了配对对象，会先向对方发送请求，同意后在双方画面上同步播放；同时与你们双方配对的人也能看到。图标上的双箭头可互换双方位置，爱心图标可将其收藏到“喜爱”中。“舞蹈”和“单人”中的动画仅作用于你一人，附近的配对对象可以看到；播放舞蹈时，你的同伴会在原地一同起舞。"
+    },
     "The Customize+ profile for its body: your active one, one you pick, or none from Entwine.": {
       "kind": "Text",
       "translation": "用于其体型的 Customize+ 配置文件：使用你当前启用的、手动指定一个，或不由 Entwine 控制。"
@@ -6431,6 +6491,10 @@
       "kind": "Text",
       "translation": "对方的 Entwine 不会在播放动画时显示“调整”效果。"
     },
+    "Their Entwine is from before 1.9.1, so they can't see the two of you.": {
+      "kind": "Text",
+      "translation": "对方的 Entwine 早于 1.9.1 版本，因此无法看到你们双方的互动。"
+    },
     "Their Entwine shows it from 1.8 on.": {
       "kind": "Text",
       "translation": "对方需要 Entwine 1.8 或更高版本才能显示此内容。"
@@ -6631,6 +6695,10 @@
       "kind": "Text",
       "translation": "抚摸自己，或播放一个循环情感动作。"
     },
+    "Toward a climax an animation for two lets a stroke end in deep just as it begins, and stays there. With Pull out it stays just outside.": {
+      "kind": "Text",
+      "translation": "接近高潮时，双人动画会在高潮开始瞬间让抽插停在最深处并保持不动。若选择了“抽出”，则会停在外部。"
+    },
     "Toy": {
       "kind": "Text",
       "translation": "玩具"
@@ -6783,6 +6851,10 @@
       "kind": "Text",
       "translation": "等待中：一旦发生进入就会自动开始。"
     },
+    "Walk away or press Stop and it is over. The button beside the search has its sounds and effects, both off at first, and whether it goes on while you walk.": {
+      "kind": "Text",
+      "translation": "走开或点击“停止”即可结束播放。搜索栏旁的按钮可控制动画音效与特效（默认均关闭），以及行走时是否继续播放。"
+    },
     "Walk away or press Stop and it is over. The button beside the search has its sounds and effects, both off at first, and whether pairs see your solos.": {
       "kind": "Text",
       "translation": "走开或点击“停止”即可结束播放。搜索栏旁的按钮可控制动画音效与特效（默认均关闭），以及是否让配对对象看到你的单人动画。"
@@ -6794,6 +6866,10 @@
     "Walk round walls": {
       "kind": "Text",
       "translation": "绕开墙壁行走"
+    },
+    "Walking, sounds and effects": {
+      "kind": "Text",
+      "translation": "行走、音效与特效"
     },
     "Way in": {
       "kind": "Combo",
@@ -7135,6 +7211,10 @@
       "kind": "Text",
       "translation": "开启配对请求、允许被发现或自动配对时：会查询你附近的玩家。由于查询基于角色名生成，持有角色名列表的信箱运营者可能借此推知你附近有哪些玩家。"
     },
+    "With somebody else": {
+      "kind": "Text",
+      "translation": "与他人互动中"
+    },
     "With somebody, and no looping animation to slow, the hips move at the pace by themselves.": {
       "kind": "Text",
       "translation": "与他人互动且没有需要放慢的循环动画时，腰部会自行按节奏律动。"
@@ -7142,6 +7222,10 @@
     "With someone": {
       "kind": "Text",
       "translation": "与他人互动"
+    },
+    "With the MappingTheRealm plugin they take the stairs too. Without it they come straight.": {
+      "kind": "Text",
+      "translation": "安装 MappingTheRealm 插件后，同伴也会走楼梯；未安装时则会直线走向你。"
     },
     "With the mouse": {
       "kind": "Text",
@@ -7423,6 +7507,10 @@
       "kind": "Text",
       "translation": "你的悬浮伙伴会留在体内并内射。"
     },
+    "Your game does not take that name. Try another.": {
+      "kind": "Text",
+      "translation": "游戏不接受该名称，请换一个重试。"
+    },
     "Your hand is off.": {
       "kind": "Text",
       "translation": "你的手已关闭。"
@@ -7543,6 +7631,14 @@
       "kind": "Text",
       "translation": "嘴正忙着"
     },
+    "a part from a mod": {
+      "kind": "Text",
+      "translation": "来自 Mod 的部位"
+    },
+    "a part from a mod and a part from a mod": {
+      "kind": "Text",
+      "translation": "两个来自 Mod 的部位"
+    },
     "a thing": {
       "kind": "Text",
       "translation": "某个物体"
@@ -7582,6 +7678,14 @@
     "answers": {
       "kind": "Text",
       "translation": "有响应"
+    },
+    "anus": {
+      "kind": "Text",
+      "translation": "肛门"
+    },
+    "anus and a part from a mod": {
+      "kind": "Text",
+      "translation": "肛门与来自 Mod 的部位"
     },
     "appearing": {
       "kind": "Text",
@@ -8323,6 +8427,14 @@
       "kind": "Text",
       "translation": "无信箱"
     },
+    "no mods": {
+      "kind": "Text",
+      "translation": "无 Mod"
+    },
+    "no penis, vagina or anus, so the mouth": {
+      "kind": "Text",
+      "translation": "没有阴茎、阴道或肛门，因此使用嘴部"
+    },
     "no places": {
       "kind": "Text",
       "translation": "无开放部位"
@@ -8590,6 +8702,18 @@
     "path to a .mcdf file": {
       "kind": "Text",
       "translation": ".mcdf 文件路径"
+    },
+    "penis": {
+      "kind": "Text",
+      "translation": "阴茎"
+    },
+    "penis and a part from a mod": {
+      "kind": "Text",
+      "translation": "阴茎与来自 Mod 的部位"
+    },
+    "penis and vagina": {
+      "kind": "Text",
+      "translation": "阴茎与阴道"
     },
     "people only": {
       "kind": "Text",
@@ -8995,6 +9119,22 @@
       "kind": "Text",
       "translation": "已用"
     },
+    "vagina": {
+      "kind": "Text",
+      "translation": "阴道"
+    },
+    "vagina and a part from a mod": {
+      "kind": "Text",
+      "translation": "阴道与来自 Mod 的部位"
+    },
+    "vagina and anus": {
+      "kind": "Text",
+      "translation": "阴道与肛门"
+    },
+    "vagina and anus and a part from a mod": {
+      "kind": "Text",
+      "translation": "阴道、肛门与来自 Mod 的部位"
+    },
     "value": {
       "kind": "Text",
       "translation": "数值"
@@ -9290,6 +9430,11 @@
       "kind": "Text",
       "template": "1 plug, {0:num} sockets, {1:num} hands",
       "translation": "1 个插入端、{0:num} 个受入端、{1:num} 只手"
+    },
+    {
+      "kind": "Text",
+      "template": "A copy of {0} without their mods. {1}",
+      "translation": "{0} 的无 Mod 副本。{1}"
     },
     {
       "kind": "Text",
@@ -10088,6 +10233,16 @@
     },
     {
       "kind": "Text",
+      "template": "Penumbra does not see {0}.",
+      "translation": "Penumbra 未识别到 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Penumbra refused them (answer {0:num}).",
+      "translation": "Penumbra 拒绝了该角色（返回码 {0:num}）。"
+    },
+    {
+      "kind": "Text",
       "template": "People Lightless, Snowcloak or PlayerSync syncs you with can pair here too. Each of you accepts once: only people you expect.\nOff removes all auto-pairs. Found: {0}.",
       "translation": "通过 Lightless、Snowcloak 或 PlayerSync 与你同步的玩家也可以在此自动配对。双方各自同意一次即可，确保只与你认可的人配对。\n关闭将移除所有自动配对。已检测到：{0}。"
     },
@@ -10358,6 +10513,11 @@
     },
     {
       "kind": "Text",
+      "template": "They see it if they are paired with {0} too.",
+      "translation": "如果对方也与 {0} 配对，就能看到。"
+    },
+    {
+      "kind": "Text",
       "template": "Through {0}.",
       "translation": "通过 {0}。"
     },
@@ -10448,6 +10608,16 @@
     },
     {
       "kind": "Text",
+      "template": "Your Penumbra has a collection set for the name {0}.",
+      "translation": "你的 Penumbra 已为名称 {0} 设置了合集。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your Penumbra has {0} set to \"{1}\". Take them out of its Individual Assignments.",
+      "translation": "你的 Penumbra 将 {0} 设为了“{1}”。请将其从单独分配（Individual Assignments）中移除。"
+    },
+    {
+      "kind": "Text",
       "template": "Your body mod doesn't move the {0} or {1}.",
       "translation": "你的体型模组不支持{0}或{1}的动态变形。"
     },
@@ -10485,6 +10655,11 @@
       "kind": "Text",
       "template": "Your setup reached {0}.",
       "translation": "你的配置已送达 {0}。"
+    },
+    {
+      "kind": "Text",
+      "template": "Your sync plugin gives {0} no mods here.",
+      "translation": "你的同步插件未在此处为 {0} 应用任何 Mod。"
     },
     {
       "kind": "Text",
@@ -10993,6 +11168,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0} has no mods here. {1}",
+      "translation": "{0} 在此处没有应用 Mod。{1}"
+    },
+    {
+      "kind": "Text",
       "template": "{0} has pair requests switched off.",
       "translation": "{0} 已关闭接收配对请求。"
     },
@@ -11130,6 +11310,11 @@
       "kind": "Text",
       "template": "{0}'s Entwine has not said anything about it for a while",
       "translation": "{0} 的 Entwine 已有一段时间未发送相关信息"
+    },
+    {
+      "kind": "Text",
+      "template": "{0}'s Entwine is from before 1.9.1. It takes the word of both of you.",
+      "translation": "{0} 的 Entwine 早于 1.9.1 版本。需要你们双方共同确认。"
     },
     {
       "kind": "Text",
