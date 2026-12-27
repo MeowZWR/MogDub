@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Entwine",
-  "pluginVersion": "1.9.1.1",
+  "pluginVersion": "1.9.2.1",
   "entries": {
     "\nNo sync plugin found: pairs see it without mods.": {
       "kind": "Text",
@@ -159,6 +159,10 @@
       "kind": "Text",
       "translation": "当前有 1 人开启了配对。"
     },
+    "1 player kept away.": {
+      "kind": "Text",
+      "translation": "已屏蔽 1 名玩家。"
+    },
     "1 plug, 1 socket, 1 hand": {
       "kind": "Text",
       "translation": "1 个插入端、1 个受入端、1 只手"
@@ -210,6 +214,10 @@
     "A character of your own. It walks with you, and your pairs see it.": {
       "kind": "Text",
       "translation": "属于你自己的角色。它会与你同行，你的配对对象也能看到它。"
+    },
+    "A click closes a notification that asks nothing.": {
+      "kind": "Text",
+      "translation": "点击即可关闭无需回复的通知。"
     },
     "A collection": {
       "kind": "Combo",
@@ -603,6 +611,10 @@
       "kind": "Text",
       "translation": "成人内容已开启"
     },
+    "Adult content with Everyone": {
+      "kind": "Text",
+      "translation": "“所有人”模式成人内容"
+    },
     "Adult content, who joins in, and the guide.": {
       "kind": "Text",
       "translation": "成人内容、互动对象范围以及使用指南。"
@@ -666,6 +678,14 @@
     "Already on your spot, facing your way.": {
       "kind": "Text",
       "translation": "已在你的位置上，并与你朝向一致。"
+    },
+    "Also asks people your sync plugin syncs you with. Both of you say yes once.": {
+      "kind": "Text",
+      "translation": "同时向同步插件与你同步的玩家发起询问。双方各自同意一次即可。"
+    },
+    "Also pairs you with everyone near you who picked this. Nobody is asked.": {
+      "kind": "Text",
+      "translation": "同时与附近所有同样选择了此项的玩家自动配对，无需询问确认。"
     },
     "Alt": {
       "kind": "Combo",
@@ -830,6 +850,14 @@
     "Auto": {
       "kind": "Text",
       "translation": "自动"
+    },
+    "Auto-ask": {
+      "kind": "Text",
+      "translation": "自动询问"
+    },
+    "Auto-ask may ask you about them again.": {
+      "kind": "Text",
+      "translation": "“自动询问”可能会再次询问是否与对方配对。"
     },
     "Auto-pair": {
       "kind": "Text",
@@ -1075,6 +1103,10 @@
       "kind": "Text",
       "translation": "行走、跳跃或跳舞时，臀部、大腿和腹部会略微滞后并随之晃动回弹。"
     },
+    "By hand": {
+      "kind": "Text",
+      "translation": "手动配对"
+    },
     "By height": {
       "kind": "Combo",
       "translation": "按身高"
@@ -1155,6 +1187,10 @@
       "kind": "Text",
       "translation": "让角色之间产生真实触碰：牵手、拥抱、部位贴合。全部运算均在你的本地电脑运行。"
     },
+    "Chat": {
+      "kind": "Combo",
+      "translation": "聊天栏"
+    },
     "Check": {
       "kind": "Text",
       "translation": "检查"
@@ -1215,6 +1251,10 @@
       "kind": "Text",
       "translation": "再次点击以移除。在重新关闭并开启自动配对前，不会再自动配对。"
     },
+    "Click again to remove. You aren't asked about them again until you let them back.": {
+      "kind": "Text",
+      "translation": "再次点击以移除。在你解除屏蔽前，不会再询问是否与对方配对。"
+    },
     "Click for its page. Summon brings it.": {
       "kind": "Text",
       "translation": "点击打开其详情页。点击“召唤”将其唤出。"
@@ -1242,6 +1282,10 @@
     "Click to choose who goes here.": {
       "kind": "Text",
       "translation": "点击选择由谁进入这里。"
+    },
+    "Click to close": {
+      "kind": "Text",
+      "translation": "点击关闭"
     },
     "Click where things go in.": {
       "kind": "Text",
@@ -1643,6 +1687,10 @@
       "kind": "Text",
       "translation": "距离"
     },
+    "Distance from the top": {
+      "kind": "Text",
+      "translation": "距顶部距离"
+    },
     "Does what I do": {
       "kind": "Text",
       "translation": "跟随我的动作"
@@ -1819,6 +1867,10 @@
       "kind": "Text",
       "translation": "除非开启配对，否则 Entwine 不会连接任何网络。支持 Entwine 的同步插件会自动传递你的部位数据。"
     },
+    "Entwine connects to nothing. To pair, pick By hand, then right-click a friend and choose Send Entwine Pair Request.": {
+      "kind": "Text",
+      "translation": "Entwine 当前未连接任何网络。如需配对，请选择“手动配对”，然后右键点击好友并选择“发送 Entwine 配对请求（Send Entwine Pair Request）”。"
+    },
     "Entwine from before 1.9.1": {
       "kind": "Text",
       "translation": "1.9.1 之前的旧版 Entwine"
@@ -1951,6 +2003,10 @@
       "kind": "Text",
       "translation": "战斗期间所有玩具都会保持静止。“常规”设置下的“副本和战斗中关闭”也会停止它们。"
     },
+    "Everyone": {
+      "kind": "Text",
+      "translation": "所有人"
+    },
     "Everyone else just passes by.": {
       "kind": "Text",
       "translation": "其他所有人只会正常擦肩而过。"
@@ -1959,9 +2015,17 @@
       "kind": "Combo",
       "translation": "场景中的所有人"
     },
+    "Everyone may pair you with them again.": {
+      "kind": "Text",
+      "translation": "“所有人”模式可能会再次将你与对方配对。"
+    },
     "Everything": {
       "kind": "Text",
       "translation": "全部"
+    },
+    "Everything else": {
+      "kind": "Text",
+      "translation": "其他通知"
     },
     "Everything of Entwine is hidden on screen.\nClick: show it again.": {
       "kind": "DtrTooltip",
@@ -2707,6 +2771,10 @@
       "kind": "Text",
       "translation": "环绕半径"
     },
+    "How far pairing goes": {
+      "kind": "Text",
+      "translation": "配对范围"
+    },
     "How far the bone moves at full effect, in metres along its X, Y and Z.": {
       "kind": "Text",
       "translation": "满效果时骨骼沿 X、Y、Z 轴移动的距离（单位：米）。"
@@ -2782,6 +2850,10 @@
     "How long it stays once it has landed. Clean up takes it away at once.": {
       "kind": "Text",
       "translation": "溅落后的停留时长。点击“清理”可立即清除。"
+    },
+    "How long they stay": {
+      "kind": "Text",
+      "translation": "停留时长"
     },
     "How long wet skin and puddles stay. Clean up takes them away at once.": {
       "kind": "Text",
@@ -3439,6 +3511,10 @@
       "kind": "Text",
       "translation": "允许附近的 Entwine 用户发现我"
     },
+    "Let them back": {
+      "kind": "Text",
+      "translation": "解除屏蔽"
+    },
     "Lets out the cum that fills you.": {
       "kind": "Text",
       "translation": "排出体内的精液。"
@@ -3562,6 +3638,10 @@
     "Lower legs": {
       "kind": "Combo",
       "translation": "小腿"
+    },
+    "Lower them when another plugin's notifications are in the same place.": {
+      "kind": "Text",
+      "translation": "当其他插件的通知出现在同一位置时，可将通知位置调低。"
     },
     "Mailbox address": {
       "kind": "Text",
@@ -3715,6 +3795,22 @@
       "kind": "Text",
       "translation": "在对方当前位置基础上移动和旋转对方。你的配对对象也能看到。"
     },
+    "Moves and turns them or you while the animation goes on, on both screens.": {
+      "kind": "Text",
+      "translation": "在动画播放期间移动和旋转对方或你，在双方画面上同步生效。"
+    },
+    "Moves and turns them or you while the animation goes on, on both screens. It is kept for this animation.": {
+      "kind": "Text",
+      "translation": "在动画播放期间移动和旋转对方或你，在双方画面上同步生效，并会为该动画记住此调整。"
+    },
+    "Moves and turns them or you while the animation goes on, only on your screen.": {
+      "kind": "Text",
+      "translation": "在动画播放期间移动和旋转对方或你，仅在你自己的画面上生效。"
+    },
+    "Moves and turns them or you while the animation goes on, only on your screen. It is kept for this animation.": {
+      "kind": "Text",
+      "translation": "在动画播放期间移动和旋转对方或你，仅在你自己的画面上生效，并会为该动画记住此调整。"
+    },
     "Moves and turns them or you, from where you both are now. Nobody really moves.\nOnly on your screen.": {
       "kind": "Text",
       "translation": "在双方当前位置基础上移动和旋转对方或你。双方实际坐标不会改变。\n仅在你自己的画面上生效。"
@@ -3730,6 +3826,10 @@
     "Moves and turns them or you, from where you both are now. Nobody really moves.\nTheir screen too, with Entwine 1.8.1 or newer.": {
       "kind": "Text",
       "translation": "在双方当前位置基础上移动和旋转对方或你。双方实际坐标不会改变。\n若对方使用 Entwine 1.8.1 或更高版本，对方画面也会同步显示。"
+    },
+    "Moves and turns them or you, from where you both are now. Your pairs see it too.": {
+      "kind": "Text",
+      "translation": "在双方当前位置基础上移动和旋转对方或你。你的配对对象也能看到。"
     },
     "Moves and turns them while the animation goes on, on both screens.": {
       "kind": "Text",
@@ -3851,6 +3951,10 @@
       "kind": "Combo",
       "translation": "自然"
     },
+    "Near you through Everyone": {
+      "kind": "Text",
+      "translation": "通过“所有人”配对的附近玩家"
+    },
     "Nearby": {
       "kind": "Text",
       "translation": "附近"
@@ -3970,6 +4074,10 @@
     "No sounds while the game is not the window in front.": {
       "kind": "Text",
       "translation": "当游戏不在前台窗口时不播放音效。"
+    },
+    "No sync plugin found: Auto-ask needs Lightless, Snowcloak or PlayerSync.": {
+      "kind": "Text",
+      "translation": "未检测到同步插件：“自动询问”需要 Lightless、Snowcloak 或 PlayerSync。"
     },
     "No sync plugin found: auto-pair needs Lightless, Snowcloak or PlayerSync.": {
       "kind": "Text",
@@ -4195,6 +4303,10 @@
       "kind": "Combo",
       "translation": "无"
     },
+    "Nothing adult is sent to your pairs while it is off, and you see nothing of theirs. People from Everyone get none of it, unless you both switch that on.": {
+      "kind": "Text",
+      "translation": "关闭时，不会向你的配对对象发送任何成人内容，你也不会看到对方的成人内容。通过“所有人”配对的玩家不会收到成人内容，除非你们双方都开启了对应选项。"
+    },
     "Nothing adult is sent to your pairs while it is off.": {
       "kind": "Text",
       "translation": "关闭时，不会向配对对象发送任何成人内容数据。"
@@ -4239,6 +4351,10 @@
       "kind": "Text",
       "translation": "目前还没有可用于进入他人的部位。"
     },
+    "Nothing goes to or comes from them until you pick Auto-ask again.": {
+      "kind": "Text",
+      "translation": "在你重新选择“自动询问”之前，不会与对方收发任何数据。"
+    },
     "Nothing going on.": {
       "kind": "Text",
       "translation": "当前无互动进行。"
@@ -4250,6 +4366,10 @@
     "Nothing of it goes in either way yet.": {
       "kind": "Text",
       "translation": "它目前双向均没有可进入的部位。"
+    },
+    "Nothing of theirs comes. Maybe you are still on their list of pairs: then let them remove you there.": {
+      "kind": "Text",
+      "translation": "未收到对方的任何数据。你可能仍在对方的配对列表中：请让对方在那里将你移除。"
     },
     "Nothing on a thing yet": {
       "kind": "Text",
@@ -4278,6 +4398,14 @@
     "Nothing was heard of their Entwine yet.": {
       "kind": "Text",
       "translation": "尚未收到对方 Entwine 的消息。"
+    },
+    "Notification": {
+      "kind": "Text",
+      "translation": "通知"
+    },
+    "Notifications": {
+      "kind": "Text",
+      "translation": "通知"
     },
     "Now": {
       "kind": "Text",
@@ -4366,6 +4494,10 @@
     "On Companions, press New for a character of your own. It follows you, holds your hand and sits where you sit. Click it in the list for its page; Edit body, under Body there, sets its body and touch.": {
       "kind": "Text",
       "translation": "在“同伴”标签页中点击“新建”即可创建属于你自己的角色。它会跟随你、牵你的手并随你落座。在列表中点击它即可打开详情页；其中的“身体 -> 编辑身体”可设置它的身体与触碰选项。"
+    },
+    "On Everyone: a mark under your name with a key in it. Anyone who knows your name can look it up. Somebody near you could pose as another player there.": {
+      "kind": "Text",
+      "translation": "使用“所有人”模式时：你的名字下会附带一个含密钥的标记。任何知道你名字的人都能查询到它，附近的某人也可能借此冒充其他玩家。"
     },
     "On deep thrusts": {
       "kind": "Text",
@@ -4478,6 +4610,14 @@
     "One word of up to six characters, like names in your game: Luna.": {
       "kind": "Text",
       "translation": "最多六个字符的单个词，就像游戏中的名字一样，例如：Luna。"
+    },
+    "Only a try: the buttons do nothing.": {
+      "kind": "Text",
+      "translation": "仅为测试预览：按钮不会生效。"
+    },
+    "Only a try: this is how it comes.": {
+      "kind": "Text",
+      "translation": "仅为测试预览：通知将以此样式弹出。"
     },
     "Only hands now. Click to let others use their feet too.": {
       "kind": "Text",
@@ -4735,6 +4875,10 @@
       "kind": "Text",
       "translation": "配对"
     },
+    "Pair for real": {
+      "kind": "Text",
+      "translation": "正式配对"
+    },
     "Pair request": {
       "kind": "Text",
       "translation": "配对请求"
@@ -4747,6 +4891,10 @@
       "kind": "Text",
       "translation": "配对请求已关闭，好友无法向你发送配对申请。"
     },
+    "Pair requests, and pairs who want to play an animation with you. They always pop up, so you can answer.": {
+      "kind": "Text",
+      "translation": "配对请求，以及配对对象发来的双人动画请求。此类通知总会以弹窗显示，方便你回复。"
+    },
     "Pair sharing, tried out here": {
       "kind": "Text",
       "translation": "在此测试配对共享"
@@ -4758,6 +4906,10 @@
     "Pair with a friend in Entwine. A sync plugin that supports Entwine shares it by itself.": {
       "kind": "Text",
       "translation": "在 Entwine 中与好友配对。支持 Entwine 的同步插件会自动共享配置。"
+    },
+    "Pair with everyone near you?": {
+      "kind": "Text",
+      "translation": "确定要与附近的“所有人”自动配对吗？"
     },
     "Pair with friends; who you are paired with.": {
       "kind": "Text",
@@ -4795,6 +4947,14 @@
       "kind": "Text",
       "translation": "通过你的同步插件配对。被移除的对象不会再自动配对，直到重新开关自动配对功能。"
     },
+    "Paired through your sync plugin. One you remove isn't asked about again until you let them back.": {
+      "kind": "Text",
+      "translation": "通过你的同步插件配对。被你移除的玩家在你解除屏蔽前，不会再次询问。"
+    },
+    "Paired without a question, for as long as you're near each other. They don't count toward your pairs.": {
+      "kind": "Text",
+      "translation": "只要彼此在附近就会自动配对，无需询问。此类对象不计入你的正式配对数量。"
+    },
     "Pairing": {
       "kind": "Text",
       "translation": "配对"
@@ -4802,6 +4962,10 @@
     "Pairing did not work": {
       "kind": "Text",
       "translation": "配对失败"
+    },
+    "Pairing did not work, or you could not ask somebody.": {
+      "kind": "Text",
+      "translation": "配对失败，或无法向某人发送请求。"
     },
     "Pairing is not ready yet.": {
       "kind": "Text",
@@ -4846,6 +5010,10 @@
     "Pairs and companions show up here when they are close.": {
       "kind": "Text",
       "translation": "配对对象和同伴靠近后会显示在这里。"
+    },
+    "Pairs near see it too": {
+      "kind": "Text",
+      "translation": "附近的配对对象也能看到"
     },
     "Pairs near you see your solos and dances, on your character. Those for adults only if they have adult content on too.": {
       "kind": "Text",
@@ -4962,6 +5130,10 @@
     "People Lightless, Snowcloak or PlayerSync syncs you with can pair here too. Each of you accepts once: only people you expect.\nOff removes all auto-pairs. No sync plugin was found right now.": {
       "kind": "Text",
       "translation": "通过 Lightless、Snowcloak 或 PlayerSync 与你同步的玩家也可以在此自动配对。双方各自同意一次即可，确保只与你认可的人配对。\n关闭将移除所有自动配对。当前未检测到同步插件。"
+    },
+    "People you don't know can see and touch what you allow, and you them. Only with those who have this on too.": {
+      "kind": "Text",
+      "translation": "陌生人可以看到并触碰你允许的部位，你也可以对对方如此。仅对同样开启此项的玩家生效。"
     },
     "Pet and hold": {
       "kind": "Text",
@@ -5091,6 +5263,14 @@
       "kind": "Text",
       "translation": "插入端"
     },
+    "Pop-up": {
+      "kind": "Combo",
+      "translation": "弹窗"
+    },
+    "Pop-up, chat": {
+      "kind": "Combo",
+      "translation": "弹窗与聊天栏"
+    },
     "Press a key...": {
       "kind": "Text",
       "translation": "请按下一个按键……"
@@ -5114,6 +5294,10 @@
     "Problem": {
       "kind": "Text",
       "translation": "异常"
+    },
+    "Problems": {
+      "kind": "Text",
+      "translation": "问题提示"
     },
     "Profile": {
       "kind": "Text",
@@ -5290,6 +5474,10 @@
     "Replaces this setup with the code on the clipboard. You can undo it.": {
       "kind": "Text",
       "translation": "用剪贴板中的配置代码替换当前配置。操作可撤销。"
+    },
+    "Requests": {
+      "kind": "Text",
+      "translation": "请求通知"
     },
     "Reset": {
       "kind": "Text",
@@ -5479,6 +5667,10 @@
       "kind": "Text",
       "translation": "向其发送我复制的代码"
     },
+    "Send request": {
+      "kind": "Text",
+      "translation": "发送请求"
+    },
     "Sends it away. It keeps its name, look and parts.": {
       "kind": "Text",
       "translation": "将其解散。其名称、外观和部位配置仍会保留。"
@@ -5571,6 +5763,10 @@
       "kind": "Text",
       "translation": "带我看看"
     },
+    "Show one.": {
+      "kind": "Text",
+      "translation": "测试显示一条通知。"
+    },
     "Show the menu": {
       "kind": "Text",
       "translation": "显示菜单"
@@ -5618,6 +5814,10 @@
     "Side by side": {
       "kind": "Text",
       "translation": "并肩"
+    },
+    "Side of the screen": {
+      "kind": "Text",
+      "translation": "屏幕侧边"
     },
     "Sideways": {
       "kind": "Text",
@@ -5698,6 +5898,10 @@
     "Some of your hands are off.": {
       "kind": "Text",
       "translation": "你的部分手部功能已关闭。"
+    },
+    "Somebody": {
+      "kind": "Text",
+      "translation": "某位玩家"
     },
     "Somebody is there right now.": {
       "kind": "Text",
@@ -6239,6 +6443,10 @@
       "kind": "Text",
       "translation": "箭头将移动对方。若对方使用 Entwine 1.8.1 或更高版本，对方画面也会同步显示。"
     },
+    "The arrows move them. Your pairs see it too.": {
+      "kind": "Text",
+      "translation": "箭头将移动对方。你的配对对象也能看到。"
+    },
     "The arrows move you. Your camera and name stay where you really are. Only on your screen.": {
       "kind": "Text",
       "translation": "箭头将移动你。你的镜头和名字会留在实际位置。仅在你自己的画面上生效。"
@@ -6254,6 +6462,14 @@
     "The arrows move you. Your camera and name stay where you really are. Their screen too, with Entwine 1.8.1 or newer.": {
       "kind": "Text",
       "translation": "箭头将移动你。你的镜头和名字会留在实际位置。若对方使用 Entwine 1.8.1 或更高版本，对方画面也会同步显示。"
+    },
+    "The arrows move you. Your camera and name stay where you really are. Your pairs see it too.": {
+      "kind": "Text",
+      "translation": "箭头将移动你。你的镜头和名字会留在实际位置。你的配对对象也能看到。"
+    },
+    "The bar on the Pairs page of the settings says who you pair with. By hand: only whom you ask yourself. Auto-ask also asks people your sync plugin syncs you with. Everyone pairs you with whoever near you picked it too, without a question, for as long as you are near each other.": {
+      "kind": "Text",
+      "translation": "设置中“配对”页面的进度条决定了你的配对范围。“手动配对”仅与你亲自请求的对象配对；“自动询问”还会询问与你通过同步插件同步的玩家；“所有人”则会在彼此靠近期间，与附近同样开启此项的玩家自动配对，无需询问。"
     },
     "The bone's size at full effect, along its X, Y and Z. 1: unchanged.": {
       "kind": "Text",
@@ -6334,6 +6550,10 @@
     "The game's animations cannot be read.": {
       "kind": "Text",
       "translation": "无法读取游戏动画。"
+    },
+    "The game's chat sounds, <se.1> to <se.16>. As loud as the game's system sounds.": {
+      "kind": "Text",
+      "translation": "游戏内置聊天提示音，<se.1> 至 <se.16>。音量与游戏系统音效一致。"
     },
     "The hand bone sits at the wrist.": {
       "kind": "Text",
@@ -6495,6 +6715,10 @@
       "kind": "Text",
       "translation": "对方的 Entwine 早于 1.9.1 版本，因此无法看到你们双方的互动。"
     },
+    "Their Entwine is from before 1.9.2.": {
+      "kind": "Text",
+      "translation": "对方的 Entwine 早于 1.9.2 版本。"
+    },
     "Their Entwine shows it from 1.8 on.": {
       "kind": "Text",
       "translation": "对方需要 Entwine 1.8 或更高版本才能显示此内容。"
@@ -6535,6 +6759,22 @@
       "kind": "Text",
       "translation": "在你的画面上，对方的手够不到那里。"
     },
+    "Their screen does not show Adjust of others.": {
+      "kind": "Text",
+      "translation": "对方的画面不会显示其他人的“调整”位置。"
+    },
+    "Their setup is here.": {
+      "kind": "Text",
+      "translation": "已收到对方的配置。"
+    },
+    "Their setup is not here yet.": {
+      "kind": "Text",
+      "translation": "尚未收到对方的配置。"
+    },
+    "Their setup is on its way.": {
+      "kind": "Text",
+      "translation": "正在接收对方的配置。"
+    },
     "Their setup just arrived.": {
       "kind": "Text",
       "translation": "刚刚收到对方的配置。"
@@ -6559,6 +6799,10 @@
       "kind": "Text",
       "translation": "对方不在你的“概览”列表中。"
     },
+    "They did not move.": {
+      "kind": "Text",
+      "translation": "对方未移动。"
+    },
     "They need Entwine with pairing on too.": {
       "kind": "Text",
       "translation": "对方也需要安装 Entwine 并开启配对功能。"
@@ -6567,9 +6811,21 @@
       "kind": "Text",
       "translation": "对方需要使用循环播放的情感动作或姿势。"
     },
+    "They rest until you pick Auto-ask again.": {
+      "kind": "Text",
+      "translation": "在你重新选择“自动询问”前，这些配对将保持休眠。"
+    },
     "They see it if that one is their pair too.": {
       "kind": "Text",
       "translation": "如果那个人也是对方的配对对象，对方就能看到。"
+    },
+    "They see what it does to your body.": {
+      "kind": "Text",
+      "translation": "对方可以看到它对你身体产生的效果。"
+    },
+    "They see where Adjust has you.": {
+      "kind": "Text",
+      "translation": "对方可以看到“调整”后你的位置。"
     },
     "They're no longer near, or you have the most pairs that fit.": {
       "kind": "Text",
@@ -6611,6 +6867,10 @@
       "kind": "Text",
       "translation": "该角色不在画面中，因此无可点击目标。"
     },
+    "This mailbox can't do that yet.": {
+      "kind": "Text",
+      "translation": "此信箱尚不支持该功能。"
+    },
     "This mailbox does not carry it.": {
       "kind": "Text",
       "translation": "此信箱不支持传输该内容。"
@@ -6634,6 +6894,10 @@
     "Times its usual size.": {
       "kind": "Text",
       "translation": "默认大小的倍率。"
+    },
+    "Times the usual few seconds. Requests stay until they run out.": {
+      "kind": "Text",
+      "translation": "默认几秒停留时间的倍率。请求通知会一直保留到超时。"
     },
     "Tip length": {
       "kind": "Text",
@@ -6915,6 +7179,10 @@
       "kind": "Text",
       "translation": "我的定位：接受方"
     },
+    "What a key just did, a round that is over, a request you sent.": {
+      "kind": "Text",
+      "translation": "快捷键刚刚触发的操作、已结束的回合、你发出的请求等提示。"
+    },
     "What an animation shows besides the two of you, such as lights, smoke or something in a hand.": {
       "kind": "Text",
       "translation": "动画除你们双方之外展示的额外元素，例如光效、烟雾或手持道具。"
@@ -7095,6 +7363,10 @@
       "kind": "Text",
       "translation": "当你们其中一方播放循环情感动作时，“概览”中对方的卡片上会出现“同步”和“调整”按钮。“同步”可让双方动作同时重新开始；“调整”可在当前位置基础上移动和旋转其中一方，其中的“对齐”可将一方精准重合到另一方位置。在“动画”标签页播放动画时，它会微调另一方的位置，并记住该调整供下次使用。"
     },
+    "While one of you plays a looping emote, their card on Overview has Sync and Adjust. Sync starts your emotes together. Adjust moves and turns one of you from where you are; its Line up puts one exactly on the other. In an animation from the Animations tab it moves the other one a bit, and that is kept for the next time. With a companion you pick who moves: them or you.": {
+      "kind": "Text",
+      "translation": "当你们其中一方播放循环情感动作时，“概览”中对方的卡片上会出现“同步”和“调整”按钮。“同步”可让双方动作同时重新开始；“调整”可在当前位置基础上移动和旋转其中一方，其中的“对齐”可将一方精准重合到另一方位置。在“动画”标签页播放动画时，它会微调另一方的位置，并记住该调整供下次使用。与同伴互动时，你可以选择移动对方还是移动自己。"
+    },
     "While one of you plays a looping emote, their card on Overview has Sync and Line up. Sync starts your emotes together. Line up moves one of you onto the other.": {
       "kind": "Text",
       "translation": "当你们中有人播放循环情感动作时，“总览”中对方的卡片会出现“同步”和“对齐”按钮。“同步”可让双方动作同时起播，“对齐”可将其中一方移动到另一方位置上。"
@@ -7134,6 +7406,10 @@
     "Whoever it is done to is not in sight here.": {
       "kind": "Text",
       "translation": "该互动的目标对象当前不在视野内。"
+    },
+    "Whoever near you picked this too sees your setup, companions and dances, without a question. Nobody checks who is who, and anyone who knows your name can look up that you use Entwine: see it as public.": {
+      "kind": "Text",
+      "translation": "附近同样开启此项的玩家无需询问即可看到你的配置、同伴和舞蹈。此模式不会验证身份，任何知道你名字的人都能查到你正在使用 Entwine：请将其视为完全公开。"
     },
     "Whoever you touch keeps it to themself.": {
       "kind": "Text",
@@ -7179,6 +7455,10 @@
       "kind": "Text",
       "translation": "按住 Ctrl 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。与你自己的开关同步。"
     },
+    "With Everyone, see what you show as public. You can keep somebody away, or pair with them for real.": {
+      "kind": "Text",
+      "translation": "使用“所有人”模式时，请将你展示的内容视为公开可见。你可以屏蔽某人，或与其建立正式配对。"
+    },
     "With Shift held, hands and feet go on the ground, walls and furniture too, and stay there.\nOff: only people, and what is on a thing lets go.": {
       "kind": "Text",
       "translation": "按住 Shift 键时，手和脚也可搭在地面、墙壁和家具上并留在那里。\n关闭：仅限触摸角色，且当前搭在物体上的手脚会松开。"
@@ -7206,6 +7486,10 @@
     "With no looping animation to slow, the hips move at the pace by themselves.": {
       "kind": "Text",
       "translation": "没有可调速的循环动画时，臀部会按当前节奏自行摆动。"
+    },
+    "With pair requests, being found or Auto-ask on: lookups for players near you. These come from names, so whoever runs the mailbox and has a list of names could tell who is near you.": {
+      "kind": "Text",
+      "translation": "开启配对请求、允许被发现或“自动询问”时，插件会查询附近的玩家。查询基于角色名进行，因此拥有角色名列表的信箱运营者可能会借此得知你身边有哪些玩家。"
     },
     "With pair requests, being found or auto-pair on: lookups for players near you. These come from names, so whoever runs the mailbox and has a list of names could tell who is near you.": {
       "kind": "Text",
@@ -7255,6 +7539,18 @@
       "kind": "Text",
       "translation": "你和好友通过加密的在线中转信箱共享配置。关闭后，Entwine 不会连接任何网络服务。"
     },
+    "You and a friend share your setups through a locked mailbox online. Off: Entwine connects to nothing.\nEach stage does what the one before does, and more. With a lower one picked, pairs from Auto-ask rest: they stay on the list and are back when you pick it again.": {
+      "kind": "Text",
+      "translation": "你和好友通过在线加密信箱共享配置。关闭：Entwine 不连接任何网络。\n每个级别都包含前一级别的功能并进一步扩展。若调低级别，通过“自动询问”添加的配对会进入休眠：它们仍保留在列表中，重新开启该级别后会恢复。"
+    },
+    "You and a friend share your setups through a locked mailbox online. Off: Entwine connects to nothing. Each stage does what the one before does, and more. With a lower one picked, pairs from Auto-ask rest: they stay on the list and are back when you pick it again.": {
+      "kind": "Text",
+      "translation": "你和好友通过在线加密信箱共享配置。关闭：Entwine 不连接任何网络。每个级别都包含前一级别的功能并进一步扩展。若调低级别，通过“自动询问”添加的配对会进入休眠：它们仍保留在列表中，重新开启该级别后会恢复。"
+    },
+    "You and somebody are paired.": {
+      "kind": "Text",
+      "translation": "你已与某位玩家完成配对。"
+    },
     "You are Giver and Receiver at once, so the part you added works.": {
       "kind": "Text",
       "translation": "你同时担任主动方与接受方，因此你添加的部位可以生效。"
@@ -7298,6 +7594,10 @@
     "You both accepted. One moment.": {
       "kind": "Text",
       "translation": "双方均已接受，请稍候。"
+    },
+    "You both have adult content on with Everyone.": {
+      "kind": "Text",
+      "translation": "你们双方都开启了“所有人”模式成人内容。"
     },
     "You can change this any time on Body.": {
       "kind": "Text",
@@ -7403,6 +7703,10 @@
       "kind": "Text",
       "translation": "你在这里。"
     },
+    "You kept them away from Everyone.": {
+      "kind": "Text",
+      "translation": "你已在“所有人”模式中屏蔽了对方。"
+    },
     "You kept trying to move, so Stay in place is off.": {
       "kind": "Text",
       "translation": "由于你持续尝试移动，已自动关闭“原地固定”。"
@@ -7423,6 +7727,10 @@
       "kind": "Text",
       "translation": "你需要使用循环播放的情感动作或姿势。"
     },
+    "You pair by asking. Both of you say yes.": {
+      "kind": "Text",
+      "translation": "通过发起请求来配对，需要双方同意。"
+    },
     "You picked Just touch. Nothing goes in.": {
       "kind": "Text",
       "translation": "你选择了“仅触碰”，不会发生进入互动。"
@@ -7430,6 +7738,10 @@
     "You played one": {
       "kind": "Text",
       "translation": "你播放了一个动画"
+    },
+    "You removed them, said no, or let the question run out. Auto-ask leaves them alone.": {
+      "kind": "Text",
+      "translation": "你曾移除、拒绝过对方，或让询问超时。“自动询问”将不再打扰对方。"
     },
     "You set the pace.": {
       "kind": "Text",
@@ -7547,9 +7859,17 @@
       "kind": "Text",
       "translation": "自定义模型：单位为米的 .obj 文件，底部朝下、尖端朝上直立放置。同目录下可附带同名 .json 文件，用于指定进入方式与自定义材质外观。"
     },
+    "Your pair sees the same, and your other pairs near can see where Adjust has you.": {
+      "kind": "Text",
+      "translation": "你的配对对象会看到同样的效果，附近的其他配对对象也能看到“调整”后你的位置。"
+    },
     "Your pair sees the same.": {
       "kind": "Text",
       "translation": "你的配对对象看到的画面与你一致。"
+    },
+    "Your pair shares the pace and the climax, and your other pairs near see and hear it too, with adult content on. Also when you are on your own. Want to see cum? Switch it on in its card on the Intimate tab. It needs Penumbra.": {
+      "kind": "Text",
+      "translation": "你的配对对象会同步感受节奏与高潮；开启成人内容后，附近的其他配对对象也能看到并听到（独自进行时同样如此）。想看到射精效果？请在“亲密”标签页对应的卡片中开启。此功能需要 Penumbra。"
     },
     "Your pair shares the pace and the climax. Want to see cum? Switch it on in its card on the Intimate tab. It needs Penumbra.": {
       "kind": "Text",
@@ -7638,6 +7958,10 @@
     "a part from a mod and a part from a mod": {
       "kind": "Text",
       "translation": "两个来自 Mod 的部位"
+    },
+    "a sync plugin": {
+      "kind": "Text",
+      "translation": "同步插件"
     },
     "a thing": {
       "kind": "Text",
@@ -7778,6 +8102,10 @@
     "both": {
       "kind": "Text",
       "translation": "双向"
+    },
+    "both moved together": {
+      "kind": "Text",
+      "translation": "双方同步移动"
     },
     "brings the intimate menu back": {
       "kind": "Text",
@@ -9175,6 +9503,10 @@
       "kind": "Selectable",
       "translation": "前戏"
     },
+    "watches": {
+      "kind": "Text",
+      "translation": "观看中"
+    },
     "what": {
       "kind": "Text",
       "translation": "内容"
@@ -9440,6 +9772,11 @@
       "kind": "Text",
       "template": "A hold stays where you let go, hand or foot. Hold again to move it.\n{0} as you let go: the other way, for that hold.",
       "translation": "无论是手还是脚，松开后都会保持按住原处；再次按住即可移动。\n松开时按住 {0}：本次按住改为相反模式。"
+    },
+    {
+      "kind": "Text",
+      "template": "Adjust is on with {0} too. Move yourself there.",
+      "translation": "与 {0} 也同时开启了“调整”。请在那里移动你自己。"
     },
     {
       "kind": "Text",
@@ -9888,6 +10225,11 @@
     },
     {
       "kind": "Text",
+      "template": "Keep {0} away. You can let them back below.",
+      "translation": "屏蔽 {0}。你可以在下方解除屏蔽。"
+    },
+    {
+      "kind": "Text",
       "template": "L foot · own {0}",
       "translation": "左脚 · 自己的{0}"
     },
@@ -10015,6 +10357,11 @@
       "kind": "Text",
       "template": "Moves {0} 1 cm up. Shift: 5 cm.",
       "translation": "将 {0} 向上移动 1 cm。按住 Shift：5 cm。"
+    },
+    {
+      "kind": "Text",
+      "template": "Near you through Everyone ({0:num})",
+      "translation": "通过“所有人”配对的附近玩家（{0:num}）"
     },
     {
       "kind": "Text",
@@ -10338,6 +10685,11 @@
     },
     {
       "kind": "Text",
+      "template": "Puts {0} back.",
+      "translation": "解除对 {0} 的屏蔽。"
+    },
+    {
+      "kind": "Text",
       "template": "R foot · own {0}",
       "translation": "右脚 · 自己的{0}"
     },
@@ -10383,6 +10735,11 @@
     },
     {
       "kind": "Text",
+      "template": "Request sent. Waiting for {0}, up to three minutes.",
+      "translation": "请求已发送。正在等待 {0} 回复，最长等待三分钟。"
+    },
+    {
+      "kind": "Text",
       "template": "Right click: back to {0}, as it comes.",
       "translation": "右键点击：恢复为默认（{0}）。"
     },
@@ -10410,6 +10767,11 @@
       "kind": "Text",
       "template": "Send {0} a pair request.",
       "translation": "向 {0} 发送配对请求。"
+    },
+    {
+      "kind": "Text",
+      "template": "Sends {0} a pair request. Then you stay paired, and everything you allow your pairs goes.",
+      "translation": "向 {0} 发送配对请求。同意后你们将保持正式配对，并同步你允许配对对象查看的所有内容。"
     },
     {
       "kind": "Text",
@@ -10938,6 +11300,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num} players kept away.",
+      "translation": "已屏蔽 {0:num} 名玩家。"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num} plugs, 1 socket, 1 hand",
       "translation": "{0:num} 个插入端、1 个受入端、1 只手"
     },
@@ -11015,6 +11382,16 @@
       "kind": "Text",
       "template": "{0} (synced through your sync plugin) also uses Entwine. Pair with them?",
       "translation": "{0}（已通过你的同步插件同步）也在使用 Entwine。要与对方配对吗？"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} (synced through {1}) also uses Entwine. Send them a pair request?",
+      "translation": "{0}（通过 {1} 同步）也在使用 Entwine。是否向对方发送配对请求？"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} (synced through {1}) wants to pair with you in Entwine.",
+      "translation": "{0}（通过 {1} 同步）希望在 Entwine 中与你配对。"
     },
     {
       "kind": "DtrText",
