@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.2.24.0",
+  "pluginVersion": "0.2.25.0",
   "entries": {
     "  (worn now)": {
       "kind": "Selectable",
@@ -1691,6 +1691,10 @@
       "kind": "Selectable",
       "translation": "黑衣森林冰饮"
     },
+    "Black and gold": {
+      "kind": "Selectable",
+      "translation": "黑金色"
+    },
     "Black and pink": {
       "kind": "Selectable",
       "translation": "黑粉配色"
@@ -2010,6 +2014,10 @@
     "Bouncy": {
       "kind": "Combo",
       "translation": "Q弹"
+    },
+    "Bouquet": {
+      "kind": "DrawListText",
+      "translation": "花束礼花"
     },
     "Bourbon": {
       "kind": "DrawListText",
@@ -3654,6 +3662,10 @@
     "Crouch to the shaft": {
       "kind": "Checkbox",
       "translation": "下蹲对准肉棒"
+    },
+    "Crown": {
+      "kind": "DrawListText",
+      "translation": "皇冠礼花"
     },
     "Ctrl": {
       "kind": "Button",
@@ -10207,6 +10219,10 @@
       "kind": "Text",
       "translation": "下一局"
     },
+    "Night blue": {
+      "kind": "Selectable",
+      "translation": "夜蓝色"
+    },
     "Nipple chain": {
       "kind": "Button",
       "translation": "乳链"
@@ -13879,6 +13895,10 @@
       "kind": "Text",
       "translation": "坐下时：镜头降低"
     },
+    "Saturn": {
+      "kind": "DrawListText",
+      "translation": "土星礼花"
+    },
     "Save": {
       "kind": "Button",
       "translation": "保存"
@@ -14385,7 +14405,7 @@
     },
     "Shots": {
       "kind": "DrawListText",
-      "translation": "一口烈酒"
+      "translation": "数量"
     },
     "Shoulder goes with it": {
       "kind": "Text",
@@ -14910,10 +14930,6 @@
     "Slappy & Grabby is free, but development takes time and running the server costs money. Please consider supporting!": {
       "kind": "Text",
       "translation": "Slappy & Grabby 完全免费，但开发耗费心血且服务器运行需要成本。欢迎赞助支持！"
-    },
-    "Slappy & Grabby: 0 pairs nearby": {
-      "kind": "DtrTooltip",
-      "translation": "Slappy & Grabby：附近 0 位配对好友"
     },
     "Slappy & Grabby: sync is off": {
       "kind": "DtrTooltip",
@@ -15727,6 +15743,10 @@
       "kind": "Text",
       "translation": "条纹"
     },
+    "Strobe": {
+      "kind": "DrawListText",
+      "translation": "频闪礼花"
+    },
     "Strokes": {
       "kind": "Text",
       "translation": "抽插"
@@ -15838,6 +15858,10 @@
     "Support log": {
       "kind": "Text",
       "translation": "支持日志"
+    },
+    "Surprise": {
+      "kind": "DrawListText",
+      "translation": "惊喜礼花"
     },
     "Surprised": {
       "kind": "Combo",
@@ -23553,7 +23577,12 @@
     },
     {
       "kind": "DtrTooltip",
-      "template": "Slappy & Grabby: {0:num} paired near you",
+      "template": "Slappy & Grabby: {0:num} pair nearby",
+      "translation": "Slappy & Grabby：附近有 {0:num} 人已配对"
+    },
+    {
+      "kind": "DtrTooltip",
+      "template": "Slappy & Grabby: {0:num} pairs nearby",
       "translation": "Slappy & Grabby：附近有 {0:num} 人已配对"
     },
     {
