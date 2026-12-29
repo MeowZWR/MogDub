@@ -1464,6 +1464,10 @@
       "kind": "Text",
       "translation": "与其他玩家联机播放需要 Slappy & Grabby 0.1.1934 或更高版本，并由其权限设置决定谁可以向你发起请求。"
     },
+    "Playlist": {
+      "kind": "DrawListText",
+      "translation": "播放列表"
+    },
     "Playlists": {
       "kind": "Text",
       "translation": "播放列表"
