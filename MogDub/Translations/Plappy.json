@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Plappy",
-  "pluginVersion": "1.1.0.0",
+  "pluginVersion": "1.1.2.0",
   "entries": {
     " at the loop": {
       "kind": "Text",
@@ -30,6 +30,10 @@
     "6 people": {
       "kind": "Combo",
       "translation": "6 人"
+    },
+    "A Glamourer design a copy of you wears.": {
+      "kind": "Text",
+      "translation": "你的分身所穿戴的 Glamourer 外观方案。"
     },
     "A Glamourer design the added partner wears over that.": {
       "kind": "Text",
@@ -62,6 +66,10 @@
     "A partner couldn't be spawned: there is no room for another actor.": {
       "kind": "Text",
       "translation": "无法生成搭档：场景中已没有容纳更多角色的空间。"
+    },
+    "A partner is in GPose.": {
+      "kind": "Text",
+      "translation": "有搭档正处于集体动作（GPose）中。"
     },
     "A partner to add, in GPose or outside it, with a name and a look of their own.": {
       "kind": "Text",
@@ -249,6 +257,10 @@
       "kind": "Combo",
       "translation": "自动"
     },
+    "Automatic turns the role when the bodies only meet that way. For an overlapping standing hug or kiss it also adjusts the spacing. The other choices keep your own placement and let you set the turn below.": {
+      "kind": "Text",
+      "translation": "“自动”会在只有转身才能贴合身体时自动旋转角色朝向。对于会穿模重叠的站姿拥抱或亲吻，它还会自动调整间距。其他选项则会保留你自己的站位，并允许你在下方手动设置朝向角度。"
+    },
     "Automatic, Plappy turns this role around when the bodies only meet that way. The other two keep it as the mod has it, or turned, and let you set the turn below.": {
       "kind": "Text",
       "translation": "设为“自动”时，若仅在转身状态下角色才能正确贴合，Plappy 会自动翻转此角色位的朝向。另外两项则会保持模组原始朝向或固定翻转，并允许你在下方手动设置旋转角度。"
@@ -274,6 +286,14 @@
     "Back to where you were before you moved yourself. A saved position is kept.": {
       "kind": "Text",
       "translation": "回到你手动移动之前的位置。已保存的位置仍会保留。"
+    },
+    "Better automatic picks: who faces which way, and who gives, who receives and where for a DPS. Standing hugs and kisses that would overlap are moved apart. What you set under Edit roles stays.": {
+      "kind": "Text",
+      "translation": "优化了自动分配逻辑：包括各角色朝向、攻受分配，以及 DPS（双插场景）中的站位分配。会穿模重叠的站姿拥抱与亲吻现会自动拉开间距。你在“编辑角色”中手动进行的设置将保持不变。"
+    },
+    "Big": {
+      "kind": "Text",
+      "translation": "大"
     },
     "Big animation packs no longer lose animations: everything in them is listed, and emotes that don't pair up become animations of their own.": {
       "kind": "Text",
@@ -312,6 +332,10 @@
     "Categories": {
       "kind": "Text",
       "translation": "分类"
+    },
+    "Chair animations use a real chair: stand near a seat, and everyone in a chair role sits down on it. The others line up with whoever started the animation. Without a seat nearby, it plays on the ground as before.": {
+      "kind": "Text",
+      "translation": "座椅类动画现会使用真实座椅：站在座位附近时，所有处于座椅角色位的玩家都会直接坐上去，其余角色则会与发起动画的玩家对齐。如果附近没有座位，则仍像以前一样在地面播放。"
     },
     "Clean up": {
       "kind": "Text",
@@ -445,9 +469,17 @@
       "kind": "Text",
       "translation": "拖动角色身上的箭头进行移动，拖动圆环进行旋转。其他人会通过 Simple Heels 看到你的位置变化。"
     },
+    "Drag the arrows to move or the ring to turn. Each partner moves through their own Simple Heels. All turns the group around you.": {
+      "kind": "Text",
+      "translation": "拖动箭头进行移动，拖动圆环进行旋转。每位搭档均通过各自的 Simple Heels 进行位置偏移。“全部”模式将以你为中心旋转整组角色。"
+    },
     "Drag to lift or lower. Shift is slower.": {
       "kind": "Text",
       "translation": "拖动以升高或降低。按住 Shift 可慢速微调。"
+    },
+    "Drag to move across the ground as the camera sees it. Drag farther to move faster. Shift is slower.": {
+      "kind": "Text",
+      "translation": "按当前视角方向拖动以在地面上平移。拖动得越远，移动速度越快。按住 Shift 键可减慢速度。"
     },
     "Drag to move across the ground, as the camera sees it: the further, the faster. Shift is slower.": {
       "kind": "Text",
@@ -456,6 +488,10 @@
     "Drift": {
       "kind": "Text",
       "translation": "缓动"
+    },
+    "Droplets land on the control panel when someone in the animation climaxes. This needs a coming update of Slappy & Grabby.": {
+      "kind": "Text",
+      "translation": "当动画中有角色达到高潮时，控制面板上会溅落液滴。此功能需要等待 Slappy & Grabby 的后续更新支持。"
     },
     "Each folder": {
       "kind": "CollapsingHeader",
@@ -550,6 +586,10 @@
       "kind": "Text",
       "translation": "修复：在 GPose 中，单次情感动作播完第一轮后，自己角色可能卡在静止状态的问题（尤其在进入 GPose 前曾执行过该动作时）。"
     },
+    "Fixed: Moving could stay blocked when the game missed the emote at the start of an animation.": {
+      "kind": "Text",
+      "translation": "修复：当动画开始时游戏未能成功触发情感动作，可能导致移动一直被锁定的问题。"
+    },
     "Fixed: Moving yourself with Simple Heels moved your partners too.": {
       "kind": "Text",
       "translation": "修复：使用 Simple Heels 移动自己时，搭档也会跟着移动的问题。"
@@ -561,6 +601,10 @@
     "Fixed: Opening GPose during an animation with a DPS could restart it on your GPose copies.": {
       "kind": "Text",
       "translation": "修复：在带有 DPS 的动画播放期间打开 GPose 时，GPose 中的角色副本会重新触发该动画的问题。"
+    },
+    "Fixed: Partners could be out of step after a climax from Slappy & Grabby.": {
+      "kind": "Text",
+      "translation": "修复：在触发 Slappy & Grabby 的高潮效果后，搭档之间的动画可能出现不同步的问题。"
     },
     "Fixed: Saved positions didn't use the pose's shoe height. Positions saved in 1.0.1 while sitting in heels now come back lower by the shoe height.": {
       "kind": "Text",
@@ -613,6 +657,10 @@
     "Fixed: With an animation from a very large mod picked, the game could stutter once a second.": {
       "kind": "Text",
       "translation": "修复：选中来自超大型模组的动画时，游戏可能每秒卡顿一次的问题。"
+    },
+    "Fixed: With mods that come in versions for different body sizes, the two roles could play different versions.": {
+      "kind": "Text",
+      "translation": "修复：对于包含多种体型版本的模组，两个角色可能会播放不同版本动画的问题。"
     },
     "Fixed: With three or more people, a place you saved while joining could keep an animation from starting when someone else started it.": {
       "kind": "Text",
@@ -711,6 +759,10 @@
       "kind": "MenuItem",
       "translation": "隐藏"
     },
+    "Hide Move for this loop.": {
+      "kind": "Text",
+      "translation": "在本次循环动作中隐藏“移动”面板。"
+    },
     "Hides this; the animation goes on. /plappy shows it again.": {
       "kind": "Text",
       "translation": "隐藏此面板，动画将继续播放。输入 /plappy 可重新打开。"
@@ -719,6 +771,10 @@
       "kind": "Text",
       "translation": "按住 Ctrl 并点击以删除"
     },
+    "Hotfix for consent in GPose.": {
+      "kind": "Text",
+      "translation": "紧急修复了集体动作（GPose）中的同意机制。"
+    },
     "How far into the animation a GPose picture is taken.": {
       "kind": "Text",
       "translation": "在动画播放到什么进度时拍摄 GPose 预览图。"
@@ -726,6 +782,10 @@
     "How far the pad, the lever and the dial move and turn. Right-click for 100 %.": {
       "kind": "Text",
       "translation": "设置平面控制板、高度拉杆和旋转拨盘的移动与旋转幅度。右键点击可重置为 100 %。"
+    },
+    "How far the pad, the lever and the dial move and turn. Right-click for 30 %.": {
+      "kind": "Text",
+      "translation": "控制平移面板、升降拉杆和旋转拨盘的移动与旋转幅度。右键点击可重置为 30%。"
     },
     "How far this role plays ahead of the first one.": {
       "kind": "Text",
@@ -895,6 +955,10 @@
       "kind": "Text",
       "translation": "男性"
     },
+    "Many more partner animations are found, above all in big compilation packs and in mods that put both roles into their options. Fewer solo poses are listed as partner ones.": {
+      "kind": "Text",
+      "translation": "现在能够识别出更多搭档动画，尤其是大型合集包以及将双人角色位整合在同一选项中的模组。同时减少了单人姿势被误列为搭档动画的情况。"
+    },
     "Many more partner animations are found: Plappy now goes by your Penumbra folders too (2P, 3P and so on), not only by the mods' names. Set yours under Partner folders in the settings.": {
       "kind": "Text",
       "translation": "可识别更多搭档动画：Plappy 现在不仅根据模组名称识别，还会根据你的 Penumbra 文件夹（如 2P、3P 等）进行识别。你可以在设置的“搭档文件夹”中进行配置。"
@@ -947,9 +1011,25 @@
       "kind": "Text",
       "translation": "移动你的角色或 Plappy 添加的搭档"
     },
+    "Move your partners during a shared animation: under Move, pick yourself, a partner by name, or All. Whoever started it and each partner you move need this version. To keep partners from moving you, turn off Line up with Simple Heels in the settings.": {
+      "kind": "Text",
+      "translation": "在多人共享动画期间移动你的搭档：在“移动”面板中，可以选择自己、按名称选择某位搭档或选择“全部”。动画发起者以及你希望移动的每位搭档都需要使用此版本。若不想被搭档移动，请在设置中关闭“使用 Simple Heels 对齐”。"
+    },
+    "Moves all your partners together. You stay in place.": {
+      "kind": "Text",
+      "translation": "同时移动所有搭档，你本人保持原地不动。"
+    },
     "Moves everyone together.": {
       "kind": "Text",
       "translation": "同时移动所有角色。"
+    },
+    "Moves everyone together. Turn the group around you.": {
+      "kind": "Text",
+      "translation": "同时移动所有人，并以你为中心旋转整组角色。"
+    },
+    "Moves only you.": {
+      "kind": "Text",
+      "translation": "仅移动你本人。"
     },
     "Moving yourself needs Simple Heels.": {
       "kind": "Text",
@@ -990,6 +1070,10 @@
     "New setting: Mute the animation's sounds. Only you hear the silence: sync plugins don't send it to others.": {
       "kind": "Text",
       "translation": "新增设置：静音动画自带音效。此静音仅对你本地生效，同步插件不会将其同步给他人。"
+    },
+    "New setting: Show Move for loops outside Plappy. A small overlay lets you move and turn yourself with Simple Heels when you start a looping emote, sit or lie down without Plappy. It is off at first.": {
+      "kind": "Text",
+      "translation": "新增设置：为 Plappy 外的循环动作显示移动面板。开启后，当你在不使用 Plappy 的情况下执行循环情感动作、坐下或躺下时，会弹出一个小型悬浮面板，方便你通过 Simple Heels 移动和旋转自己。此项默认关闭。"
     },
     "New: put together an animation from any two mods": {
       "kind": "Text",
@@ -1072,6 +1156,10 @@
       "kind": "Text",
       "translation": "队列为空。"
     },
+    "Of the people around you, only your party and friends can take part.": {
+      "kind": "Text",
+      "translation": "在周围的玩家中，仅限你的小队成员和好友可以参与。"
+    },
     "Off, a wireframe moves while the mouse is on it.": {
       "kind": "Text",
       "translation": "关闭后，线框动画仅在鼠标悬停时播放。"
@@ -1146,6 +1234,10 @@
     "Outside GPose, only you and partners Plappy added can take part.": {
       "kind": "Text",
       "translation": "在 GPose 之外，只有你自己和 Plappy 添加的搭档可以参与。"
+    },
+    "Partner": {
+      "kind": "Text",
+      "translation": "搭档"
     },
     "Partner animations": {
       "kind": "Text",
@@ -1288,6 +1380,10 @@
       "kind": "Text",
       "translation": "Plappy 用于查找并播放你 Penumbra 模组中的动画。"
     },
+    "Plappy has an icon.": {
+      "kind": "Text",
+      "translation": "Plappy 现在拥有专属图标了。"
+    },
     "Plappy now needs Slappy & Grabby 0.1.1934 or newer, for playing with others, for DPS and for the control panel's buttons.": {
       "kind": "Text",
       "translation": "Plappy 现已需要 Slappy & Grabby 0.1.1934 或更高版本，以支持联机播放、DPS 以及控制面板中的相关按钮。"
@@ -1307,6 +1403,10 @@
     "Plappy settings": {
       "kind": "WindowTitle",
       "translation": "Plappy 设置"
+    },
+    "Plappy: Move": {
+      "kind": "WindowTitle",
+      "translation": "Plappy：移动"
     },
     "Plappy: now playing": {
       "kind": "WindowTitle",
@@ -1472,6 +1572,10 @@
       "kind": "Text",
       "translation": "重置"
     },
+    "Reset your temporary Simple Heels offset.": {
+      "kind": "Text",
+      "translation": "重置你的临时 Simple Heels 偏移。"
+    },
     "Right hand": {
       "kind": "Text",
       "translation": "右手"
@@ -1616,6 +1720,14 @@
     "Settle time": {
       "kind": "Text",
       "translation": "稳定时间"
+    },
+    "Show Move for loops outside Plappy": {
+      "kind": "Checkbox",
+      "translation": "为 Plappy 外的循环动作显示移动面板"
+    },
+    "Show a small pad, lever and dial when you start a looping emote, sit or lie down outside Plappy. Move and turn yourself with Simple Heels. Close the overlay to hide it for that loop.": {
+      "kind": "Text",
+      "translation": "当你在 Plappy 之外执行循环情感动作、坐下或躺下时，显示包含平移面板、升降拉杆和旋转拨盘的小型悬浮面板，以便通过 Simple Heels 移动和旋转自己。关闭该悬浮面板即可在本次循环期间将其隐藏。"
     },
     "Show again": {
       "kind": "MenuItem",
@@ -1873,6 +1985,14 @@
       "kind": "Text",
       "translation": "其余内容将在 GPose 之外播放。"
     },
+    "The sensitivity slider for moving now starts at 30 % and goes up to 100 %.": {
+      "kind": "Text",
+      "translation": "移动灵敏度滑块的范围现已调整为 30% 至 100%。"
+    },
+    "The two upright poses overlap. Plappy lines them up horizontally. Choose As authored in Edit roles to keep the original positions.": {
+      "kind": "Text",
+      "translation": "这两个站立姿势存在重叠，Plappy 已将它们水平对齐拉开。如需保留原始位置，请在“编辑角色”中选择“按原作者设定”。"
+    },
     "Their game doesn't know this animation.": {
       "kind": "Text",
       "translation": "对方游戏中没有找到此动画。"
@@ -1939,6 +2059,10 @@
       "kind": "MenuItem",
       "translation": "使用本地图片"
     },
+    "Use a temporary offset to line up when you join an animation. Partners in a shared animation can also move you with Move, even when you started it. Your sync plugin shows the offset to everyone. Turn this off to decline partner moves.": {
+      "kind": "Text",
+      "translation": "加入动画时使用临时偏移来进行对齐。在共享动画中，搭档也可以通过“移动”功能调整你的位置（即使动画是由你发起的）。你的同步插件会将该偏移显示给所有人。关闭此项即可拒绝被搭档移动。"
+    },
     "Use your real emotes and poses": {
       "kind": "Checkbox",
       "translation": "使用真实情感动作与姿势"
@@ -1951,6 +2075,10 @@
       "kind": "Text",
       "translation": "正在等待所有人…"
     },
+    "Waiting for the connection to your partner.": {
+      "kind": "Text",
+      "translation": "正在等待与搭档建立连接。"
+    },
     "Waiting for the others.": {
       "kind": "Text",
       "translation": "正在等待其他成员。"
@@ -1958,6 +2086,10 @@
     "Waiting for your partner to accept…": {
       "kind": "Text",
       "translation": "正在等待搭档接受…"
+    },
+    "Waiting for your partner to appear.": {
+      "kind": "Text",
+      "translation": "正在等待搭档出现。"
     },
     "Waiting: ": {
       "kind": "Text",
@@ -2086,6 +2218,10 @@
     "Your partner moved.": {
       "kind": "Text",
       "translation": "你的搭档移动了位置。"
+    },
+    "Your partner needs a compatible Plappy, Line up with Simple Heels and a looping emote or seated pose.": {
+      "kind": "Text",
+      "translation": "你的搭档需要安装兼容版本的 Plappy、开启“使用 Simple Heels 对齐”，并处于循环情感动作或坐姿状态。"
     },
     "Your partner presets couldn't be read.": {
       "kind": "Text",
@@ -2312,6 +2448,11 @@
       "template": "Doze {0} + Doze {1}",
       "translation": "打盹 {0} + 打盹 {1}",
       "pinned": true
+    },
+    {
+      "kind": "Text",
+      "template": "Facing: {0} is turned around and moved {1:num} cm, automatic",
+      "translation": "朝向：{0} 已转身并移动 {1:num} 厘米（自动）"
     },
     {
       "kind": "Text",
