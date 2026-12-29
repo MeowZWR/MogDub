@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Vista",
-  "pluginVersion": "0.18.0.1",
+  "pluginVersion": "0.19.0.1",
   "entries": {
     "%.1f steps/s": {
       "kind": "PrintfFormat",
@@ -14,6 +14,10 @@
     "%.2f y/s": {
       "kind": "PrintfFormat",
       "translation": "%.2f 米/秒"
+    },
+    "%.3f y/s": {
+      "kind": "PrintfFormat",
+      "translation": "%.3f 米/秒"
     },
     "/vista opens the editor": {
       "kind": "CommandHelp",
@@ -39,6 +43,10 @@
       "kind": "MenuItem",
       "translation": "添加预设"
     },
+    "Add shape": {
+      "kind": "WindowTitle",
+      "translation": "添加形状"
+    },
     "Add to end": {
       "kind": "MenuItem",
       "translation": "添加到末尾"
@@ -55,13 +63,25 @@
       "kind": "Tooltip",
       "translation": "添加轨道或预设"
     },
+    "Add track, preset or shape": {
+      "kind": "Tooltip",
+      "translation": "添加轨道、预设或形状"
+    },
     "Add two points to shape timing.": {
       "kind": "Text",
       "translation": "添加两个点位以调整时间曲线。"
     },
+    "Aim": {
+      "kind": "Text",
+      "translation": "朝向"
+    },
     "Aim height": {
       "kind": "Text",
       "translation": "瞄准高度"
+    },
+    "Already on the ground": {
+      "kind": "Tooltip",
+      "translation": "已在地面上"
     },
     "Alt + drag to reorder": {
       "kind": "Tooltip",
@@ -99,6 +119,10 @@
       "kind": "WindowTitle",
       "translation": "镜头"
     },
+    "Camera size": {
+      "kind": "Text",
+      "translation": "相机大小"
+    },
     "Cancel": {
       "kind": "Button",
       "translation": "取消"
@@ -118,6 +142,10 @@
     "Choose folder": {
       "kind": "Tooltip",
       "translation": "选择文件夹"
+    },
+    "Circle": {
+      "kind": "Combo",
+      "translation": "圆形"
     },
     "Clean feed": {
       "kind": "MenuItem",
@@ -154,6 +182,10 @@
     "Count-in": {
       "kind": "Text",
       "translation": "倒计时"
+    },
+    "Create": {
+      "kind": "Button",
+      "translation": "创建"
     },
     "Custom": {
       "kind": "Combo",
@@ -195,6 +227,10 @@
       "kind": "Tooltip",
       "translation": "删除动作"
     },
+    "Delete actions": {
+      "kind": "Tooltip",
+      "translation": "删除动作"
+    },
     "Delete expression": {
       "kind": "Tooltip",
       "translation": "删除表情"
@@ -214,6 +250,10 @@
     "Delete target": {
       "kind": "Tooltip",
       "translation": "删除目标"
+    },
+    "Depth": {
+      "kind": "Text",
+      "translation": "深度"
     },
     "Direct cut": {
       "kind": "Tooltip",
@@ -286,6 +326,10 @@
     "End colour": {
       "kind": "Text",
       "translation": "结束颜色"
+    },
+    "End radius": {
+      "kind": "Text",
+      "translation": "结束半径"
     },
     "End rotation": {
       "kind": "Text",
@@ -491,6 +535,10 @@
       "kind": "Tooltip",
       "translation": "循环播放列表"
     },
+    "Loop-de-loop": {
+      "kind": "Combo",
+      "translation": "大回环"
+    },
     "Mask opacity": {
       "kind": "Text",
       "translation": "遮罩不透明度"
@@ -590,6 +638,10 @@
     "Ok": {
       "kind": "Button",
       "translation": "确定"
+    },
+    "Only in Edit": {
+      "kind": "Tooltip",
+      "translation": "仅限编辑模式"
     },
     "Open Timeline help": {
       "kind": "Tooltip",
@@ -691,6 +743,18 @@
       "kind": "WindowTitle",
       "translation": "点位"
     },
+    "Points": {
+      "kind": "Text",
+      "translation": "点数"
+    },
+    "Points per side": {
+      "kind": "Text",
+      "translation": "每边点数"
+    },
+    "Points per turn": {
+      "kind": "Text",
+      "translation": "每圈点数"
+    },
     "Pose": {
       "kind": "Text",
       "translation": "姿势"
@@ -707,9 +771,17 @@
       "kind": "Text",
       "translation": "主画面"
     },
+    "Radius": {
+      "kind": "Text",
+      "translation": "半径"
+    },
     "Ratio": {
       "kind": "Text",
       "translation": "比例"
+    },
+    "Re-centre": {
+      "kind": "Button",
+      "translation": "重新居中"
     },
     "Recorded aim": {
       "kind": "Selectable",
@@ -795,6 +867,10 @@
       "kind": "Tooltip",
       "translation": "右键点击以指定"
     },
+    "Rise": {
+      "kind": "Text",
+      "translation": "上升高度"
+    },
     "Roll": {
       "kind": "Tooltip",
       "translation": "滚转"
@@ -814,6 +890,10 @@
     "Run": {
       "kind": "Button",
       "translation": "奔跑"
+    },
+    "Run length": {
+      "kind": "Text",
+      "translation": "行进长度"
     },
     "Save as preset": {
       "kind": "Text",
@@ -867,6 +947,10 @@
       "kind": "Text",
       "translation": "抖动"
     },
+    "Shape": {
+      "kind": "Text",
+      "translation": "形状"
+    },
     "Show": {
       "kind": "Tooltip",
       "translation": "显示"
@@ -899,6 +983,14 @@
       "kind": "Text",
       "translation": "速度"
     },
+    "Spiral": {
+      "kind": "Combo",
+      "translation": "螺旋"
+    },
+    "Square": {
+      "kind": "Combo",
+      "translation": "方形"
+    },
     "Standing": {
       "kind": "Combo",
       "translation": "站姿"
@@ -910,6 +1002,10 @@
     "Start colour": {
       "kind": "Text",
       "translation": "起始颜色"
+    },
+    "Start radius": {
+      "kind": "Text",
+      "translation": "起始半径"
     },
     "Start slate": {
       "kind": "MenuItem",
@@ -990,6 +1086,10 @@
     "Turn with character": {
       "kind": "Checkbox",
       "translation": "随角色转向"
+    },
+    "Turns": {
+      "kind": "Text",
+      "translation": "圈数"
     },
     "Turns to face the target": {
       "kind": "Tooltip",
@@ -1079,6 +1179,10 @@
       "kind": "Tooltip",
       "translation": "实况时：显示所有界面"
     },
+    "Width": {
+      "kind": "Text",
+      "translation": "宽度"
+    },
     "With its points": {
       "kind": "MenuItem",
       "translation": "连同其点位"
@@ -1128,8 +1232,18 @@
     },
     {
       "kind": "Text",
+      "template": "Add to {0}",
+      "translation": "添加到 {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Chair Pose {0:num}",
       "translation": "椅坐姿势 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Character {0:num}",
+      "translation": "角色 {0}"
     },
     {
       "kind": "Tooltip",
@@ -1149,6 +1263,11 @@
     {
       "kind": "Tooltip",
       "template": "Delete action ({0})",
+      "translation": "删除动作 ({0})"
+    },
+    {
+      "kind": "Tooltip",
+      "template": "Delete actions ({0})",
       "translation": "删除动作 ({0})"
     },
     {
@@ -1387,6 +1506,11 @@
       "translation": "拔武待机姿势 {0:num}"
     },
     {
+      "kind": "Text",
+      "template": "{0:num} actions selected",
+      "translation": "已选择 {0} 个动作"
+    },
+    {
       "kind": "Tooltip",
       "template": "{0:num} s  ·  {1}  ·  {2:num} y/s",
       "translation": "{0} 秒  ·  {1}  ·  {2} 米/秒"
@@ -1405,6 +1529,16 @@
       "kind": "Combo",
       "template": "{0} (missing)",
       "translation": "{0}（缺失）"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} at {1:num} s",
+      "translation": "{0} 位于 {1} 秒"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} at {1} s",
+      "translation": "{0} 位于 {1} 秒"
     },
     {
       "kind": "Selectable",
