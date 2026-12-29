@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "GrabbySlappy",
-  "pluginVersion": "0.2.13.0",
+  "pluginVersion": "0.2.24.0",
   "entries": {
     "  (worn now)": {
       "kind": "Selectable",
@@ -34,6 +34,10 @@
     " got up, their seat's kept": {
       "kind": "Text",
       "translation": " 离开了座位，已为其保留位置"
+    },
+    " has no legal moves": {
+      "kind": "Text",
+      "translation": " 已无合法走法"
     },
     " offers a draw": {
       "kind": "Text",
@@ -266,6 +270,18 @@
     "8-ball for two or four.": {
       "kind": "Text",
       "translation": "双人或四人黑八台球。"
+    },
+    "8-ball pocketed": {
+      "kind": "Text",
+      "translation": "8号球落袋"
+    },
+    "8-ball pocketed early": {
+      "kind": "Text",
+      "translation": "8号球提前落袋"
+    },
+    "8-ball respotted": {
+      "kind": "Text",
+      "translation": "8号球复位"
     },
     "?  (asking)": {
       "kind": "Button",
@@ -523,6 +539,10 @@
       "kind": "Button",
       "translation": "接受一次"
     },
+    "Accept rematch": {
+      "kind": "Text",
+      "translation": "接受再战"
+    },
     "Across (toward the thumb)": {
       "kind": "Text",
       "translation": "横向（朝向拇指）"
@@ -582,6 +602,10 @@
     "Add": {
       "kind": "Button",
       "translation": "添加"
+    },
+    "Add a dare": {
+      "kind": "Text",
+      "translation": "添加大冒险"
     },
     "Add a preset": {
       "kind": "Button",
@@ -694,6 +718,10 @@
     "After a climax inside, or 2+ minutes of use.": {
       "kind": "Tooltip",
       "translation": "体内高潮后，或持续使用 2 分钟以上触发。"
+    },
+    "After each round, whoever lost the most gets one of these. Everybody can read the list before sitting down, and anybody may say no.": {
+      "kind": "Text",
+      "translation": "每局结束后，输得最多的人会抽中其中一项。入座前所有人都可以查看列表，任何人也都可以随时拒绝。"
     },
     "Again": {
       "kind": "Button",
@@ -1359,6 +1387,10 @@
       "kind": "Combo",
       "translation": "自动"
     },
+    "Automatic dealing for up to six players, including you.": {
+      "kind": "Text",
+      "translation": "最多可为六名玩家（包括你）自动发牌。"
+    },
     "Automatically crouch to align your chest with the shaft when starting.\nHold the Crouch key and scroll to adjust.": {
       "kind": "Text",
       "translation": "开始时自动下蹲，使胸部与阴茎对齐。\n按住下蹲键并滚动鼠标滚轮可进行微调。"
@@ -1378,6 +1410,10 @@
     "Available while in a DPS.": {
       "kind": "Text",
       "translation": "仅在 DPS 进行期间可用。"
+    },
+    "Awaiting bet": {
+      "kind": "Text",
+      "translation": "等待下注"
     },
     "Away from (+) / toward (-) the index finger, flat along the palm.": {
       "kind": "Tooltip",
@@ -1503,6 +1539,10 @@
       "kind": "Text",
       "translation": "香蕉、菠萝、奶油汽水、香草冰淇淋"
     },
+    "Banker": {
+      "kind": "Text",
+      "translation": "庄家"
+    },
     "Bar": {
       "kind": "Text",
       "translation": "吧台"
@@ -1603,6 +1643,14 @@
       "kind": "Text",
       "translation": "停止下注"
     },
+    "Betting time": {
+      "kind": "Text",
+      "translation": "下注时间"
+    },
+    "Betting time: No limit": {
+      "kind": "Text",
+      "translation": "下注时间：无限制"
+    },
     "Between thumb and fingertips.": {
       "kind": "Text",
       "translation": "用拇指和指尖捏住。"
@@ -1678,6 +1726,10 @@
     "Blackjack": {
       "kind": "Text",
       "translation": "21点"
+    },
+    "Blackjack pays 3 to 2": {
+      "kind": "Text",
+      "translation": "黑杰克赔率 3:2"
     },
     "Blackjack · Closed": {
       "kind": "Text",
@@ -1971,6 +2023,10 @@
       "kind": "Text",
       "translation": "白兰地、柑橘利口酒、柠檬（31%）"
     },
+    "Break even": {
+      "kind": "Text",
+      "translation": "不赚不赔"
+    },
     "Breast grip": {
       "kind": "CollapsingHeader",
       "translation": "胸部抓握"
@@ -2110,6 +2166,10 @@
     "Burst": {
       "kind": "MenuItem",
       "translation": "绽放"
+    },
+    "Bust": {
+      "kind": "Text",
+      "translation": "爆牌"
     },
     "Butt": {
       "kind": "Checkbox",
@@ -2271,6 +2331,10 @@
       "kind": "Button",
       "translation": "捕获我的表情"
     },
+    "Capture required": {
+      "kind": "Text",
+      "translation": "必须吃子"
+    },
     "Caramel": {
       "kind": "Selectable",
       "translation": "焦糖"
@@ -2411,6 +2475,22 @@
       "kind": "Selectable",
       "translation": "更改..."
     },
+    "Change the blackjack rules": {
+      "kind": "Text",
+      "translation": "修改 21 点规则"
+    },
+    "Change the poker rules": {
+      "kind": "Text",
+      "translation": "修改扑克规则"
+    },
+    "Change the roulette rules": {
+      "kind": "Text",
+      "translation": "修改轮盘规则"
+    },
+    "Change the rules": {
+      "kind": "Text",
+      "translation": "修改规则"
+    },
     "Changes apply from the next grab or slap. They are not saved: use Copy values and send them over.": {
       "kind": "Text",
       "translation": "修改将在下次抓取或拍打时生效。这些设置不会被保存：请点击“复制数值”并发送给开发者。"
@@ -2418,6 +2498,10 @@
     "Changes individual sound settings for the players in this list only. Search filters apply.": {
       "kind": "Text",
       "translation": "仅更改此列表中玩家的单独音效设置。受搜索筛选影响。"
+    },
+    "Changes start with the next round.": {
+      "kind": "Text",
+      "translation": "更改将在下一局生效。"
     },
     "Character": {
       "kind": "Text",
@@ -2447,9 +2531,17 @@
       "kind": "Text",
       "translation": "将军！请遮挡或吃掉进攻棋子"
     },
+    "Check! Block or capture": {
+      "kind": "Text",
+      "translation": "将军！请挡将或吃子"
+    },
     "Check! Get your king out of it": {
       "kind": "Text",
       "translation": "将军！请让你的王脱离威胁"
+    },
+    "Check! Protect your king": {
+      "kind": "Text",
+      "translation": "将军！请保护你的王"
     },
     "Check. 's move": {
       "kind": "Text",
@@ -2470,6 +2562,10 @@
     "Checkers": {
       "kind": "Text",
       "translation": "国际跳棋"
+    },
+    "Checkmate": {
+      "kind": "Text",
+      "translation": "将死"
     },
     "Checkmate.  wins": {
       "kind": "Text",
@@ -2511,6 +2607,10 @@
       "kind": "Text",
       "translation": "脸颊"
     },
+    "Cheeks  %.0f%%": {
+      "kind": "PrintfFormat",
+      "translation": "脸颊  %.0f%%"
+    },
     "Chef's Kiss": {
       "kind": "Combo",
       "translation": "主厨之吻"
@@ -2538,6 +2638,14 @@
     "Chilling": {
       "kind": "Text",
       "translation": "放松中"
+    },
+    "Chips": {
+      "kind": "Text",
+      "translation": "筹码"
+    },
+    "Chips / Net": {
+      "kind": "Text",
+      "translation": "筹码 / 净盈亏"
     },
     "Chocobo Float": {
       "kind": "Selectable",
@@ -2714,6 +2822,14 @@
     "Click a nipple to set the milk origin point (Esc to cancel)": {
       "kind": "Text",
       "translation": "点击乳头以设置乳汁喷出起点（按 Esc 取消）"
+    },
+    "Click again to close table": {
+      "kind": "Text",
+      "translation": "再次点击关闭牌桌"
+    },
+    "Click again to leave": {
+      "kind": "Text",
+      "translation": "再次点击离开"
     },
     "Click it on you... (Esc)": {
       "kind": "Button",
@@ -3170,6 +3286,10 @@
     "Come closer": {
       "kind": "Text",
       "translation": "再靠近一点"
+    },
+    "Come closer to sit": {
+      "kind": "Text",
+      "translation": "请靠近后再入座"
     },
     "Come up to the board.": {
       "kind": "Text",
@@ -3755,6 +3875,10 @@
       "kind": "CollapsingHeader",
       "translation": "四肢垂落"
     },
+    "Dares": {
+      "kind": "Text",
+      "translation": "大冒险"
+    },
     "Dark": {
       "kind": "Text",
       "translation": "深色"
@@ -3791,6 +3915,10 @@
       "kind": "Text",
       "translation": "发牌"
     },
+    "Deal for up to five players. Their cards stay hidden.": {
+      "kind": "Text",
+      "translation": "为最多五名玩家发牌，他们的手牌保持隐藏。"
+    },
     "Deal the flop": {
       "kind": "Text",
       "translation": "发翻牌"
@@ -3806,6 +3934,10 @@
     "Dealer": {
       "kind": "Text",
       "translation": "庄家"
+    },
+    "Dealer blackjack": {
+      "kind": "Text",
+      "translation": "庄家黑杰克"
     },
     "Dealer draws to 17. No splitting": {
       "kind": "Text",
@@ -3851,6 +3983,10 @@
       "kind": "DrawListText",
       "translation": "醒酒器"
     },
+    "Deciding": {
+      "kind": "Text",
+      "translation": "决策中"
+    },
     "Deep": {
       "kind": "ComboPreview",
       "translation": "低沉"
@@ -3890,6 +4026,10 @@
     "Defaults to the vaginal opening in Configure Holes.": {
       "kind": "Text",
       "translation": "默认使用「配置穴口」中的阴道口位置。"
+    },
+    "Defeat": {
+      "kind": "Text",
+      "translation": "败北"
     },
     "Delay following": {
       "kind": "Text",
@@ -4207,6 +4347,10 @@
       "kind": "Combo",
       "translation": "夸张惊呼"
     },
+    "Draw": {
+      "kind": "Text",
+      "translation": "平局"
+    },
     "Draw a heart": {
       "kind": "Text",
       "translation": "比心"
@@ -4330,6 +4474,10 @@
     "Drunk walk": {
       "kind": "Text",
       "translation": "醉酒步态"
+    },
+    "Dry break": {
+      "kind": "Text",
+      "translation": "开球未进球"
     },
     "Dry lager can": {
       "kind": "DrawListText",
@@ -4707,6 +4855,10 @@
       "kind": "Text",
       "translation": "回车键"
     },
+    "Equal values can split, including a king and a ten.": {
+      "kind": "Text",
+      "translation": "点数相同的牌可以分牌，包括 K 和 10。"
+    },
     "Equip": {
       "kind": "Button",
       "translation": "装备"
@@ -4830,6 +4982,10 @@
     "Exit first person": {
       "kind": "Text",
       "translation": "退出第一人称"
+    },
+    "Exit top-down view": {
+      "kind": "Text",
+      "translation": "退出俯视视角"
     },
     "Experimental.": {
       "kind": "Text",
@@ -5019,6 +5175,10 @@
       "kind": "Text",
       "translation": "视野角度 (FOV)，与游戏和 Cammy 一样采用弧度制（游戏默认：0.78；拉近为 0.69）。鼠标滚轮每格缩放 0.087（5 度），范围在最小与最大之间："
     },
+    "Fifty-move rule": {
+      "kind": "Text",
+      "translation": "五十步规则"
+    },
     "Fight": {
       "kind": "DrawListText",
       "translation": "打架"
@@ -5142,6 +5302,10 @@
     "Fingers' way (a hand resting on the skin)": {
       "kind": "Text",
       "translation": "手指朝向（手贴在皮肤上时）"
+    },
+    "Finish": {
+      "kind": "Text",
+      "translation": "结束"
     },
     "Finish making it first": {
       "kind": "Text",
@@ -5271,6 +5435,10 @@
       "kind": "Button",
       "translation": "地面监测"
     },
+    "Flop": {
+      "kind": "Text",
+      "translation": "翻牌"
+    },
     "Flowers and gifts": {
       "kind": "Text",
       "translation": "鲜花与礼物"
@@ -5286,6 +5454,10 @@
     "Fold": {
       "kind": "Text",
       "translation": "弃牌"
+    },
+    "Fold and leave": {
+      "kind": "Text",
+      "translation": "弃牌并离开"
     },
     "Folded": {
       "kind": "Text",
@@ -5591,6 +5763,10 @@
       "kind": "Text",
       "translation": "游戏模型"
     },
+    "Game over": {
+      "kind": "Text",
+      "translation": "游戏结束"
+    },
     "Game sounds aren't available for this version of the game yet.": {
       "kind": "Text",
       "translation": "当前游戏版本暂不支持游戏音效。"
@@ -5671,6 +5847,10 @@
       "kind": "Text",
       "translation": "起身将结束你的这场格斗。"
     },
+    "Getting up ends your fight.": {
+      "kind": "Text",
+      "translation": "起身将结束你的对战。"
+    },
     "Gift": {
       "kind": "Text",
       "translation": "礼物"
@@ -5722,6 +5902,10 @@
     "Give to target": {
       "kind": "DrawListText",
       "translation": "主动（对目标）"
+    },
+    "Give up on your first two cards and get half your bet back. Players on older versions don't get the button.": {
+      "kind": "Text",
+      "translation": "在前两张牌时选择投降可拿回一半下注。旧版本客户端的玩家不会显示此按钮。"
     },
     "Give your target a brief kiss up close. Prompts pairs first unless they always allow kisses. (/slappy kiss target)": {
       "kind": "Text",
@@ -5958,6 +6142,10 @@
     "Group with target": {
       "kind": "Button",
       "translation": "与目标编组"
+    },
+    "Groups are set": {
+      "kind": "Text",
+      "translation": "花色已确定"
     },
     "Guest pour not permitted": {
       "kind": "Text",
@@ -6515,6 +6703,10 @@
       "kind": "Tooltip",
       "translation": "随游戏自身 UI 一同隐藏。关闭后将始终保持显示。"
     },
+    "Hide": {
+      "kind": "Text",
+      "translation": "隐藏"
+    },
     "Hide Actors panel": {
       "kind": "Text",
       "translation": "隐藏演员面板"
@@ -6547,6 +6739,14 @@
       "kind": "DrawListText",
       "translation": "隐藏连接与支持"
     },
+    "Hide details": {
+      "kind": "Text",
+      "translation": "隐藏详情"
+    },
+    "Hide hand rankings": {
+      "kind": "Text",
+      "translation": "隐藏牌型大小"
+    },
     "Hide head in first person": {
       "kind": "Text",
       "translation": "第一人称隐藏头部"
@@ -6558,6 +6758,10 @@
     "Hide just the part under the hand.": {
       "kind": "Text",
       "translation": "仅隐藏手下的衣物部位。"
+    },
+    "Hide players": {
+      "kind": "Text",
+      "translation": "隐藏玩家"
     },
     "Hide players inside table": {
       "kind": "Text",
@@ -7851,6 +8055,14 @@
       "kind": "Text",
       "translation": "内部"
     },
+    "Insurance": {
+      "kind": "Text",
+      "translation": "保险"
+    },
+    "Insurance pays 2 to 1 if it's blackjack": {
+      "kind": "Text",
+      "translation": "若庄家为黑杰克，保险赔率 2:1"
+    },
     "Interaction counts": {
       "kind": "Text",
       "translation": "互动计数"
@@ -8050,6 +8262,14 @@
     "Jobs": {
       "kind": "Text",
       "translation": "职业"
+    },
+    "Join race": {
+      "kind": "Text",
+      "translation": "加入比赛"
+    },
+    "Join table": {
+      "kind": "Text",
+      "translation": "加入牌桌"
     },
     "Join the Discord": {
       "kind": "Text",
@@ -8327,6 +8547,10 @@
       "kind": "Checkbox",
       "translation": "扣环位置较低时蹲下扣上"
     },
+    "Knocked out": {
+      "kind": "Text",
+      "translation": "被击倒"
+    },
     "Knocked out!": {
       "kind": "Text",
       "translation": "被击倒了！"
@@ -8442,6 +8666,14 @@
     "Last number wasn't as promised": {
       "kind": "Text",
       "translation": "上一轮号码与承诺不符"
+    },
+    "Last round failed verification": {
+      "kind": "Text",
+      "translation": "上一局验证失败"
+    },
+    "Last round verified": {
+      "kind": "Text",
+      "translation": "上一局已验证"
     },
     "Last round's cards were as promised": {
       "kind": "Text",
@@ -8567,9 +8799,21 @@
       "kind": "Text",
       "translation": "离开"
     },
+    "Leave and settle bets": {
+      "kind": "Text",
+      "translation": "离开并结算下注"
+    },
+    "Leave dealer seat": {
+      "kind": "Text",
+      "translation": "离开荷官席"
+    },
     "Leave empty for the default. Only use a relay you trust. It receives your sync key.": {
       "kind": "Text",
       "translation": "留空则使用默认服务器。仅使用你信任的中继服务器，它会接收你的同步密钥。"
+    },
+    "Leave fight": {
+      "kind": "Text",
+      "translation": "退出对战"
     },
     "Leave race": {
       "kind": "MenuItem",
@@ -8595,7 +8839,15 @@
       "kind": "Text",
       "translation": "除非你希望所有配对好友都能对你执行这些操作，否则请保持关闭。"
     },
+    "Leave your table first": {
+      "kind": "Text",
+      "translation": "请先离开当前牌桌"
+    },
     "Leaves after this": {
+      "kind": "Text",
+      "translation": "本局结束后离开"
+    },
+    "Leaving after round": {
       "kind": "Text",
       "translation": "本局结束后离开"
     },
@@ -9231,6 +9483,14 @@
       "kind": "Selectable",
       "translation": "曼哈顿"
     },
+    "Manual settlement": {
+      "kind": "Text",
+      "translation": "手动结算"
+    },
+    "Manual spin": {
+      "kind": "Text",
+      "translation": "手动旋转"
+    },
     "Marble ashtray": {
       "kind": "DrawListText",
       "translation": "大理石烟灰缸"
@@ -9314,6 +9574,10 @@
     "Maximum angle they can droop from their normal hanging position.": {
       "kind": "Text",
       "translation": "从正常自然下垂位置可进一步低垂的最大角度。"
+    },
+    "Maximum buy-in": {
+      "kind": "Text",
+      "translation": "最高买入"
     },
     "Maximum distance for attaching a leash, including with the assigned key.": {
       "kind": "Text",
@@ -9454,6 +9718,10 @@
     "Min and max stroke depth.\nDragging the hand closer or further shifts both.": {
       "kind": "Text",
       "translation": "最小与最大抽插深度。\n将手拉近或拉远会同时平移两者。"
+    },
+    "Minimum buy-in": {
+      "kind": "Text",
+      "translation": "最低买入"
     },
     "Mint": {
       "kind": "Text",
@@ -9607,6 +9875,10 @@
       "kind": "Text",
       "translation": "远处混响增益 (倍)"
     },
+    "More time between hands to talk.": {
+      "kind": "Text",
+      "translation": "每手牌之间留出更多时间聊天。"
+    },
     "Most (zoomed out all the way)": {
       "kind": "Text",
       "translation": "最大（拉到最远）"
@@ -9618,6 +9890,10 @@
     "Mouth": {
       "kind": "Text",
       "translation": "口腔"
+    },
+    "Mouth  %.0f%%": {
+      "kind": "PrintfFormat",
+      "translation": "嘴部  %.0f%%"
     },
     "Mouth on": {
       "kind": "Text",
@@ -9651,13 +9927,29 @@
       "kind": "Text",
       "translation": "自动靠近够不到的目标。"
     },
+    "Move closer to join": {
+      "kind": "Text",
+      "translation": "请靠近后再加入"
+    },
+    "Move closer to open": {
+      "kind": "Text",
+      "translation": "请靠近后再打开"
+    },
     "Move closer to open table": {
       "kind": "Text",
       "translation": "请走近以开启牌桌"
     },
+    "Move closer to play": {
+      "kind": "Text",
+      "translation": "请靠近后再游玩"
+    },
     "Move iv breast bones": {
       "kind": "Checkbox",
       "translation": "移动 iv 胸部骨骼"
+    },
+    "Move limit reached": {
+      "kind": "Text",
+      "translation": "已达步数上限"
     },
     "Move players": {
       "kind": "Text",
@@ -9851,6 +10143,10 @@
       "kind": "Selectable",
       "translation": "内格罗尼"
     },
+    "Net Even": {
+      "kind": "Text",
+      "translation": "盈亏持平"
+    },
     "Never": {
       "kind": "Text",
       "translation": "从不"
@@ -9907,6 +10203,10 @@
       "kind": "Text",
       "translation": "下一个姿势"
     },
+    "Next round": {
+      "kind": "Text",
+      "translation": "下一局"
+    },
     "Nipple chain": {
       "kind": "Button",
       "translation": "乳链"
@@ -9958,6 +10258,10 @@
     "No bet": {
       "kind": "Text",
       "translation": "未下注"
+    },
+    "No blackjack. The insurance is the dealer's.": {
+      "kind": "Text",
+      "translation": "庄家并非黑杰克，保险金归庄家所有。"
     },
     "No castling now: the king would pass a square that's attacked.": {
       "kind": "Text",
@@ -10022,6 +10326,14 @@
     "No keybind for this one.": {
       "kind": "Text",
       "translation": "此项无快捷键。"
+    },
+    "No legal moves left": {
+      "kind": "Text",
+      "translation": "已无合法走法"
+    },
+    "No limit": {
+      "kind": "PrintfFormat",
+      "translation": "无限制"
     },
     "No matching DPS settings.": {
       "kind": "Text",
@@ -10111,6 +10423,14 @@
       "kind": "Text",
       "translation": "尚无卡顿峰值。"
     },
+    "No thanks": {
+      "kind": "Text",
+      "translation": "不用了"
+    },
+    "No time limit": {
+      "kind": "Text",
+      "translation": "不限时间"
+    },
     "No toys found yet - turn yours on and press Scan.": {
       "kind": "Text",
       "translation": "尚未发现玩具——请先打开玩具并点击扫描。"
@@ -10171,6 +10491,10 @@
       "kind": "Text",
       "translation": "无人离开了座位，已保留位置"
     },
+    "Nobody has no legal moves": {
+      "kind": "Text",
+      "translation": "无人有合法走法"
+    },
     "Nobody offers a draw": {
       "kind": "Text",
       "translation": "无人提议和棋"
@@ -10194,6 +10518,14 @@
     "Nobody wants another one. Play": {
       "kind": "Text",
       "translation": "无人想再来一局。开始"
+    },
+    "Nobody's hurried. Whoever's away from keyboard is skipped until they're back.": {
+      "kind": "Text",
+      "translation": "不限时间，轻松游玩。暂离的玩家会被跳过，直到他们回来。"
+    },
+    "Nobody's hurried. You can skip whoever isn't there.": {
+      "kind": "Text",
+      "translation": "不限时间，轻松游玩。你可以跳过不在场的玩家。"
     },
     "Nobody's move": {
       "kind": "Text",
@@ -10347,6 +10679,10 @@
       "kind": "Text",
       "translation": "未找到任何内容。"
     },
+    "Nothing goes on until you click.": {
+      "kind": "Text",
+      "translation": "在你点击之前，游戏不会继续。"
+    },
     "Nothing here to light.": {
       "kind": "Text",
       "translation": "这里没有可点燃的东西。"
@@ -10354,6 +10690,10 @@
     "Nothing here yet.": {
       "kind": "Text",
       "translation": "这里还没有任何内容。"
+    },
+    "Nothing hit: ball in hand": {
+      "kind": "Text",
+      "translation": "未击中任何球：自由球"
     },
     "Nothing in it.": {
       "kind": "Text",
@@ -10522,6 +10862,10 @@
     "On Someone": {
       "kind": "Text",
       "translation": "作用于对方"
+    },
+    "On a break": {
+      "kind": "Text",
+      "translation": "暂离休息中"
     },
     "On a flaccid penis the hand taps it instead of stroking.": {
       "kind": "Text",
@@ -10751,9 +11095,17 @@
       "kind": "Text",
       "translation": "仅影响角色外观表现：实际移动方向仍完全按你的操控走。"
     },
+    "Only if you'd like to": {
+      "kind": "Text",
+      "translation": "全凭自愿"
+    },
     "Only in GPose.": {
       "kind": "Text",
       "translation": "仅在 GPose 中可用。"
+    },
+    "Only matching ranks can split.": {
+      "kind": "Text",
+      "translation": "只有相同牌面的牌可以分牌。"
     },
     "Only on someone whose tail is drawn (not one hidden by a mod).": {
       "kind": "Tooltip",
@@ -10774,6 +11126,10 @@
     "Only play with people you trust, and pay what you owe. The plugin never moves any gil: at the end it tells you who owes whom, and you trade it yourselves.": {
       "kind": "Text",
       "translation": "请仅与信任的人游玩，并愿赌服输。本插件绝不会直接转移任何金币：结束后只会列出欠款明细，由你们自行交易。"
+    },
+    "Only play with people you trust. Settle debts by trade. Your gil balance is sent to the table and may be visible on older clients.": {
+      "kind": "Text",
+      "translation": "请仅与信任的人一起游玩，并通过交易结清欠款。你的金币余额会发送至牌桌，旧版本客户端可能可以看到该余额。"
     },
     "Only responds to actions involving you. Everything stays local to this PC.": {
       "kind": "Text",
@@ -10982,6 +11338,10 @@
     "Opens to match the width of whatever enters.": {
       "kind": "Text",
       "translation": "根据进入物体的宽度自动扩张撑开。"
+    },
+    "Opponent has no legal moves": {
+      "kind": "Text",
+      "translation": "对手已无合法走法"
     },
     "Options on scoreboard": {
       "kind": "Text",
@@ -11214,6 +11574,10 @@
     "PHONE CAMERA ZOOM (shared)": {
       "kind": "CollapsingHeader",
       "translation": "手机镜头缩放（共用）"
+    },
+    "Pace": {
+      "kind": "Text",
+      "translation": "节奏"
     },
     "Page after page, until you stop.": {
       "kind": "Text",
@@ -11579,6 +11943,10 @@
       "kind": "Text",
       "translation": "权限"
     },
+    "Personal best   not in": {
+      "kind": "Text",
+      "translation": "个人最佳   暂无"
+    },
     "Personal sound settings take priority.": {
       "kind": "Text",
       "translation": "个人音效设置优先生效。"
@@ -11863,6 +12231,10 @@
       "kind": "Tooltip",
       "translation": "依次播放每个已命名的表情，每个持续 6 秒。"
     },
+    "Play for": {
+      "kind": "Text",
+      "translation": "彩头模式"
+    },
     "Play in emotes": {
       "kind": "Text",
       "translation": "在情感动作中保持"
@@ -11890,6 +12262,14 @@
     "Playback speed for you and your partner": {
       "kind": "Text",
       "translation": "你和搭档的动画播放速度"
+    },
+    "Played for dares": {
+      "kind": "Text",
+      "translation": "仅玩大冒险"
+    },
+    "Played for gil and dares": {
+      "kind": "Text",
+      "translation": "金币与大冒险"
     },
     "Played on trust": {
       "kind": "Text",
@@ -11987,6 +12367,10 @@
       "kind": "Combo",
       "translation": "空想"
     },
+    "Pool": {
+      "kind": "Text",
+      "translation": "台球"
+    },
     "Pool controls": {
       "kind": "Text",
       "translation": "台球操作"
@@ -12078,6 +12462,10 @@
     "Pots": {
       "kind": "DrawListText",
       "translation": "壶类"
+    },
+    "Potted": {
+      "kind": "Text",
+      "translation": "进球"
     },
     "Pound": {
       "kind": "Combo",
@@ -12303,6 +12691,10 @@
       "kind": "Selectable",
       "translation": "紫夜"
     },
+    "Push": {
+      "kind": "Text",
+      "translation": "和局"
+    },
     "Push (m/s)": {
       "kind": "Text",
       "translation": "推力 (m/s)"
@@ -12523,6 +12915,10 @@
       "kind": "Text",
       "translation": "赛车操作"
     },
+    "Race results": {
+      "kind": "Text",
+      "translation": "比赛结果"
+    },
     "Races, pool, cards, chess and more": {
       "kind": "Text",
       "translation": "赛车、台球、扑克、象棋及更多小游戏"
@@ -12726,6 +13122,10 @@
     "Relative to the game’s sound effects volume.": {
       "kind": "Text",
       "translation": "相对于游戏的音效音量。"
+    },
+    "Relaxed": {
+      "kind": "Text",
+      "translation": "轻松"
     },
     "Release actor": {
       "kind": "Text",
@@ -13091,6 +13491,10 @@
       "kind": "Text",
       "translation": "继续"
     },
+    "Resume game": {
+      "kind": "Text",
+      "translation": "继续游戏"
+    },
     "Resume sync": {
       "kind": "Text",
       "translation": "恢复同步"
@@ -13230,6 +13634,10 @@
     "Rings": {
       "kind": "MenuItem",
       "translation": "环形礼花"
+    },
+    "River": {
+      "kind": "Text",
+      "translation": "河牌"
     },
     "Rock": {
       "kind": "Text",
@@ -13515,6 +13923,10 @@
       "kind": "Text",
       "translation": "将 DPS 设置保存为："
     },
+    "Save the rules": {
+      "kind": "Text",
+      "translation": "保存规则"
+    },
     "Save these spots as:": {
       "kind": "Text",
       "translation": "将这些点位保存为："
@@ -13574,6 +13986,10 @@
     "Scoff": {
       "kind": "Combo",
       "translation": "苦笑"
+    },
+    "Scratch. Ball in hand": {
+      "kind": "Text",
+      "translation": "白球落袋，自由球"
     },
     "Scroll Wheel": {
       "kind": "Button",
@@ -13739,6 +14155,10 @@
       "kind": "Checkbox",
       "translation": "服务器信息栏"
     },
+    "Session net": {
+      "kind": "Text",
+      "translation": "本场净盈亏"
+    },
     "Set Anim": {
       "kind": "Button",
       "translation": "复制动作"
@@ -13826,6 +14246,10 @@
     "Settings for:": {
       "kind": "Text",
       "translation": "当前设置对象："
+    },
+    "Settle debts by trade. The plugin never transfers gil. Older clients may show your gil balance.": {
+      "kind": "Text",
+      "translation": "请通过交易结清欠款，本插件绝不会自动转移金币。旧版本客户端可能会显示你的金币余额。"
     },
     "Settle the wager manually by trade.": {
       "kind": "Text",
@@ -14035,6 +14459,10 @@
       "kind": "Text",
       "translation": "显示操作提示"
     },
+    "Show details": {
+      "kind": "Text",
+      "translation": "显示详情"
+    },
     "Show flat board": {
       "kind": "Text",
       "translation": "显示平面棋盘"
@@ -14046,6 +14474,10 @@
     "Show hand debug": {
       "kind": "Checkbox",
       "translation": "显示手部调试信息"
+    },
+    "Show hand rankings": {
+      "kind": "Text",
+      "translation": "显示牌型大小"
     },
     "Show heart controls": {
       "kind": "DrawListText",
@@ -14098,6 +14530,10 @@
     "Show pairs' statuses": {
       "kind": "Text",
       "translation": "显示配对好友状态"
+    },
+    "Show players": {
+      "kind": "Text",
+      "translation": "显示玩家"
     },
     "Show rules": {
       "kind": "Text",
@@ -14351,6 +14787,10 @@
       "kind": "Text",
       "translation": "入座"
     },
+    "Sit out": {
+      "kind": "Text",
+      "translation": "暂离"
+    },
     "Sit out the next hands": {
       "kind": "Text",
       "translation": "接下来几手暂离观战"
@@ -14470,6 +14910,10 @@
     "Slappy & Grabby is free, but development takes time and running the server costs money. Please consider supporting!": {
       "kind": "Text",
       "translation": "Slappy & Grabby 完全免费，但开发耗费心血且服务器运行需要成本。欢迎赞助支持！"
+    },
+    "Slappy & Grabby: 0 pairs nearby": {
+      "kind": "DtrTooltip",
+      "translation": "Slappy & Grabby：附近 0 位配对好友"
     },
     "Slappy & Grabby: sync is off": {
       "kind": "DtrTooltip",
@@ -14598,6 +15042,14 @@
     "Smitten": {
       "kind": "Combo",
       "translation": "着迷"
+    },
+    "Smoke, fireworks and hand previews are off because of a crash. They'll be back the next time you open the game.": {
+      "kind": "Text",
+      "translation": "因发生崩溃，烟雾、烟花和手牌预览已关闭。下次启动游戏时将恢复。"
+    },
+    "Smoke, fireworks and hand previews couldn't be drawn. They'll be back the next time you open the game.": {
+      "kind": "Text",
+      "translation": "无法绘制烟雾、烟花和手牌预览。下次启动游戏时将恢复。"
     },
     "Smokes": {
       "kind": "DrawListText",
@@ -14735,6 +15187,10 @@
       "kind": "Text",
       "translation": "某人离开了座位，已为其保留位置"
     },
+    "Someone has no legal moves": {
+      "kind": "Text",
+      "translation": "某位玩家已无合法走法"
+    },
     "Someone has your remote": {
       "kind": "Text",
       "translation": "有人正控制着你的遥控器"
@@ -14831,6 +15287,10 @@
       "kind": "Text",
       "translation": "开始转动"
     },
+    "Spin the wheel for up to five players. You fund the bank.": {
+      "kind": "Text",
+      "translation": "为最多五名玩家转动轮盘，由你出资坐庄。"
+    },
     "Spinning on one finger.": {
       "kind": "Text",
       "translation": "在单指尖旋转。"
@@ -14850,6 +15310,10 @@
     "Splits": {
       "kind": "Text",
       "translation": "分牌"
+    },
+    "Splitting is disabled.": {
+      "kind": "Text",
+      "translation": "已禁用分牌。"
     },
     "Spot": {
       "kind": "Text",
@@ -14902,6 +15366,14 @@
     "Stagger animation": {
       "kind": "Checkbox",
       "translation": "踉跄动作"
+    },
+    "Stakes": {
+      "kind": "Text",
+      "translation": "赌注"
+    },
+    "Stalemate": {
+      "kind": "Text",
+      "translation": "逼和"
     },
     "Stand": {
       "kind": "Text",
@@ -14978,6 +15450,10 @@
     "Starting": {
       "kind": "Text",
       "translation": "启动中"
+    },
+    "Starting race": {
+      "kind": "Text",
+      "translation": "比赛开始中"
     },
     "Starts going soft after being left alone this long. Touching, stroking, or slapping firms it up again.": {
       "kind": "Text",
@@ -15134,6 +15610,10 @@
     "Stop tracking you": {
       "kind": "Text",
       "translation": "停止注视你"
+    },
+    "Stop watching": {
+      "kind": "Text",
+      "translation": "停止观战"
     },
     "Stop, auto puff too": {
       "kind": "Text",
@@ -15363,6 +15843,14 @@
       "kind": "Combo",
       "translation": "惊讶"
     },
+    "Surrender": {
+      "kind": "Text",
+      "translation": "投降"
+    },
+    "Surrendered: half your bet is back": {
+      "kind": "Text",
+      "translation": "已投降：退还一半下注"
+    },
     "Suspicious": {
       "kind": "Combo",
       "translation": "怀疑"
@@ -15515,6 +16003,14 @@
       "kind": "Selectable",
       "translation": "牌桌与座位"
     },
+    "Table bank": {
+      "kind": "Text",
+      "translation": "庄家资金池"
+    },
+    "Table closed": {
+      "kind": "Text",
+      "translation": "牌桌已关闭"
+    },
     "Table controls": {
       "kind": "Text",
       "translation": "牌桌操作"
@@ -15522,6 +16018,14 @@
     "Table full": {
       "kind": "Text",
       "translation": "牌桌已满"
+    },
+    "Table options": {
+      "kind": "Text",
+      "translation": "牌桌选项"
+    },
+    "Table rules": {
+      "kind": "Text",
+      "translation": "牌桌规则"
     },
     "Table settings": {
       "kind": "Text",
@@ -15546,6 +16050,14 @@
     "Take": {
       "kind": "Text",
       "translation": "拿取"
+    },
+    "Take a break: your seat stays": {
+      "kind": "Text",
+      "translation": "暂离休息：保留你的座位"
+    },
+    "Take a break: your seat stays, this hand ends": {
+      "kind": "Text",
+      "translation": "暂离休息：保留你的座位，结束本手牌"
     },
     "Take a hose": {
       "kind": "Selectable",
@@ -15971,6 +16483,14 @@
       "kind": "Tooltip",
       "translation": "使链条的链环变粗或变细（总长度不变）。"
     },
+    "The chips only keep score, nobody owes anybody.": {
+      "kind": "Text",
+      "translation": "筹码仅用于计分，互不欠账。"
+    },
+    "The chips only keep score, nobody owes anybody. Older clients don't show the dares.": {
+      "kind": "Text",
+      "translation": "筹码仅用于计分，互不欠账。旧版本客户端不会显示大冒险内容。"
+    },
     "The circle's radius on a normal-sized character.": {
       "kind": "Tooltip",
       "translation": "标准体型角色上的圆环半径。"
@@ -15998,6 +16518,14 @@
     "The dealer has blackjack": {
       "kind": "Text",
       "translation": "庄家拿到黑杰克"
+    },
+    "The dealer has blackjack. Your insurance pays 2 to 1.": {
+      "kind": "Text",
+      "translation": "庄家是黑杰克，你的保险获得 2:1 赔付。"
+    },
+    "The dealer shows an ace": {
+      "kind": "Text",
+      "translation": "庄家明牌为 A"
     },
     "The delay varies slightly. Only your character is affected.": {
       "kind": "Text",
@@ -16391,6 +16919,10 @@
       "kind": "Text",
       "translation": "牌桌没有响应。桌主还在附近吗？"
     },
+    "The table's closed. What it came to is written down.": {
+      "kind": "Text",
+      "translation": "牌桌已关闭，最终结算结果已记录。"
+    },
     "The table's gone: whoever put it up isn't here any more. A hand that was on doesn't count, the rest is written down.": {
       "kind": "Text",
       "translation": "牌桌已消失：放置者已不在场。正在进行的这手牌作废，其余账目已记录。"
@@ -16455,6 +16987,10 @@
       "kind": "Text",
       "translation": "保持最初落点时的朝向，滑动时沿皮肤延续，不再重新选择。"
     },
+    "The wheel spins automatically. You fund the bank for up to five players.": {
+      "kind": "Text",
+      "translation": "轮盘将自动旋转，由你为最多五名玩家出资坐庄。"
+    },
     "The whole hand (and phone) tipped.": {
       "kind": "Tooltip",
       "translation": "整个手部（连同手机）倾斜。"
@@ -16490,6 +17026,10 @@
     "Then click where it goes.": {
       "kind": "Tooltip",
       "translation": "随后点击目标落点。"
+    },
+    "Then it goes on without them. Their seat and chips stay theirs": {
+      "kind": "Text",
+      "translation": "之后游戏将继续进行，他们的座位和筹码仍会保留"
     },
     "There's a game on at yours.": {
       "kind": "Text",
@@ -16578,6 +17118,10 @@
     "They say it's paid.": {
       "kind": "Text",
       "translation": "对方表示已支付。"
+    },
+    "They stand, and sit out until they're back": {
+      "kind": "Text",
+      "translation": "他们将起身并暂离，直到回来为止"
     },
     "They swing as you move and droop toward the ground lying down or bent over.": {
       "kind": "Tooltip",
@@ -16826,6 +17370,10 @@
     "Three the same": {
       "kind": "Text",
       "translation": "三张相同点数"
+    },
+    "Threefold repetition": {
+      "kind": "Text",
+      "translation": "三次重复局面"
     },
     "Throat bulge": {
       "kind": "Checkbox",
@@ -17095,9 +17643,17 @@
       "kind": "Text",
       "translation": "舌头侧偏"
     },
+    "Tongue side  %+.0f°": {
+      "kind": "PrintfFormat",
+      "translation": "舌头左右  %+.0f°"
+    },
     "Tongue tilt": {
       "kind": "Text",
       "translation": "舌头倾角"
+    },
+    "Tongue tilt  %+.0f°": {
+      "kind": "PrintfFormat",
+      "translation": "舌头倾斜  %+.0f°"
     },
     "Tongue up / down": {
       "kind": "Text",
@@ -17166,6 +17722,10 @@
     "Top down: click to go back behind you": {
       "kind": "Text",
       "translation": "俯视视角：点击切回身后视角"
+    },
+    "Top-down view": {
+      "kind": "Text",
+      "translation": "俯视视角"
     },
     "Toppings": {
       "kind": "MenuItem",
@@ -17367,13 +17927,29 @@
       "kind": "Text",
       "translation": "请在下方启用至少一项统计。"
     },
+    "Turn on now": {
+      "kind": "Button",
+      "translation": "立即开启"
+    },
     "Turn on the ones you want, each with its own message.": {
       "kind": "Text",
       "translation": "启用你想要的项目，每项可自定义显示文本。"
     },
+    "Turn skipped": {
+      "kind": "Text",
+      "translation": "已跳过回合"
+    },
     "Turn speed": {
       "kind": "Text",
       "translation": "转向速度"
+    },
+    "Turn timer": {
+      "kind": "Text",
+      "translation": "回合计时"
+    },
+    "Turn timer: No limit": {
+      "kind": "Text",
+      "translation": "回合计时：无限制"
     },
     "Turn toward target": {
       "kind": "Text",
@@ -17663,6 +18239,10 @@
       "kind": "Text",
       "translation": "上半脸"
     },
+    "Upper face  %.0f%%": {
+      "kind": "PrintfFormat",
+      "translation": "上半张脸  %.0f%%"
+    },
     "Upper limit for all toys - strengths below scale within this cap.": {
       "kind": "Text",
       "translation": "所有玩具的强度上限——下方的各项强度均在此上限内缩放。"
@@ -17843,6 +18423,10 @@
       "kind": "PrintfFormat",
       "translation": "震动棒 %.0f%%"
     },
+    "Victory": {
+      "kind": "Text",
+      "translation": "胜利"
+    },
     "Vienna coffee": {
       "kind": "Selectable",
       "translation": "维也纳咖啡"
@@ -17947,6 +18531,10 @@
       "kind": "Text",
       "translation": "舔舐音效音量。"
     },
+    "Wager": {
+      "kind": "Text",
+      "translation": "下注"
+    },
     "Wait longer": {
       "kind": "Text",
       "translation": "继续等待"
@@ -17983,6 +18571,10 @@
       "kind": "Text",
       "translation": "正在等待回应。"
     },
+    "Waiting for bets": {
+      "kind": "Text",
+      "translation": "等待下注中"
+    },
     "Waiting for both poses to load.": {
       "kind": "Text",
       "translation": "正在等待双方姿势加载。"
@@ -17990,6 +18582,10 @@
     "Waiting for check": {
       "kind": "Text",
       "translation": "等待检查"
+    },
+    "Waiting for opponent": {
+      "kind": "Text",
+      "translation": "等待对手中"
     },
     "Waiting for players": {
       "kind": "Text",
@@ -18063,6 +18659,10 @@
       "kind": "Tooltip",
       "translation": "让他们走在前方时：握着牵引绳的手臂在肩部向前摆出的幅度。"
     },
+    "Walking to seat": {
+      "kind": "Text",
+      "translation": "正在走向座位"
+    },
     "Walking with a pair failed - tried again in a moment. See /xllog.": {
       "kind": "Text",
       "translation": "与配对好友同行失败——稍后会自动重试。请查看 /xllog。"
@@ -18090,6 +18690,14 @@
     "Warm milk and honey": {
       "kind": "Selectable",
       "translation": "蜂蜜热牛奶"
+    },
+    "Watch from dealer seat": {
+      "kind": "Text",
+      "translation": "在荷官席观战"
+    },
+    "Watch the game": {
+      "kind": "Text",
+      "translation": "观战"
     },
     "Water": {
       "kind": "Text",
@@ -18254,6 +18862,10 @@
     "When on, undressing switches to this layer first, then to the naked layer.": {
       "kind": "Text",
       "translation": "开启时，脱衣会先切换到此内衣层，再次脱衣再切换到裸体层。"
+    },
+    "When the dealer shows an ace, players may put half their bet beside it. It pays 2 to 1 if the dealer has blackjack. Players on older versions aren't asked.": {
+      "kind": "Text",
+      "translation": "当庄家明牌为 A 时，玩家可在旁追加一半下注作为保险。若庄家是黑杰克，保险赔率为 2:1。旧版本客户端的玩家不会收到此提示。"
     },
     "When the game mutes background audio, the plugin does too.": {
       "kind": "Text",
@@ -18483,6 +19095,10 @@
       "kind": "Text",
       "translation": "输家付钱"
     },
+    "Whoever loses the most in a round gets one of these. You may always say no.": {
+      "kind": "Text",
+      "translation": "每局输得最多的人会抽中其中一项，你随时都可以拒绝。"
+    },
     "Whose DPS settings these are: yours, or an actor's own.\nAn actor's aren't kept - save them with the preset bar while it's picked.": {
       "kind": "Tooltip",
       "translation": "当前显示谁的 DPS 设置：你自己的，或某个演员独立的。\n演员设置不会自动保留——选中该演员时请通过预设栏保存。"
@@ -18635,9 +19251,17 @@
       "kind": "Button",
       "translation": "腕部"
     },
+    "Write at least one dare.": {
+      "kind": "Text",
+      "translation": "请至少填写一项大冒险。"
+    },
     "Writing the report...": {
       "kind": "Text",
       "translation": "正在写入报告..."
+    },
+    "Wrong ball first: ball in hand": {
+      "kind": "Text",
+      "translation": "先击中错误球：自由球"
     },
     "XXXXX-XXXXX": {
       "kind": "Text",
@@ -18755,6 +19379,10 @@
       "kind": "Text",
       "translation": "由你发牌，最多五名玩家与你对局。"
     },
+    "You decide": {
+      "kind": "Text",
+      "translation": "由你决定"
+    },
     "You don't have that much in front of you.": {
       "kind": "Text",
       "translation": "你面前的筹码不足。"
@@ -18770,6 +19398,10 @@
     "You got up, their seat's kept": {
       "kind": "Text",
       "translation": "你离开了座位，已保留位置"
+    },
+    "You has no legal moves": {
+      "kind": "Text",
+      "translation": "你已无合法走法"
     },
     "You have": {
       "kind": "Text",
@@ -18866,6 +19498,10 @@
     "You're in a race. Get out of the kart first.": {
       "kind": "Text",
       "translation": "你正在比赛中，请先下卡丁车。"
+    },
+    "You're on a break from another table. Settle up there first.": {
+      "kind": "Text",
+      "translation": "你正在另一张牌桌暂离休息，请先去那边结算。"
     },
     "You're sat at the table. Get up first.": {
       "kind": "Text",
@@ -18982,6 +19618,10 @@
     "Your code will appear after connecting.": {
       "kind": "Text",
       "translation": "连接后将显示你的同步码。"
+    },
+    "Your dare": {
+      "kind": "Text",
+      "translation": "你的大冒险"
     },
     "Your eyes over the top of it.": {
       "kind": "Text",
@@ -19182,6 +19822,10 @@
     "Your rocket": {
       "kind": "Text",
       "translation": "你的烟花火箭"
+    },
+    "Your seat and your chips stay here.": {
+      "kind": "Text",
+      "translation": "你的座位和筹码将保留在此。"
     },
     "Your seat's still yours": {
       "kind": "Text",
@@ -21379,8 +22023,23 @@
     },
     {
       "kind": "Text",
+      "template": "Bets {0} – {1}",
+      "translation": "下注 {0} – {1}"
+    },
+    {
+      "kind": "Text",
       "template": "Bets {0}, ready",
       "translation": "下注 {0}，已就绪"
+    },
+    {
+      "kind": "Text",
+      "template": "Betting time: {0:num} s",
+      "translation": "下注时间：{0:num} 秒"
+    },
+    {
+      "kind": "Text",
+      "template": "Blinds {0} / {1}",
+      "translation": "盲注 {0} / {1}"
     },
     {
       "kind": "Tooltip",
@@ -21421,6 +22080,11 @@
       "kind": "Text",
       "template": "Change to {0}",
       "translation": "更改为 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Chip {0} · Limit {1}",
+      "translation": "筹码 {0} · 上限 {1}"
     },
     {
       "kind": "Text",
@@ -21569,6 +22233,16 @@
     },
     {
       "kind": "Text",
+      "template": "Dare for {0}",
+      "translation": "{0} 的大冒险"
+    },
+    {
+      "kind": "Text",
+      "template": "Dealer busts with {0:num}",
+      "translation": "庄家爆牌（{0:num} 点）"
+    },
+    {
+      "kind": "Text",
       "template": "Dealer draws to 17. No splitting. {0:num} cards win",
       "translation": "庄家不到17点必须拿牌。不可分牌。{0:num} 张牌不爆即胜"
     },
@@ -21596,6 +22270,11 @@
       "kind": "Text",
       "template": "Dealer draws to 17. Split pairs only. {0:num} cards win.",
       "translation": "庄家不到17点必须拿牌。仅对子可分牌。{0:num} 张牌不爆即胜。"
+    },
+    {
+      "kind": "Text",
+      "template": "Dealer total   {0:num}",
+      "translation": "庄家点数   {0:num}"
     },
     {
       "kind": "Text",
@@ -21671,6 +22350,11 @@
       "kind": "Text",
       "template": "Enable {0}",
       "translation": "启用 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Equal values can split, including a king and a ten. {0:num} cards without going over 21 win at once.",
+      "translation": "点数相同的牌可以分牌，包括 K 和 10。手牌达 {0:num} 张且未超过 21 点直接获胜。"
     },
     {
       "kind": "Text",
@@ -21826,6 +22510,11 @@
       "kind": "Button",
       "template": "Get up ({0:num})",
       "translation": "起身 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Get up in {0:num}s",
+      "translation": "{0:num} 秒后起身"
     },
     {
       "kind": "Text",
@@ -22074,6 +22763,16 @@
     },
     {
       "kind": "Text",
+      "template": "In play · Move {0:num}",
+      "translation": "对局中 · 第 {0:num} 步"
+    },
+    {
+      "kind": "Text",
+      "template": "Insure for {0}",
+      "translation": "以 {0} 买保险"
+    },
+    {
+      "kind": "Text",
       "template": "Invalid sync server\n{0}\n{1}\n{2}",
       "translation": "无效的同步服务器\n{0}\n{1}\n{2}"
     },
@@ -22081,6 +22780,16 @@
       "kind": "Combo",
       "template": "Item {0:num}",
       "translation": "项目 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Join race · Starts in {0:num}s",
+      "translation": "加入比赛 · {0:num} 秒后开始"
+    },
+    {
+      "kind": "Text",
+      "template": "Join race · {0:num} waiting",
+      "translation": "加入比赛 · {0:num} 人等待中"
     },
     {
       "kind": "Text",
@@ -22176,6 +22885,11 @@
       "kind": "Text",
       "template": "Last sound {0:num}s ago",
       "translation": "上次音效于 {0:num} 秒前"
+    },
+    {
+      "kind": "Text",
+      "template": "Leader  {0} · Lap {1:num}/{2:num}",
+      "translation": "领先  {0} · 第 {1:num}/{2:num} 圈"
     },
     {
       "kind": "Text",
@@ -22279,8 +22993,18 @@
     },
     {
       "kind": "Text",
+      "template": "Min. buy-in  {0}",
+      "translation": "最低买入  {0}"
+    },
+    {
+      "kind": "Text",
       "template": "Min. {0}",
       "translation": "最低 {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Min. {0} · {1:num}/{2:num} seats",
+      "translation": "最低 {0} · {1:num}/{2:num} 座位"
     },
     {
       "kind": "Text",
@@ -22301,6 +23025,16 @@
       "kind": "Text",
       "template": "NPC copies: {0:num} live, {1:num} made, {2:num} travelling | last: {3}",
       "translation": "NPC 替身：活跃 {0:num}，已生成 {1:num}，跟随中 {2:num} | 最近：{3}"
+    },
+    {
+      "kind": "Text",
+      "template": "Net +{0}",
+      "translation": "净盈 +{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Net -{0}",
+      "translation": "净亏 -{0}"
     },
     {
       "kind": "Text",
@@ -22394,6 +23128,11 @@
     },
     {
       "kind": "Text",
+      "template": "Only matching ranks can split. {0:num} cards without going over 21 win at once.",
+      "translation": "只有相同牌面的牌可以分牌。手牌达 {0:num} 张且未超过 21 点直接获胜。"
+    },
+    {
+      "kind": "Text",
       "template": "Only two of the same card may be split: king and king. {0:num} cards without going over 21 win at once.",
       "translation": "只有两张完全相同的牌才能分牌（如两张 K）。拿满 {0:num} 张牌且不超过 21 点即直接获胜。"
     },
@@ -22446,6 +23185,11 @@
       "kind": "Text",
       "template": "Penumbra: copy (object {0:num}) linked to them (object {1:num}): {2:num}",
       "translation": "Penumbra：分身（对象 {0:num}）已关联到对方（对象 {1:num}）：{2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Personal best   {0:num}:{1:num}",
+      "translation": "个人最佳   {0:num}:{1:num}"
     },
     {
       "kind": "Button",
@@ -22669,6 +23413,11 @@
     },
     {
       "kind": "Text",
+      "template": "Racing · {0:num}",
+      "translation": "比赛中 · {0:num}"
+    },
+    {
+      "kind": "Text",
       "template": "Raise to {0}",
       "translation": "加注到 {0}"
     },
@@ -22686,6 +23435,11 @@
       "kind": "Text",
       "template": "Ready. Waiting for {0:num}",
       "translation": "已就绪。等待其余 {0:num} 人"
+    },
+    {
+      "kind": "Text",
+      "template": "Ready. Waiting for {0:num} more",
+      "translation": "已就绪，还需等待 {0:num} 人"
     },
     {
       "kind": "Text",
@@ -22759,6 +23513,11 @@
     },
     {
       "kind": "Text",
+      "template": "Seats  {0:num}/{1:num}",
+      "translation": "座位  {0:num}/{1:num}"
+    },
+    {
+      "kind": "Text",
       "template": "Select a target first.\n{0}",
       "translation": "请先选择一个目标。\n{0}"
     },
@@ -22776,6 +23535,11 @@
       "kind": "Button",
       "template": "Skip ({0:num})",
       "translation": "跳过 ({0:num})"
+    },
+    {
+      "kind": "Text",
+      "template": "Skip {0}",
+      "translation": "跳过 {0}"
     },
     {
       "kind": "WindowTitle",
@@ -22834,6 +23598,11 @@
     },
     {
       "kind": "Text",
+      "template": "Splitting is disabled. {0:num} cards without going over 21 win at once.",
+      "translation": "已禁用分牌。手牌达 {0:num} 张且未超过 21 点直接获胜。"
+    },
+    {
+      "kind": "Text",
       "template": "Starts in {0:num}",
       "translation": "{0:num} 秒后开始"
     },
@@ -22876,6 +23645,11 @@
       "kind": "Text",
       "template": "Surface: {0:num} vertices, {1:num} triangles, {2:num} drawn",
       "translation": "表面：{0:num} 顶点，{1:num} 三角面，已绘制 {2:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "The bank would need at least {0} for that.",
+      "translation": "庄家资金池至少需要 {0} 才能满足此设置。"
     },
     {
       "kind": "Text",
@@ -23058,6 +23832,36 @@
       "translation": "无法读取配置文件“{0}”。"
     },
     {
+      "kind": "Text",
+      "template": "The table's rules have changed: Bets {0} – {1}, no time limit.",
+      "translation": "牌桌规则已更改：下注 {0} – {1}，不限时间。"
+    },
+    {
+      "kind": "Text",
+      "template": "The table's rules have changed: Bets {0} – {1}, {2:num} s to think.",
+      "translation": "牌桌规则已更改：下注 {0} – {1}，思考时间 {2:num} 秒。"
+    },
+    {
+      "kind": "Text",
+      "template": "The table's rules have changed: Blinds {0} / {1}, no time limit.",
+      "translation": "牌桌规则已更改：盲注 {0} / {1}，不限时间。"
+    },
+    {
+      "kind": "Text",
+      "template": "The table's rules have changed: Blinds {0} / {1}, {2:num} s to think.",
+      "translation": "牌桌规则已更改：盲注 {0} / {1}，思考时间 {2:num} 秒。"
+    },
+    {
+      "kind": "Text",
+      "template": "The table's rules have changed: Chip {0} · Limit {1}, no time limit.",
+      "translation": "牌桌规则已更改：筹码 {0} · 上限 {1}，不限时间。"
+    },
+    {
+      "kind": "Text",
+      "template": "The table's rules have changed: Chip {0} · Limit {1}, {2:num} s to think.",
+      "translation": "牌桌规则已更改：筹码 {0} · 上限 {1}，思考时间 {2:num} 秒。"
+    },
+    {
       "kind": "Tooltip",
       "template": "The whole plugin on or off.  (version {0})",
       "translation": "开关整个插件。（版本 {0}）"
@@ -23106,6 +23910,11 @@
       "kind": "Text",
       "template": "Triple {0:num}",
       "translation": "三倍 {0:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "Turn timer: {0:num} s",
+      "translation": "回合计时：{0:num} 秒"
     },
     {
       "kind": "Text",
@@ -23189,6 +23998,26 @@
     },
     {
       "kind": "Text",
+      "template": "Winner   {0}",
+      "translation": "胜者   {0}"
+    },
+    {
+      "kind": "Text",
+      "template": "Winning number   {0:num}  black",
+      "translation": "中奖号码   {0:num}  黑"
+    },
+    {
+      "kind": "Text",
+      "template": "Winning number   {0:num}  green",
+      "translation": "中奖号码   {0:num}  绿"
+    },
+    {
+      "kind": "Text",
+      "template": "Winning number   {0:num}  red",
+      "translation": "中奖号码   {0:num}  红"
+    },
+    {
+      "kind": "Text",
       "template": "Wins {0}",
       "translation": "赢得 {0}"
     },
@@ -23196,6 +24025,16 @@
       "kind": "Text",
       "template": "Worn: {0}",
       "translation": "穿戴中：{0}"
+    },
+    {
+      "kind": "Text",
+      "template": "You  {0:num}    Dealer  {1:num}",
+      "translation": "你  {0:num}    庄家  {1:num}"
+    },
+    {
+      "kind": "Text",
+      "template": "You  {0:num}    Dealer  {1:num}    Bet returned",
+      "translation": "你  {0:num}    庄家  {1:num}    退还下注"
     },
     {
       "kind": "Text",
@@ -23221,6 +24060,11 @@
       "kind": "Text",
       "template": "You need at least {0} gil on you to join. You have {1}.",
       "translation": "加入至少需要随身携带 {0} 金币，你目前持有 {1}。"
+    },
+    {
+      "kind": "Text",
+      "template": "You need at least {0} gil to join.",
+      "translation": "你至少需要 {0} 金币才能加入。"
     },
     {
       "kind": "Text",
@@ -24069,6 +24913,51 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Automatic dealer",
+      "translation": "{0:num}/{1:num} 已入座 · 自动发牌"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Bank held by ",
+      "translation": "{0:num}/{1:num} 已入座 · 坐庄："
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Bank held by Nobody",
+      "translation": "{0:num}/{1:num} 已入座 · 无人坐庄"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Bank held by Someone",
+      "translation": "{0:num}/{1:num} 已入座 · 他人坐庄"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Bank held by You",
+      "translation": "{0:num}/{1:num} 已入座 · 由你坐庄"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Dealer ",
+      "translation": "{0:num}/{1:num} 已入座 · 荷官："
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Dealer Nobody",
+      "translation": "{0:num}/{1:num} 已入座 · 无荷官"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Dealer Someone",
+      "translation": "{0:num}/{1:num} 已入座 · 他人担任荷官"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}/{1:num} seats taken · Dealer You",
+      "translation": "{0:num}/{1:num} 已入座 · 由你担任荷官"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num}ND PLACE!",
       "translation": "第 {0:num} 名！"
     },
@@ -24089,8 +24978,28 @@
     },
     {
       "kind": "Text",
+      "template": "{0:num}nd place",
+      "translation": "第 {0:num} 名"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}rd place",
+      "translation": "第 {0:num} 名"
+    },
+    {
+      "kind": "Text",
       "template": "{0:num}s left",
       "translation": "剩余 {0:num} 秒"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}st place",
+      "translation": "第 {0:num} 名"
+    },
+    {
+      "kind": "Text",
+      "template": "{0:num}th place",
+      "translation": "第 {0:num} 名"
     },
     {
       "kind": "Text",
@@ -24459,6 +25368,11 @@
     },
     {
       "kind": "Text",
+      "template": "{0} in chips",
+      "translation": "{0} 筹码"
+    },
+    {
+      "kind": "Text",
       "template": "{0} in front of you, just as you left it.",
       "translation": "你面前仍有 {0}，与离开时一致。"
     },
@@ -24591,6 +25505,36 @@
       "kind": "Text",
       "template": "{0} | ahead {1:num} left {2:num} | facing {3:num} you {4:num} | offset m{5:num} | playing gone",
       "translation": "{0} | 前方 {1:num} 左侧 {2:num} | 朝向 {3:num} 你 {4:num} | 偏移 m{5:num} | 动作已结束"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} · {1:num} minutes each",
+      "translation": "{0} · 每方 {1:num} 分钟"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} · {1:num} minutes each, {2:num} s more a move",
+      "translation": "{0} · 每方 {1:num} 分钟，每步加 {2:num} 秒"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} · {1} gil",
+      "translation": "{0} · {1} 金币"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} · {1} gil, ",
+      "translation": "{0} · {1} 金币，"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} · {1} gil, {2:num} minutes each",
+      "translation": "{0} · {1} 金币，每方 {2:num} 分钟"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} · {1} gil, {2:num} minutes each, {3:num} s more a move",
+      "translation": "{0} · {1} 金币，每方 {2:num} 分钟，每步加 {3:num} 秒"
     },
     {
       "kind": "Text",
