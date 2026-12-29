@@ -395,7 +395,15 @@
     },
     "Copy of you": {
       "kind": "Combo",
-      "translation": "复制你自己"
+      "translation": "你的分身"
+    },
+    "Copy of you (2)": {
+      "kind": "DrawListText",
+      "translation": "你的分身 (2)"
+    },
+    "Copy of you (3)": {
+      "kind": "DrawListText",
+      "translation": "你的分身 (3)"
     },
     "Copy of your target": {
       "kind": "Combo",
@@ -524,6 +532,10 @@
     "Enter sets it": {
       "kind": "Text",
       "translation": "按回车确认"
+    },
+    "Everyone": {
+      "kind": "DrawListText",
+      "translation": "所有角色"
     },
     "Everyone can take one role only.": {
       "kind": "Text",
@@ -1749,6 +1761,10 @@
       "kind": "Text",
       "translation": "跳过"
     },
+    "Slappy": {
+      "kind": "DrawListText",
+      "translation": "Slappy"
+    },
     "Slappy & Grabby is missing or too old.": {
       "kind": "Text",
       "translation": "未检测到 Slappy & Grabby，或其版本过旧。"
@@ -2150,6 +2166,10 @@
     "You can take one role only.": {
       "kind": "Text",
       "translation": "你只能担任一个角色位。"
+    },
+    "You give to Copy of you.": {
+      "kind": "Text",
+      "translation": "你为主动方，你的分身作被动方。"
     },
     "Your character does the emote or pose for real when you have it, so everyone around sees it. Off, it only plays for people with Plappy.": {
       "kind": "Text",
