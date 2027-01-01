@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "internalName": "Plappy",
-  "pluginVersion": "1.1.2.0",
+  "pluginVersion": "1.1.4.0",
   "entries": {
     " at the loop": {
       "kind": "Text",
@@ -106,6 +106,10 @@
     "A short loss of Slappy & Grabby's connection no longer ends a running animation.": {
       "kind": "Text",
       "translation": "Slappy & Grabby 短暂断连不再中断正在播放的动画。"
+    },
+    "APE could not solve this movement.": {
+      "kind": "Text",
+      "translation": "APE 无法解算此动作。"
     },
     "Add": {
       "kind": "Text",
@@ -299,6 +303,22 @@
       "kind": "Text",
       "translation": "大型动画包不再漏列动画：包内所有内容都会完整列出，未配对的情感动作也会作为独立动画显示。"
     },
+    "Block your character's movement during playback. You can still reposition with Plappy's Move controls.": {
+      "kind": "Text",
+      "translation": "在播放期间锁定角色移动。你仍可使用 Plappy 的移动控件调整位置。"
+    },
+    "Body": {
+      "kind": "Text",
+      "translation": "身体"
+    },
+    "Bones": {
+      "kind": "RadioButton",
+      "translation": "骨骼"
+    },
+    "Both partner pickers clear MCDF paths whose files are missing.": {
+      "kind": "Text",
+      "translation": "两个搭档选择器都会清除文件已丢失的 MCDF 路径。"
+    },
     "Bottom": {
       "kind": "Text",
       "translation": "下",
@@ -329,6 +349,10 @@
       "kind": "Button",
       "translation": "取消"
     },
+    "Cancel placement": {
+      "kind": "Button",
+      "translation": "取消放置"
+    },
     "Categories": {
       "kind": "Text",
       "translation": "分类"
@@ -336,6 +360,10 @@
     "Chair animations use a real chair: stand near a seat, and everyone in a chair role sits down on it. The others line up with whoever started the animation. Without a seat nearby, it plays on the ground as before.": {
       "kind": "Text",
       "translation": "座椅类动画现会使用真实座椅：站在座位附近时，所有处于座椅角色位的玩家都会直接坐上去，其余角色则会与发起动画的玩家对齐。如果附近没有座位，则仍像以前一样在地面播放。"
+    },
+    "Choose yourself, a partner in Plappy, or the character you have targeted.": {
+      "kind": "Text",
+      "translation": "选择你自己、Plappy 中的搭档，或你当前选中的目标角色。"
     },
     "Clean up": {
       "kind": "Text",
@@ -345,6 +373,14 @@
       "kind": "Text",
       "translation": "清空"
     },
+    "Clear pose": {
+      "kind": "Button",
+      "translation": "清除姿势"
+    },
+    "Clear the current bone edits. Saved placement stays unchanged.": {
+      "kind": "Text",
+      "translation": "清除当前的骨骼编辑。已保存的位置保持不变。"
+    },
     "Clear the search": {
       "kind": "Text",
       "translation": "清除搜索"
@@ -352,6 +388,14 @@
     "Clear: takes out all of yours.": {
       "kind": "Text",
       "translation": "清空：移除所有由你添加的条目。"
+    },
+    "Click a joint on your character, then drag a ring to rotate it.": {
+      "kind": "Text",
+      "translation": "点击角色上的关节，然后拖动圆环将其旋转。"
+    },
+    "Click the spot on your body where the palm should rest.": {
+      "kind": "Text",
+      "translation": "点击身体上希望手掌贴合的位置。"
     },
     "Click the star on a tile.": {
       "kind": "Text",
@@ -461,6 +505,22 @@
       "kind": "DrawListText",
       "translation": "打盹"
     },
+    "Drag": {
+      "kind": "RadioButton",
+      "translation": "拖动"
+    },
+    "Drag a ring to rotate. Click again to cycle overlapping joints.": {
+      "kind": "Text",
+      "translation": "拖动圆环进行旋转。再次点击可在重叠的关节之间切换。"
+    },
+    "Drag a ring to turn the hand or foot.": {
+      "kind": "Text",
+      "translation": "拖动圆环以转动手部或脚部。"
+    },
+    "Drag an arrow to bend the arm or leg.": {
+      "kind": "Text",
+      "translation": "拖动箭头以弯曲手臂或腿部。"
+    },
     "Drag round to turn. Up is away from the camera.": {
       "kind": "Text",
       "translation": "拖动旋转方向。上方代表背对镜头。"
@@ -545,6 +605,10 @@
       "kind": "Text",
       "translation": "展开窗口"
     },
+    "Face": {
+      "kind": "Text",
+      "translation": "面部"
+    },
     "Facing": {
       "kind": "Text",
       "translation": "朝向"
@@ -562,9 +626,17 @@
       "kind": "Text",
       "translation": "查找动画"
     },
+    "Finish combat to adjust your LivePose.": {
+      "kind": "Text",
+      "translation": "请先结束战斗以调整你的 LivePose。"
+    },
     "First Last": {
       "kind": "Text",
       "translation": "名 姓"
+    },
+    "Fitting the palm and fingers to the surface.": {
+      "kind": "Text",
+      "translation": "正在将手掌和手指贴合至表面。"
     },
     "Fixed: A changed client of someone you play with could swap the running animation for another one without you being asked again.": {
       "kind": "Text",
@@ -763,6 +835,10 @@
       "kind": "DrawListText",
       "translation": "坐下到地上"
     },
+    "Hair": {
+      "kind": "Text",
+      "translation": "头发"
+    },
     "Handles in the world: arrows and a ring on whoever is picked here, to drag with the mouse.": {
       "kind": "Text",
       "translation": "场景控制柄：在当前所选角色身上显示箭头与圆环，方便用鼠标直接拖动。"
@@ -899,6 +975,18 @@
       "kind": "Text",
       "translation": "保存"
     },
+    "Keep everyone's current position and facing when switching animations. Stays on until you turn it off.": {
+      "kind": "Text",
+      "translation": "切换动画时保持所有人当前的位置和朝向。此选项将保持开启，直到你手动关闭。"
+    },
+    "Keep positions": {
+      "kind": "Text",
+      "translation": "保持位置"
+    },
+    "Keep these bone rotations for your role in this Plappy animation. Clear the pose and save again to remove them. Hand contacts remain temporary.": {
+      "kind": "Text",
+      "translation": "为你在此 Plappy 动画中的角色位保留这些骨骼旋转。清除姿势并重新保存即可将其移除。手部贴合仅临时有效。"
+    },
     "Keeps where everyone stands now with this animation.": {
       "kind": "Text",
       "translation": "保存此动画下所有角色当前的站位。"
@@ -935,6 +1023,14 @@
       "kind": "Text",
       "translation": "请先退出 GPose。该动画将在 GPose 外继续播放。"
     },
+    "Leave GPose to adjust your live character.": {
+      "kind": "Text",
+      "translation": "退出 GPose 以调整实时角色。"
+    },
+    "Left foot": {
+      "kind": "Combo",
+      "translation": "左脚"
+    },
     "Left hand": {
       "kind": "Text",
       "translation": "左手"
@@ -942,6 +1038,18 @@
     "Line up with Simple Heels": {
       "kind": "Checkbox",
       "translation": "使用 Simple Heels 对齐位置"
+    },
+    "LivePose": {
+      "kind": "Text",
+      "translation": "LivePose"
+    },
+    "LivePose opens in Reach. Drag or rotate hands and feet, or select a joint on the Bones overlay to rotate it.": {
+      "kind": "Text",
+      "translation": "LivePose 默认以“牵引”模式打开。可拖动或旋转手脚，或在“骨骼”叠加层中选择关节进行旋转。"
+    },
+    "Lock movement": {
+      "kind": "Text",
+      "translation": "锁定移动"
     },
     "Look through your mods again": {
       "kind": "Text",
@@ -1026,6 +1134,14 @@
     "Move your partners during a shared animation: under Move, pick yourself, a partner by name, or All. Whoever started it and each partner you move need this version. To keep partners from moving you, turn off Line up with Simple Heels in the settings.": {
       "kind": "Text",
       "translation": "在多人共享动画期间移动你的搭档：在“移动”面板中，可以选择自己、按名称选择某位搭档或选择“全部”。动画发起者以及你希望移动的每位搭档都需要使用此版本。若不想被搭档移动，请在设置中关闭“使用 Simple Heels 对齐”。"
+    },
+    "Movement lock is available when your character takes part outside GPose.": {
+      "kind": "Text",
+      "translation": "当你的角色在 GPose 之外参与动画时，可使用移动锁定。"
+    },
+    "Movement lock is unavailable in this game version.": {
+      "kind": "Text",
+      "translation": "当前游戏版本暂不支持移动锁定。"
     },
     "Moves all your partners together. You stay in place.": {
       "kind": "Text",
@@ -1123,6 +1239,10 @@
     "Nobody is connected in Slappy & Grabby.": {
       "kind": "Text",
       "translation": "Slappy & Grabby 中没有已连接的用户。"
+    },
+    "Nobody is in this animation yet.": {
+      "kind": "Text",
+      "translation": "当前尚未有人加入此动画。"
     },
     "None": {
       "kind": "Combo",
@@ -1226,9 +1346,21 @@
       "kind": "Text",
       "translation": "不透明度"
     },
+    "Open Slappy & Grabby's DPS settings.": {
+      "kind": "Text",
+      "translation": "打开 Slappy & Grabby 的 DPS 设置。"
+    },
+    "Open character placement and Heels LivePose": {
+      "kind": "Text",
+      "translation": "打开角色位置调整与 Heels LivePose"
+    },
     "Open the partner animation library. \"/plappy stop\" ends what plays, \"/plappy move\" moves your character.": {
       "kind": "CommandHelp",
       "translation": "打开搭档动画库。“/plappy stop”停止当前播放的动画，“/plappy move”移动你的角色。"
+    },
+    "Open the partner animation library. /plappy stop ends playback, /plappy move opens placement, and /plappy pose opens LivePose.": {
+      "kind": "CommandHelp",
+      "translation": "打开搭档动画库。/plappy stop 结束播放，/plappy move 打开位置调整，/plappy pose 打开 LivePose。"
     },
     "Oral": {
       "kind": "Text",
@@ -1238,6 +1370,10 @@
       "kind": "Text",
       "translation": "其他动画",
       "pinned": true
+    },
+    "Other participants can follow this spot with a matching body or outfit.": {
+      "kind": "Text",
+      "translation": "使用匹配身形或服装的其他参与者可以同步跟随此贴合点。"
     },
     "Outside GPose, one of the two has to be you.": {
       "kind": "Text",
@@ -1296,6 +1432,10 @@
       "kind": "Text",
       "translation": "GPose 之外同样支持添加搭档：在角色位中选择“仅本地可见”，或点击动画列表上方的添加搭档按钮，即可与仅你可见的角色播放任意动画。你可以将其唤至身前、用“移动”按钮调整位置，用完后随时移除。"
     },
+    "Partners stay in place when you switch chair animations or a character redraws.": {
+      "kind": "Text",
+      "translation": "切换座椅动画或角色重绘时，搭档将保持原位。"
+    },
     "Partners who would face away from each other are turned around automatically. Change it with Facing under Edit roles.": {
       "kind": "Text",
       "translation": "原本会背对彼此的搭档现在会自动调整为面对面。你可以在“编辑角色位”的“朝向”中进行更改。"
@@ -1340,6 +1480,10 @@
       "kind": "Text",
       "translation": "请为每个角色位选择一位玩家。"
     },
+    "Pick someone in this animation.": {
+      "kind": "Text",
+      "translation": "选择此动画中的某位参与者。"
+    },
     "Pick the DPS automatically": {
       "kind": "Checkbox",
       "translation": "自动选择 DPS"
@@ -1368,6 +1512,14 @@
       "kind": "Checkbox",
       "translation": "固定窗口"
     },
+    "Place hand on body": {
+      "kind": "Button",
+      "translation": "将手贴合到身体"
+    },
+    "Placement": {
+      "kind": "RadioButton",
+      "translation": "位置"
+    },
     "Places are saved": {
       "kind": "Text",
       "translation": "站位已保存"
@@ -1388,6 +1540,10 @@
       "kind": "WindowTitle",
       "translation": "Plappy 更新日志"
     },
+    "Plappy could not access this version of Heels LivePose.": {
+      "kind": "Text",
+      "translation": "Plappy 无法访问此版本的 Heels LivePose。"
+    },
     "Plappy finds and plays the animations of your Penumbra mods.": {
       "kind": "Text",
       "translation": "Plappy 用于查找并播放你 Penumbra 模组中的动画。"
@@ -1395,6 +1551,14 @@
     "Plappy has an icon.": {
       "kind": "Text",
       "translation": "Plappy 现在拥有专属图标了。"
+    },
+    "Plappy keeps your previous preview if saving a replacement fails. Deleting an animation keeps any preview that other animations still use.": {
+      "kind": "Text",
+      "translation": "如果保存替换预览失败，Plappy 会保留你之前的预览。删除动画时，其他动画仍在使用的预览将被保留。"
+    },
+    "Plappy leaves the previous seat when starting an emote that requires standing.": {
+      "kind": "Text",
+      "translation": "开始需要站立的情感动作时，Plappy 会自动离开先前的座位。"
     },
     "Plappy now needs Slappy & Grabby 0.1.1934 or newer, for playing with others, for DPS and for the control panel's buttons.": {
       "kind": "Text",
@@ -1480,6 +1644,10 @@
       "kind": "DrawListText",
       "translation": "播放列表"
     },
+    "Playlist countdowns now show the last second until the wait ends.": {
+      "kind": "Text",
+      "translation": "播放列表倒计时现在会一直显示最后一秒，直到等待结束。"
+    },
     "Playlists": {
       "kind": "Text",
       "translation": "播放列表"
@@ -1500,9 +1668,21 @@
       "kind": "Text",
       "translation": "插件操作"
     },
+    "Pose edits clear when playback ends. Save pose with placement brings them back only when you play that role through Plappy.": {
+      "kind": "Text",
+      "translation": "姿势编辑会在播放结束时清除。使用“随位置保存姿势”后，仅当你通过 Plappy 扮演该角色位时才会恢复这些编辑。"
+    },
+    "Pose your own hands and feet with Simple Heels.": {
+      "kind": "Text",
+      "translation": "使用 Simple Heels 调整自己的手部和脚部姿势。"
+    },
     "Position": {
       "kind": "WindowTitle",
       "translation": "位置"
+    },
+    "Position and pose saved": {
+      "kind": "Text",
+      "translation": "位置与姿势已保存"
     },
     "Presets from Instant Edit": {
       "kind": "Text",
@@ -1540,6 +1720,14 @@
       "kind": "Text",
       "translation": "右手"
     },
+    "Reach": {
+      "kind": "RadioButton",
+      "translation": "牵引"
+    },
+    "Reading the drawn surface of your body.": {
+      "kind": "Text",
+      "translation": "正在读取角色身体的渲染表面。"
+    },
     "Receive": {
       "kind": "Text",
       "translation": "被动"
@@ -1551,6 +1739,10 @@
     "Receives": {
       "kind": "Text",
       "translation": "被动方"
+    },
+    "Release hand": {
+      "kind": "Button",
+      "translation": "松开手部"
     },
     "Remove": {
       "kind": "Text",
@@ -1591,6 +1783,14 @@
     "Reset your temporary Simple Heels offset.": {
       "kind": "Text",
       "translation": "重置你的临时 Simple Heels 偏移。"
+    },
+    "Resetting roles while the mod scan is unavailable keeps your saved placements and poses.": {
+      "kind": "Text",
+      "translation": "在模组扫描不可用时重置角色位，将保留你已保存的位置和姿势。"
+    },
+    "Right foot": {
+      "kind": "Combo",
+      "translation": "右脚"
     },
     "Right hand": {
       "kind": "Text",
@@ -1635,6 +1835,10 @@
     "Roles are picked with sliders: everyone has one, and dragging it onto a role moves whoever was there out of the way.": {
       "kind": "Text",
       "translation": "现已改用滑块分配角色位：每人对应一个滑块，将其拖至某个角色位时，原在该位置的角色会自动让位。"
+    },
+    "Rotate": {
+      "kind": "RadioButton",
+      "translation": "旋转"
     },
     "Rotation Toggle": {
       "kind": "Combo",
@@ -1705,6 +1909,10 @@
       "kind": "Text",
       "translation": "保存站位"
     },
+    "Save pose with placement": {
+      "kind": "Button",
+      "translation": "随位置保存姿势"
+    },
     "Save the current list as": {
       "kind": "Text",
       "translation": "将当前列表另存为"
@@ -1712,6 +1920,10 @@
     "Save with this animation": {
       "kind": "Text",
       "translation": "随此动画保存"
+    },
+    "Saved": {
+      "kind": "Text",
+      "translation": "已保存"
     },
     "Search": {
       "kind": "Text",
@@ -1728,6 +1940,22 @@
     "Seconds hair and clothes get to settle before a picture.": {
       "kind": "Text",
       "translation": "拍照前等待头发和衣物物理效果稳定的秒数。"
+    },
+    "Select a bone first.": {
+      "kind": "Text",
+      "translation": "请先选择一个骨骼。"
+    },
+    "Self": {
+      "kind": "Text",
+      "translation": "自身"
+    },
+    "Self DPS is only available for your own character here.": {
+      "kind": "Text",
+      "translation": "此处仅对你自己的角色可用自身 DPS。"
+    },
+    "Self DPS uses the left or right hand.": {
+      "kind": "Text",
+      "translation": "自身 DPS 使用左手或右手。"
     },
     "Settings": {
       "kind": "Text",
@@ -1757,6 +1985,10 @@
       "kind": "Text",
       "translation": "Simple Heels 未运行。"
     },
+    "Simple Heels movement is kept when local looping playback takes over after a redraw.": {
+      "kind": "Text",
+      "translation": "角色重绘后由本地循环播放接管时，将保留 Simple Heels 的位移设置。"
+    },
     "Skip": {
       "kind": "Text",
       "translation": "跳过"
@@ -1764,6 +1996,10 @@
     "Slappy": {
       "kind": "DrawListText",
       "translation": "Slappy"
+    },
+    "Slappy & Grabby couldn't open its DPS settings.": {
+      "kind": "Text",
+      "translation": "Slappy & Grabby 无法打开其 DPS 设置。"
     },
     "Slappy & Grabby is missing or too old.": {
       "kind": "Text",
@@ -2017,6 +2253,10 @@
       "kind": "Text",
       "translation": "对方游戏中没有找到此动画。"
     },
+    "There is no drag to undo.": {
+      "kind": "Text",
+      "translation": "没有可撤销的拖动操作。"
+    },
     "They need Plappy, and Slappy & Grabby 0.1.1934 or newer.": {
       "kind": "Text",
       "translation": "对方需要安装 Plappy 以及 Slappy & Grabby 0.1.1934 或更高版本。"
@@ -2032,6 +2272,14 @@
     "This preset is gone.": {
       "kind": "Text",
       "translation": "此预设已失效。"
+    },
+    "This rotation is unavailable.": {
+      "kind": "Text",
+      "translation": "此旋转不可用。"
+    },
+    "This skeleton has no usable IK chain for that limb.": {
+      "kind": "Text",
+      "translation": "此骨架对该肢体没有可用的 IK 链。"
     },
     "Tits": {
       "kind": "Text",
@@ -2067,6 +2315,14 @@
       "translation": "转向",
       "pinned": true
     },
+    "Undo pose edit": {
+      "kind": "Button",
+      "translation": "撤销姿势编辑"
+    },
+    "Use Place hand on body in LivePose to hold a hand against a moving spot on your character, a Plappy partner, or your target. Each hand can hold a separate spot.": {
+      "kind": "Text",
+      "translation": "在 LivePose 中使用“将手贴合到身体”，可将手部贴合在自己角色、Plappy 搭档或当前目标的动态位置上。每只手都可以单独贴合一个位置。"
+    },
     "Use a first and last name, like a player's.": {
       "kind": "Text",
       "translation": "请使用“名 姓”格式，与玩家角色名一致。"
@@ -2091,6 +2347,14 @@
       "kind": "Text",
       "translation": "查看更新日志"
     },
+    "Visible on your screen. Sharing needs compatible participants and a target in this animation.": {
+      "kind": "Text",
+      "translation": "仅在你的屏幕上可见。同步共享需要兼容的参与者以及此动画中的目标。"
+    },
+    "Wait for playback and placement to be ready.": {
+      "kind": "Text",
+      "translation": "请等待播放与位置就绪。"
+    },
     "Waiting for everyone…": {
       "kind": "Text",
       "translation": "正在等待所有人…"
@@ -2103,6 +2367,18 @@
       "kind": "Text",
       "translation": "正在等待其他成员。"
     },
+    "Waiting for this bone.": {
+      "kind": "Text",
+      "translation": "正在等待此骨骼就绪。"
+    },
+    "Waiting for this limb.": {
+      "kind": "Text",
+      "translation": "正在等待此肢体就绪。"
+    },
+    "Waiting for your character's bones.": {
+      "kind": "Text",
+      "translation": "正在等待角色骨骼就绪。"
+    },
     "Waiting for your partner to accept…": {
       "kind": "Text",
       "translation": "正在等待搭档接受…"
@@ -2110,6 +2386,10 @@
     "Waiting for your partner to appear.": {
       "kind": "Text",
       "translation": "正在等待搭档出现。"
+    },
+    "Waiting for your partner to finish combat.": {
+      "kind": "Text",
+      "translation": "正在等待搭档结束战斗。"
     },
     "Waiting: ": {
       "kind": "Text",
@@ -2171,6 +2451,10 @@
       "kind": "Text",
       "translation": "你为主动方，你的分身作被动方。"
     },
+    "Your body": {
+      "kind": "Combo",
+      "translation": "你的身体"
+    },
     "Your character does the emote or pose for real when you have it, so everyone around sees it. Off, it only plays for people with Plappy.": {
       "kind": "Text",
       "translation": "当你已解锁该情感动作或姿势时，你的角色会实际执行该动作，让周围所有人都能看到。关闭后，仅安装了 Plappy 的玩家能看到。"
@@ -2190,6 +2474,10 @@
     "Your character isn't here yet.": {
       "kind": "Text",
       "translation": "你的角色尚未加载完成。"
+    },
+    "Your character was redrawn. Start a new drag.": {
+      "kind": "Text",
+      "translation": "你的角色已重绘，请重新开始拖动。"
     },
     "Your game has no such animation.": {
       "kind": "Text",
@@ -2502,6 +2790,11 @@
     },
     {
       "kind": "Text",
+      "template": "Holding contact with {0}.",
+      "translation": "正与 {0} 保持接触。"
+    },
+    {
+      "kind": "Text",
       "template": "Moves only {0}.",
       "translation": "仅移动 {0}。"
     },
@@ -2737,6 +3030,11 @@
       "kind": "Text",
       "template": "{0} is missing a file.",
       "translation": "{0} 缺少文件。"
+    },
+    {
+      "kind": "Text",
+      "template": "{0} is out of reach. The hand will follow again when it can.",
+      "translation": "{0} 超出可触及范围。条件允许时手部将重新跟随。"
     },
     {
       "kind": "Text",
