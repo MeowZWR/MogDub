@@ -683,6 +683,10 @@
       "kind": "Text",
       "translation": "作为被动方时，为撞击音效添加空间混响与距离闷音效果。\n附近的所有人都能听到。"
     },
+    "Adjust": {
+      "kind": "DrawListText",
+      "translation": "调整"
+    },
     "Adjust DPS speed": {
       "kind": "Text",
       "translation": "调整 DPS 速度"
@@ -3035,9 +3039,17 @@
       "kind": "Button",
       "translation": "在自己身上点击定位... (Esc)"
     },
+    "Click it to get in. Shift + drag moves it.": {
+      "kind": "Text",
+      "translation": "点击即可进去。Shift + 拖动可移动。"
+    },
     "Click it to get on. Shift + drag moves it.": {
       "kind": "Text",
       "translation": "点击即可上去。按住 Shift + 拖动可移动位置。"
+    },
+    "Click it to sit down in it. Right-click for steam and more.": {
+      "kind": "Text",
+      "translation": "点击即可坐进去。右键可设置蒸汽等更多选项。"
     },
     "Click it to sit down. Shift + drag moves it.": {
       "kind": "Text",
@@ -11998,6 +12010,10 @@
     "Opponent has no legal moves": {
       "kind": "Text",
       "translation": "对手已无合法走法"
+    },
+    "Options": {
+      "kind": "DrawListText",
+      "translation": "选项"
     },
     "Options on scoreboard": {
       "kind": "Text",
